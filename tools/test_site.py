@@ -1,0 +1,96 @@
+#!/usr/bin/env python3
+"""Smoke-test the built site: JS errors, broken internal links, overflow, and the interactive parts."""
+import asyncio, threading, functools, http.server, os, re, sys
+from pathlib import Path
+from urllib.parse import urljoin, urlparse
+from playwright.async_api import async_playwright
+SITE = Path(__file__).resolve().parent.parent / 'site'; PORT = 8766; B = f'http://127.0.0.1:{PORT}'
+class Q(http.server.SimpleHTTPRequestHandler):
+    def log_message(self, *a): pass
+def serve():
+    http.server.ThreadingHTTPServer(('127.0.0.1', PORT), functools.partial(Q, directory=str(SITE))).serve_forever()
+fails = []
+def check(cond, msg):
+    print(('PASS ' if cond else 'FAIL ') + msg)
+    if not cond: fails.append(msg)
+async def main():
+    threading.Thread(target=serve, daemon=True).start()
+    exe = os.environ.get('CHROME')
+    async with async_playwright() as p:
+        b = await p.chromium.launch(**({'executable_path': exe} if exe else {}))
+        pages = ['/' + str(f.relative_to(SITE)).replace('index.html', '') for f in sorted(SITE.rglob('index.html'))]
+        links = set()
+        for u in pages:
+            for w in (1440, 390, 320):
+                pg = await b.new_page(viewport={'width': w, 'height': 900}); errs = []
+                pg.on('pageerror', lambda e: errs.append(str(e)))
+                pg.on('console', lambda m: errs.append(m.text) if m.type == 'error' else None)
+                await pg.goto(B + u); await pg.wait_for_function('window.__dcReady === true')
+                sw = await pg.evaluate('document.documentElement.scrollWidth')
+                check(not errs and sw <= w, f'{u} @{w}: errors={errs[:2]} scrollWidth={sw}')
+                if w == 1440:
+                    for h in await pg.evaluate("[...document.querySelectorAll('#dc-root a[href]')].map(a=>a.getAttribute('href'))"):
+                        links.add(urljoin(B + u, h))
+                await pg.close()
+        # internal links resolve
+        ctx = await b.new_context()
+        for l in sorted(links):
+            pu = urlparse(l)
+            if pu.netloc != f'127.0.0.1:{PORT}': continue
+            r = await ctx.request.get(l.split('#')[0])
+            check(r.status == 200, f'link {pu.path}{"#"+pu.fragment if pu.fragment else ""} -> {r.status}')
+        # interactions: home
+        pg = await b.new_page(viewport={'width': 1440, 'height': 900}); await pg.goto(B + '/'); await pg.wait_for_function('window.__dcReady === true')
+        await pg.click('#q'); await pg.keyboard.type('prague', delay=30); await pg.wait_for_timeout(150)
+        pop = await pg.evaluate("document.querySelector('#q-pop')?.innerText||''")
+        check('Prague' in pop and (await pg.input_value('#q')) == 'prague', f'home search typing keeps text and shows Prague ({pop[:40]!r})')
+        await pg.click('button:has-text("Set your pace")'); await pg.wait_for_timeout(100)
+        await pg.click('button:has-text("Short")'); await pg.wait_for_timeout(100)
+        t = await pg.evaluate("document.querySelector('.len-card')?.innerText||''")
+        check('1 h 30' in t, 'set-your-pace: Short shows 1 h 30')
+        await pg.click('button[aria-pressed]:text-is("Full")'); await pg.wait_for_timeout(100)
+        t = await pg.evaluate("document.querySelector('.len-card')?.innerText||''")
+        check('2 h 30' in t, 'set-your-pace: Full shows 2 h 30')
+        await pg.click('button:has-text("Take a detour")'); await pg.wait_for_timeout(100)
+        before = await pg.evaluate("document.querySelector('.fp-btn.r')?.innerText||''")
+        await pg.click('.fp-btn.r'); await pg.wait_for_timeout(100)
+        after = await pg.evaluate("document.querySelector('.fp-btn.r')?.innerText||''")
+        check(before != after, f'detour button toggles ({before!r} -> {after!r})')
+        # mobile menu
+        mp = await b.new_page(viewport={'width': 390, 'height': 800}); await mp.goto(B + '/'); await mp.wait_for_function('window.__dcReady === true')
+        await mp.click('.menu-btn'); await mp.wait_for_timeout(100)
+        check(await mp.is_visible('#mnav a:has-text("How it works")'), 'mobile menu opens with How it works')
+        await mp.click('.menu-btn'); await mp.wait_for_timeout(100)
+        check(not await mp.is_visible('#mnav'), 'mobile menu closes')
+        # tours filters + sort + mobile sheet
+        tp = await b.new_page(viewport={'width': 1440, 'height': 900}); await tp.goto(B + '/tours/'); await tp.wait_for_function('window.__dcReady === true')
+        await tp.click('.fo:has-text("History")'); await tp.wait_for_timeout(100)
+        cnt = await tp.evaluate("document.querySelector('.tl-bar')?.innerText||''")
+        check('2 tours' in cnt, f'tours filter History -> {cnt.strip()[:40]!r}')
+        await tp.select_option('select', index=1); await tp.wait_for_timeout(100)
+        first = await tp.evaluate("[...document.querySelectorAll('.lc-li:not(.is-off)')].sort((a,b)=>getComputedStyle(a).order-getComputedStyle(b).order).map(e=>e.innerText.split('\\n').find(x=>x.length>6))[0]")
+        check(bool(first), f'sort A-Z first visible card: {first!r}')
+        mt = await b.new_page(viewport={'width': 390, 'height': 800}); await mt.goto(B + '/tours/'); await mt.wait_for_function('window.__dcReady === true')
+        vis0 = await mt.evaluate("getComputedStyle(document.getElementById('filters')).display")
+        await mt.click('button:has-text("Filters")'); await mt.wait_for_timeout(150)
+        cls = await mt.evaluate("document.getElementById('filters').className")
+        check('is-open' in cls, f'mobile filter sheet opens (class {cls!r}, closed display {vis0})')
+        # contact form keeps typed text across a re-render, and explains when not connected
+        cp = await b.new_page(viewport={'width': 390, 'height': 800}); await cp.goto(B + '/contact/'); await cp.wait_for_function('window.__dcReady === true')
+        await cp.fill('#cn-name', 'Anna'); await cp.fill('#cn-mail', 'anna@example.com'); await cp.fill('#cn-msg', 'Hello')
+        await cp.click('.menu-btn'); await cp.click('.menu-btn'); await cp.wait_for_timeout(100)
+        check((await cp.input_value('#cn-name')) == 'Anna' and (await cp.input_value('#cn-msg')) == 'Hello', 'contact form keeps typed text after re-render')
+        await cp.click('form[data-form] button[type=submit]'); await cp.wait_for_timeout(100)
+        msg = await cp.evaluate("document.querySelector('.cf-msg')?.innerText||''")
+        check('not connected' in msg, f'form without endpoint shows notice: {msg[:50]!r}')
+        # player
+        hp = await b.new_page(viewport={'width': 1440, 'height': 900}); await hp.goto(B + '/how-it-works/'); await hp.wait_for_function('window.__dcReady === true')
+        lab0 = await hp.evaluate("document.querySelector('[aria-label*=\"Play\" i],[aria-label*=\"Pause\" i]')?.getAttribute('aria-label')")
+        await hp.click('[aria-label*="Play" i]'); await hp.wait_for_timeout(200)
+        lab1 = await hp.evaluate("document.querySelector('[aria-label*=\"Play\" i],[aria-label*=\"Pause\" i]')?.getAttribute('aria-label')")
+        check(lab0 != lab1, f'phone player toggles ({lab0!r} -> {lab1!r})')
+        # 404
+        r = await ctx.request.get(B + '/404.html'); check(r.status == 200, '404 page exists')
+        await b.close()
+    print(f'\n{len(fails)} failures'); sys.exit(1 if fails else 0)
+asyncio.run(main())

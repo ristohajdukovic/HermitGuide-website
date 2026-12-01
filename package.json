@@ -1,0 +1,18 @@
+{
+  "name": "hermit-guide-website",
+  "version": "1.0.0",
+  "description": "Hermit Guide website (hermitguide.com)",
+  "scripts": {
+    "build": "python3 tools/build.py && python3 tools/prerender.py",
+    "test": "python3 tools/test_site.py",
+    "dev": "npx wrangler dev",
+    "deploy": "npx wrangler deploy"
+  },
+  "private": true,
+  "devDependencies": {
+    "@fontsource-variable/caveat": "^5.3.0",
+    "@fontsource-variable/plus-jakarta-sans": "^5.3.0",
+    "@fontsource/courier-prime": "^5.3.0",
+    "idiomorph": "^0.8.0"
+  }
+}
