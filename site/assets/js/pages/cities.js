@@ -1,6 +1,6 @@
 import { DCLogic, mount } from '../dc.js';
 const HG_INDEX = [
-  { badge: 'IV', title: 'Imperial Vienna', sub: 'Tour · Vienna · 2 h 30 · €6,99', href: '/tours/imperial-vienna/', keys: 'imperial history habsburg hofburg opera tour walk' },
+  { badge: 'IV', title: 'Imperial Vienna', sub: 'Tour · Vienna · 1 h 30–2 h 30 · €6,99', href: '/tours/imperial-vienna/', keys: 'imperial history habsburg hofburg opera tour walk' },
   { badge: 'VIE', title: 'Vienna', sub: 'City · Austria · available now', href: '/cities/vienna/', keys: 'wien vienna austria city' },
     { badge: 'PRG', title: 'Prague', sub: 'City · Czechia · coming soon', href: '#tours', keys: 'prague praha czech' },
   { badge: 'BUD', title: 'Budapest', sub: 'City · Hungary · coming soon', href: '#tours', keys: 'budapest hungary' },

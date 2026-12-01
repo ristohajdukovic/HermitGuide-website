@@ -9,6 +9,7 @@ background:var(--paper);background-image:radial-gradient(1200px 600px at 85% 0%,
 .pm .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .wrap{max-width:1200px;margin:0 auto;padding:0 32px}
 .sec{padding:112px 0}
+@media (min-width:721px) and (max-width:980px){.sec{padding:88px 0}}
 .band{background:var(--paper-2)}
 .night{background:var(--navy);color:var(--card)}
 /* type */
@@ -1100,3 +1101,32 @@ button.fo:focus-visible{outline:3px solid #E9B24C;outline-offset:1px}
 .pm .ft3-follow .ft3-handle{margin:0;line-height:1}
 .pm .ft3-follow .ft3-h{margin:0}
 .pm .ft3-follow{align-items:baseline}
+
+/* ===== round 15 (1 Dec): external audit fixes ===== */
+/* UI-02 tablet tier for the download band too: 112 desktop / 88 tablet / 72 phone */
+@media (min-width:721px) and (max-width:980px){.getapp{padding:88px 0}}
+@media (max-width:720px){.getapp{padding:72px 0}}
+/* UI-12 one affirmative colour; the Hermit Guide column is marked by its navy header and tint */
+.cmpt td.hg .ci.y{background:#2F7D6D}
+/* UI-01 comparison on phones: one card per capability, three labelled answers */
+@media (max-width:560px){
+  .cmpt,.cmpt tbody,.cmpt tbody tr,.cmpt tbody th{display:block}
+  .cmpt thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .cmpt tbody tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 6px;padding:14px 10px 10px;border-bottom:var(--bw) solid var(--line)}
+  .cmpt tbody tr:last-child{border-bottom:0}
+  .cmpt tbody th{grid-column:1/-1;width:auto !important;padding:0 4px 8px !important;border:0}
+  .cmpt tbody th .cf-d{display:none}
+  .cmpt tbody td{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:6px;padding:8px 4px 10px !important;border:0;border-radius:12px;text-align:center}
+  .cmpt tbody td .ci{width:26px;height:26px}
+  .cmpt tbody td::before{content:attr(data-l);font-family:'Courier Prime',monospace;font-size:11px;line-height:14px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+  .cmpt tbody td.hg::before{color:var(--navy)}
+  .cmpt .cpart{font-size:13px;line-height:17px}
+}
+/* UI-04 hero: same phone mockup, scaled down on phones so the tours come sooner */
+@media (max-width:560px){.hero-ph{zoom:.8}}
+/* UI-03 tour card on phones: smaller stamp, facts and price sooner */
+@media (max-width:560px){.tc-stamp{max-width:168px}.tourcard .stamp-row,.tourcard .stamp-iss{display:none}.tc-info .d3{margin-top:2px}}
+/* UI-16 information people act on (duration, stops, theme) at 13px */
+.lc-len,.lc-tags{font-size:13px;line-height:18px}
+/* UI-06 status-aware count */
+.all-count .ac-sep{margin:0 8px;color:var(--muted)}

@@ -1,6 +1,6 @@
 import { DCLogic, mount } from '../dc.js';
 const HG_INDEX = [
-  { badge: 'IV', title: 'Imperial Vienna', sub: 'Tour · Vienna · 2 h 30 · €6,99', href: '/tours/imperial-vienna/', keys: 'imperial history habsburg hofburg opera tour walk' },
+  { badge: 'IV', title: 'Imperial Vienna', sub: 'Tour · Vienna · 1 h 30–2 h 30 · €6,99', href: '/tours/imperial-vienna/', keys: 'imperial history habsburg hofburg opera tour walk' },
   { badge: 'VIE', title: 'Vienna', sub: 'City · Austria · available now', href: '/cities/vienna/', keys: 'wien vienna austria city' },
     { badge: 'PRG', title: 'Prague', sub: 'City · Czechia · coming soon', href: '#tours', keys: 'prague praha czech' },
   { badge: 'BUD', title: 'Budapest', sub: 'City · Hungary · coming soon', href: '#tours', keys: 'budapest hungary' },
@@ -80,6 +80,8 @@ class Component extends DCLogic {
     const active = Object.keys(sel).filter((k) => sel[k]);
     const show = TOUR_F.map((t) => Object.keys(F_GROUPS).every((g) => { const on = F_GROUPS[g].filter((v) => sel[g + '_' + v]); return on.length === 0 || on.some((v) => t[g].indexOf(v) !== -1); }));
     const shown = show.filter(Boolean).length;
+    const nAvail = TOUR_F.filter((t, i) => show[i] && t.live).length;
+    const nSoon = TOUR_F.filter((t, i) => show[i] && !t.live).length;
     const idx = TOUR_F.map((t, i) => i);
     if (s.sort === 'az') idx.sort((a, b) => TOUR_F[a].name.localeCompare(TOUR_F[b].name));
     if (s.sort === 'soon') idx.sort((a, b) => (TOUR_F[b].live - TOUR_F[a].live) || TOUR_F[a].name.localeCompare(TOUR_F[b].name));
@@ -148,6 +150,8 @@ class Component extends DCLogic {
       tc4: (show[4] ? 'lc-li' : 'lc-li is-off') + ' o' + ord[4],
       tc5: (show[5] ? 'lc-li' : 'lc-li is-off') + ' o' + ord[5],
       tourCount: shown === 1 ? '1 tour' : shown + ' tours', noTours: shown === 0,
+      nAvail: nAvail, nSoon: nSoon, bothKinds: nAvail > 0 && nSoon > 0,
+      availLabel: nAvail + ' available now', soonLabel: nSoon + ' coming soon', noneLabel: 'No tours',
       fBadge: active.length ? ' (' + active.length + ')' : '',
       resetFilters: () => this.setState({ sel: {} }),
       onSort: (e) => this.setState({ sort: e.target.value }),

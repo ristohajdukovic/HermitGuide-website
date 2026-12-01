@@ -843,11 +843,11 @@
   "Try any tour before you buy it.": "Probier jede Tour aus, bevor du sie kaufst.",
   "Download on wifi, then walk without data.": "Im WLAN herunterladen, dann ohne Daten spazieren.",
   "Get the app — Hermit Guide": "App holen — Hermit Guide",
-  "Download Hermit Guide for iPhone or Android: self-guided GPS audio walking tours. The first two stops of every tour are free.": "Lade Hermit Guide für iPhone oder Android: selbstgeführte GPS-Audio-Stadtspaziergänge. Die ersten beiden Stationen jeder Tour sind gratis."
+  "Download Hermit Guide for iPhone or Android: self-guided GPS audio walking tours. The first two stops of every tour are free.": "Lade Hermit Guide für iPhone oder Android: selbstgeführte GPS-Audio-Stadtspaziergänge. Die ersten beiden Stationen jeder Tour sind gratis.",
+  "Hermit Guide": "Hermit Guide"
  },
  "js": {
   "Imperial Vienna": "Kaiserliches Wien",
-  "Tour · Vienna · 2 h 30 · €6,99": "Tour · Wien · 2 h 30 · € 6,99",
   "imperial history habsburg hofburg opera tour walk": "kaiserlich kaiserliches imperial geschichte history habsburg hofburg oper opera tour spaziergang walk",
   "Vienna": "Wien",
   "City · Austria · available now": "Stadt · Österreich · jetzt verfügbar",
@@ -903,6 +903,10 @@
   "Gardens & Parks of Vienna": "Gärten & Parks in Wien",
   "Music of Vienna": "Musik in Wien",
   "1 tour": "1 Tour",
-  " tours": " Touren"
+  " tours": " Touren",
+  "Tour · Vienna · 1 h 30–2 h 30 · €6,99": "Tour · Wien · 1 h 30–2 h 30 · € 6,99",
+  " available now": " jetzt verfügbar",
+  " coming soon": " demnächst",
+  "No tours": "Keine Touren"
  }
 }

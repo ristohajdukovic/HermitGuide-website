@@ -42,7 +42,7 @@ TITLES = {  # pages whose canvas file has no SEO title/description of its own
                'Answers about Hermit Guide self-guided audio walking tours in Vienna: how it works, offline use, prices, and how to reach support on WhatsApp or email.'),
 }
 LOGO_BLOB = '/_blob/f6d2cc9449ef749007c3cc0f6ff7d0ec'
-ATTRS = ('aria-label', 'alt', 'placeholder', 'title', 'data-offline')
+ATTRS = ('aria-label', 'alt', 'placeholder', 'title', 'data-offline', 'data-l')
 OFFLINE_MSG = 'This form is not connected yet. Please write to us by email for now.'
 
 
