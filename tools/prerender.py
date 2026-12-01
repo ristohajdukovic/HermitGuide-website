@@ -17,7 +17,7 @@ def serve():
 
 async def main():
     threading.Thread(target=serve, daemon=True).start()
-    pages = sorted(p for p in SITE.rglob('index.html')) + [SITE / '404.html']
+    pages = sorted(SITE.rglob('index.html')) + sorted(SITE.rglob('404.html'))
     exe = os.environ.get('CHROME')
     async with async_playwright() as p:
         b = await p.chromium.launch(**({'executable_path': exe} if exe else {}))

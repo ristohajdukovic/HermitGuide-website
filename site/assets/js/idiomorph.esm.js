@@ -1,3 +1,4 @@
+/* idiomorph 0.8.0 — https://github.com/bigskysoftware/idiomorph — BSD 2-Clause License */
 /**
  * @typedef {object} ConfigHead
  *

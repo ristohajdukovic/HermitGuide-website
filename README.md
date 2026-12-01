@@ -1,16 +1,25 @@
 # Hermit Guide website
 
 The public website for **hermitguide.com**: GPS self-guided walking audio tours.
-It is a static site (plain HTML, CSS and a little JavaScript) hosted on **Cloudflare Workers** (static assets, free).
+It is a static site (plain HTML, CSS and a little JavaScript) in **English (`/`) and German (`/de/`)**, hosted on **Cloudflare Workers** (static assets, free).
+
+## Previews (before the domain is connected)
+
+| Where | Address | Notes |
+|---|---|---|
+| Cloudflare | `https://hermitguide-website.<your-subdomain>.workers.dev` (Cloudflare dashboard → Workers & Pages → hermitguide-website) | Deploys automatically on every push to `main`. Kept out of Google. |
+| GitHub Pages | `https://ristohajdukovic.github.io/HermitGuide-website/` | One-time: GitHub Pages needs a **public** repository (or GitHub Pro for private ones). Then *Settings → Pages → Source: GitHub Actions*, and re-run the "GitHub Pages preview" workflow under *Actions*. Every page is `noindex`. |
 
 ```
 site/                 ← the finished website. This is what Cloudflare serves.
 src/canvas/           ← the design-canvas pages the site is exported from (*.dc.html)
+src/i18n/de.json      ← German translations (English text → German), for pages and scripts
 src/css, src/js       ← stylesheet, self-hosted fonts CSS, page runtime
 src/img, src/fonts    ← logo, icons, social-share image, fonts (self-hosted, no Google requests)
 tools/build.py        ← exports src/ → site/
 tools/prerender.py    ← bakes each page's first render into its HTML (search engines, no-JS visitors)
-tools/test_site.py    ← smoke test: JS errors, broken links, overflow at 1440/390/320, interactions
+tools/test_site.py    ← smoke test: JS errors, broken links, overflow at 1440/390/320, interactions (EN + DE)
+tools/pages_variant.py← copy of the site for a sub-folder (GitHub Pages)
 site.config.json      ← domain, form endpoint, QR-code target
 wrangler.jsonc        ← Cloudflare config
 ```
@@ -26,6 +35,7 @@ wrangler.jsonc        ← Cloudflare config
 | `/about/` · `/press/` · `/partners/` · `/contact/` | Company pages |
 | `/privacy/` · `/terms/` · `/imprint/` | Legal pages (drafts: fill the [brackets]) |
 | `/404.html` · `/app` | Not-found page · QR-code target (redirects, see below) |
+| `/de/…` | The same 15 pages in German, e.g. `/de/tours/`. The **EN · DE** button switches to the same page in the other language. |
 
 ## Put it online (first time)
 
@@ -60,6 +70,8 @@ Do the same for `www.hermitguide.com` inside the hermitguide.com zone (rule: *Ho
    npm test
    ```
 3. Commit and push. Cloudflare deploys it.
+
+**German text:** new or changed English text stays English on `/de/` until it is added to `src/i18n/de.json` (key = the exact English text, value = German). The test prints any page that still shows English.
 
 `npm run dev` previews the built site locally with Cloudflare's own server.
 

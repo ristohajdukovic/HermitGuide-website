@@ -1,7 +1,7 @@
 // Cloudflare Workers (static assets only — no server code yet).
 // Docs: https://developers.cloudflare.com/workers/static-assets/
 {
-  "name": "hermit-guide-website",
+  "name": "hermitguide-website",
   "compatibility_date": "2026-11-01",
   "assets": {
     "directory": "./site",

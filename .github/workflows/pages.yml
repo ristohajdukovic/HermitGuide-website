@@ -1,0 +1,36 @@
+# Review preview on GitHub Pages: https://ristohajdukovic.github.io/HermitGuide-website/
+# One-time setup: repository Settings → Pages → Build and deployment → Source: "GitHub Actions".
+# (The real site, hermitguide.com, is deployed by Cloudflare from the same branch.)
+name: GitHub Pages preview
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: pages
+        uses: actions/configure-pages@v5
+      - name: Make the sub-folder copy of the site
+        run: python3 tools/pages_variant.py "${{ steps.pages.outputs.base_path }}" _gh
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _gh
+      - id: deployment
+        uses: actions/deploy-pages@v4

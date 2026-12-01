@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Export the Hermit Guide design-canvas pages (*.dc.html) into a static website in ./site.
+"""Export the Hermit Guide design-canvas pages (*.dc.html) into a static website in ./site,
+in English (/) and German (/de/).
 
 Usage:  python3 tools/build.py            (then: python3 tools/prerender.py)
-Config: site.config.json  ->  {"site_url": "https://www.example.com"}
+Config: site.config.json
 """
 import json, re, shutil, html
 from pathlib import Path
@@ -12,6 +13,8 @@ SRC = ROOT / 'src'
 OUT = ROOT / 'site'
 CFG = json.loads((ROOT / 'site.config.json').read_text())
 SITE = CFG['site_url'].rstrip('/')
+DE = json.loads((SRC / 'i18n/de.json').read_text(encoding='utf-8'))
+LANGS = {'en': '', 'de': '/de'}  # language -> URL prefix
 
 # canvas page  ->  (url path, page script name)
 PAGES = {
@@ -38,13 +41,57 @@ TITLES = {  # pages whose canvas file has no SEO title/description of its own
                'Answers about Hermit Guide self-guided audio walking tours in Vienna: how it works, offline use, prices, and how to reach support on WhatsApp or email.'),
 }
 LOGO_BLOB = '/_blob/f6d2cc9449ef749007c3cc0f6ff7d0ec'
-CSS_BLOB = re.compile(r'/_blob/[0-9a-f]{32}')
+ATTRS = ('aria-label', 'alt', 'placeholder', 'title', 'data-offline')
+OFFLINE_MSG = 'This form is not connected yet. Please write to us by email for now.'
 
 
-def link_map(text):
+def tr(text, lang):
+    """Translate one string (exact match); unknown strings stay as they are."""
+    if lang == 'en':
+        return text
+    return DE['html'].get(text, text)
+
+
+def translate_markup(body, lang):
+    if lang == 'en':
+        return body
+    def text_node(m):
+        raw = m.group(1)
+        s = html.unescape(raw)
+        core = s.strip()
+        t = DE['html'].get(core)
+        if t is None:
+            return m.group(0)
+        lead = s[:len(s) - len(s.lstrip())]
+        trail = s[len(s.rstrip()):]
+        return '>' + lead + html.escape(t, quote=False) + trail + '<'
+    def attr(m):
+        t = DE['html'].get(html.unescape(m.group(2)))
+        return m.group(0) if t is None else f' {m.group(1)}="{html.escape(t)}"'
+    parts = re.split(r'(<style.*?</style>|<script.*?</script>)', body, flags=re.S)
+    for i in range(0, len(parts), 2):
+        parts[i] = re.sub(r'>([^<>]+)<', text_node, parts[i])
+        parts[i] = re.sub(r'\s(%s)="([^"]*)"' % '|'.join(ATTRS), attr, parts[i])
+    return ''.join(parts)
+
+
+def translate_js(js, lang):
+    if lang == 'en':
+        return js
+    for en, de in sorted(DE['js'].items(), key=lambda kv: -len(kv[0])):
+        de_lit = de.replace('\\', '\\\\')
+        js = js.replace("'" + en + "'", "'" + de_lit.replace("'", "\\'") + "'")
+        js = js.replace('"' + en + '"', '"' + de_lit.replace('"', '\\"') + '"')
+    # the browser-voice demo reads German on German pages
+    js = js.replace("u.lang = 'en-GB'", "u.lang = 'de-AT'")
+    js = js.replace('/en-GB/i.test(x.lang)', '/^de/i.test(x.lang)').replace('/^en/i.test(x.lang)', '/^de/i.test(x.lang)')
+    return js
+
+
+def link_map(text, prefix):
     def rep(m):
         page, anchor = m.group(1), m.group(2) or ''
-        return PAGES['PM-' + page][0] + anchor
+        return prefix + PAGES['PM-' + page][0] + anchor
     return re.sub(r'PM-([A-Za-z-]+)\.dc\.html(#[\w-]+)?', rep, text)
 
 
@@ -58,8 +105,7 @@ def real_forms(tpl, kind):
         body = body.replace('type="email"', 'type="email" required')
         body = re.sub(r'(<textarea [^>]*)>', r'\1 required>', body)
         body = re.sub(r'(<input id="[a-z]+-name" [^>]*)>', r'\1 required>', body)
-        body += ('<p class="cf-msg" role="status" hidden '
-                 'data-offline="This form is not connected yet. Please write to us by email for now."></p>')
+        body += f'<p class="cf-msg" role="status" hidden data-offline="{OFFLINE_MSG}"></p>'
         return (f'<form class="cform" aria-label="{label}" data-form="{kind}" method="post" action="{action}">'
                 f'<input type="hidden" name="form" value="{kind}">{body}</form>')
     return re.sub(r'<div class="cform" role="form" aria-label="([^"]*)">(.*?<div class="cf-actions">.*?</div>)</div>', rep, tpl, flags=re.S)
@@ -74,18 +120,21 @@ def qr_svg(url):
     return n, d
 
 
-def head(name, title, desc, path, extra=''):
-    url = SITE + path
+def head(lang, title, desc, path, extra=''):
+    url = SITE + LANGS[lang] + path
+    alts = ''.join(f'<link rel="alternate" hreflang="{l}" href="{SITE}{p}{path}">\n' for l, p in LANGS.items())
+    alts += f'<link rel="alternate" hreflang="x-default" href="{SITE}{path}">\n'
     return f'''<!doctype html>
-<html lang="en">
+<html lang="{lang}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{html.escape(title)}</title>
 <meta name="description" content="{html.escape(desc)}">
 <link rel="canonical" href="{url}">
-<meta property="og:type" content="website">
+{alts}<meta property="og:type" content="website">
 <meta property="og:site_name" content="Hermit Guide">
+<meta property="og:locale" content="{'de_AT' if lang == 'de' else 'en_GB'}">
 <meta property="og:title" content="{html.escape(title)}">
 <meta property="og:description" content="{html.escape(desc)}">
 <meta property="og:url" content="{url}">
@@ -106,74 +155,93 @@ def head(name, title, desc, path, extra=''):
 '''
 
 
+def lang_switch(body, lang, path):
+    """The header/menu 'EN · DE' control links to the same page in the other language."""
+    other = 'de' if lang == 'en' else 'en'
+    return body.replace('href="#lang"', f'href="{LANGS[other]}{path}" hreflang="{other}" lang="{other}"')
+
+
+def build_page(name, lang, qr):
+    path, slug = PAGES[name]
+    prefix = LANGS[lang]
+    raw = (SRC / 'canvas' / f'{name}.dc.html').read_text(encoding='utf-8')
+    raw = link_map(raw, prefix).replace(LOGO_BLOB, '/assets/img/hermit-guide-logo.png')
+    title = html.unescape(re.search(r'<title>(.*?)</title>', raw, re.S).group(1))
+    m = re.search(r'<meta name="description" content="([^"]*)">', raw)
+    desc = html.unescape(m.group(1)) if m else ''
+    if name in TITLES:
+        title, desc = TITLES[name]
+    title, desc = tr(title, lang), tr(desc, lang)
+    body = re.search(r'<x-dc>(.*)</x-dc>', raw, re.S).group(1)
+    body = re.sub(r'<helmet>.*?</helmet>', '', body, flags=re.S).strip()
+    qn, qd = qr
+    body = re.sub(r'<svg class="qr-svg" viewBox="0 0 \d+ \d+"([^>]*)><path d="[^"]*"',
+                  lambda mm: f'<svg class="qr-svg" viewBox="0 0 {qn} {qn}"{mm.group(1)}><path d="{qd}"', body)
+    if name in ('PM-Contact', 'PM-Partner'):
+        body = real_forms(body, 'contact' if name == 'PM-Contact' else 'partner')
+    body = lang_switch(translate_markup(body, lang), lang, path)
+    script = re.search(r'<script type="text/x-dc" data-dc-script data-props=\'([^\']*)\'>(.*?)</script>', raw, re.S)
+    props = {k: v.get('default') for k, v in json.loads(script.group(1)).items() if not k.startswith('$')}
+    js_name = slug + ('.de' if lang == 'de' else '')
+    js = ("import { DCLogic, mount } from '../dc.js';\n" + translate_js(script.group(2).strip(), lang) +
+          f"\n\nmount(Component, {json.dumps(props)});\n")
+    (OUT / f'assets/js/pages/{js_name}.js').write_text(js, encoding='utf-8')
+    extra = ''
+    if name == 'PM-Home':
+        ld = {"@context": "https://schema.org", "@graph": [
+            {"@type": "Organization", "name": "Hermit Guide", "url": SITE + '/',
+             "logo": SITE + '/assets/img/hermit-guide-logo.png',
+             "address": {"@type": "PostalAddress", "addressLocality": "Vienna", "addressCountry": "AT"}},
+            {"@type": "WebSite", "name": "Hermit Guide", "url": SITE + '/', "inLanguage": ["en", "de"]}]}
+        extra = f'\n<script type="application/ld+json">{json.dumps(ld)}</script>'
+    page = (head(lang, title, desc, path, extra) +
+            f'<body>\n<div id="dc-root">\n{body}\n</div>\n'
+            f'<template id="dc-tpl">\n{body}\n</template>\n'
+            f'<script type="module" src="/assets/js/pages/{js_name}.js"></script>\n</body>\n</html>\n')
+    rel = (prefix + path).strip('/')
+    dest = OUT / rel / 'index.html' if rel else OUT / 'index.html'
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    dest.write_text(page, encoding='utf-8')
+    return SITE + prefix + path
+
+
+def build_404(lang):
+    prefix = LANGS[lang]
+    about = (OUT / (prefix.strip('/') + '/about/index.html').lstrip('/')).read_text(encoding='utf-8')
+    t = lambda s: html.escape(tr(s, lang), quote=False)
+    nf_main = ('<main id="top"><section class="sec tours-top pg-hero" aria-labelledby="nf-h"><div class="wrap">'
+               f'<div class="sbs-head pg-head"><span class="mono">{t("Error 404")}</span>'
+               f'<h1 id="nf-h" class="serif d1">{t("You took a wrong turn.")}</h1>'
+               f'<p class="lead">{t("This street doesn’t exist, but plenty of good ones do.")}</p>'
+               f'<div class="hero-ctas pg-ctas"><a class="btn btn-red" href="{prefix}/">{t("Back to the start")}</a>'
+               f'<a class="btn btn-line" href="{prefix}/tours/">{t("See our tours")}</a></div></div></div></section></main>')
+    nf = re.sub(r'<main id="top">.*?</main>', lambda _: nf_main, about, flags=re.S)
+    nf = re.sub(r'<title>.*?</title>', f'<title>{t("Page not found — Hermit Guide")}</title>', nf)
+    nf = re.sub(r'<link rel="(canonical|alternate)"[^>]*>\n', '', nf)
+    nf = nf.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<meta name="robots" content="noindex">')
+    (OUT / (prefix.strip('/') + '/404.html').lstrip('/')).write_text(nf, encoding='utf-8')
+
+
 def build():
     if OUT.exists():
         shutil.rmtree(OUT)
     (OUT / 'assets/js/pages').mkdir(parents=True)
     for d in ('css', 'img', 'fonts'):
         (OUT / 'assets' / d).mkdir(parents=True, exist_ok=True)
-    # static assets
     shutil.copy(SRC / 'css/site.css', OUT / 'assets/css/site.css')
     shutil.copy(SRC / 'css/fonts.css', OUT / 'assets/css/fonts.css')
     shutil.copy(SRC / 'js/dc.js', OUT / 'assets/js/dc.js')
-    shutil.copy(ROOT / 'node_modules/idiomorph/dist/idiomorph.esm.js', OUT / 'assets/js/idiomorph.esm.js')
+    shutil.copy(SRC / 'js/idiomorph.esm.js', OUT / 'assets/js/idiomorph.esm.js')
     for f in (SRC / 'img').iterdir():
         shutil.copy(f, OUT / 'assets/img' / f.name)
     shutil.copy(SRC / 'img/favicon.ico', OUT / 'favicon.ico')
     for f in (SRC / 'fonts').iterdir():
         shutil.copy(f, OUT / 'assets/fonts' / f.name)
 
-    qn, qd = qr_svg(SITE + '/app')
-    sitemap = []
-    for name, (path, slug) in PAGES.items():
-        raw = (SRC / 'canvas' / f'{name}.dc.html').read_text(encoding='utf-8')
-        raw = link_map(raw).replace(LOGO_BLOB, '/assets/img/hermit-guide-logo.png')
-        title = re.search(r'<title>(.*?)</title>', raw, re.S).group(1)
-        m = re.search(r'<meta name="description" content="([^"]*)">', raw)
-        desc = html.unescape(m.group(1)) if m else ''
-        if name in TITLES:
-            title, desc = TITLES[name]
-        title = html.unescape(title)
-        body = re.search(r'<x-dc>(.*)</x-dc>', raw, re.S).group(1)
-        body = re.sub(r'<helmet>.*?</helmet>', '', body, flags=re.S).strip()
-        body = re.sub(r'<svg class="qr-svg" viewBox="0 0 \d+ \d+"([^>]*)><path d="[^"]*"',
-                      lambda mm: f'<svg class="qr-svg" viewBox="0 0 {qn} {qn}"{mm.group(1)}><path d="{qd}"', body)
-        if name in ('PM-Contact', 'PM-Partner'):
-            body = real_forms(body, 'contact' if name == 'PM-Contact' else 'partner')
-        script = re.search(r'<script type="text/x-dc" data-dc-script data-props=\'([^\']*)\'>(.*?)</script>', raw, re.S)
-        props = {k: v.get('default') for k, v in json.loads(script.group(1)).items() if not k.startswith('$')}
-        js = ("import { DCLogic, mount } from '../dc.js';\n" + script.group(2).strip() +
-              f"\n\nmount(Component, {json.dumps(props)});\n")
-        (OUT / f'assets/js/pages/{slug}.js').write_text(js, encoding='utf-8')
-        extra = ''
-        if name == 'PM-Home':
-            ld = {"@context": "https://schema.org", "@graph": [
-                {"@type": "Organization", "name": "Hermit Guide", "url": SITE + '/',
-                 "logo": SITE + '/assets/img/hermit-guide-logo.png',
-                 "address": {"@type": "PostalAddress", "addressLocality": "Vienna", "addressCountry": "AT"}},
-                {"@type": "WebSite", "name": "Hermit Guide", "url": SITE + '/'}]}
-            extra = f'\n<script type="application/ld+json">{json.dumps(ld)}</script>'
-        page = (head(name, title, desc, path, extra) +
-                f'<body>\n<div id="dc-root">\n{body}\n</div>\n'
-                f'<template id="dc-tpl">\n{body}\n</template>\n'
-                f'<script type="module" src="/assets/js/pages/{slug}.js"></script>\n</body>\n</html>\n')
-        dest = OUT / path.strip('/') / 'index.html' if path != '/' else OUT / 'index.html'
-        dest.parent.mkdir(parents=True, exist_ok=True)
-        dest.write_text(page, encoding='utf-8')
-        sitemap.append(SITE + path)
-
-    # 404 page, built from the About page shell
-    about = (OUT / 'about/index.html').read_text(encoding='utf-8')
-    nf_main = ('<main id="top"><section class="sec tours-top pg-hero" aria-labelledby="nf-h"><div class="wrap">'
-               '<div class="sbs-head pg-head"><span class="mono">Error 404</span>'
-               '<h1 id="nf-h" class="serif d1">You took a wrong turn.</h1>'
-               '<p class="lead">This street doesn’t exist, but plenty of good ones do.</p>'
-               '<div class="hero-ctas pg-ctas"><a class="btn btn-red" href="/">Back to the start</a>'
-               '<a class="btn btn-line" href="/tours/">See our tours</a></div></div></div></section></main>')
-    nf = re.sub(r'<main id="top">.*?</main>', lambda _: nf_main, about, flags=re.S)
-    nf = re.sub(r'<title>.*?</title>', '<title>Page not found — Hermit Guide</title>', nf)
-    nf = re.sub(r'<link rel="canonical"[^>]*>\n', '', nf).replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<meta name="robots" content="noindex">')
-    (OUT / '404.html').write_text(nf, encoding='utf-8')
+    qr = qr_svg(SITE + '/app')
+    sitemap = [build_page(name, lang, qr) for lang in LANGS for name in PAGES]
+    for lang in LANGS:
+        build_404(lang)
 
     (OUT / 'robots.txt').write_text(f'User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n')
     urls = ''.join(f'  <url><loc>{u}</loc></url>\n' for u in sitemap)
@@ -188,7 +256,7 @@ def build():
         '/assets/fonts/*\n  Cache-Control: public, max-age=31536000, immutable\n'
         '# keep the temporary *.workers.dev address out of search results\n'
         'https://:worker.:subdomain.workers.dev/*\n  X-Robots-Tag: noindex\n')
-    print(f'built {len(PAGES)} pages + 404 into {OUT}')
+    print(f'built {len(sitemap)} pages ({len(PAGES)} per language) + 404s into {OUT}')
 
 
 if __name__ == '__main__':
