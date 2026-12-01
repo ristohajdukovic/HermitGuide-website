@@ -1130,3 +1130,13 @@ button.fo:focus-visible{outline:3px solid #E9B24C;outline-offset:1px}
 .lc-len,.lc-tags{font-size:13px;line-height:18px}
 /* UI-06 status-aware count */
 .all-count .ac-sep{margin:0 8px;color:var(--muted)}
+
+/* ===== round 16 (1 Dec): departure board on phones = one live entry, tap arrow ===== */
+@media (max-width:720px){
+  .depb-e.next{display:none}
+  a.depb-e.live{justify-content:space-between;gap:16px;padding-top:20px;padding-bottom:20px}
+  a.depb-e.live::after{content:"\2192";flex:none;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:999px;border:1.5px solid rgba(243,232,212,.4);color:#F3E8D4;font-size:20px;font-weight:700;line-height:1}
+  a.depb-e.live:hover::after,a.depb-e.live:focus-visible::after{background:#E9B24C;border-color:#E9B24C;color:#1B2440}
+}
+.pm .cities-list{padding-top:72px}
+@media (max-width:720px){.pm .cities-list{padding-top:48px}}
