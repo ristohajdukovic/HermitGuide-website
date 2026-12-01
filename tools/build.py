@@ -33,6 +33,7 @@ PAGES = {
     'PM-Privacy': ('/privacy/', 'privacy'),
     'PM-Terms': ('/terms/', 'terms'),
     'PM-Imprint': ('/imprint/', 'imprint'),
+    'PM-GetApp': ('/get-app/', 'get-app'),
 }
 TITLES = {  # pages whose canvas file has no SEO title/description of its own
     'PM-Home': ('Hermit Guide — GPS self-guided walking audio tours',
@@ -155,10 +156,54 @@ def head(lang, title, desc, path, extra=''):
 '''
 
 
+LANG_NAMES = {'en': ('EN', 'English'), 'de': ('DE', 'Deutsch')}
+
+
 def lang_switch(body, lang, path):
-    """The header/menu 'EN · DE' control links to the same page in the other language."""
-    other = 'de' if lang == 'en' else 'en'
-    return body.replace('href="#lang"', f'href="{LANGS[other]}{path}" hreflang="{other}" lang="{other}"')
+    """Rebuild every language switcher (header, menu, footer) for this page and language:
+    both languages always visible, the current one marked, each linking to the same page."""
+    def rep(m):
+        cls, kind = m.group(1), m.group(2)
+        links = ''
+        for l, (code, name) in LANG_NAMES.items():
+            cur = ' aria-current="true"' if l == lang else ''
+            text, label = (code, f' aria-label="{name}"') if kind == 'hdr' else (name, '')
+            links += f'<a href="{LANGS[l]}{path}" lang="{l}" hreflang="{l}"{label}{cur}>{text}</a>'
+        group = 'Sprache' if lang == 'de' else 'Language'
+        return f'<div class="{cls}" role="group" aria-label="{group}" data-ls="{kind}">{links}</div>'
+    return re.sub(r'<div class="(lang-sw[^"]*)" role="group" aria-label="[^"]*" data-ls="(\w+)">.*?</div>', rep, body)
+
+
+def store_links(body, lang):
+    """Store badges: real store URLs once they exist (site.config.json), otherwise the Get the app page."""
+    fallback = LANGS[lang] + '/get-app/'
+    body = body.replace('href="#app-store"', f'href="{CFG.get("app_store_url") or fallback}"')
+    return body.replace('href="#google-play"', f'href="{CFG.get("play_store_url") or fallback}"')
+
+
+BOARD_DE = {'city': 'WIEN', 'cta': ['JETZT', 'ENTDECKEN'], 'next': [['NÄCHSTES', 'ZIEL'], ['FOLGT', 'BALD']]}
+
+
+def board_de(body):
+    """German split-flap departure board (the canvas board is English)."""
+    import random
+    rnd = random.Random(7)
+    abc = 'ABCDEFGHIKLMNOPRSTUVWZ'
+    tiles = ''
+    for i, ch in enumerate(BOARD_DE['city']):
+        a, b, c = rnd.sample([x for x in abc if x != ch], 3)
+        seq_t, seq_b = [ch, a, b, c], [a, b, c, ch]
+        tiles += (f'<span class="sf sf-xl fx" style="--i:{i}"><span class="h t"><b>{ch}</b></span><span class="h u"><b>{ch}</b></span>'
+                  + ''.join(f'<span class="h t ft ft{k}"><b>{x}</b></span>' for k, x in enumerate(seq_t))
+                  + ''.join(f'<span class="h u fb fb{k}"><b>{x}</b></span>' for k, x in enumerate(seq_b)) + '</span>')
+    word = lambda w: '<span class="sfw">' + ''.join(f'<span class="sf sf-m"><b>{ch}</b></span>' for ch in w) + '</span>'
+    live = (f'<span class="depb-row" aria-hidden="true"><span class="sfl"><span class="sfw">{tiles}</span></span>'
+            f'<span class="sfl">{"".join(word(w) for w in BOARD_DE["cta"])}</span></span>')
+    nxt = ('<span class="depb-row" aria-hidden="true">'
+           + ''.join('<span class="sfl">' + ''.join(word(w) for w in line) + '</span>' for line in BOARD_DE['next']) + '</span>')
+    body = re.sub(r'(<a class="depb-e live"[^>]*>\n)<span class="depb-row".*?(\n</a>)', lambda m: m.group(1) + live + m.group(2), body, flags=re.S)
+    body = re.sub(r'(<div class="depb-e next">\n<p class="sr">[^<]*</p>\n)<span class="depb-row".*?(\n</div>)', lambda m: m.group(1) + nxt + m.group(2), body, flags=re.S)
+    return body
 
 
 def build_page(name, lang, qr):
@@ -179,7 +224,10 @@ def build_page(name, lang, qr):
                   lambda mm: f'<svg class="qr-svg" viewBox="0 0 {qn} {qn}"{mm.group(1)}><path d="{qd}"', body)
     if name in ('PM-Contact', 'PM-Partner'):
         body = real_forms(body, 'contact' if name == 'PM-Contact' else 'partner')
-    body = lang_switch(translate_markup(body, lang), lang, path)
+    body = translate_markup(body, lang)
+    if lang == 'de':
+        body = board_de(body)
+    body = store_links(lang_switch(body, lang, path), lang)
     script = re.search(r'<script type="text/x-dc" data-dc-script data-props=\'([^\']*)\'>(.*?)</script>', raw, re.S)
     props = {k: v.get('default') for k, v in json.loads(script.group(1)).items() if not k.startswith('$')}
     js_name = slug + ('.de' if lang == 'de' else '')
@@ -248,7 +296,7 @@ def build():
     (OUT / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n'
                                      '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls + '</urlset>\n')
     # /app is the QR-code target: point it at the app stores once the store links exist
-    (OUT / '_redirects').write_text(f"/app {CFG.get('app_redirect', '/#get-app')} 302\n")
+    (OUT / '_redirects').write_text(f"/app {CFG.get('app_redirect') or '/get-app/'} 302\n")
     (OUT / '_headers').write_text(
         '/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n'
         '  Permissions-Policy: camera=(), microphone=(), geolocation=()\n  X-Frame-Options: SAMEORIGIN\n'

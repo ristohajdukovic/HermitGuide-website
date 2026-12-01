@@ -34,7 +34,8 @@ wrangler.jsonc        ← Cloudflare config
 | `/how-it-works/` · `/stories/` · `/help/` | How it works · Stories · Help and FAQ |
 | `/about/` · `/press/` · `/partners/` · `/contact/` | Company pages |
 | `/privacy/` · `/terms/` · `/imprint/` | Legal pages (drafts: fill the [brackets]) |
-| `/404.html` · `/app` | Not-found page · QR-code target (redirects, see below) |
+| `/get-app/` | Get the app: App Store and Google Play, highlights the visitor's phone, QR code on computers |
+| `/404.html` · `/app` | Not-found page · QR-code target (redirects to `/get-app/`) |
 | `/de/…` | The same 15 pages in German, e.g. `/de/tours/`. The **EN · DE** button switches to the same page in the other language. |
 
 ## Put it online (first time)
@@ -81,13 +82,18 @@ Do the same for `www.hermitguide.com` inside the hermitguide.com zone (rule: *Ho
 |---|---|
 | `site_url` | Main domain, used for canonical links, the sitemap, social-share previews and the footer QR code |
 | `form_endpoint` | Where the contact and partner forms post (e.g. a Formspree or Web3Forms URL). Empty = the form shows "not connected yet, please email us" |
-| `app_redirect` | Where `/app` (the QR code) sends people. Set it to the store page once the app is live |
+| `app_store_url`, `play_store_url` | Store pages. Every App Store / Google Play badge on the site uses them. Empty = the badges lead to `/get-app/` |
+| `app_redirect` | Where `/app` (the QR code) sends people. Default `/get-app/` |
 
 ## Before launch
 
 - [ ] Fill every `[bracket]` placeholder, at least in Imprint, Privacy and Terms, and have a lawyer review them
-- [ ] Real App Store / Google Play links (footer badges, "Get the app") and `app_redirect`
+- [ ] `app_store_url` and `play_store_url` in `site.config.json`
 - [ ] `form_endpoint`, or replace the forms with an email link
 - [ ] WhatsApp number and support email on Help and Contact
 - [ ] Turn on **Cloudflare Web Analytics** (no cookies, so no cookie banner needed)
 - [ ] Submit `https://hermitguide.com/sitemap.xml` in Google Search Console
+
+## Language switcher
+
+Header (`EN | DE`), mobile menu and footer (`English | Deutsch`): both languages always visible, the current one highlighted, each link goes to **the same page** in the other language. No flags (German is not one country) and no automatic redirect by location, so people and search engines always get the page they asked for. `hreflang` tags tell Google which page is which language.

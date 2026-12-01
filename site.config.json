@@ -1,1 +1,7 @@
-{"site_url": "https://hermitguide.com", "form_endpoint": "", "app_redirect": "/#get-app"}
+{
+  "site_url": "https://hermitguide.com",
+  "form_endpoint": "",
+  "app_store_url": "",
+  "play_store_url": "",
+  "app_redirect": "/get-app/"
+}
