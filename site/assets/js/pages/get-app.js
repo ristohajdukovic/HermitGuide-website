@@ -33,6 +33,16 @@ const fmt = (s) => Math.floor(s / 60) + ':' + String(Math.round(s % 60)).padStar
 class Component extends DCLogic {
   constructor(props) {
     super(props);
+    this.setMenu = (open, refocus) => {
+      this.setState({ menuOpen: open });
+      if (typeof document === 'undefined') return;
+      document.documentElement.classList.toggle('menu-open', open);
+      setTimeout(() => {
+        ['top', 'site-footer'].forEach((id) => { const el = document.getElementById(id); if (el) el.inert = open; });
+        const t = open ? document.querySelector('#mnav a') : (refocus ? document.querySelector('.menu-btn') : null);
+        if (t) t.focus();
+      }, 40);
+    };
     this.state = { menuOpen: false, q: '', focus: false, n: 1, playing: false, sent: -1, prog: 0, transcript: false, ft: 0, dt: 0, dtTaken: false, dtKept: false };
   }
   speakFrom(idx) {
@@ -90,7 +100,9 @@ class Component extends DCLogic {
       ftLabel: 'ft-t' + ft,
       menuOpen: s.menuOpen,
       menuOpenStr: s.menuOpen ? 'true' : 'false',
-      toggleMenu: () => this.setState({ menuOpen: !this.state.menuOpen }),
+      menuLabel: s.menuOpen ? 'Close' : 'Menu',
+      toggleMenu: () => this.setMenu(!this.state.menuOpen),
+      menuKey: (e) => { if (e.key === 'Escape' && this.state.menuOpen) this.setMenu(false, true); },
       q: q,
       onQ: (e) => this.setState({ q: e.target.value, focus: true }),
       onFocus: () => { clearTimeout(this._bt); this.setState({ focus: true }); },

@@ -845,7 +845,8 @@
   "Get the app — Hermit Guide": "App holen — Hermit Guide",
   "Download Hermit Guide for iPhone or Android: self-guided GPS audio walking tours. The first two stops of every tour are free.": "Lade Hermit Guide für iPhone oder Android: selbstgeführte GPS-Audio-Stadtspaziergänge. Die ersten beiden Stationen jeder Tour sind gratis.",
   "Hermit Guide": "Hermit Guide",
-  "All cities": "Alle Städte"
+  "All cities": "Alle Städte",
+  "HERMIT GUIDE · AIR MAIL · HERMIT GUIDE · AIR MAIL ·": "HERMIT GUIDE · LUFTPOST · HERMIT GUIDE · LUFTPOST ·"
  },
  "js": {
   "Imperial Vienna": "Kaiserliches Wien",
@@ -908,6 +909,8 @@
   "Tour · Vienna · 1 h 30–2 h 30 · €6,99": "Tour · Wien · 1 h 30–2 h 30 · € 6,99",
   " available now": " jetzt verfügbar",
   " coming soon": " demnächst",
-  "No tours": "Keine Touren"
+  "No tours": "Keine Touren",
+  "Menu": "Menü",
+  "Close": "Schließen"
  }
 }

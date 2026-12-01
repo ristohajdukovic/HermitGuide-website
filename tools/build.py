@@ -41,7 +41,7 @@ TITLES = {  # pages whose canvas file has no SEO title/description of its own
     'PM-FAQ': ('Help and FAQ — Hermit Guide',
                'Answers about Hermit Guide self-guided audio walking tours in Vienna: how it works, offline use, prices, and how to reach support on WhatsApp or email.'),
 }
-LOGO_BLOB = '/_blob/f6d2cc9449ef749007c3cc0f6ff7d0ec'
+LOGO_BLOBS = ('/_blob/f6d2cc9449ef749007c3cc0f6ff7d0ec', '/_blob/772d5becbd8ed4de3e480e780a5aaabc')
 ATTRS = ('aria-label', 'alt', 'placeholder', 'title', 'data-offline', 'data-l')
 OFFLINE_MSG = 'This form is not connected yet. Please write to us by email for now.'
 
@@ -144,8 +144,8 @@ def head(lang, title, desc, path, extra=''):
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#F3E8D4">
-<link rel="icon" href="/favicon.ico" sizes="any">
-<link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/courier-prime-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -210,7 +210,9 @@ def build_page(name, lang, qr):
     path, slug = PAGES[name]
     prefix = LANGS[lang]
     raw = (SRC / 'canvas' / f'{name}.dc.html').read_text(encoding='utf-8')
-    raw = link_map(raw, prefix).replace(LOGO_BLOB, '/assets/img/hermit-guide-logo.png')
+    raw = link_map(raw, prefix)
+    for blob in LOGO_BLOBS:
+        raw = raw.replace(blob, '/assets/img/hermit-guide-icon.svg')
     title = html.unescape(re.search(r'<title>(.*?)</title>', raw, re.S).group(1))
     m = re.search(r'<meta name="description" content="([^"]*)">', raw)
     desc = html.unescape(m.group(1)) if m else ''
@@ -238,7 +240,7 @@ def build_page(name, lang, qr):
     if name == 'PM-Home':
         ld = {"@context": "https://schema.org", "@graph": [
             {"@type": "Organization", "name": "Hermit Guide", "url": SITE + '/',
-             "logo": SITE + '/assets/img/hermit-guide-logo.png',
+             "logo": SITE + '/assets/img/icon-512.png',
              "address": {"@type": "PostalAddress", "addressLocality": "Vienna", "addressCountry": "AT"}},
             {"@type": "WebSite", "name": "Hermit Guide", "url": SITE + '/', "inLanguage": ["en", "de"]}]}
         extra = f'\n<script type="application/ld+json">{json.dumps(ld)}</script>'

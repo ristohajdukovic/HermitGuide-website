@@ -7,7 +7,7 @@ Source of truth for styles: `src/css/site.css` (tokens at the top of `.pm`).
 
 | Token | Value |
 |---|---|
-| Content width | `.wrap` max 1200px |
+| Content width | `.wrap` max **1280px** (design frame 1440px) |
 | Page gutters | 32px, 16px at ≤720px |
 | Section spacing (`.sec`) | **112px** desktop · **88px** tablet (721–980px) · **72px** phone |
 | Heading → content | 40px, 32px on phones |
@@ -20,6 +20,23 @@ Source of truth for styles: `src/css/site.css` (tokens at the top of `.pm`).
 | Marketing | Home, City, Tour, How it works, Stories | Large hero with illustration or phone mockup |
 | Catalogue / help | Tours, Cities, Help, About, Press, Partners, Contact, Get the app | Breadcrumb, kicker, H1, lead; 64px top, 72px bottom |
 | Legal | Imprint, Privacy, Terms | Compact header, draft note, sticky table of contents; 24px into the body |
+
+### Home first screen
+
+On laptops and desktops (≥981px wide) header + hero + departure board fill exactly one screen (`100svh`); the phone mockup scales with screen height. On phones the hero is content-height: headline and button above the fold.
+
+### Mobile menu
+
+Button with icon **and** the word "Menu" (turns into ✕ "Close"). Opens a full-screen airmail sheet under the header: numbered links, Get the app, language switch, socials, postmark. Esc closes it, focus moves into the menu and back, the page behind is locked.
+
+## Logo
+
+| File | Use |
+|---|---|
+| `hermit-guide-icon.svg` | App icon / header tile (navy and mustard on cream) |
+| `hermit-guide-icon-teal.svg` | Same icon in teal, if preferred |
+| `hermit-guide-figure.svg` | The full hermit figure, for large illustrations |
+| `favicon.svg`, `favicon.ico`, `apple-touch-icon.png`, `icon-512.png` | Browser and phone icons |
 
 ## Type
 
