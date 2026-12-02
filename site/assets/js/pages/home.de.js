@@ -462,14 +462,14 @@ import { DCLogic, mount } from '../dc.js';
 })(typeof window !== 'undefined' ? window : this);
 /* ---- end Hermit Walk ---- */
 const HG_INDEX = [
-  { badge: 'IV', title: 'Kaiserliches Wien', sub: 'Tour · Wien · 1 h 30–2 h 30 · € 6,99', href: '/de/tours/imperial-vienna/', keys: 'kaiserlich kaiserliches imperial geschichte history habsburg hofburg oper opera tour spaziergang walk' },
+  { badge: 'IV', title: 'Kaiserliches Wien', sub: 'Tour · Wien · 1 h 30 – 2 h 30 · €6,99', href: '/de/tours/imperial-vienna/', keys: 'kaiserlich kaiserliches imperial geschichte history habsburg hofburg oper opera tour spaziergang walk' },
   { badge: 'VIE', title: 'Wien', sub: 'Stadt · Österreich · jetzt verfügbar', href: '/de/cities/vienna/', keys: 'wien vienna österreich austria stadt city' },
-    { badge: 'PRG', title: 'Prag', sub: 'Stadt · Tschechien · demnächst', href: '#tours', keys: 'prag prague praha tschechien czech' },
-  { badge: 'BUD', title: 'Budapest', sub: 'Stadt · Ungarn · demnächst', href: '#tours', keys: 'budapest ungarn hungary' },
-  { badge: 'BTS', title: 'Bratislava', sub: 'Stadt · Slowakei · demnächst', href: '#tours', keys: 'bratislava pressburg slowakei slovakia' },
-  { badge: 'LJU', title: 'Ljubljana', sub: 'Stadt · Slowenien · demnächst', href: '#tours', keys: 'ljubljana laibach slowenien slovenia' },
-  { badge: 'ZAG', title: 'Zagreb', sub: 'Stadt · Kroatien · demnächst', href: '#tours', keys: 'zagreb agram kroatien croatia' },
-  { badge: 'KRK', title: 'Krakau', sub: 'Stadt · Polen · demnächst', href: '#tours', keys: 'krakau krakow kraków polen poland' }
+    { badge: 'PRG', title: 'Prag', sub: 'Stadt · Tschechien · demnächst', href: '/de/cities/#prague', keys: 'prag prague praha tschechien czech' },
+  { badge: 'BUD', title: 'Budapest', sub: 'Stadt · Ungarn · demnächst', href: '/de/cities/#budapest', keys: 'budapest ungarn hungary' },
+  { badge: 'BTS', title: 'Bratislava', sub: 'Stadt · Slowakei · demnächst', href: '/de/cities/#bratislava', keys: 'bratislava pressburg slowakei slovakia' },
+  { badge: 'LJU', title: 'Ljubljana', sub: 'Stadt · Slowenien · demnächst', href: '/de/cities/#ljubljana', keys: 'ljubljana laibach slowenien slovenia' },
+  { badge: 'ZAG', title: 'Zagreb', sub: 'Stadt · Kroatien · demnächst', href: '/de/cities/#zagreb', keys: 'zagreb agram kroatien croatia' },
+  { badge: 'KRK', title: 'Krakau', sub: 'Stadt · Polen · demnächst', href: '/de/cities/#krakow', keys: 'krakau krakow kraków polen poland' }
 ];
 const SENT = [
   'Willkommen an der Wiener Staatsoper, der ersten Station von Kaiserliches Wien.',

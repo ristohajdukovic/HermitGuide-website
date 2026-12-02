@@ -1,13 +1,13 @@
 import { DCLogic, mount } from '../dc.js';
 const HG_INDEX = [
-  { badge: 'IV', title: 'Imperial Vienna', sub: 'Tour · Vienna · 1 h 30–2 h 30 · €6,99', href: '/tours/imperial-vienna/', keys: 'imperial history habsburg hofburg opera tour walk' },
+  { badge: 'IV', title: 'Imperial Vienna', sub: 'Tour · Vienna · 1 h 30 – 2 h 30 · €6.99', href: '/tours/imperial-vienna/', keys: 'imperial history habsburg hofburg opera tour walk' },
   { badge: 'VIE', title: 'Vienna', sub: 'City · Austria · available now', href: '/cities/vienna/', keys: 'wien vienna austria city' },
-    { badge: 'PRG', title: 'Prague', sub: 'City · Czechia · coming soon', href: '#tours', keys: 'prague praha czech' },
-  { badge: 'BUD', title: 'Budapest', sub: 'City · Hungary · coming soon', href: '#tours', keys: 'budapest hungary' },
-  { badge: 'BTS', title: 'Bratislava', sub: 'City · Slovakia · coming soon', href: '#tours', keys: 'bratislava slovakia' },
-  { badge: 'LJU', title: 'Ljubljana', sub: 'City · Slovenia · coming soon', href: '#tours', keys: 'ljubljana slovenia' },
-  { badge: 'ZAG', title: 'Zagreb', sub: 'City · Croatia · coming soon', href: '#tours', keys: 'zagreb croatia' },
-  { badge: 'KRK', title: 'Kraków', sub: 'City · Poland · coming soon', href: '#tours', keys: 'krakow kraków poland' }
+    { badge: 'PRG', title: 'Prague', sub: 'City · Czechia · coming soon', href: '/cities/#prague', keys: 'prague praha czech' },
+  { badge: 'BUD', title: 'Budapest', sub: 'City · Hungary · coming soon', href: '/cities/#budapest', keys: 'budapest hungary' },
+  { badge: 'BTS', title: 'Bratislava', sub: 'City · Slovakia · coming soon', href: '/cities/#bratislava', keys: 'bratislava slovakia' },
+  { badge: 'LJU', title: 'Ljubljana', sub: 'City · Slovenia · coming soon', href: '/cities/#ljubljana', keys: 'ljubljana slovenia' },
+  { badge: 'ZAG', title: 'Zagreb', sub: 'City · Croatia · coming soon', href: '/cities/#zagreb', keys: 'zagreb croatia' },
+  { badge: 'KRK', title: 'Kraków', sub: 'City · Poland · coming soon', href: '/cities/#krakow', keys: 'krakow kraków poland' }
 ];
 const SENT = [
   'Welcome to the Vienna State Opera, the first stop of Imperial Vienna.',
@@ -31,7 +31,7 @@ const DET = [
 ];
 const fmt = (s) => Math.floor(s / 60) + ':' + String(Math.round(s % 60)).padStart(2, '0');
 const TOUR_F = [
-  { name: 'Imperial Vienna', live: true, ct: ['austria'], ci: ['vienna'], th: ['history'], av: ['now'], du: ['d2', 'd3'], pr: ['free', 'u10'], la: ['en', 'de'] },
+  { name: 'Imperial Vienna', live: true, ct: ['austria'], ci: ['vienna'], th: ['history'], av: ['now'], du: ['d2'], pr: ['free', 'u10'], la: ['en', 'de'] },
   { name: 'Smells of Vienna', live: false, ct: ['austria'], ci: ['vienna'], th: ['food'], av: ['soon'], du: [], pr: [], la: ['en'] },
   { name: 'Dark History of Vienna', live: false, ct: ['austria'], ci: ['vienna'], th: ['history'], av: ['soon'], du: [], pr: [], la: ['en'] },
   { name: 'Coffee Houses of Vienna', live: false, ct: ['austria'], ci: ['vienna'], th: ['food'], av: ['soon'], du: [], pr: [], la: ['en'] },
@@ -162,6 +162,7 @@ class Component extends DCLogic {
       tc4: (show[4] ? 'lc-li' : 'lc-li is-off') + ' o' + ord[4],
       tc5: (show[5] ? 'lc-li' : 'lc-li is-off') + ' o' + ord[5],
       tourCount: shown === 1 ? '1 tour' : shown + ' tours', noTours: shown === 0,
+      showLabel: shown === 0 ? 'No tours' : [nAvail ? nAvail + ' available now' : '', nSoon ? nSoon + ' coming soon' : ''].filter(Boolean).join(' · '),
       nAvail: nAvail, nSoon: nSoon, bothKinds: nAvail > 0 && nSoon > 0,
       availLabel: nAvail + ' available now', soonLabel: nSoon + ' coming soon', noneLabel: 'No tours',
       fBadge: active.length ? ' (' + active.length + ')' : '',

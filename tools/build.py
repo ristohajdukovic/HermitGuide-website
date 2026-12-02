@@ -183,7 +183,7 @@ def store_links(body, lang):
     return body.replace('href="#google-play"', f'href="{CFG.get("play_store_url") or fallback}"')
 
 
-BOARD_DE = {'city': 'WIEN', 'cta': ['JETZT', 'ENTDECKEN'], 'next': [['NÄCHSTES', 'ZIEL'], ['FOLGT', 'BALD']]}
+BOARD_DE = {'city': 'WIEN', 'cta': ['JETZT', 'ENTDECKEN']}
 
 
 def board_de(body):
@@ -201,10 +201,7 @@ def board_de(body):
     word = lambda w: '<span class="sfw">' + ''.join(f'<span class="sf sf-m"><b>{ch}</b></span>' for ch in w) + '</span>'
     live = (f'<span class="depb-row" aria-hidden="true"><span class="sfl"><span class="sfw">{tiles}</span></span>'
             f'<span class="sfl">{"".join(word(w) for w in BOARD_DE["cta"])}</span></span>')
-    nxt = ('<span class="depb-row" aria-hidden="true">'
-           + ''.join('<span class="sfl">' + ''.join(word(w) for w in line) + '</span>' for line in BOARD_DE['next']) + '</span>')
     body = re.sub(r'(<a class="depb-e live"[^>]*>\n)<span class="depb-row".*?(\n</a>)', lambda m: m.group(1) + live + m.group(2), body, flags=re.S)
-    body = re.sub(r'(<div class="depb-e next">\n<p class="sr">[^<]*</p>\n)<span class="depb-row".*?(\n</div>)', lambda m: m.group(1) + nxt + m.group(2), body, flags=re.S)
     return body
 
 

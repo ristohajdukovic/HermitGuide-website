@@ -462,14 +462,14 @@ import { DCLogic, mount } from '../dc.js';
 })(typeof window !== 'undefined' ? window : this);
 /* ---- end Hermit Walk ---- */
 const HG_INDEX = [
-  { badge: 'IV', title: 'Imperial Vienna', sub: 'Tour · Vienna · 1 h 30–2 h 30 · €6,99', href: '/tours/imperial-vienna/', keys: 'imperial history habsburg hofburg opera tour walk' },
+  { badge: 'IV', title: 'Imperial Vienna', sub: 'Tour · Vienna · 1 h 30 – 2 h 30 · €6.99', href: '/tours/imperial-vienna/', keys: 'imperial history habsburg hofburg opera tour walk' },
   { badge: 'VIE', title: 'Vienna', sub: 'City · Austria · available now', href: '/cities/vienna/', keys: 'wien vienna austria city' },
-    { badge: 'PRG', title: 'Prague', sub: 'City · Czechia · coming soon', href: '#tours', keys: 'prague praha czech' },
-  { badge: 'BUD', title: 'Budapest', sub: 'City · Hungary · coming soon', href: '#tours', keys: 'budapest hungary' },
-  { badge: 'BTS', title: 'Bratislava', sub: 'City · Slovakia · coming soon', href: '#tours', keys: 'bratislava slovakia' },
-  { badge: 'LJU', title: 'Ljubljana', sub: 'City · Slovenia · coming soon', href: '#tours', keys: 'ljubljana slovenia' },
-  { badge: 'ZAG', title: 'Zagreb', sub: 'City · Croatia · coming soon', href: '#tours', keys: 'zagreb croatia' },
-  { badge: 'KRK', title: 'Kraków', sub: 'City · Poland · coming soon', href: '#tours', keys: 'krakow kraków poland' }
+    { badge: 'PRG', title: 'Prague', sub: 'City · Czechia · coming soon', href: '/cities/#prague', keys: 'prague praha czech' },
+  { badge: 'BUD', title: 'Budapest', sub: 'City · Hungary · coming soon', href: '/cities/#budapest', keys: 'budapest hungary' },
+  { badge: 'BTS', title: 'Bratislava', sub: 'City · Slovakia · coming soon', href: '/cities/#bratislava', keys: 'bratislava slovakia' },
+  { badge: 'LJU', title: 'Ljubljana', sub: 'City · Slovenia · coming soon', href: '/cities/#ljubljana', keys: 'ljubljana slovenia' },
+  { badge: 'ZAG', title: 'Zagreb', sub: 'City · Croatia · coming soon', href: '/cities/#zagreb', keys: 'zagreb croatia' },
+  { badge: 'KRK', title: 'Kraków', sub: 'City · Poland · coming soon', href: '/cities/#krakow', keys: 'krakow kraków poland' }
 ];
 const SENT = [
   'Welcome to the Vienna State Opera, the first stop of Imperial Vienna.',

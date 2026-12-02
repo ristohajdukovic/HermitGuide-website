@@ -1,13 +1,13 @@
 import { DCLogic, mount } from '../dc.js';
 const HG_INDEX = [
-  { badge: 'IV', title: 'Kaiserliches Wien', sub: 'Tour · Wien · 1 h 30–2 h 30 · € 6,99', href: '/de/tours/imperial-vienna/', keys: 'kaiserlich kaiserliches imperial geschichte history habsburg hofburg oper opera tour spaziergang walk' },
+  { badge: 'IV', title: 'Kaiserliches Wien', sub: 'Tour · Wien · 1 h 30 – 2 h 30 · €6,99', href: '/de/tours/imperial-vienna/', keys: 'kaiserlich kaiserliches imperial geschichte history habsburg hofburg oper opera tour spaziergang walk' },
   { badge: 'VIE', title: 'Wien', sub: 'Stadt · Österreich · jetzt verfügbar', href: '/de/cities/vienna/', keys: 'wien vienna österreich austria stadt city' },
-    { badge: 'PRG', title: 'Prag', sub: 'Stadt · Tschechien · demnächst', href: '#tours', keys: 'prag prague praha tschechien czech' },
-  { badge: 'BUD', title: 'Budapest', sub: 'Stadt · Ungarn · demnächst', href: '#tours', keys: 'budapest ungarn hungary' },
-  { badge: 'BTS', title: 'Bratislava', sub: 'Stadt · Slowakei · demnächst', href: '#tours', keys: 'bratislava pressburg slowakei slovakia' },
-  { badge: 'LJU', title: 'Ljubljana', sub: 'Stadt · Slowenien · demnächst', href: '#tours', keys: 'ljubljana laibach slowenien slovenia' },
-  { badge: 'ZAG', title: 'Zagreb', sub: 'Stadt · Kroatien · demnächst', href: '#tours', keys: 'zagreb agram kroatien croatia' },
-  { badge: 'KRK', title: 'Krakau', sub: 'Stadt · Polen · demnächst', href: '#tours', keys: 'krakau krakow kraków polen poland' }
+    { badge: 'PRG', title: 'Prag', sub: 'Stadt · Tschechien · demnächst', href: '/de/cities/#prague', keys: 'prag prague praha tschechien czech' },
+  { badge: 'BUD', title: 'Budapest', sub: 'Stadt · Ungarn · demnächst', href: '/de/cities/#budapest', keys: 'budapest ungarn hungary' },
+  { badge: 'BTS', title: 'Bratislava', sub: 'Stadt · Slowakei · demnächst', href: '/de/cities/#bratislava', keys: 'bratislava pressburg slowakei slovakia' },
+  { badge: 'LJU', title: 'Ljubljana', sub: 'Stadt · Slowenien · demnächst', href: '/de/cities/#ljubljana', keys: 'ljubljana laibach slowenien slovenia' },
+  { badge: 'ZAG', title: 'Zagreb', sub: 'Stadt · Kroatien · demnächst', href: '/de/cities/#zagreb', keys: 'zagreb agram kroatien croatia' },
+  { badge: 'KRK', title: 'Krakau', sub: 'Stadt · Polen · demnächst', href: '/de/cities/#krakow', keys: 'krakau krakow kraków polen poland' }
 ];
 const SENT = [
   'Willkommen an der Wiener Staatsoper, der ersten Station von Kaiserliches Wien.',
@@ -31,7 +31,7 @@ const DET = [
 ];
 const fmt = (s) => Math.floor(s / 60) + ':' + String(Math.round(s % 60)).padStart(2, '0');
 const TOUR_F = [
-  { name: 'Kaiserliches Wien', live: true, ct: ['austria'], ci: ['vienna'], th: ['history'], av: ['now'], du: ['d2', 'd3'], pr: ['free', 'u10'], la: ['en', 'de'] },
+  { name: 'Kaiserliches Wien', live: true, ct: ['austria'], ci: ['vienna'], th: ['history'], av: ['now'], du: ['d2'], pr: ['free', 'u10'], la: ['en', 'de'] },
   { name: 'Düfte Wiens', live: false, ct: ['austria'], ci: ['vienna'], th: ['food'], av: ['soon'], du: [], pr: [], la: ['en'] },
   { name: 'Dunkle Geschichte Wiens', live: false, ct: ['austria'], ci: ['vienna'], th: ['history'], av: ['soon'], du: [], pr: [], la: ['en'] },
   { name: 'Wiener Kaffeehäuser', live: false, ct: ['austria'], ci: ['vienna'], th: ['food'], av: ['soon'], du: [], pr: [], la: ['en'] },
@@ -162,6 +162,7 @@ class Component extends DCLogic {
       tc4: (show[4] ? 'lc-li' : 'lc-li is-off') + ' o' + ord[4],
       tc5: (show[5] ? 'lc-li' : 'lc-li is-off') + ' o' + ord[5],
       tourCount: shown === 1 ? '1 Tour' : shown + ' Touren', noTours: shown === 0,
+      showLabel: shown === 0 ? 'Keine Touren' : [nAvail ? nAvail + ' jetzt verfügbar' : '', nSoon ? nSoon + ' demnächst' : ''].filter(Boolean).join(' · '),
       nAvail: nAvail, nSoon: nSoon, bothKinds: nAvail > 0 && nSoon > 0,
       availLabel: nAvail + ' jetzt verfügbar', soonLabel: nSoon + ' demnächst', noneLabel: 'Keine Touren',
       fBadge: active.length ? ' (' + active.length + ')' : '',
