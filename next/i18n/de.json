@@ -843,7 +843,8 @@
   "Prague · Bratislava · Budapest · Ljubljana · Zagreb · Kraków": "Prag · Bratislava · Budapest · Ljubljana · Zagreb · Krakau",
   "Coming soon: Prague, Bratislava, Budapest, Ljubljana, Zagreb and Kraków. See all cities.": "Demnächst: Prag, Bratislava, Budapest, Ljubljana, Zagreb und Krakau. Alle Städte ansehen.",
   "Every tour comes in three lengths, Short, Balanced and Full, and its page shows the times. Pause any time and finish another day.": "Jede Tour gibt es in drei Längen, Kurz, Ausgewogen und Voll, die Zeiten stehen auf ihrer Seite. Mach jederzeit Pause und beende sie an einem anderen Tag.",
-  "Show {{showLabel}}": "{{showLabel}} anzeigen"
+  "Show {{showLabel}}": "{{showLabel}} anzeigen",
+  "Previous price:": "Bisheriger Preis:"
  },
  "js": {
   "Imperial Vienna": "Kaiserliches Wien",

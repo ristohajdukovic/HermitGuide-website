@@ -22,9 +22,7 @@ def main():
     env = dict(os.environ, HG_SRC=str(TMP_SRC), HG_OUT=str(TMP_OUT))
     subprocess.run([sys.executable, str(ROOT / 'tools/build.py')], env=env, check=True)
     subprocess.run([sys.executable, str(ROOT / 'tools/prerender.py')], env=env, check=True)
-    show = ROOT / 'next/showcase'
-    if show.exists():
-        shutil.copytree(show, TMP_OUT / 'design-system', dirs_exist_ok=True)
+    subprocess.run([sys.executable, str(ROOT / 'tools/build_showcase.py'), str(TMP_OUT)], check=True)
     for f in ('sitemap.xml', 'robots.txt', '_headers', '_redirects'):
         (TMP_OUT / f).unlink(missing_ok=True)
     for f in TMP_OUT.rglob('*'):

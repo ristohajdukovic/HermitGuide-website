@@ -4,7 +4,9 @@ import asyncio, threading, functools, http.server, os, re, sys
 from pathlib import Path
 from urllib.parse import urljoin, urlparse
 from playwright.async_api import async_playwright
-SITE = Path(__file__).resolve().parent.parent / 'site'; PORT = 8766; B = f'http://127.0.0.1:{PORT}'
+SITE = Path(__file__).resolve().parent.parent / 'site'; PORT = 8766
+PREFIX = os.environ.get('HG_TEST_PREFIX', '')   # '/preview' tests the review preview
+B = f'http://127.0.0.1:{PORT}' + PREFIX
 class Q(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *a): pass
 def serve():
@@ -18,7 +20,9 @@ async def main():
     exe = os.environ.get('CHROME')
     async with async_playwright() as p:
         b = await p.chromium.launch(**({'executable_path': exe} if exe else {}))
-        pages = ['/' + str(f.relative_to(SITE)).replace('index.html', '') for f in sorted(SITE.rglob('index.html'))]
+        root = SITE / PREFIX.strip('/') if PREFIX else SITE
+        pages = ['/' + str(f.relative_to(root)).replace('index.html', '') for f in sorted(root.rglob('index.html'))
+                 if not str(f.relative_to(root)).startswith(('preview/', 'design-system/'))]   # the preview and the showcase are tested separately
         links = set()
         for u in pages:
             for w in (1440, 390, 320):
@@ -105,13 +109,13 @@ async def main():
         check(lab == ['KURZ', 'AUSGEWOGEN', 'VOLL'], f'German labels inside the art ({lab})')
         sw_en = await dp.evaluate("document.querySelector('.lang-sw[data-ls=hdr] a[lang=en]')?.getAttribute('href')")
         cur = await dp.evaluate("document.querySelector('.lang-sw[data-ls=hdr] [aria-current=true]')?.textContent")
-        check(sw_en == '/' and cur == 'DE', f'DE home: switcher marks DE, EN links to / ({cur!r}, {sw_en!r})')
+        check(sw_en == PREFIX + '/' and cur == 'DE', f'DE home: switcher marks DE, EN links to / ({cur!r}, {sw_en!r})')
         board = await dp.evaluate("[...document.querySelectorAll('.depb .sf-xl > .h.t:first-child b, .depb .sf-m b')].map(b=>b.textContent).join('')")
         soon = await dp.evaluate("document.querySelector('.depb .depb-c')?.textContent || ''")
         check('WIEN' in board and 'ENTDECKEN' in board and 'VIENNA' not in board and 'Prag' in soon and 'Krakau' in soon, f'German departure board ({board[:40]!r} / {soon!r})')
         ep = await b.new_page(viewport={'width': 1440, 'height': 900}); await ep.goto(B + '/tours/'); await ep.wait_for_function('window.__dcReady === true')
         sw_de = await ep.evaluate("document.querySelector('.lang-sw[data-ls=hdr] a[lang=de]')?.getAttribute('href')")
-        check(sw_de == '/de/tours/', f'EN tours language switch points to /de/tours/ ({sw_de!r})')
+        check(sw_de == PREFIX + '/de/tours/', f'EN tours language switch points to /de/tours/ ({sw_de!r})')
         r = await ctx.request.get(B + '/de/404.html'); check(r.status == 200, 'German 404 page exists')
         # Get the app page: device-aware store cards
         for ua, want, label in [('Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 Mobile/15E148', 'iPhone', 'iPhone'),
@@ -127,7 +131,7 @@ async def main():
         n_you = await gp.evaluate("document.querySelectorAll('.ga-card.is-you').length")
         check(qr != 'none' and n_you == 0, 'get-app on desktop: QR card shown, no card highlighted')
         hdr = await gp.evaluate("document.querySelector('.hdr .btn-red')?.getAttribute('href')")
-        check(hdr == '/get-app/', f'header Get the app -> {hdr!r}')
+        check(hdr == PREFIX + '/get-app/', f'header Get the app -> {hdr!r}')
         soc = await gp.evaluate("[...document.querySelectorAll('.ft3-soc')].map(a=>a.textContent+' '+a.getAttribute('href'))")
         check(len(soc) == 3 and soc[0].startswith('Facebook') and 'YouTube' not in ' '.join(soc), f'socials: {soc}')
         # 404
