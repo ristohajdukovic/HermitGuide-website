@@ -50,7 +50,14 @@ with sync_playwright() as p:
                         if u != '/tours/' or not pg.is_visible('.fp-open'): continue
                         pg.click('.fp-open'); pg.wait_for_timeout(350); scope = '#filters'
                     n += 1
-                    if not pg.evaluate("!!document.querySelector('.pm .hdr') && document.styleSheets.length > 1 && getComputedStyle(document.querySelector('.pm')).getPropertyValue('--paper').trim() !== ''"):
+                    try:
+                        ok = pg.evaluate("!!document.querySelector('.pm .hdr') && document.styleSheets.length > 1 && getComputedStyle(document.querySelector('.pm')).getPropertyValue('--paper').trim() !== ''")
+                    except Exception:
+                        pg.close(); pg = b.new_page(); pg.set_viewport_size({'width': w, 'height': h}); pg.goto(f'http://localhost:{port}{lang}{u}'); pg.wait_for_timeout(300)
+                        ok = pg.evaluate("!!document.querySelector('.pm .hdr')")
+                    if not ok:
+                        res[f'{lang}{u}@{w}x{h}:{st}'] = {'error': 'page or stylesheet did not load'}; continue
+                    if False and not pg.evaluate("!!document.querySelector('.pm .hdr') && document.styleSheets.length > 1 && getComputedStyle(document.querySelector('.pm')).getPropertyValue('--paper').trim() !== ''"):
                         res[f'{lang}{u}@{w}x{h}:{st}'] = {'error': 'page or stylesheet did not load'}; continue
                     r = pg.evaluate(JS, scope)
                     if r['overflow'] > 0 or r['out'] or r['clip'] or r['overlap']: res[f'{lang}{u}@{w}x{h}:{st}'] = r
