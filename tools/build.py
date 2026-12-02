@@ -5,12 +5,12 @@ in English (/) and German (/de/).
 Usage:  python3 tools/build.py            (then: python3 tools/prerender.py)
 Config: site.config.json
 """
-import json, re, shutil, html
+import json, os, re, shutil, html
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SRC = ROOT / 'src'
-OUT = ROOT / 'site'
+SRC = Path(os.environ.get('HG_SRC', ROOT / 'src'))      # overridable for the review preview (tools/build_preview.py)
+OUT = Path(os.environ.get('HG_OUT', ROOT / 'site'))
 CFG = json.loads((ROOT / 'site.config.json').read_text())
 SITE = CFG['site_url'].rstrip('/')
 DE = json.loads((SRC / 'i18n/de.json').read_text(encoding='utf-8'))

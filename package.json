@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "description": "Hermit Guide website (hermitguide.com)",
   "scripts": {
-    "build": "python3 tools/build.py && python3 tools/prerender.py",
+    "build": "python3 tools/build.py && python3 tools/prerender.py && python3 tools/build_preview.py",
     "test": "python3 tools/test_site.py",
     "dev": "npx wrangler dev",
     "deploy": "npx wrangler deploy"

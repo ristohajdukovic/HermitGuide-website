@@ -23,6 +23,9 @@ for f in out.rglob('*'):
     elif f.suffix == '.css':
         s = f.read_text(encoding='utf-8')
         f.write_text(re.sub(r'url\(/(?!/)', f'url({base}/', s), encoding='utf-8')
+    elif f.suffix == '.js' and 'pages' in f.parts:   # links written by page scripts (search results, city board)
+        s = f.read_text(encoding='utf-8')
+        f.write_text(re.sub(r"""(['"])/(?=(?:preview/)?(?:tours|cities|de|help|stories|assets|how-it-works|about|press|partners|contact|privacy|terms|imprint|get-app|design-system|preview)\b)""", rf'\1{base}/', s), encoding='utf-8')
     elif f.suffix == '.js' and f.parent.name == 'pages':
         s = f.read_text(encoding='utf-8')
         f.write_text(re.sub(r"'(/(?:[a-z][^'\s]*)?)'", lambda m: f"'{base}{m.group(1)}'", s), encoding='utf-8')

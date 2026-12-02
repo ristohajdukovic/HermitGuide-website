@@ -5,7 +5,7 @@ import asyncio, re, sys, threading, functools, http.server, os
 from pathlib import Path
 from playwright.async_api import async_playwright
 
-SITE = Path(__file__).resolve().parent.parent / 'site'
+SITE = Path(os.environ.get('HG_OUT', Path(__file__).resolve().parent.parent / 'site'))
 PORT = 8765
 
 def serve():
