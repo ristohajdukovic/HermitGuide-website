@@ -20,7 +20,12 @@ sys.path.insert(0, '/home/claude/ds')
 from cssparse import parse
 from selx import split_list, for_matching, specificity
 
-SRC = Path('/home/claude/pm/assets/pm.css')
+import subprocess
+# source: the pre-consolidation stylesheet (commit 9dae67a), read from git history
+_SRC_TEXT = subprocess.run(['git', 'show', '9dae67a:src/css/site.css'], capture_output=True, text=True, check=True, cwd=Path(__file__).resolve().parents[2]).stdout
+class _Src:
+    def read_text(self): return _SRC_TEXT
+SRC = _Src()
 OUT = Path(sys.argv[1] if len(sys.argv) > 1 else '/home/claude/ds/site-v2.css')
 MATCH = json.loads(Path('/home/claude/ds/matches.json').read_text())
 SUPER_MAP = json.loads(Path('/home/claude/ds/superset_map.json').read_text())

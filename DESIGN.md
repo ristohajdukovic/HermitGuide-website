@@ -269,7 +269,7 @@ Functional text is never reduced to match a decorative label. All label roles we
 | Small desktop | `(max-width:1180px)` | 4-up grids become 2-up, split-flap board stacks |
 | Full-screen hero | `(min-width:981px) and (max-height:…)` | the only height queries: fit the homepage hero to short screens |
 
-Previous one-off breakpoints (480, 640, 760, 860, 900, 1080) were folded into these tiers; 360 was replaced by an intrinsic `flex-wrap` on the footer download row. Prefer intrinsic layout (`flex-wrap`, `minmax()`, `auto-fit`) before adding a breakpoint.
+Previous one-off breakpoints (480, 640, 760, 860, 900, 1080) were folded into these tiers. Card grids are the exception to the nearest-tier rule: grids that went to one column at 640px now do so at 560 (two columns still fit at 561–720px), and three-column grids that went to two at 1080px now do so at 980 (cities, press kit, How-it-works cards, audio samples). Checked at ±1px around every tier and every 20px from 320 to 1440px, both languages; 360 was replaced by an intrinsic `flex-wrap` on the footer download row. Prefer intrinsic layout (`flex-wrap`, `minmax()`, `auto-fit`) before adding a breakpoint.
 
 ## 6. Shape, borders, elevation
 
@@ -330,9 +330,10 @@ WCAG 2.2 AA: body text ≥4.5:1, large text ≥3:1, focus visible, targets ≥24
 | Dead selectors removed from shared rules | 30 |
 | Shadowed declarations removed (a later rule always wins) | 65 |
 | Media queries moved to the four tiers | 55 |
-| Same-selector blocks merged | 24 |
-| `!important` removed | 5 |
-| Label sizes / tracking unified | 17 |
+| Same-selector blocks merged | 26 |
+| `!important` declarations | 25 → 15 |
+| Label sizes / tracking unified | 17 rules; label roles (§3a) 8 rules |
+| Focus rings moved to `--color-focus` on light surfaces | 11 rules |
 
 ## 12. Size variants (decided in Task 01.1)
 
@@ -361,6 +362,6 @@ No new tokens were added for these: each is either an existing token or a docume
 | `.lg-tbl … width:auto` (≤720px), `tr>*:last-child border-bottom:0` | Undo table column widths when the legal tables stack into cards | Maybe: depends on the table markup |
 | `.cmpt tbody th/td` width, padding (≤560px) | Beat the comparison table's desktop cell rules | Yes, with the table component |
 
-**97 rules placed later than their section** because an earlier rule with the same specificity styles the same element and moving them would change the result. Most are in the footer (14), story cards (11), filters (7), header, menu and language switch (22), and headings and containers that interact with container queries (13). They are correct as they are; Task 02 can fold them into their components when those components are touched.
+**100 rules placed later than their section** because an earlier rule with the same specificity styles the same element and moving them would change the result. Most are in the footer (14), story cards (11), filters (7), header, menu and language switch (22), and headings and containers that interact with container queries (13). They are correct as they are; Task 02 can fold them into their components when those components are touched.
 
 **Inline styles** (Task 01.1 removed the redundant ones: 16× `min-height:48px` on the header button, 6 empty `style=""`, and the price note / tour-card text colours, now `.tiny` and `.tc-info>p`). What remains is intentional: stamp tilts, split-flap `--i` indices, the audio progress width, press-kit swatch colours, postmark positions, and the phone mockup's internal layout. The hero `max-width:540px` and a few flex wrappers are presentation that belongs in classes; they are left for Task 02's component work.
