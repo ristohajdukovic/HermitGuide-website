@@ -13,4 +13,4 @@ Run from a scratch folder; the JSON inputs are regenerated, not committed.
 
 Serve the current build on :8770 and the build with `site-v2.css` as `site.css` on :8771 for steps 2, 4–6. Needs `pip install tinycss2 playwright`.
 
-**History.** These scripts produced the consolidated stylesheet in Task 01 / 01.1 (`build_v2.py` read the pre-consolidation stylesheet, tag `design-system-v1`). Since the promotion, `src/css/site.css` is edited by hand; `diff.py`, `qa2.py` (viewport sweep: overflow, clipping, overlapping controls), `a11y.py`, `fontcfg.py` and `wrapcheck.py` remain the regression checks for any CSS change.
+**History.** These scripts produced the consolidated stylesheet in Task 01 / 01.1 (`build_v2.py` read the pre-consolidation stylesheet, commit `9dae67a`). Since the promotion, `src/css/site.css` is edited by hand; `diff.py`, `qa2.py` (viewport sweep: overflow, clipping, overlapping controls), `a11y.py`, `fontcfg.py` and `wrapcheck.py` remain the regression checks for any CSS change.

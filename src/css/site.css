@@ -1,6 +1,6 @@
 /* Hermit Guide — design system (Postmark edition). Documented in DESIGN.md.
    Order: tokens, base, typography, layout, components, pages, utilities. Breakpoints: 560 / 720 / 980 / 1180.
-   Edit by hand. Previous stylesheet: git tag design-system-v1. */
+   Edit by hand. Previous stylesheet: git show 9dae67a:src/css/site.css */
 
 /* ============================== 1. TOKENS ============================== */
 :root{

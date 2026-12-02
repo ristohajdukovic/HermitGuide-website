@@ -104,4 +104,4 @@ Add `?font=one` to any page URL to see the whole site in Plus Jakarta Sans only 
 
 ## Design system
 
-Styles live in `src/css/site.css`, documented in `DESIGN.md` (tokens, type and label roles, breakpoints, components, accessibility). The consolidated design system became the default in Task 01.1. The previous stylesheet is kept in version control: tag `design-system-v1` (`git show design-system-v1:src/css/site.css`). To roll back, restore that file and rebuild.
+Styles live in `src/css/site.css`, documented in `DESIGN.md` (tokens, type and label roles, breakpoints, components, accessibility). The consolidated design system became the default in Task 01.1. The previous stylesheet is kept in version control: commit `9dae67a` (`git show 9dae67a:src/css/site.css`). To roll back, restore that file and rebuild.

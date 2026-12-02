@@ -1,6 +1,6 @@
 # Hermit Guide — Design System
 
-**Status: default since Task 01.1** (December 2026). `src/css/site.css` is this design system; the canvas uses the same file. Rollback reference: git tag `design-system-v1` holds the previous stylesheet.
+**Status: default since Task 01.1** (December 2026). `src/css/site.css` is this design system; the canvas uses the same file. Rollback reference: commit `9dae67a` (`git show 9dae67a:src/css/site.css`) holds the previous stylesheet.
 
 The site is a template for hundreds of tours, dozens of destinations and more languages. Every new page or component is built from the tokens and rules below; a value that is not a token needs a reason written next to it.
 
