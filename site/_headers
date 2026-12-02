@@ -10,3 +10,8 @@
 # keep the temporary *.workers.dev address out of search results
 https://:worker.:subdomain.workers.dev/*
   X-Robots-Tag: noindex
+# development pages: the component showcase and any review preview
+/design-system/*
+  X-Robots-Tag: noindex, nofollow
+/preview/*
+  X-Robots-Tag: noindex, nofollow

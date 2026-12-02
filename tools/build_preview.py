@@ -15,6 +15,8 @@ TMP_SRC, TMP_OUT = Path('/tmp/hg-preview-src'), Path('/tmp/hg-preview-site')
 ROOTS = r'(?:tours|cities|de|help|stories|assets|how-it-works|about|press|partners|contact|privacy|terms|imprint|get-app|design-system)\b'
 
 def main():
+    if not (ROOT / 'next').exists():
+        print('no review preview: next/ does not exist (nothing to build)'); return
     for d in (TMP_SRC, TMP_OUT):
         shutil.rmtree(d, ignore_errors=True)
     shutil.copytree(ROOT / 'src', TMP_SRC)

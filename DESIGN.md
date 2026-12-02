@@ -1,6 +1,6 @@
 # Hermit Guide — Design System
 
-**Status: default since Task 01.1** (December 2026). `src/css/site.css` is this design system; the canvas uses the same file. Rollback reference: commit `9dae67a` (`git show 9dae67a:src/css/site.css`) holds the previous stylesheet.
+**Status: default since Task 02.1** (December 2026). `src/css/site.css` is this design system and the canvas uses the same file. Component reference: the showcase at `/design-system/` (§15). Rollback reference: commit `8620dd6` (the Task 01.1 default before Task 02 was promoted).
 
 The site is a template for hundreds of tours, dozens of destinations and more languages. Every new page or component is built from the tokens and rules below; a value that is not a token needs a reason written next to it.
 
@@ -151,7 +151,10 @@ Responsive rules sit next to the component they change (not in a separate block 
 | `--gap-buttons` | `var(--space-sm)` |
 | `--gap-cards` | `var(--space-lg)` |
 | `--gap-grid` | `var(--space-lg)` |
-| `--pad-card` | `28px` |
+| `--pad-card` | `28px` (steps down to `--pad-card-phone` 24px at 720px and below) |
+| `--pad-card-phone` | `var(--space-lg)` = 24px |
+| `--fs-input` | `16px` (every editable field and native select) |
+| `--color-field` | `#FFFDF8` (surface of text fields, selects and textareas) |
 | `--stack-heading` | `var(--space-md)` |
 | `--stack-content` | `var(--space-2xl)` |
 | `--section-y` | `112px` |
@@ -166,7 +169,6 @@ Responsive rules sit next to the component they change (not in a separate block 
 | `--w-narrow` | `720px` |
 | `--w-wide` | `1440px` |
 | `--gutter` | `32px` |
-| `--gutter-tablet` | `24px` |
 | `--gutter-phone` | `16px` |
 | `--header-h` | `69px` |
 
@@ -223,7 +225,7 @@ Responsive rules sit next to the component they change (not in a separate block 
 | Buttons | `.btn` | sans | `--fs-button` 15px | 700 | 20px | 0 |
 | Form fields | contact and partner inputs, textareas | sans | 16px (never below: prevents phone zoom) | 400 | 22px | 0 |
 | Prominent search (variant) | `.tsearch input` (home, tours), 60px tall | sans | 18px | 500 | normal | 0 |
-| Compact control | sort select `.sorts`, 44px tall | sans | 15px (`--fs-button`) | 700 | normal | 0 |
+| Compact control | sort select `.sorts`, 44px tall | sans | 16px (`--fs-input`) | 700 | normal | 0 |
 
 Rules: headings use the `.d1`–`.d3` classes, never a new pixel size. Mono is for functional labels (status, metadata, navigation), never for sentences. The handwritten face is decoration on stamps and route stories only; its sizes are per component because Caveat runs small.
 
@@ -253,7 +255,7 @@ Functional text is never reduced to match a decorative label. All label roles we
 | Section padding | `--section-y` 112px, `--section-y-tablet` 88px (721–980), `--section-y-phone` 72px |
 | Page hero | 64px top, 72px bottom (`.pg-hero`) — a documented variant |
 | Grid / card gaps | `--gap-grid` / `--gap-cards` 24px |
-| Card padding | `--pad-card` 28px, 24px on phones (`--space-lg`) |
+| Card padding | `--pad-card`: 28px, 24px at 720px and below (the token changes; cards never set their own phone padding) |
 | Featured card (variant) | `.feat-tour`: 40px from 981px up, 24px below — the one wide featured tour card on Home, Tours and City pages |
 | Heading → description | `--stack-heading` 16px |
 | Heading block → content | `--stack-content` 48px |
@@ -275,11 +277,13 @@ Previous one-off breakpoints (480, 640, 760, 860, 900, 1080) were folded into th
 
 | Element | Radius | Border |
 |---|---|---|
-| Controls (buttons, inputs, nav links, transcript) | `--radius-control` 14px | `--border` 1px |
-| Cards (tour card, info cards, kit, team) | `--radius-card` 20px | 1px `--color-border` |
+| Controls (buttons, inputs, selects) | `--radius-control` 14px | `--border-strong` 1.5px (transparent on the primary button) |
+| Cards (tour card, info cards, kit, team, forms, tables) | `--radius-card` 20px | `--border-strong` 1.5px `--line` |
 | Large containers (walk stage, hero media) | `--radius-lg` 24px | none |
 | Pills, status badges, tags | `--radius-pill` | `--border-strong` 1.5px |
 | Elevation | `--shadow` (resting), `--shadow-lift` (hover on clickable cards) | |
+
+Borders are declared at 1.5px; Chrome currently draws a 1.5px border as 1px on most screens, so screenshots show 1px. Use the token, not 1px.
 
 **Brand exceptions (documented, not inconsistencies):** stamps (perforated edges drawn with radial gradients, own `--r`/`--p` per stamp size), passport/visa pages, tickets, the split-flap board (flap metrics `--w`/`--h`/`--fs` per size), illustrations, the phone mockup (an app UI at 0.8 scale, its own small sizes) and the airmail menu sheet.
 
@@ -343,25 +347,145 @@ WCAG 2.2 AA: body text ≥4.5:1, large text ≥3:1, focus visible, targets ≥24
 | Featured tour card padding | Kept: 40px from 981px up, 24px below (`.feat-tour`) | One wide featured card per page; 28px looked cramped at full width |
 | Contact card padding on phones | 24px (`--space-lg`), was 22px | Standard phone card padding |
 | Tour search field | Kept: 18px text, 60px tall | Prominent-search variant, the main action of Home and Tours |
-| Sort menu | Kept: 15px (`--fs-button`), 44px tall | Compact control role. Note: iOS Safari zooms the page when a control under 16px gets focus |
+| Sort menu | 16px (`--fs-input`), 44px tall (Task 02; was 15px) | Compact control role; 16px stops iOS Safari zooming the page on focus |
 | Story-card status pill | `white-space:nowrap`; the tag row wraps instead | At 12px "Coming soon" broke inside the pill at 320 and 760–980px |
 
 No new tokens were added for these: each is either an existing token or a documented component variant.
 
 ## 13. Remaining complexity (kept on purpose)
 
-**15 `!important` declarations**
+**1 `!important` declaration** (was 15 before Task 02)
 
-| Rule | Why it is needed | Revisit in Task 02? |
+| Rule | Why it is needed |
+|---|---|
+| `@media (prefers-reduced-motion:reduce)` `.pm *{transition:none}` | Must beat every component transition (standard pattern) |
+
+Removed in Task 02: stamp and wavy hover (tilt and lift now compose through `--tilt` / `--lift`), header hide (`.hdr-row .nav`), "Coming soon" stamp badge (`.stamp-badge.soonb`), consent row (own `.cf-consent` block), legal and comparison table overrides (selectors that match the base rules).
+
+**About 100 rules placed later than their section** (a Task 01 measurement from the generator, not recounted since the stylesheet became hand-edited) because an earlier rule with the same specificity styles the same element and moving them would change the result. Most are in the footer (14), story cards (11), filters (7), header, menu and language switch (22), and headings and containers that interact with container queries (13). They are correct as they are; Task 02 can fold them into their components when those components are touched.
+
+**Inline styles** (Task 02 moved the hero lead width, hero and FAQ layout, heading stacks, kicker rows and search-result typography into classes; stamp icons now carry `style="--tilt:…"` instead of a transform. Task 01.1 removed the redundant ones: 16× `min-height:48px` on the header button, 6 empty `style=""`, and the price note / tour-card text colours, now `.tiny` and `.tc-info>p`). What remains is intentional: stamp tilts, split-flap `--i` indices, the audio progress width, press-kit swatch colours, postmark positions, and the phone mockup's internal layout.
+
+## 14. Components (Task 02)
+
+The reference rendering of every component is the showcase at `/design-system/` (see §15).
+
+### 14.1 Component matrix
+
+| Component | Class / reference | Variants | Where |
+|---|---|---|---|
+| Primary button | `.btn.btn-red` | default, hover (lift 1px), active (darker), focus ring, disabled, loading (`aria-busy="true"`), with icon | all pages |
+| Secondary button | `.btn.btn-line` | as primary; inverted inside `.night` | all pages |
+| Tertiary button / link | `.btn-text` (aliases: `.linkbtn`, `.kit-dl`, `.cc-go` text) | default, hover (thicker underline), disabled | filters, press kit, city cards |
+| Icon button | `.tsearch .go`, `.menu-btn`, `.fp-close`, `.sk`, `.pl`, `.hw-play` | 44–74px, always an `aria-label` | header, search, filters, audio |
+| Button group | `.btn-row` (and `.hero-ctas`) | wraps; full-width buttons below 561px | heroes, CTAs |
+| State behaviour | `states.js` (loaded by the page runtime and the showcase) | `aria-disabled` / `aria-busy` controls cannot be activated | all pages |
+| Text field / textarea / select | `.cform input`, `textarea`, `select` | default, focus, `aria-invalid`, valid message, disabled, placeholder | contact, partners |
+| Field message | `.field-msg.is-error` / `.is-ok` | error (with "!"), success (with "✓") | forms, audio |
+| Consent checkbox | `.cf-consent` | default, checked, focus | contact, partners |
+| Prominent search | `.tsearch` | 18px text, 60px tall, results popup `.tpop` with `.tres`, empty state `.tpop-empty` | home, tours |
+| Compact select | `.sorts` | 16px, 44px tall | tours |
+| Filter group / option | `details.fg`, `button.fo[role=checkbox]` | selected (`aria-checked`), unavailable (`.is-soon`, `aria-disabled`), no results (`.is-zero`), counts `.fo-n`, `.fo-s` | tours |
+| Pills and badges | `.pill`, `.pill-solid`, `.pmc-soon`, `.rt-free`, `.pmc-tag`, `.stamp-badge(.soonb)` | see 3a | cards, filters, route |
+| Price | `.price` (`b` current, `s` previous with a screen-reader "Previous price:", `.tiny` purchase unit), `.price-free` | standard, discounted, other currency, catalogue size | tour cards, tour page |
+| Featured tour card | `.tourcard.feat-tour` | 40px padding (24px phones), wide | home, tours, city |
+| Standard tour card | `.tourcard` | 28px / 24px padding | tours, city |
+| Catalogue stamp card | `.stamp.lc` in `.lc-grid` | available (link), coming soon (`.lc-soon-card`), missing image | tours, city |
+| Destination card | `.stamp.lc` in `.cities-grid` | live, coming soon | cities |
+| Story card | `.stamp.pmc` in `.pmc-grid` | default, coming soon (`.pmc-soon` in `.pmc-tags`) | home, stories, city |
+| Information card | `.hw-card`, `.ct-card`, `.team-card`, `.side-card`, `.ga-card`, `.ab-col`, `.pt-rule` | with stamp icon, with action | info pages |
+| Section heading | `.sec-head`, `.sbs-head`, `.pg-head`, `.tours-head`, `.faqp-head`; `.head-stack`, `.kick-row` | marketing, editorial, page, compact | all pages |
+| Heading roles | `.d1` / `.h-display`, `.d2` / `.h-section`, `.d3` / `.h-card` | — | all pages |
+| Metadata | `.tc-facts` / `.hero-facts` (dl), `.kv`, `.lc-len`, `.crumbs` | — | cards, tour page |
+| Audio sample row | `.hw-sample` with `.hw-play`, `.audio-bar`, `.audio-time` | unavailable (disabled), play/pause (name changes, no aria-pressed), loading (`aria-busy`), error (`.field-msg`, `role="alert"`) | how it works |
+| Phone mockup player | `.phone .np` | app interface (brand exception) | home, tour, how |
+| Accordion | `.faq details`, `details.fg`, `.lg-toc` | FAQ (numbered, large), filter (compact), contents (small) | help, tour, city, legal |
+| Comparison table | `.cmpt` | desktop table; ≤720px short headers; ≤560px one card per row | home |
+| Information table | `.lg-tbl` | desktop table; ≤720px one card per row with `data-l` labels | privacy |
+| Language switch | `.lang-sw` (`.hdr-cta`, `-menu`, `-ft`) | pill (header), full names (menu, footer) | all pages |
+
+### 14.2 Buttons
+
+| Property | Value |
+|---|---|
+| Height | `min-height:48px` (primary, secondary); text buttons `min-height:44px` |
+| Padding | `0 20px`; text buttons 0 |
+| Radius / border | `--radius-control` (14px) / `1.5px solid` (transparent on primary, navy on secondary) |
+| Type | `--fs-button` 15px / 20px, 700; text centred; never smaller to make a label fit |
+| Wrapping | One line wherever it fits. A button never shrinks below its label (`flex-shrink:0`) and never gets wider than its container (`max-width:100%`): in a row, the group wraps first; a label longer than the container wraps inside the button, which grows in height (10px vertical padding). The header CTA stays on one line. |
+| Icon | 18×18, `--gap-icon` 8px before the label, `aria-hidden` |
+| Hover / active | lift 1px / back to 0; primary darkens to `--red-ink`; secondary tints the background |
+| Focus | 3px `--color-focus` ring, 3px offset |
+| Disabled | Native `disabled` for buttons that are simply unavailable (the browser blocks them and removes them from the tab order). `aria-disabled="true"` when the control must stay focusable (a link, or a button whose reason is explained next to it): `states.js` blocks click, Enter and Space. Paper-2 background, muted text (5.2:1), no hover or pressed movement. |
+| Loading | Set `aria-busy="true"` and `aria-disabled="true"` (not `disabled`, so focus stays on the button), change the label to the action in progress ("Sending…") and announce it in a `role="status"` region. The button keeps its colour and shows a spinner (a static ring under reduced motion); `states.js` ignores further presses until the attributes are removed. |
+| Phones | inside `.btn-row` every button is full width below 561px, so primary and secondary stay the same height |
+| Link colour | Links inherit their colour through `:where(a){color:inherit}` (zero specificity) in the stylesheet, so a link component (`.btn-red`, `.sbadge`, `.kit-dl`) keeps its own colour on hover and focus. Never add `a:hover{color:…}` without a component class. |
+
+Use one primary button per group. Long German labels are fine: buttons grow, groups wrap. Do not add new colours or sizes; a third emphasis is `.btn-text`.
+
+### 14.3 Form controls
+
+Fields: `--fs-input` 16px, `min-height:50px`, `12px 14px` padding, `--radius-control`, `1.5px` `--muted-light` border, `--color-field` fill; focus = red ring; invalid = `aria-invalid="true"` (red border + 1px inner line) plus a `.field-msg.is-error` connected with `aria-describedby`; success = `.field-msg.is-ok` (navy text with a green ✓; the brand green is 4.1:1 at 13px, too low for text), also connected with `aria-describedby`; disabled = paper fill, muted text. Every field has a `<label for>`; placeholders only show an example. The consent row is `.cf-consent` (checkbox 24px, label 15px muted) and is separate from `.cf-f` field labels. Search keeps 18px and 60px height (prominent variant); the sort select is the compact variant (16px, 44px). Browser zoom is never blocked.
+
+### 14.4 Cards
+
+Shared foundation: `--card` surface, `--radius-card` 20px, `1.5px --line` border, `--shadow`, `--pad-card` (28 / 24px). Card text: heading `.d3` or 20px/26px 800 (`h3` in info cards), description 15–17px muted, metadata 12px mono labels, price 22–28px.
+
+Tour cards follow one order where the fields exist: destination · category → name → description → duration → distance and stops → languages → preview ("First 2 stops free") → price and purchase unit → action. Compact cards drop the later fields, never reorder them. The catalogue card footer holds duration on the left and price on the right and sits at the bottom of the card (`margin-top:auto`), so cards in one row line up even when titles run to three lines. No fixed heights, no truncation.
+
+Optional fields are left out of the markup, not emptied; an empty `.lc-foot`, `.tc-facts`, `.tc-foot`, `.tc-kick` or `.pmc-tags` is hidden, so a missing value never leaves a separator or a gap. Category tags (`.pmc-tag`) have a 12px radius: identical to a pill on one line, and a clean rounded box if a long destination label has to wrap; status pills never wrap.
+
+Brand exceptions: perforated stamps (`.stamp`, own `--r`/`--p`, no radius, no border, drop shadow instead of `--shadow`), wavy story ticket (`.wavy`), passport pages, the press-kit card (16px inner padding around a preview area). Stamp links tilt and lift through custom properties: `transform: translateY(var(--lift)) rotate(var(--tilt))`; hover sets `--lift:-4px; --tilt:0deg`. Set a tilt with `style="--tilt:-1.5deg"`, never with an inline `transform`.
+
+### 14.5 Pills, badges, metadata, price
+
+Roles and sizes are in §3a. Status and highlight pills never wrap inside (`white-space:nowrap`); groups wrap; category tags wrap only when a label is longer than the card. One highlight pill per card. Status is always words. Price: current price in `b` (strongest), previous price in `s` with a visually hidden "Previous price:" (German "Bisheriger Preis:"), purchase unit in `.tiny` (13px muted). A free preview is written as a fact or `.price-free` next to the price ("First 2 stops free"), never in place of the price. Currency and number format come from the translation; do not hard-code a currency in CSS.
+
+### 14.6 Audio
+
+Website sample rows (`.hw-sample`): 52px play button, title 17px bold, kicker 12px label, status/time 12px mono, progress `.audio-bar`.
+
+| Aspect | Rule |
+|---|---|
+| Play / pause | One command button. Its accessible name says what pressing it does next: "Play sample: Vienna State Opera" ↔ "Pause sample: Vienna State Opera" (the icon changes with it). No `aria-pressed`: a changing name and a toggle state together are announced twice. |
+| Keyboard | A native `<button>`: Tab to reach, Enter or Space to activate. |
+| State changes | Announced in a `role="status"` region ("Playing", "Paused", "Finished"). |
+| Progress | `role="progressbar"` with an `aria-label` ("Sample progress", "Story progress"), `aria-valuenow` 0–100 and `aria-valuetext` in time ("0:12 of 0:38"); the phone mockup gives "0:12 / 0:38". |
+| Loading | `aria-busy="true"` + `aria-disabled="true"`, name "Loading sample: …", spinner (static under reduced motion), presses ignored. |
+| Error | Button stays available as "Try again: …", connected with `aria-describedby` to a `.field-msg.is-error` that has `role="alert"`. |
+| Unavailable | Native `disabled`, name ends "(coming soon)", visible text "Sample coming soon". |
+
+The phone mockup (`.np`) is the app's interface at 0.8 scale with the working spoken preview; its skip buttons have a 44px hit area. In the showcase only the first sample row is production; the second is an interactive simulation without sound, loading and error are fixed states.
+
+### 14.7 Accordions and tables
+
+Accordions are native `details`/`summary` (keyboard and expanded state from the browser). FAQ: 20px question, 14px mono number, plus icon that turns into a cross, dashed divider, answer indented to the question. Filter groups: compact 16px summary with chevron. Tables: header row in 11–12px mono labels on paper; 12–20px cell padding; 1–1.5px `--line` dividers; first column left-aligned, values centred in comparison tables. On phones each row becomes a card and every value keeps its label (`data-l`).
+
+### 14.8 Icons
+
+| Kind | Size | Notes |
 |---|---|---|
-| `a.stamp:hover`, `a.wavy:hover` transform | The cards carry their tilt as an inline `style="transform: rotate(…)"`; only `!important` beats it | Yes: move the tilt to a `--tilt` custom property, then drop both |
-| `@media (prefers-reduced-motion)` `.pm *{transition:none}` | Must beat every component transition | No (standard pattern) |
-| `@media (max-width:980px)` `.nav,.hdr-cta{display:none}` | Beats `.lang-sw` / `.btn` display rules of equal or higher specificity | Yes: scope the header layout so the order decides |
-| `.soonb` background, colour | Overrides `.stamp-badge` (same specificity) on "Coming soon" stamps | Yes: `.stamp-badge.soonb` removes the need |
-| `.cf-check` direction, gap; `.cf-check label` weight, colour | Beat the generic `.cf-f label` form rules | Yes: give the consent row its own block |
-| `.lg-tbl … width:auto` (≤720px), `tr>*:last-child border-bottom:0` | Undo table column widths when the legal tables stack into cards | Maybe: depends on the table markup |
-| `.cmpt tbody th/td` width, padding (≤560px) | Beat the comparison table's desktop cell rules | Yes, with the table component |
+| Functional (inside buttons, links) | 18px (buttons), 20–24px (search, audio skip) | `currentColor`, 2–2.4px stroke, `aria-hidden` |
+| Feature stamps (`.stico`) | 64px default; 72px steps; 76px "what's included" | decorative, `aria-hidden`, colour per stamp, tilt via `--tilt` |
+| Illustrations | per component | stamps, postmarks, the walk, the departure board |
 
-**100 rules placed later than their section** because an earlier rule with the same specificity styles the same element and moving them would change the result. Most are in the footer (14), story cards (11), filters (7), header, menu and language switch (22), and headings and containers that interact with container queries (13). They are correct as they are; Task 02 can fold them into their components when those components are touched.
+Facts (duration, distance, stops, languages, companion) are written as label + value everywhere; they do not use icons, so the same fact never has two representations.
 
-**Inline styles** (Task 01.1 removed the redundant ones: 16× `min-height:48px` on the header button, 6 empty `style=""`, and the price note / tour-card text colours, now `.tiny` and `.tc-info>p`). What remains is intentional: stamp tilts, split-flap `--i` indices, the audio progress width, press-kit swatch colours, postmark positions, and the phone mockup's internal layout. The hero `max-width:540px` and a few flex wrappers are presentation that belongs in classes; they are left for Task 02's component work.
+### 14.9 When to make a new variant
+
+Use the standard component unless the content type is genuinely different (a stamp for a collectible, a ticket for a story, a table for a comparison). A new variant needs: a purpose different from every existing one, the shared tokens, the states above, a showcase entry and a line in this section.
+
+## 15. Component showcase
+
+| | |
+|---|---|
+| URL | `/design-system/` (GitHub Pages preview: `/HermitGuide-website/design-system/`) |
+| Built by | `tools/build_showcase.py`, run by `npm run build` after the site is built: it copies the real markup of the built pages, so it always shows the current production components with the production stylesheet |
+| Visibility | Not linked from the site, not in the sitemap, `noindex, nofollow` meta tag and an `X-Robots-Tag: noindex` header on Cloudflare. Noindex is not access control: never put private data there. |
+| Demo data | Labelled "Demo data", exists only on that page; it is never added to the catalogue, the search index or a sitemap |
+| Showcase styles | Only `.ds-*` layout classes in the page's own `<style>`; they never target a component class |
+| Interactions | Filter options, accordions, the loading button and the audio simulation work; `states.js` is the production file. Forms never submit. |
+
+**Stress test section** (`#stress`): catalogue stamp cards with 10, 50 and 100+ character titles, short and long German descriptions, five narration languages, 4 to 21 stops, 45 min to 4 h 45, standard and discounted prices in €, CHF, £ and ¥, available and coming soon, and with no description, image, price or metadata; tour cards with long titles, long CTAs, all facts and none; destination cards with short, long, accented and Greek names, long country names, 1 to 48 tours and no image; story cards with short and long titles, long destination tags, no tag; a long FAQ, long filter labels with two selected options and four-digit counts, a long validation message and long metadata values. Checked automatically for overlap, clipping, truncation, empty separators, pill wrapping, image height and footer alignment per row (`tools/design-system/task02/t021_checks.py`).
+
+**Reviewing a change:** build the site, open `/design-system/`, check the component in every state and in the stress grid, then run the checks in `tools/design-system/`.

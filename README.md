@@ -104,4 +104,8 @@ Add `?font=one` to any page URL to see the whole site in Plus Jakarta Sans only 
 
 ## Design system
 
-Styles live in `src/css/site.css`, documented in `DESIGN.md` (tokens, type and label roles, breakpoints, components, accessibility). The consolidated design system became the default in Task 01.1. The previous stylesheet is kept in version control: commit `9dae67a` (`git show 9dae67a:src/css/site.css`). To roll back, restore that file and rebuild.
+Styles live in `src/css/site.css`, documented in `DESIGN.md` (tokens, type and label roles, breakpoints, components, accessibility).
+
+- **Component showcase:** `/design-system/` (on the GitHub Pages preview: `/HermitGuide-website/design-system/`). Built by `tools/build_showcase.py` from the real built pages on every `npm run build`; not linked, not in the sitemap, noindex. Review every component change there, including the stress-test section.
+- **Review previews:** to review a larger change before it becomes the default, put the changed files in `next/` (same layout as `src/`); `npm run build` then also publishes `/preview/` (noindex). Delete `next/` when the change is promoted.
+- **Rollback:** Task 02 promotion — commit `8620dd6`; Task 01 — commit `9dae67a`.
