@@ -41,6 +41,8 @@ TITLES = {  # pages whose canvas file has no SEO title/description of its own
     'PM-FAQ': ('Help and FAQ — Hermit Guide',
                'Answers about Hermit Guide self-guided audio walking tours in Vienna: how it works, offline use, prices, and how to reach support on WhatsApp or email.'),
 }
+# canvas URLs of the Hermit Walk illustration (placeholder + uploaded blob) -> site asset
+HW_ART = ('__HW_ART__', '/_blob/dd7bf3e1fe878e7cd01bf0a0cc4cdda5')
 LOGO_BLOBS = ('/_blob/f6d2cc9449ef749007c3cc0f6ff7d0ec', '/_blob/772d5becbd8ed4de3e480e780a5aaabc')
 ATTRS = ('aria-label', 'alt', 'placeholder', 'title', 'data-offline', 'data-l')
 OFFLINE_MSG = 'This form is not connected yet. Please write to us by email for now.'
@@ -213,6 +215,8 @@ def build_page(name, lang, qr):
     raw = link_map(raw, prefix)
     for blob in LOGO_BLOBS:
         raw = raw.replace(blob, '/assets/img/hermit-guide-icon.svg')
+    for blob in HW_ART:
+        raw = raw.replace(blob, '/assets/img/hermit-walk.svg')
     title = html.unescape(re.search(r'<title>(.*?)</title>', raw, re.S).group(1))
     m = re.search(r'<meta name="description" content="([^"]*)">', raw)
     desc = html.unescape(m.group(1)) if m else ''
@@ -285,6 +289,7 @@ def build():
     for f in (SRC / 'img').iterdir():
         shutil.copy(f, OUT / 'assets/img' / f.name)
     shutil.copy(SRC / 'img/favicon.ico', OUT / 'favicon.ico')
+    shutil.copy(SRC / 'components/hermit-walk/hermit-walk.svg', OUT / 'assets/img/hermit-walk.svg')
     for f in (SRC / 'fonts').iterdir():
         shutil.copy(f, OUT / 'assets/fonts' / f.name)
 
