@@ -77,7 +77,7 @@ rep('font-size:16px;line-height:22px}', 'font-size:var(--fs-input);line-height:2
 # consent row: its own block, no !important
 rep('.cf-check{flex-direction:row!important;align-items:flex-start;gap:12px!important}', '.cf-consent{grid-column:1/-1;display:flex;align-items:flex-start;gap:12px;min-width:0}', note='consent block')
 rep('.cf-check label{font-size:15px;line-height:22px;font-weight:var(--fw-regular)!important;color:var(--muted)!important}', '.cf-consent label{font-size:15px;line-height:22px;color:var(--muted)}', note='consent label, 4 !important removed')
-rep('.cf-check input{flex:none;width:22px;height:22px;margin:0;accent-color:var(--red-btn)}', '.cf-consent input{flex:none;width:22px;height:22px;margin:1px 0 0;accent-color:var(--red-btn)}', note='consent input')
+rep('.cf-check input{flex:none;width:22px;height:22px;margin:0;accent-color:var(--red-btn)}', '.cf-consent input{flex:none;width:24px;height:24px;margin:0;accent-color:var(--red-btn)}', note='consent input')
 rep('.cf-check a{', '.cf-consent a{', note='consent link')
 # sort control 15 -> 16px
 s, k = re.subn(r'(\.sorts\{[^}]*?)font-size:15px', r'\1font-size:var(--fs-input)', s, count=1); assert k == 1; LOG.append('sort select 15 -> 16px')

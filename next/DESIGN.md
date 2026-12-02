@@ -419,7 +419,7 @@ Use one primary button per group. Long German labels are fine: buttons grow, gro
 
 ### 14.3 Form controls
 
-Fields: `--fs-input` 16px, `min-height:50px`, `12px 14px` padding, `--radius-control`, `1.5px` `--muted-light` border, `#FFFDF8` fill; focus = red ring; invalid = `aria-invalid="true"` (red border + 1px inner line) plus a `.field-msg.is-error` connected with `aria-describedby`; disabled = paper fill, muted text. Every field has a `<label for>`; placeholders only show an example. The consent row is `.cf-consent` (checkbox 22px, label 15px muted) and is separate from `.cf-f` field labels. Search keeps 18px and 60px height (prominent variant); the sort select is the compact variant (16px, 44px). Browser zoom is never blocked.
+Fields: `--fs-input` 16px, `min-height:50px`, `12px 14px` padding, `--radius-control`, `1.5px` `--muted-light` border, `#FFFDF8` fill; focus = red ring; invalid = `aria-invalid="true"` (red border + 1px inner line) plus a `.field-msg.is-error` connected with `aria-describedby`; disabled = paper fill, muted text. Every field has a `<label for>`; placeholders only show an example. The consent row is `.cf-consent` (checkbox 24px, label 15px muted) and is separate from `.cf-f` field labels. Search keeps 18px and 60px height (prominent variant); the sort select is the compact variant (16px, 44px). Browser zoom is never blocked.
 
 ### 14.4 Cards
 
