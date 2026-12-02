@@ -326,7 +326,7 @@ shell = page('about')
 head = str(shell.head)
 head = re.sub(r'<title>.*?</title>', '<title>Component showcase — Hermit Guide (development)</title>', head)
 head = re.sub(r'<link rel="(canonical|alternate)"[^>]*>\n?', '', head)
-head = re.sub(r'<meta (property="og:[^"]*"|name="twitter:[^"]*"|name="description")[^>]*>\n?', '', head)   # not a public page: no social or search metadata
+head = re.sub(r'<meta[^>]*(?:property="og:|name="twitter:|name="description")[^>]*>\n?', '', head)   # not a public page: no social or search metadata
 head = re.sub(r'<script type="application/ld\+json">.*?</script>\n?', '', head, flags=re.S)
 head = head.replace('</head>', '''<meta name="robots" content="noindex, nofollow">
 <style>/* showcase frame only: layout of the examples, never component styles */
