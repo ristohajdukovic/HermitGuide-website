@@ -101,3 +101,7 @@ Header (`EN | DE`), mobile menu and footer (`English | Deutsch`): both languages
 ## Reviewing the one-font version
 
 Add `?font=one` to any page URL to see the whole site in Plus Jakarta Sans only (labels, story titles, the departure board and the walk illustration included). It stays on while you browse; `?font=original` switches back. In the canvas, each page has a "oneFont" toggle under Typography.
+
+## Reviewing the design-system version (Task 01)
+
+Add `?ds=2` to any page URL to load the consolidated stylesheet (`src/css/site-v2.css`, documented in `DESIGN.v2.md`). It stays on while you browse; `?ds=1` switches back to the current `site.css`. Works together with `?font=one`. Nothing changes for visitors who don't use the switch.
