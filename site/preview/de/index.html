@@ -29,7 +29,7 @@
 <link rel="preload" href="/preview/assets/fonts/courier-prime-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/preview/assets/css/fonts.css">
 <link rel="stylesheet" href="/preview/assets/css/site.css">
-<style>body{margin:0}a{color:inherit}a:hover{color:inherit}</style>
+<style>body{margin:0}</style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "name": "Hermit Guide", "url": "https://hermitguide.com/", "logo": "https://hermitguide.com/assets/img/icon-512.png", "address": {"@type": "PostalAddress", "addressLocality": "Vienna", "addressCountry": "AT"}}, {"@type": "WebSite", "name": "Hermit Guide", "url": "https://hermitguide.com/", "inLanguage": ["en", "de"]}]}</script>
 </head>
 <body>
@@ -77,7 +77,7 @@
 <span class="mono" style="font-size: 10px;">Opernring · du bist hier</span>
 </div>
 <div style="display: flex; flex-direction: column; gap: 6px;">
-<div class="np-bar" role="progressbar" aria-label="Fortschritt der Geschichte" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i style="width: 0%;"></i></div>
+<div class="np-bar" role="progressbar" aria-label="Fortschritt der Geschichte" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="0:00 / 0:38"><i style="width: 0%;"></i></div>
 <div style="display: flex; justify-content: space-between;"><span class="mono" style="font-size: 10px;">0:00</span><span class="mono" style="font-size: 10px;">0:38</span></div>
 </div>
 <div class="np-ctrl">
@@ -263,7 +263,7 @@
 <span class="mono" style="font-size: 10px;">Opernring · du bist hier</span>
 </div>
 <div style="display: flex; flex-direction: column; gap: 6px;">
-<div class="np-bar" role="progressbar" aria-label="Fortschritt der Geschichte" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{progPct}}"><i style="width: {{progPct}}%;"></i></div>
+<div class="np-bar" role="progressbar" aria-label="Fortschritt der Geschichte" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{progPct}}" aria-valuetext="{{elapsed}} / {{total}}"><i style="width: {{progPct}}%;"></i></div>
 <div style="display: flex; justify-content: space-between;"><span class="mono" style="font-size: 10px;">{{elapsed}}</span><span class="mono" style="font-size: 10px;">{{total}}</span></div>
 </div>
 <div class="np-ctrl">

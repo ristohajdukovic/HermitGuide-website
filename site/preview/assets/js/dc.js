@@ -6,6 +6,7 @@
  * onClick / onChange / onFocus / onBlur / onMouseDown handlers.
  */
 import { Idiomorph } from './idiomorph.esm.js';
+import './states.js';   // aria-disabled / aria-busy controls cannot be activated (DESIGN.md §14.2)
 
 export class DCLogic {
   constructor(props) { this.props = props || {}; this.state = {}; }

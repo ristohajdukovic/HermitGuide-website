@@ -83,21 +83,28 @@ btns = grid(
     ex('Primary · .btn.btn-red', f'<div class="btn-row"><a class="btn btn-red" href="#">See all tours</a><a class="btn btn-red" href="#">{icon}Get the app</a></div>'),
     ex('Secondary · .btn.btn-line', '<div class="btn-row"><a class="btn btn-line" href="#">How it works</a><a class="btn btn-red" href="#">See all tours</a></div>', note='Primary and secondary side by side share height and baseline.'),
     ex('Tertiary · .btn-text', '<div class="btn-row"><button type="button" class="btn-text">Clear all</button><a class="kit-dl" href="#">Download <span aria-hidden="true">↓</span></a></div>'),
-    ex('States', '<div class="btn-row"><button type="button" class="btn btn-red" disabled>Disabled</button><button type="button" class="btn btn-red" aria-busy="true">Sending…</button><button type="button" class="btn btn-line" aria-disabled="true">Not available</button></div>', note='Click "Toggle loading" to see aria-busy.'),
+    ex('States', '<div class="btn-row"><button type="button" class="btn btn-red" disabled>Disabled</button><button type="button" class="btn btn-red" aria-busy="true" aria-disabled="true">Sending…</button><a class="btn btn-line" href="#ds-should-not-open" aria-disabled="true">Not available</a></div>', note='Disabled and aria-disabled controls do nothing on click, Enter or Space (states.js). The busy button keeps focus and cannot be pressed twice.'),
+    ex('Loading, live', '<div class="btn-row"><button type="button" class="btn btn-red" data-ds="send">Send message</button></div><p class="sr" role="status" id="ds-live"></p>', note='Press it: the label becomes “Sending…”, aria-busy and aria-disabled are set, a status message is announced, and the button stays focused; after 2 seconds it returns. Repeated presses are ignored.'),
     ex('German labels', '<div class="btn-row"><a class="btn btn-red" href="#">Erste 2 Stationen gratis</a><a class="btn btn-line" href="#">Alle Fragen ansehen</a></div>'),
     ex('Icon buttons', '<div class="ds-inline">' + pick('', '.menu-btn') + '<div class="tsearch" style="width:60px;height:60px">' + pick('', '.tsearch .go') + '</div>' + pick('tours', '.fp-close') + '</div>', note='44–48px targets and an accessible name on every icon-only button. The menu and filter-close buttons only show below 981px: narrow the window to see them.'),
     ex('Small phones · .btn-row', '<div class="btn-row" style="max-width:300px"><a class="btn btn-red" href="#">See all tours</a><a class="btn btn-line" href="#">How it works</a></div>', note='Below 561px every button in a .btn-row takes the full width.'),
+    ex('Long labels ' + DEMO + ' (test fixtures, not site languages)', '<div class="btn-row" style="max-width:340px">'
+       '<a class="btn btn-red" href="#">' + icon + 'Download the offline map and every story before you travel</a>'
+       '<a class="btn btn-line" href="#">Alle Geschichten und die Offline-Karte vor der Reise herunterladen</a>'
+       '<a class="btn btn-red" href="#">Télécharger la carte hors ligne et toutes les histoires avant le départ</a>'
+       '<a class="btn btn-line" href="#">Scarica la mappa offline e tutte le storie prima di partire</a></div>', note='Labels stay on one line when they fit, wrap when they do not, and the button grows; the text size never shrinks.'),
 )
 section('buttons', 'Buttons', 'Primary for the main action of a view (one per group), secondary for an alternative, tertiary for low-priority actions.',
-        'Primary, secondary, secondary on dark, tertiary text, icon; default, hover, active, focus, disabled, loading.', btns + '<p class="ds-note"><button type="button" class="btn-text" data-ds="busy">Toggle loading</button></p>')
+        'Primary, secondary, secondary on dark, tertiary text, icon; default, hover, active, focus, disabled, loading.', btns)
 section('buttons-dark', 'Buttons on dark sections', 'Inside .night sections the secondary button inverts.', 'Primary, secondary.',
         '<div class="btn-row"><a class="btn btn-red" href="#">See all tours</a><a class="btn btn-line" href="#">How it works</a></div>', night=True)
 
 # ---------------------------------------------------------------- forms
 form = pick('contact', '.cform')
+form = re.sub(r'\saction="[^"]*"', '', form).replace('<form', '<form data-ds-demo=""', 1)   # showcase copy never submits
 states = f'''<div class="cform ds-form">
 <div class="cf-f"><label for="ds-e">Email</label><input id="ds-e" type="email" value="anna@example" aria-invalid="true" aria-describedby="ds-e-m"><p class="field-msg is-error" id="ds-e-m">Enter a full email address, like name@example.com.</p></div>
-<div class="cf-f"><label for="ds-n">Your name</label><input id="ds-n" type="text" value="Anna"><p class="field-msg is-ok">Looks good.</p></div>
+<div class="cf-f"><label for="ds-n">Your name</label><input id="ds-n" type="text" value="Anna" aria-describedby="ds-n-m"><p class="field-msg is-ok" id="ds-n-m">Looks good.</p></div>
 <div class="cf-f"><label for="ds-d">Organisation</label><input id="ds-d" type="text" value="Not editable" disabled></div>
 <div class="cf-f"><label for="ds-de">Ihre Nachricht</label><input id="ds-de" type="text" placeholder="z. B. Gruppenführung im Mai"></div></div>'''
 search = pick('tours', '.tsearch')
@@ -177,13 +184,17 @@ section('metadata', 'Metadata, breadcrumbs and icons', 'The same fact always loo
 sample = pick('how-it-works', '.hw-sample')
 SOON = '<span class="hw-soon">Sample coming soon</span>'
 assert SOON in sample
-playing = sample.replace('disabled=""', 'aria-pressed="true"').replace(' (coming soon)', '').replace(SOON, '<span class="audio-time">0:12 / 0:38</span>')
-playing = playing.replace('</li>', '<div class="audio-bar" role="progressbar" aria-label="Sample progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="32"><i style="width:32%"></i></div></li>')
-loading = sample.replace('disabled=""', 'aria-busy="true"').replace(' (coming soon)', '').replace(SOON, '<span class="audio-time">Loading…</span>')
-error = sample.replace('disabled=""', '').replace(' (coming soon)', '').replace(SOON, '<p class="field-msg is-error" role="alert">The sample could not load. Try again.</p>')
-section('audio', 'Audio players', 'Website sample rows. The phone mockup on Home and tour pages is the app interface and keeps its own look.',
-        'Unavailable (production), playing with progress, loading, error.',
-        f'<ul class="hw-samples ds-audio">{sample}{playing}{loading}{error}</ul>' + f'<p class="ds-note">{DEMO}: playing, loading and error rows show the states; the site has no recorded samples yet.</p>')
+PLAY = '<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"></path></svg>'
+def row(btn, kicker, title, status, extra=''):
+    return f'<li class="hw-sample">{btn}<span class="hw-s-txt"><span class="mono">{kicker}</span><b>{title}</b></span>{status}{extra}</li>'
+sim = row(f'<button type="button" class="hw-play" data-ds="play" aria-label="Play sample: Vienna State Opera" aria-describedby="ds-a-t">{PLAY}</button>', 'At a stop', 'Vienna State Opera',
+          '<span class="audio-time" id="ds-a-t">0:00 / 0:38</span>',
+          '<div class="audio-bar" role="progressbar" aria-label="Sample progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="0:00 of 0:38"><i style="width:0%"></i></div>')
+loading = row(f'<button type="button" class="hw-play" aria-busy="true" aria-disabled="true" aria-label="Loading sample: How Mozart made a living">{PLAY}</button>', 'Between the stops', 'How Mozart made a living', '<span class="audio-time">Loading…</span>')
+error = row(f'<button type="button" class="hw-play" aria-label="Try again: Why is the roof tiled like that?" aria-describedby="ds-a-err">{PLAY}</button>', 'Asking your guide', '“Why is the roof tiled like that?”', '<p class="field-msg is-error" id="ds-a-err" role="alert">The sample could not load. Check your connection and try again.</p>')
+section('audio', 'Audio players', 'One Play/Pause command button whose accessible name says what pressing it will do next (“Play sample: …” / “Pause sample: …”); no toggle (aria-pressed) semantics. The phone mockup on Home, How it works and the tour page is the app interface with the working spoken preview.',
+        'Unavailable (production, disabled), interactive simulation (no sound), loading, error.',
+        f'<ul class="hw-samples ds-audio">{sample}{sim}{loading}{error}</ul>' + f'<p class="ds-note">{DEMO} Only the first row is production. The second row is an <b>interactive simulation without sound</b> (it runs a timer to show the states); loading and error are fixed states. Real playback on the site is the phone mockup.</p><p class="sr" role="status" id="ds-a-live"></p>')
 section('accordions', 'Accordions', 'Native details/summary: keyboard and expanded state come from the browser. One question per summary.',
         'FAQ (large, numbered), filter group (compact), legal contents (small).',
         grid(ex('FAQ (production)', '<div class="faq">' + pick('help', '.faq details', 0, 2) + '</div>', wide=True), ex('FAQ, German', '<div class="faq">' + pick('de/help', '.faq details', 0) + '</div>', wide=True), ex('Legal contents', pick('privacy', '.lg-toc'))))
@@ -194,6 +205,121 @@ section('states', 'Empty, loading and error states', 'Say what happened and what
         grid(ex('Search, no results', '<div class="tpop ds-static"><span class="tpop-l">0 results</span><p class="tpop-empty">No tour for “Lisbon” yet. Vienna is available today; more cities are coming soon.</p></div>'),
              ex('Loading button', '<button type="button" class="btn btn-red" aria-busy="true">Sending…</button>'),
              ex('Field error', '<div class="cform ds-form"><div class="cf-f"><label for="ds-x">Email</label><input id="ds-x" value="anna@" aria-invalid="true" aria-describedby="ds-x-m"><p id="ds-x-m" class="field-msg is-error">Enter a full email address.</p></div></div>')))
+
+
+# ---------------------------------------------------------------- stress test (Task 02.1): production components, demo content
+def card_lc(title, tags, desc=None, length=None, price=None, soon=False, art=True):
+    """catalogue stamp card built from the production available card; optional parts are left out, not emptied"""
+    v = copy.copy(avail if not soon else soup(soon_html))
+    li = v.find('li')
+    li.select_one('.lc-t').string = title; li.select_one('.lc-tags').string = tags
+    p_ = li.select_one('.lc-p')
+    if desc is None: p_.decompose()
+    else: p_.string = desc
+    foot = li.select_one('.lc-foot')
+    if not soon:
+        ln, pr = foot.select_one('.lc-len'), foot.select_one('.price')
+        if length is None: ln.decompose()
+        else: ln.string = length
+        if price is None: pr.decompose()
+        else: pr.clear(); pr.append(soup(price))
+        if not foot.find(True): foot.decompose()
+        a = li.select_one('a'); a['href'] = '#'; a['aria-label'] = title + ' (demo)'
+    else:
+        st = li.select_one('[aria-label]')
+        if st: st['aria-label'] = title + ', coming soon (demo)'
+    if not art:
+        for svg in li.select('.stamp-art svg'): svg.decompose()
+    return str(li)
+soon_html = pick('tours', '.tl-grid > li', 1)
+P = lambda now, was=None, unit=None: f'<b>{now}</b>' + (f'<s><span class="sr">Previous price: </span>{was}</s>' if was else '') + (f'<span class="tiny">{unit}</span>' if unit else '')
+cards = ''.join([
+    card_lc('Wien Mitte', 'Vienna · History', 'Short.', '45 min · 4 stops', P('€3.99')),
+    card_lc('The Ringstrasse at Night: Palaces, Parks and Ghosts', 'Vienna · Night walks', 'A medium description that runs to about two lines on a normal card.', '1 h 30 – 2 h · 9 stops', P('€7.49', '€9.99')),
+    card_lc('Kaffeehäuser, Konditoreien und Hofzuckerbäcker: die Geschichte der Wiener Mehlspeisenküche von Maria Theresia bis heute', 'Wien, Österreich · Essen & Trinken',
+            'Von den Hofzuckerbäckern bis zum Kaffeehaus an der Ecke: eine lange deutsche Beschreibung, die über mehrere Zeilen läuft und trotzdem vollständig bleibt, ohne abgeschnitten zu werden.',
+            '3 h 15 – 4 h 45 · 21 Stationen · EN · DE · IT · FR · ES', P('CHF 24.90', 'CHF 29.90')),
+    card_lc('Old Town in Five Languages', 'Prague · Architecture', 'Narrated in English, German, Italian, French and Spanish.', '2 h · 14 stops · 5 languages', P('£5.99')),
+    card_lc('No description', 'Bratislava · Music', None, '1 h · 6 stops', P('€4.99')),
+    card_lc('No picture', 'Budapest · Thermal baths', 'The stamp keeps its shape without an illustration.', '2 h 30 · 11 stops', P('€8.99'), art=False),
+    card_lc('No price yet', 'Ljubljana · Food', 'The footer shows only what exists.', '1 h 45 · 8 stops', None),
+    card_lc('No metadata', 'Kraków', 'Neither duration nor price: no empty footer line.', None, None),
+    card_lc('Tokyo after dark', 'Tokyo · Night', 'Yen without decimals.', '2 h · 10 stops', P('¥1,200')),
+    card_lc('Zagreb Upper Town', 'Zagreb · History', 'Coming-soon state.', soon=True),
+])
+def tourcard(title, kick, desc, facts, price, cta='Explore this walk'):
+    t = copy.copy(soup(pick('tours', '.tourcard')))
+    a = t.select_one('.tc-link'); a.string = title; a['href'] = '#'
+    nm = t.select_one('.stamp-name')
+    if nm: nm.string = 'Demo'
+    t.select_one('.tc-info > .mono').string = kick
+    p_ = t.select_one('.tc-info > p')
+    if desc is None: p_.decompose()
+    else: p_.string = desc
+    dl = t.select_one('.tc-facts')
+    if not facts: dl.decompose()
+    else:
+        dl.clear(); dl.append(soup(''.join(f'<div><dt>{k}</dt><dd>{v}</dd></div>' for k, v in facts)))
+    foot = t.select_one('.tc-foot'); pr = foot.select_one('.price')
+    if price is None: pr.decompose()
+    else: pr.clear(); pr.append(soup(price))
+    b = foot.select_one('.btn'); b.string = cta; b['href'] = '#'
+    return str(t)
+FULL = [('Duration', '1 h 30 – 4 h 45, depending on detours and how long you stay at each stop'), ('Distance', '6.1 km'), ('Stops', '21'), ('Audio', 'English, German, Italian, French, Spanish'), ('Before you buy', 'First 2 stops free'), ('Companion', '2 phones included')]
+tcards = ''.join([
+    tourcard('Wien Mitte', 'Vienna, Austria · History', 'Short description.', FULL[:3], P('€3.99', unit='per tour')),
+    tourcard('A title that is deliberately longer than one hundred characters, to see how the card heading wraps over several lines', 'Prague, Czechia · Architecture and the stories behind the façades',
+             'A long description: the card must keep every word, wrap naturally and push the footer down instead of cutting the text or overlapping the price and the button.', FULL, P('€12.49', '€15.99', 'launch price · 2 phones included'), 'Diesen Spaziergang jetzt ansehen und die ersten zwei Stationen gratis hören'),
+    tourcard('No facts, no price', 'Bratislava, Slovakia', None, [], None),
+])
+cities = ''.join(f'<li class="lc-li">{c}</li>' for c in [])
+city_tpl = soup(pick('cities', '.cities-grid > li', 0))
+def city(name, country, count, go=True, art=True):
+    c = copy.copy(city_tpl)
+    c.select_one('.lc-t').string = name; c.select_one('.lc-tags').string = country
+    a = c.select_one('a'); a['href'] = '#'
+    c.select_one('.lc-len').string = count
+    g = c.select_one('.cc-go')
+    if go: g.clear(); g.append(soup(f'Explore {name} <span aria-hidden="true">→</span>'))
+    else: g.decompose()
+    if not art:
+        for svg in c.select('.stamp-art svg'): svg.decompose()
+    return str(c)
+cities = ''.join([city('Ulm', 'Germany', '1 tour'), city('Llanfairpwllgwyngyll', 'United Kingdom of Great Britain and Northern Ireland', '3 tours · 1 coming'),
+                  city('České Budějovice', 'Czechia', '12 tours'), city('Thessaloníki · Θεσσαλονίκη', 'Greece', '48 tours · 6 coming'),
+                  city('Sarajevo', 'Bosnia and Herzegovina', '2 tours', art=False), city('Zürich', 'Switzerland', 'Coming soon', go=False)])
+story_tpl = soup(pick('stories', '.st-grid > li', 3))
+def story(title, tag, soon=True, tagged=True):
+    st = copy.copy(story_tpl)
+    st.select_one('.pmc-t').string = title
+    tags = st.select_one('.pmc-tags')
+    if not tagged: tags.decompose()
+    else:
+        tags.select_one('.pmc-tag').string = tag
+        if not soon: tags.select_one('.pmc-soon').decompose()
+    return str(st)
+stories = ''.join([story('Ghosts', 'Vienna', soon=False), story('The baker’s apprentice who heard the Turkish sappers digging under the city walls in 1683', 'Vienna · Leopoldstadt · Second district'),
+                   story('A story without a tag', '', tagged=False), story('Kavárna Slavia', 'Prague', soon=False)])
+faq_long = '<div class="faq"><details open><summary><span class="qn">Q.99</span><span class="qt">Can I pause a tour on one day, continue it on another day in a different order, and still hear every story between the stops I have not walked yet?</span><span class="pm-i" aria-hidden="true"></span></summary><p>Yes. Your progress is saved on your phone. When you come back, the app shows which stops and stories you have not heard yet, and you can start from any of them; the stories between stops play when you walk the section they belong to, in either direction, so changing the order does not lose anything. This answer is deliberately long to check how answer text wraps and keeps its indentation.</p></details></div>'
+fg_tpl = soup(pick('tours', 'details.fg', 0))
+opt = fg_tpl.select_one('button.fo')
+fo_list = fg_tpl.select_one('.fo-list'); fo_list.clear()
+for label, n, on in [('Bosnia and Herzegovina', '1,284', True), ('United Kingdom of Great Britain and Northern Ireland', '37', True), ('Österreich', '12', False), ('Czechia', '0', False)]:
+    o = copy.copy(opt); o['aria-checked'] = 'true' if on else 'false'
+    o.select_one('.fo-l').string = label; o.select_one('.fo-n').string = n
+    fs = o.select_one('.fo-s')
+    if fs: fs.decompose()
+    li = fg_tpl.new_tag('li'); li.append(o); fo_list.append(li)
+fg_tpl.select_one('summary').string = 'Country (2 selected)'
+valid = '<div class="cform ds-form"><div class="cf-f"><label for="ds-v">Postcode / Postleitzahl</label><input id="ds-v" value="10115 Berlin" aria-invalid="true" aria-describedby="ds-v-m"><p class="field-msg is-error" id="ds-v-m">Enter only the postcode, without the city name: for Austria four digits (1010), for Germany five digits (10115). Bitte nur die Postleitzahl eingeben.</p></div></div>'
+meta = '<dl class="tc-facts"><div><dt>Duration</dt><dd>1 h 30 – 4 h 45, depending on detours</dd></div><div><dt>Audio</dt><dd>English, German, Italian, French, Spanish</dd></div><div><dt>Start</dt><dd>Staatsoper, Opernring 2, at the corner of Kärntner Straße (U1, U2, U4 Karlsplatz)</dd></div></dl>'
+section('stress', 'Stress test: variable content', 'Mixed real-world lengths in the production components, side by side in the same grids. Nothing here is a product: every card below is ' + DEMO + ' and exists only on this page.',
+        'Tour cards (10 / 50 / 100+ character titles, short and long descriptions, five languages, different stops and durations, standard / discounted / other currencies, available / coming soon, missing description, image, price and metadata); destination cards (short, long, accented and non-Latin names, long countries, 1 to 48 tours, no image); story cards; long accordion, filter, validation and metadata text.',
+        f'<h3 class="ds-sub">Catalogue stamp cards {DEMO}</h3><ul class="lc-grid tl-grid ds-stress">{cards}</ul>'
+        f'<h3 class="ds-sub">Tour cards {DEMO}</h3><div class="ds-stack ds-stress">{tcards}</div>'
+        f'<h3 class="ds-sub">Destination cards {DEMO}</h3><ul class="lc-grid cities-grid ds-stress">{cities}</ul>'
+        f'<h3 class="ds-sub">Story cards {DEMO}</h3><ul class="pmc-grid st-grid ds-stress">{stories}</ul>'
+        f'<h3 class="ds-sub">Other components {DEMO}</h3>' + grid(ex('Long accordion', faq_long, wide=True), ex('Long filter labels, 2 selected, large counts', str(fg_tpl)), ex('Long validation message', valid), ex('Long metadata values', meta)))
 
 nav = ''.join(f'<li><a href="#{sid}">{name}</a></li>' for sid, name, _ in SECTIONS)
 shell = page('about')
@@ -213,6 +339,7 @@ head = head.replace('</head>', '''<meta name="robots" content="noindex, nofollow
 .ds-demo-tag{display:inline-block;padding:1px 8px;border-radius:999px;background:var(--mustard);color:var(--navy);font-family:var(--font-mono);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
 .ds-form{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;padding:0;box-shadow:none;background:none}.ds-audio{grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
 .ds-static{position:static;display:block;max-width:420px}
+.ds-sub{margin:40px 0 16px;font-size:20px;line-height:26px;color:var(--navy)}
 @media (max-width:720px){.ds-row{grid-template-columns:1fr}}</style>
 </head>''')
 html = f'''<!doctype html>
@@ -225,13 +352,34 @@ html = f'''<!doctype html>
 <ul class="ds-toc">{nav}</ul></div></section>
 {''.join(b for _, _, b in SECTIONS)}
 </main></div>
-<script>/* showcase interactions only */
+<script type="module" src="/assets/js/states.js"></script>
+<script>/* showcase interactions only (simulations, no network, no audio) */
+document.addEventListener('submit', function (e) {{ e.preventDefault(); }});
 document.addEventListener('click', function (e) {{
-  var t = e.target.closest('a[href="#"]'); if (t) e.preventDefault();
+  var t = e.target.closest('a[href^="#"]'); if (t && !t.hasAttribute('aria-disabled')) e.preventDefault();
   var fo = e.target.closest('button.fo'); if (fo) fo.setAttribute('aria-checked', fo.getAttribute('aria-checked') === 'true' ? 'false' : 'true');
-  if (e.target.closest('[data-ds=busy]')) document.querySelectorAll('#buttons .btn').forEach(function (b) {{ if (b.hasAttribute('aria-busy')) b.removeAttribute('aria-busy'); else if (!b.disabled && b.tagName === 'BUTTON') b.setAttribute('aria-busy', 'true'); }});
-  var pl = e.target.closest('.ds-audio .hw-play:not(:disabled)'); if (pl) pl.setAttribute('aria-pressed', pl.getAttribute('aria-pressed') === 'true' ? 'false' : 'true');
+  var send = e.target.closest('[data-ds=send]');
+  if (send) {{
+    var label = send.textContent; send.textContent = 'Sending…'; send.setAttribute('aria-busy', 'true'); send.setAttribute('aria-disabled', 'true');
+    document.getElementById('ds-live').textContent = 'Sending your message…';
+    setTimeout(function () {{ send.textContent = label; send.removeAttribute('aria-busy'); send.removeAttribute('aria-disabled'); document.getElementById('ds-live').textContent = 'Message sent (simulation).'; }}, 2000);
+  }}
+  var pl = e.target.closest('[data-ds=play]');
+  if (pl) {{
+    var row = pl.closest('.hw-sample'), bar = row.querySelector('.audio-bar'), time = row.querySelector('.audio-time'), title = row.querySelector('b').textContent;
+    var fmt = function (s) {{ return Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0'); }};
+    if (pl._timer) {{ clearInterval(pl._timer); pl._timer = null; pl.setAttribute('aria-label', 'Play sample: ' + title); pl.innerHTML = PLAY; document.getElementById('ds-a-live').textContent = 'Paused'; return; }}
+    pl.setAttribute('aria-label', 'Pause sample: ' + title); pl.innerHTML = PAUSE; document.getElementById('ds-a-live').textContent = 'Playing';
+    pl._t = pl._t || 0;
+    pl._timer = setInterval(function () {{
+      pl._t = Math.min(38, pl._t + 1); var pct = Math.round(pl._t / 38 * 100);
+      bar.setAttribute('aria-valuenow', pct); bar.setAttribute('aria-valuetext', fmt(pl._t) + ' of 0:38'); bar.firstElementChild.style.width = pct + '%'; time.textContent = fmt(pl._t) + ' / 0:38';
+      if (pl._t >= 38) {{ clearInterval(pl._timer); pl._timer = null; pl._t = 0; pl.setAttribute('aria-label', 'Play sample: ' + title); pl.innerHTML = PLAY; document.getElementById('ds-a-live').textContent = 'Finished'; }}
+    }}, 1000);
+  }}
 }});
+var PLAY = '<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"></path></svg>';
+var PAUSE = '<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"></path></svg>';
 </script>
 </body></html>'''
 out = SITE / 'design-system' / 'index.html'

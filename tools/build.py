@@ -12,6 +12,9 @@ ROOT = Path(__file__).resolve().parent.parent
 SRC = Path(os.environ.get('HG_SRC', ROOT / 'src'))      # overridable for the review preview (tools/build_preview.py)
 OUT = Path(os.environ.get('HG_OUT', ROOT / 'site'))
 CFG = json.loads((ROOT / 'site.config.json').read_text())
+# links inherit their colour; the stylesheet owns this reset when it defines it with zero specificity (then hover/focus
+# colours of link components such as .btn-red are not overridden). Older stylesheets get the previous inline reset.
+LINK_RESET = '' if ':where(a){color:inherit}' in (SRC / 'css/site.css').read_text() else 'a{color:inherit}a:hover{color:inherit}'
 SITE = CFG['site_url'].rstrip('/')
 DE = json.loads((SRC / 'i18n/de.json').read_text(encoding='utf-8'))
 LANGS = {'en': '', 'de': '/de'}  # language -> URL prefix
@@ -154,7 +157,7 @@ def head(lang, title, desc, path, extra=''):
 <link rel="preload" href="/assets/fonts/courier-prime-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/fonts.css">
 <link rel="stylesheet" href="/assets/css/site.css">
-<style>body{{margin:0}}a{{color:inherit}}a:hover{{color:inherit}}</style>{extra}
+<style>body{{margin:0}}{LINK_RESET}</style>{extra}
 </head>
 '''
 
@@ -284,6 +287,8 @@ def build():
     shutil.copy(SRC / 'css/fonts.css', OUT / 'assets/css/fonts.css')
     shutil.copy(SRC / 'js/dc.js', OUT / 'assets/js/dc.js')
     shutil.copy(SRC / 'js/idiomorph.esm.js', OUT / 'assets/js/idiomorph.esm.js')
+    if (SRC / 'js/states.js').exists():
+        shutil.copy(SRC / 'js/states.js', OUT / 'assets/js/states.js')
     for f in (SRC / 'img').iterdir():
         shutil.copy(f, OUT / 'assets/img' / f.name)
     shutil.copy(SRC / 'img/favicon.ico', OUT / 'favicon.ico')
@@ -308,7 +313,9 @@ def build():
         '/assets/*\n  Cache-Control: public, max-age=604800\n'
         '/assets/fonts/*\n  Cache-Control: public, max-age=31536000, immutable\n'
         '# keep the temporary *.workers.dev address out of search results\n'
-        'https://:worker.:subdomain.workers.dev/*\n  X-Robots-Tag: noindex\n')
+        'https://:worker.:subdomain.workers.dev/*\n  X-Robots-Tag: noindex\n'
+        '# development pages: the component showcase and any review preview\n'
+        '/design-system/*\n  X-Robots-Tag: noindex, nofollow\n/preview/*\n  X-Robots-Tag: noindex, nofollow\n')
     print(f'built {len(sitemap)} pages ({len(PAGES)} per language) + 404s into {OUT}')
 
 
