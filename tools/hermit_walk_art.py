@@ -345,9 +345,88 @@ def cafe(x0, y0, w, d, h):
     add(P(x0 + w / 2, y0 + d / 2)[1], '<g>' + ''.join(s) + '</g>')
 
 
+def pavilion(gx, gy):
+    """A small park bandstand: round base, slim columns, copper roof."""
+    guard('bandstand', gx, gy, 1.1, 2.6)
+    x, y = P(gx, gy)
+    rx, ry = 26, 13
+    s = [f'<ellipse cx="{x:.1f}" cy="{y + 2:.1f}" rx="{rx + 4}" ry="{ry + 2}" fill="#1B2440" opacity=".1"/>',
+         f'<ellipse cx="{x:.1f}" cy="{y:.1f}" rx="{rx}" ry="{ry}" fill="#E6D7B6" class="l"/>',
+         f'<path d="M{x - rx} {y:.1f}v-6a{rx} {ry} 0 0 0 {2 * rx} 0v6a{rx} {ry} 0 0 1 -{2 * rx} 0z" fill="#D9C7A2" class="l"/>',
+         f'<ellipse cx="{x:.1f}" cy="{y - 6:.1f}" rx="{rx}" ry="{ry}" fill="#EFE3C8" class="l"/>']
+    for k in range(7):
+        a = math.pi * (0.05 + k / 6 * 0.9)
+        cx, cy = x - rx * .86 * math.cos(a), y - 6 + ry * .86 * math.sin(a)
+        s.append(f'<line x1="{cx:.1f}" y1="{cy:.1f}" x2="{cx:.1f}" y2="{cy - 38:.1f}" stroke="#FBF6EC" stroke-width="3"/><line x1="{cx:.1f}" y1="{cy:.1f}" x2="{cx:.1f}" y2="{cy - 38:.1f}" stroke="#1B2440" stroke-opacity=".35" stroke-width=".8"/>')
+    s.append(f'<path d="M{x - rx - 4} {y - 44:.1f}Q{x:.1f} {y - 84:.1f} {x + rx + 4} {y - 44:.1f}a{rx + 4} {ry * .7:.1f} 0 0 1 -{2 * rx + 8} 0z" fill="{COPPER}" class="l"/>')
+    s.append(f'<path d="M{x - 10:.1f} {y - 62:.1f}q6 -9 14 -6" fill="none" stroke="#FBF6EC" stroke-opacity=".5" stroke-width="1.6"/>')
+    s.append(f'<path d="M{x:.1f} {y - 71:.1f}v-9" stroke="#1B2440" stroke-width="1.4"/><circle cx="{x:.1f}" cy="{y - 81:.1f}" r="2.4" fill="{MUST}"/>')
+    # two music notes: this is the detour's story
+    s.append(f'<g fill="{REDINK}"><path d="M{x + 30:.1f} {y - 70:.1f}v-12l8 -2v12" fill="none" stroke="{REDINK}" stroke-width="1.6"/><ellipse cx="{x + 28.5:.1f}" cy="{y - 70:.1f}" rx="2.6" ry="2"/><ellipse cx="{x + 36.5:.1f}" cy="{y - 72:.1f}" rx="2.6" ry="2"/></g>')
+    add(y, '<g class="hw-landmark">' + ''.join(s) + '</g>')
+
+
+def tower(tx, ty, tw, th, col):
+    s = [poly(face_left(tx, ty + tw, 0, tw, 0, th), col), poly(face_right(tx + tw, ty, 0, tw, 0, th), shade(col, .86))]
+    for z in (th * .28, th * .52, th * .76):
+        s.append(poly(face_left(tx, ty + tw, tw * .3, tw * .7, z, z + .95), '#2E3A5E', 'stroke-width=".6"'))
+        s.append(poly(face_right(tx + tw, ty, tw * .3, tw * .7, z, z + .95), '#3A4670', 'stroke-width=".6"'))
+    s.append(f'<polyline points="{pts([P(tx, ty + tw, th), P(tx + tw, ty + tw, th), P(tx + tw, ty, th)])}" fill="none" stroke="#1B2440" stroke-opacity=".5" stroke-width="1.6"/>')
+    s.append(poly([P(tx, ty, th), P(tx + tw, ty, th), P(tx + tw, ty + tw, th), P(tx, ty + tw, th)], shade(col, 1.04)))
+    cx, cy = P(tx + tw / 2, ty + tw / 2, th)
+    r = tw * U * .5
+    s.append(f'<path d="M{cx - r:.1f} {cy - 2:.1f}C{cx - r:.1f} {cy - r * 1.4:.1f} {cx - 3:.1f} {cy - r * 1.5:.1f} {cx:.1f} {cy - r * 2.3:.1f}C{cx + 3:.1f} {cy - r * 1.5:.1f} {cx + r:.1f} {cy - r * 1.4:.1f} {cx + r:.1f} {cy - 2:.1f}z" fill="{COPPER}" class="l"/>')
+    s.append(f'<path d="M{cx:.1f} {cy - r * 2.3:.1f}v-12M{cx - 4:.1f} {cy - r * 2.3 - 7:.1f}h8" stroke="{MUST}" stroke-width="2" stroke-linecap="round"/>')
+    return ''.join(s)
+
+
+def cathedral(x0, y0, w=6.4, d=6.2, h=4.2):
+    """The great landmark at the end: a domed cathedral with two front towers, facing the square."""
+    col = '#F2E7CF'
+    s = [poly(face_left(x0, y0 + d, 0, w, 0, h), col), poly(face_right(x0 + w, y0, 0, d, 0, h), shade(col, .86))]
+    for i in range(4):     # tall arched windows on the side
+        ya = y0 + .8 + i * 1.3
+        a, b, t = P(x0 + w, ya, 1.0), P(x0 + w, ya + .5, 1.0), P(x0 + w, ya + .25, 3.2)
+        s.append(f'<path d="M{a[0]:.1f} {a[1]:.1f}L{a[0]:.1f} {t[1] + 6:.1f}Q{t[0]:.1f} {t[1] - 5:.1f} {b[0]:.1f} {t[1] + 9:.1f}L{b[0]:.1f} {b[1]:.1f}z" fill="#3A4670" stroke-width=".6"/>')
+    for i in range(int(w) + 1):     # pilasters on the facade
+        a, b = P(x0 + i * w / int(w), y0 + d, 0), P(x0 + i * w / int(w), y0 + d, h)
+        s.append(f'<line x1="{a[0]:.1f}" y1="{a[1]:.1f}" x2="{b[0]:.1f}" y2="{b[1]:.1f}" stroke="#1B2440" stroke-opacity=".16" stroke-width="1.2"/>')
+    s.append(poly([P(x0, y0, h), P(x0 + w, y0, h), P(x0 + w, y0 + d, h), P(x0, y0 + d, h)], shade(col, 1.03)))
+    s.append(f'<polyline points="{pts([P(x0, y0 + d, h + .2), P(x0 + w, y0 + d, h + .2), P(x0 + w, y0, h + .2)])}" fill="none" stroke="#1B2440" stroke-opacity=".55" stroke-width="1.6"/>')
+    # facade: portal, rose window, pediment
+    m = x0 + w / 2
+    pa, pb, pt = P(m - .75, y0 + d, 0), P(m + .75, y0 + d, 0), P(m, y0 + d, 2.3)
+    s.append(f'<path d="M{pa[0]:.1f} {pa[1]:.1f}L{pa[0]:.1f} {pt[1] + 12:.1f}Q{pt[0]:.1f} {pt[1] - 10:.1f} {pb[0]:.1f} {pt[1] + 24:.1f}L{pb[0]:.1f} {pb[1]:.1f}z" fill="#5B3A2E" stroke="#1B2440" stroke-width="1"/>')
+    rx_, ry_ = P(m, y0 + d, 3.25)
+    s.append(f'<circle cx="{rx_:.1f}" cy="{ry_:.1f}" r="11" fill="{MUST}" stroke="#1B2440" stroke-width="1"/><circle cx="{rx_:.1f}" cy="{ry_:.1f}" r="5" fill="none" stroke="#1B2440" stroke-opacity=".6"/>'
+             f'<path d="M{rx_ - 11:.1f} {ry_:.1f}h22M{rx_:.1f} {ry_ - 11:.1f}v22" stroke="#1B2440" stroke-opacity=".45" stroke-width=".8"/>')
+    s.append(poly([P(m - 1.7, y0 + d + .02, h), P(m + 1.7, y0 + d + .02, h), P(m, y0 + d + .02, h + 1.4)], '#FBF6EC'))
+    # dome on a drum over the crossing
+    dx, dy = P(m, y0 + d / 2, h)
+    R = 2.1 * U * .9
+    drum = 1.5 * U
+    s.append(f'<rect x="{dx - R:.1f}" y="{dy - drum:.1f}" width="{2 * R:.1f}" height="{drum:.1f}" fill="{shade(col, .95)}" class="l"/>')
+    for k in range(5):
+        wx = dx - R + 6 + k * (2 * R - 12) / 4
+        s.append(f'<path d="M{wx - 3:.1f} {dy - 8:.1f}v-12a3 3 0 0 1 6 0v12z" fill="#3A4670"/>')
+    s.append(f'<ellipse cx="{dx:.1f}" cy="{dy - drum:.1f}" rx="{R + 3:.1f}" ry="5" fill="{shade(col, 1.05)}" class="l"/>')
+    s.append(f'<path d="M{dx - R:.1f} {dy - drum:.1f}A{R:.1f} {R * 1.12:.1f} 0 0 1 {dx + R:.1f} {dy - drum:.1f}z" fill="{COPPER}" class="l"/>')
+    for k in (-.5, 0, .5):
+        s.append(f'<path d="M{dx + k * R:.1f} {dy - drum:.1f}Q{dx + k * R * .55:.1f} {dy - drum - R * .9:.1f} {dx:.1f} {dy - drum - R * 1.1:.1f}" fill="none" stroke="#1B2440" stroke-opacity=".25" stroke-width="1"/>')
+    s.append(f'<path d="M{dx - R * .55:.1f} {dy - drum - R * .55:.1f}q{R * .25:.1f} {-R * .35:.1f} {R * .55:.1f} {-R * .42:.1f}" fill="none" stroke="#FBF6EC" stroke-opacity=".5" stroke-width="2.2" stroke-linecap="round"/>')
+    ly = dy - drum - R * 1.1
+    s.append(f'<rect x="{dx - 6:.1f}" y="{ly - 14:.1f}" width="12" height="14" fill="#FBF6EC" class="l"/><path d="M{dx - 8:.1f} {ly - 13:.1f}a8 7 0 0 1 16 0z" fill="{COPPER}" class="l"/>'
+             f'<path d="M{dx:.1f} {ly - 20:.1f}v-12M{dx - 4:.1f} {ly - 27:.1f}h8" stroke="{MUST}" stroke-width="2" stroke-linecap="round"/>')
+    # front towers flanking the facade
+    s.append(tower(x0 - .3, y0 + d - 1.5, 1.8, 7.0, '#EFE3C8'))
+    s.append(tower(x0 + w - 1.5, y0 + d - 1.5, 1.8, 7.0, '#EFE3C8'))
+    add(P(m, y0 + d / 2)[1], '<g class="hw-landmark hw-cathedral">' + ''.join(s) + '</g>')
+
+
 # ------------------------------------------------------------------ the route
-WAY = [(-0.6, 3.0), (12.6, 3.0), (12.6, 12.6), (18.4, 12.6), (19.6, 14.4), (22.4, 14.4), (23.6, 12.6), (27.4, 12.6), (27.4, 21.8), (32.4, 21.8)]
-RAD = [0, 2.2, 2.2, 1.1, 1.1, 1.1, 1.1, 2.2, 2.2, 0]
+WAY = [(-0.6, 3.0), (12.6, 3.0), (12.6, 12.6), (18.4, 12.6), (19.6, 14.4), (22.4, 14.4), (23.6, 12.6), (27.4, 12.6), (27.4, 15.2),
+       (24.2, 15.2), (24.2, 19.8), (27.4, 19.8), (27.4, 21.8), (34.4, 21.8), (34.4, 19.4)]
+RAD = [0, 2.2, 2.2, 1.1, 1.1, 1.1, 1.1, 1.2, 1.1, 1.1, 1.1, 0.9, 0.9, 1.2, 0]
 
 
 def route_path():
@@ -401,6 +480,17 @@ def at(p):
     return SAMPLES[-1]
 
 
+def frac(gx, gy):
+    x, y = P(gx, gy)
+    i = min(range(len(SAMPLES)), key=lambda k: (SAMPLES[k][0] - x) ** 2 + (SAMPLES[k][1] - y) ** 2)
+    return ACC[i] / TOTAL
+
+
+def wpath(seq):
+    q = [P(*w) for w in seq]
+    return 'M' + 'L'.join(f'{x:.1f} {y:.1f}' for x, y in q)
+
+
 # ------------------------------------------------------------------ occlusion guard
 CLAMPS = []
 RW = [((sx - OX) / (U * C30), (sy - OY) / (U * S30)) for sx, sy in SAMPLES]   # (gx-gy, gx+gy) of each route sample
@@ -440,18 +530,14 @@ ground.append(f'<rect width="{W}" height="{H}" fill="{GROUND}"/>')
 # secondary streets (grid) and squares
 for (x0, y0, w, d) in [(-14, -0.6, 48, 1.6), (11.4, -12, 2.4, 40), (-14, 11.4, 48, 2.4), (26.2, -12, 2.4, 44), (-14, 20.6, 50, 2.4), (5.2, 4.6, 1.6, 22), (19.8, -12, 1.6, 12)]:
     ground.append(diamond(x0, y0, w, d, STREET))
-for (x0, y0, w, d, f) in [(-0.8, 4.4, 8.6, 5.8, PLAZA), (14.4, 4.6, 8.2, 5.8, PLAZA), (17.0, 13.8, 7.6, 4.2, PLAZA), (28.8, 18.4, 8.6, 5.4, PLAZA),
+for (x0, y0, w, d, f) in [(-0.8, 4.4, 8.6, 5.8, PLAZA), (14.4, 4.6, 8.2, 5.8, PLAZA), (17.0, 13.8, 7.6, 4.2, PLAZA), (28.6, 17.2, 11.2, 6.8, PLAZA),
                           (19.6, 16.2, 6.0, 5.4, GRASS), (7.4, 14.4, 3.6, 5.2, GRASS)]:
     ground.append(diamond(x0, y0, w, d, f))
 # paving lines on squares
-for (x0, y0, w, d) in [(-0.8, 4.4, 8.6, 5.8), (14.4, 4.6, 8.2, 5.8), (28.8, 18.4, 8.6, 5.4)]:
+for (x0, y0, w, d) in [(-0.8, 4.4, 8.6, 5.8), (14.4, 4.6, 8.2, 5.8), (28.6, 17.2, 11.2, 6.8)]:
     for k in range(1, int(w)):
         a, b = P(x0 + k, y0), P(x0 + k, y0 + d)
         ground.append(f'<line x1="{a[0]:.1f}" y1="{a[1]:.1f}" x2="{b[0]:.1f}" y2="{b[1]:.1f}" stroke="#1B2440" stroke-opacity=".05"/>')
-# detour (stage 4): a dashed side path into the park
-DET = [(27.4, 17.0), (24.6, 17.0), (23.2, 18.6)]
-dp = [P(*q) for q in DET]
-ground.append(f'<path class="hw-detour" d="M{dp[0][0]:.1f} {dp[0][1]:.1f}L{dp[1][0]:.1f} {dp[1][1]:.1f}Q{P(23.2, 17.0)[0]:.1f} {P(23.2, 17.0)[1]:.1f} {dp[2][0]:.1f} {dp[2][1]:.1f}" fill="none" stroke="#B49C70" stroke-width="10" stroke-linecap="round" stroke-dasharray="1 14"/>')
 # the route: curb, cobbles, centre line, completed part
 ground.append(f'<path d="{RD}" fill="none" stroke="#C9B48D" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/>')
 ground.append(f'<path d="{RD}" fill="none" stroke="url(#hw-cobble)" stroke-width="29" stroke-linecap="round" stroke-linejoin="round"/>')
@@ -500,20 +586,18 @@ fountain(21.0, 12.9, 1.15)
 tree(14.6, 15.6, .8, 1.3, 1)
 tree(19.0, 18.0, .85, 1.4)
 lamp(17.4, 14.2)
-# stage 4: park with detour, café square at the end
-tree(21.0, 17.4, .9, 1.5)
-tree(22.6, 20.4, 1.0, 1.6, 1)
-tree(24.6, 21.2, .8, 1.3)
-bench(23.0, 18.9)
-cafe(33.8, 15.2, 4.2, 3.0, 3.0)
-umbrella(31.0, 19.6)
-umbrella(33.4, 19.8, TEAL)
-umbrella(35.4, 20.0)
-lamp(28.8, 23.0)
-tree(38.4, 21.4, .9, 1.4)
-tree(36.6, 13.2, .8, 1.3, 1)
-row(30.0, 12.8, 3.2, 2.4, axis='y', heights=(2.6, 3.4))
-row(39.0, 10.4, 6.0, 2.4, axis='y', heights=(2.6, 3.4))
+# stage 3: the detour loop through the park, past a bandstand
+pavilion(20.8, 18.6)
+tree(18.8, 20.8, .9, 1.5)
+tree(22.8, 21.0, 1.0, 1.6, 1)
+lamp(28.8, 16.6)
+# stage 4: the cathedral square at the end
+cathedral(32.6, 10.4)
+umbrella(37.8, 19.8)
+umbrella(39.2, 21.6, TEAL)
+lamp(31.0, 23.6)
+tree(40.4, 23.8, .9, 1.4)
+
 row(17.6, 23.4, 9.0, 2.4, heights=(2.2, 3.0))
 row(28.8, 28.0, 9.0, 2.4, heights=(2.4, 3.0))
 # far edges, kept simple (they fade out)
@@ -524,57 +608,77 @@ row(36.0, -1.0, 8.0, 2.4, axis='y', heights=(2.6, 3.4))
 row(32.0, -10.0, 8.0, 2.4, heights=(2.6, 3.2))
 row(4.0, -11.6, 8.0, 2.4, heights=(2.4, 3.2))
 
-# ------------------------------------------------------------------ story markers (stages) and points of interest
-STAGES = [0.0, 0.25, 0.5, 0.75]
+# ------------------------------------------------------------------ story markers and points of interest
+F02, F03, F04 = frac(12.6, 3.0), frac(26.0, 12.6), frac(27.4, 21.1)
+F_JOIN, F_TURN, F_BACK, F_BAND = frac(5.4, 3.0), frac(27.4, 14.6), frac(27.4, 19.8), frac(24.2, 17.4)
+STAGES = [0.0, F02, F03, F04]
 for i, p in enumerate(STAGES):
     x, y = at(p)
-    ground.append(f'<g class="hw-cp" data-at="{p}" transform="translate({x:.1f} {y:.1f})">'
+    ground.append(f'<g class="hw-cp" data-at="{p:.4f}" transform="translate({x:.1f} {y:.1f})">'
                   f'<ellipse rx="16" ry="9" fill="#FBF6EC" stroke="#1B2440" stroke-width="1.6"/>'
                   f'<ellipse rx="11" ry="6" fill="none" stroke="#1B2440" stroke-opacity=".4" stroke-dasharray="2 2"/>'
                   f'<text y="3.6" text-anchor="middle" font-family="Courier Prime, monospace" font-weight="700" font-size="10" fill="#1B2440">0{i + 1}</text></g>')
 
-# POIs: progress, span, what the Hermit does, where the cue appears
-POIS = [
-    (0.34, .06, 'look-up point', P(17.0, -2.0, 7.0), 'story'),     # church
-    (0.43, .05, 'look-up point', P(18.4, 7.4, 6.6), 'story'),      # monument
-    (0.55, .04, 'look-back', None, 'detail'),
-    (0.61, .04, 'look-up', None, 'detail'),
-    (0.68, .04, 'look-back', None, 'detail'),
-    (0.80, .05, 'look-back', None, 'detour'),
-    (0.985, .03, 'cup', None, 'end'),
-]
-# detail cues on the lane facades (left faces at gy = 11.3)
-DETAILS = [P(15.9, 11.3, .45), P(19.6, 11.3, 2.2), P(24.6, 11.3, 1.25)]
-details_svg = [
-    # carved doorway
-    lambda x, y: f'<path d="M{x - 6:.1f} {y + 10:.1f}v-12q6 -8 12 0v12z" fill="#7A5236" stroke="#1B2440" stroke-width=".8"/><path d="M{x - 9:.1f} {y - 3:.1f}q9 -12 18 0" fill="none" stroke="{MUST}" stroke-width="2"/>',
-    # niche with statue
-    lambda x, y: f'<path d="M{x - 5:.1f} {y + 8:.1f}v-9q5 -7 10 0v9z" fill="#D9C7A2" stroke="#1B2440" stroke-width=".8"/><path d="M{x - 2:.1f} {y + 7:.1f}l1 -8a2 2 0 1 1 2 0l1 8z" fill="{COPPER}"/>',
-    # hanging iron shop sign
-    lambda x, y: f'<path d="M{x - 8:.1f} {y - 6:.1f}h14" stroke="#1B2440" stroke-width="1.6"/><path d="M{x + 2:.1f} {y - 6:.1f}l-6 4" stroke="#1B2440" stroke-width="1"/><ellipse cx="{x:.1f}" cy="{y + 3:.1f}" rx="6" ry="7" fill="{MUST}" stroke="#1B2440" stroke-width="1"/><path d="M{x - 2:.1f} {y + 2:.1f}h4M{x:.1f} {y}v5" stroke="#1B2440" stroke-width="1.2"/>',
-]
-di = 0
-for k, (p, span, act, cue, kind) in enumerate(POIS):
-    attrs = f'class="hw-poi hw-poi-{kind}" data-at="{p}" data-span="{span}" data-act="{act}"'
-    if kind == 'story':
-        x, y = cue
-        overlay.append(f'<g {attrs} transform="translate({x:.1f} {y - 26:.1f})"><g class="hw-pop">'
-                       f'<path d="M-30 -20h60a6 6 0 0 1 6 6v20a6 6 0 0 1-6 6h-22l-8 9-8-9h-22a6 6 0 0 1-6-6v-20a6 6 0 0 1 6-6z" fill="#FBF6EC" stroke="#1B2440" stroke-width="1.4"/>'
-                       f'<g fill="{REDINK}"><rect x="-21" y="-6" width="3" height="8" rx="1.5"/><rect x="-16" y="-10" width="3" height="16" rx="1.5"/><rect x="-11" y="-7" width="3" height="10" rx="1.5"/></g>'
-                       f'<path d="M-3 -8h22M-3 -2h26M-3 4h16" stroke="#1B2440" stroke-opacity=".45" stroke-width="2" stroke-linecap="round"/></g></g>')
-    elif kind == 'detail':
-        x, y = DETAILS[di]
-        add(y + 40, f'<g>{details_svg[di](x, y)}</g>')   # the detail itself, on the facade
-        overlay.append(f'<g {attrs} transform="translate({x:.1f} {y:.1f})"><g class="hw-pop">'
-                       f'<circle r="17" fill="none" stroke="{MUST}" stroke-width="2.4"/><circle r="23" fill="none" stroke="{MUST}" stroke-opacity=".45" stroke-width="1.4" stroke-dasharray="3 4"/>'
-                       f'<path d="M20 -20l3 -7 3 7 7 3-7 3-3 7-3-7-7-3z" fill="{MUST}" stroke="#1B2440" stroke-width=".8"/></g></g>')
-        di += 1
-    elif kind == 'detour':
-        x, y = P(23.2, 18.6)
-        overlay.append(f'<g {attrs} transform="translate({x:.1f} {y:.1f})"><g class="hw-pop">'
-                       f'<circle r="11" fill="#FBF6EC" stroke="#1B2440" stroke-width="1.4"/><path d="M-4 0h8M1 -4l4 4-4 4" fill="none" stroke="{REDINK}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g></g>')
-    else:
-        overlay.append(f'<g {attrs}></g>')
+
+def poi(kind, at_, span, act=''):
+    return f'class="hw-poi hw-poi-{kind}" data-at="{at_:.4f}" data-span="{span:.4f}" data-act="{act}"'
+
+
+def tag(x, y, color, key, text, width=84):
+    return (f'<g transform="translate({x:.1f} {y:.1f})"><rect x="{-width / 2:.1f}" y="-11" width="{width}" height="22" rx="11" fill="#FBF6EC" stroke="#1B2440" stroke-width="1.2"/>'
+            f'<circle cx="{-width / 2 + 11:.1f}" cy="0" r="4.5" fill="{color}"/>'
+            f'<text data-label="{key}" x="{-width / 2 + 21:.1f}" y="3.8" font-family="Courier Prime, monospace" font-weight="700" font-size="10.5" letter-spacing=".6" fill="#1B2440">{text}</text></g>')
+
+
+# step 1: the companion waits on the route and joins; a free second seat
+jx, jy = at(F_JOIN)
+overlay.append(f'<g {poi("join", F_JOIN, .05)} transform="translate({jx + 4:.1f} {jy - 96:.1f})"><g class="hw-pop">'
+               f'<path d="M-22 -14h44v8a5 5 0 0 0 0 10v8h-44v-8a5 5 0 0 0 0 -10z" fill="#FBF6EC" stroke="#1B2440" stroke-width="1.4"/>'
+               f'<path d="M-9 -12v24" stroke="#1B2440" stroke-opacity=".35" stroke-dasharray="2 2"/>'
+               f'<text x="7" y="5.5" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="15" fill="{REDINK}">+1</text>'
+               f'<path d="M-18 -4l3 3 5 -6" fill="none" stroke="{TEAL}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g></g>')
+
+# step 2: three walks ahead from checkpoint 02: short, balanced (theirs), full
+mid2, span2 = (F02 + F03) / 2, (F03 - F02) / 2 + .04
+i0 = next(k for k in range(len(ACC)) if ACC[k] / TOTAL >= F02)
+bal = 'M' + 'L'.join(f'{x:.1f} {y:.1f}' for x, y in SAMPLES[i0::5] + [SAMPLES[-1]])
+SHORT = [(12.6, 3.0), (11.9, 3.9), (11.9, 22.5), (34.4, 22.5)]
+FULL = [(12.6, 3.0), (13.5, 2.3), (27.9, 2.3), (27.9, 9.0), (40.8, 9.0), (40.8, 24.6), (35.2, 24.6), (34.6, 22.6)]
+ground.append(f'<g {poi("pace", mid2, span2)} fill="none" stroke-linecap="round" stroke-linejoin="round"><g class="hw-pop">'
+              f'<path d="{wpath(FULL)}" stroke="#FBF6EC" stroke-width="9"/><path d="{wpath(FULL)}" stroke="{MUST}" stroke-width="4.5" stroke-dasharray="1 9"/>'
+              f'<path d="{wpath(SHORT)}" stroke="#FBF6EC" stroke-width="9"/><path d="{wpath(SHORT)}" stroke="{TEAL}" stroke-width="4.5" stroke-dasharray="1 9"/>'
+              f'<path d="{bal}" stroke="{REDINK}" stroke-opacity=".75" stroke-width="4.5" stroke-dasharray="1 9"/></g></g>')
+overlay.append(f'<g {poi("pace-tags", mid2, span2)}><g class="hw-pop">'
+               + tag(*P(11.9, 17.0, .6), TEAL, 'short', 'SHORT') + tag(*P(16.2, 12.6, 3.6), REDINK, 'balanced', 'BALANCED', 96)
+               + tag(*P(21.0, 2.3, 1.2), MUST, 'full', 'FULL') + '</g></g>')
+
+# step 3: the planned line runs straight on; they turn into the park instead
+mid3, span3 = (F03 + F_BACK) / 2, (F_BACK - F03) / 2 + .03
+ground.append(f'<g {poi("planned", mid3, span3)}><g class="hw-pop"><path d="{wpath([(27.4, 14.2), (27.4, 20.4)])}" fill="none" stroke="#1B2440" stroke-width="3" stroke-dasharray="7 6" stroke-linecap="round"/>'
+              f'<g transform="translate({P(27.4, 17.6)[0]:.1f} {P(27.4, 17.6)[1]:.1f})"><circle r="9" fill="#FBF6EC" stroke="#1B2440" stroke-width="1.2"/><path d="M-3.5 -3.5l7 7M3.5 -3.5l-7 7" stroke="#1B2440" stroke-width="1.8" stroke-linecap="round"/></g></g></g>')
+tx_, ty_ = P(27.0, 14.9)
+overlay.append(f'<g {poi("detour", F_TURN, .045)} transform="translate({tx_:.1f} {ty_ - 30:.1f})"><g class="hw-pop">'
+               f'<path d="M0 30v-16" stroke="#1B2440" stroke-width="1.6"/><rect x="-15" y="-12" width="30" height="24" rx="5" fill="{MUST}" stroke="#1B2440" stroke-width="1.3"/>'
+               f'<path d="M7 5v-5a4 4 0 0 0 -4 -4h-10M-3 -9l-5 5 5 5" fill="none" stroke="#1B2440" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></g></g>')
+overlay.append(f'<g {poi("band", F_BAND, .035, "look-back")}></g>')
+
+# step 4: at the cathedral they look up and ask; the answer comes back
+ex, ey = at(1.0)
+overlay.append(f'<g {poi("ask-q", 1.0, .07, "look-up point")} transform="translate({ex + 26:.1f} {ey - 104:.1f})"><g class="hw-pop">'
+               f'<path d="M-15 -15h30a6 6 0 0 1 6 6v14a6 6 0 0 1 -6 6h-18l-9 8v-8h-3a6 6 0 0 1 -6 -6v-14a6 6 0 0 1 6 -6z" fill="{NAVY}"/>'
+               f'<text x="0" y="6.5" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="19" fill="#FBF6EC">?</text></g></g>')
+overlay.append(f'<g {poi("ask-a", 1.0, .03)} transform="translate({ex + 96:.1f} {ey - 160:.1f})"><g class="hw-pop">'
+               f'<path d="M-46 -22h92a7 7 0 0 1 7 7v28a7 7 0 0 1 -7 7h-60l-16 13 3 -13h-19a7 7 0 0 1 -7 -7v-28a7 7 0 0 1 7 -7z" fill="#FBF6EC" stroke="#1B2440" stroke-width="1.4"/>'
+               f'<g fill="{TEAL}">' + ''.join(f'<rect x="{-38 + k * 5}" y="{-2 - hh / 2}" width="3" height="{hh}" rx="1.5"/>' for k, hh in enumerate((6, 12, 18, 10, 22, 14, 8))) + '</g>'
+               f'<path d="M0 -9h36M0 -1h30M0 7h22" stroke="#1B2440" stroke-opacity=".45" stroke-width="2.4" stroke-linecap="round"/></g></g>')
+
+# carved details on the lane facades stay as decoration
+for (gx, gy, gz), fn in zip([(15.9, 11.3, .45), (19.6, 11.3, 2.2), (24.6, 11.3, 1.25)], [
+        lambda x, y: f'<path d="M{x - 6:.1f} {y + 10:.1f}v-12q6 -8 12 0v12z" fill="#7A5236" stroke="#1B2440" stroke-width=".8"/><path d="M{x - 9:.1f} {y - 3:.1f}q9 -12 18 0" fill="none" stroke="{MUST}" stroke-width="2"/>',
+        lambda x, y: f'<path d="M{x - 5:.1f} {y + 8:.1f}v-9q5 -7 10 0v9z" fill="#D9C7A2" stroke="#1B2440" stroke-width=".8"/><path d="M{x - 2:.1f} {y + 7:.1f}l1 -8a2 2 0 1 1 2 0l1 8z" fill="{COPPER}"/>',
+        lambda x, y: f'<path d="M{x - 8:.1f} {y - 6:.1f}h14" stroke="#1B2440" stroke-width="1.6"/><path d="M{x + 2:.1f} {y - 6:.1f}l-6 4" stroke="#1B2440" stroke-width="1"/><ellipse cx="{x:.1f}" cy="{y + 3:.1f}" rx="6" ry="7" fill="{MUST}" stroke="#1B2440" stroke-width="1"/>']):
+    x, y = P(gx, gy, gz)
+    add(y + 40, f'<g>{fn(x, y)}</g>')
 
 # passers-by who walk straight past the details (time-based, CSS)
 def passerby(cls, col, at):
@@ -637,6 +741,46 @@ def hermit():
 </g>'''
 
 
+def companion():
+    """The second walker (free seat): blue coat, mustard scarf, tote bag, own headphones. Same joints as the Hermit."""
+    skin, coat, coat_d, trousers, hair = '#D9A27E', '#3E5BA6', '#2F4785', '#1B2440', '#4A3426'
+    def leg(side, col, shoe):
+        return (f'<g class="hw-leg hw-leg-{side}">'
+                f'<path d="M-3 -27 h6 l-.5 14 h-5z" fill="{col}"/>'
+                f'<circle cx="0" cy="-13.6" r="2.55" fill="{col}"/><g class="hw-shin"><path d="M-2.5 -13.8 h5 l-.3 10.6 h-4.4z" fill="{col}"/>'
+                f'<path d="M-3 -3.4 h6.8 q3.6 .2 3.6 3.4 h-10.4z" fill="{shoe}"/><path d="M-3 -.6h10.4" stroke="#FBF6EC" stroke-width="1"/></g></g>')
+    def arm(side, col):
+        return (f'<g class="hw-arm hw-arm-{side}">'
+                f'<path d="M-2.6 -46 q-.6 5.6 -.4 10.8 h4.8 q.2 -5.6 .6 -10.8z" fill="{col}"/>'
+                f'<circle cx="0" cy="-35.5" r="2.3" fill="{col}"/><g class="hw-fore"><path d="M-2.3 -36 l.2 9 h4.2 l.2 -9z" fill="{col}"/><circle cx="0" cy="-25.6" r="2.6" fill="{skin}"/></g></g>')
+    return f'''<g class="hw-companion" data-d="0" transform="translate(0 0)">
+<ellipse cx="0" cy="0" rx="12" ry="3.4" fill="#1B2440" opacity=".2"/>
+<g class="hw-h-body">
+{leg('b', '#141B33', '#3A2A1E')}
+{arm('b', coat_d)}
+<g class="hw-tote"><path d="M-12.6 -37 h8 l1 11 h-10z" fill="#F2E6CF" stroke="#1B2440" stroke-width=".8"/><path d="M-10.8 -37 q2.4 -7 6 -9" fill="none" stroke="#1B2440" stroke-width=".9"/><path d="M-10 -32h4" stroke="{REDINK}" stroke-width="1.2"/></g>
+<path d="M-6 -47.2 Q-7.6 -36 -6.4 -22.8 Q0 -21.6 5.8 -22.8 Q6.8 -36 5.4 -47.2 Q0 -50.2 -6 -47.2z" fill="{coat}" stroke="#1B2440" stroke-width=".9"/>
+<path d="M1.4 -46.6 v23.4" stroke="#1B2440" stroke-opacity=".3" stroke-width=".8"/>
+<circle cx="3.2" cy="-41" r=".8" fill="#FBF6EC"/><circle cx="3.2" cy="-36" r=".8" fill="#FBF6EC"/><circle cx="3.2" cy="-31" r=".8" fill="#FBF6EC"/>
+<path d="M-5.6 -47.6 q5.4 3 11 .4 l-.6 3.4 q-5 2 -10 -.4z" fill="{MUST}" stroke="#1B2440" stroke-width=".7"/><path d="M-4.4 -45 l-1.4 7 2.6 .4 1 -7z" fill="{MUST}" stroke="#1B2440" stroke-width=".6"/>
+{leg('f', trousers, '#2B2018')}
+<g class="hw-head">
+<path d="M-1.5 -49.6 h3.8 v3 h-3.8z" fill="{skin}"/>
+<ellipse cx="0.8" cy="-55.4" rx="5.8" ry="6.4" fill="{skin}"/>
+<path d="M-5.2 -54.6 q-1.4 -9.4 6 -10 q6.4 -.2 6.4 6 q-3 -2.6 -6.2 -2.4 q-2.6 .4 -3.4 2.2 q-.4 3.6 -2.8 4.2z" fill="{hair}"/>
+<circle cx="-5.6" cy="-60.6" r="3.2" fill="{hair}"/>
+<circle cx="4.1" cy="-56" r=".9" fill="#1B2440"/><path d="M3.4 -52.4 q1.4 .9 2.8 0" fill="none" stroke="#8C4A3A" stroke-width=".8" stroke-linecap="round"/>
+<path d="M6.4 -55.2 l1.5 1.7 -1.7 .4" fill="{skin}" stroke="#B2785A" stroke-width=".6"/>
+<g class="hw-phones"><path d="M-2.2 -59.2 Q-2.6 -66.8 1.8 -66.6 Q6.6 -66.2 6.6 -59.8" fill="none" stroke="{MUST}" stroke-width="2.4" stroke-linecap="round"/>
+<rect x="-4.4" y="-59.2" width="4.6" height="7.6" rx="2.2" fill="{MUST}" stroke="#1B2440" stroke-width=".8"/></g>
+<g class="hw-waves" fill="none" stroke="{MUST}" stroke-width="1.4" stroke-linecap="round"><path class="w1" d="M10.4 -60.6 q2.8 3.2 0 6.6"/><path class="w2" d="M13.4 -62.8 q4.4 5.4 0 11"/></g>
+</g>
+{arm('f', coat)}
+</g>
+</g>'''
+
+
+
 # ------------------------------------------------------------------ assemble
 x0, y0 = at(0.0)
 objects.sort(key=lambda o: o[0])
@@ -650,16 +794,18 @@ defs = (f'<defs><style>.hw-svg .l{{stroke:#1B2440;stroke-opacity:.62;stroke-widt
         f'<stop offset=".9" stop-color="{PAPER}" stop-opacity="0"/><stop offset="1" stop-color="{PAPER}"/></linearGradient></defs>')
 svg = (f'<svg xmlns="http://www.w3.org/2000/svg" class="hw-svg" viewBox="0 0 {W} {H}" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="hw-art-t" '
        f'data-w="{W}" data-h="{H}" data-start="{x0:.1f},{y0:.1f}">'
-       f'<title id="hw-art-t">Illustration: the Hermit, wearing headphones and a small backpack, walks a winding route through an old European town, past a church, a monument square, a narrow lane with carved details, a park and a café.</title>'
+       f'<title id="hw-art-t">Illustration: the Hermit and a companion, both wearing headphones, walk a winding route through an old European town. They choose between a short, a balanced and a full walk, take a detour through a park past a bandstand, and stop in front of a great domed cathedral to ask about it.</title>'
        f'{defs}<g class="hw-ground">{"".join(ground)}</g>'
-       f'<g class="hw-objects">{obj_svg}\n{hermit()}</g>'
+       f'<g class="hw-objects">{obj_svg}\n{companion()}\n{hermit()}</g>'
        f'<rect class="hw-fade" width="{W}" height="{H}" fill="url(#hw-fade-x)" pointer-events="none"/><rect class="hw-fade" width="{W}" height="{H}" fill="url(#hw-fade-y)" pointer-events="none"/>'
        f'<g class="hw-overlay">{"".join(overlay)}</g></svg>')
 # park the Hermit at the start of the route (no-JS state); the component takes over from there
-svg = svg.replace('<g class="hw-hermit" data-d="0" transform="translate(0 0)">', f'<g class="hw-hermit" data-d="{y0:.1f}" transform="translate({x0:.1f} {y0:.1f}) scale(1.15)">')
+svg = svg.replace('<g class="hw-hermit" data-d="0" transform="translate(0 0)">', f'<g class="hw-hermit" data-d="{y0:.1f}" transform="translate({x0:.1f} {y0:.1f}) scale(1.12)">')
+cx_, cy_ = at(F_JOIN)
+svg = svg.replace('<g class="hw-companion" data-d="0" transform="translate(0 0)">', f'<g class="hw-companion" data-d="{cy_:.1f}" data-join="{F_JOIN:.4f}" transform="translate({cx_:.1f} {cy_:.1f}) scale(-1.06 1.06)">')
 out = Path(__file__).resolve().parent.parent / 'src/components/hermit-walk/hermit-walk.svg'
 out.parent.mkdir(parents=True, exist_ok=True)
 out.write_text(svg, encoding='utf-8')
 print(f'{out} {len(svg) // 1024} KB, route {TOTAL:.0f}px, {len(objects)} objects')
 for c in CLAMPS: print('  ', c)
-for nm, (x, y, w, d) in {'church': (13.7, -4.0, 7.7, 3.0), 'palace': (-0.4, -5.2, 9.6, 3.2), 'cafe': (33.8, 15.2, 4.2, 3.0)}.items(): print('   room above', nm, round(max_height(x, y, w, d), 1))
+for nm, (x, y, w, d) in {'church': (13.7, -4.0, 7.7, 3.0), 'palace': (-0.4, -5.2, 9.6, 3.2), 'cathedral': (32.3, 10.4, 6.7, 6.2)}.items(): print('   room above', nm, round(max_height(x, y, w, d), 1))

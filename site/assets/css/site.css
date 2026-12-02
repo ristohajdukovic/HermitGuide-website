@@ -1225,3 +1225,26 @@ html.menu-open,html.menu-open body{overflow:hidden}
 }
 @media (max-width:720px){.walk-stage{margin:0 -16px}.walk-step{min-height:40svh;padding:24px 0}.walk-step p{font-size:17px;line-height:26px}.walk-cta .btn{flex:1 1 220px;justify-content:center}}
 @media (prefers-reduced-motion:reduce){.walk-js .walk-step{transition:none}}
+
+/* ---- round 19: the walk carries the four guide features; featured tour card, clickable as a whole ---- */
+.night .pill{color:#FF8D76;border-color:#FF8D76}
+.walk-t{font-size:34px}
+.tourcard{position:relative}
+.tc-link{color:inherit;text-decoration:none}
+.tc-link::after{content:"";position:absolute;inset:0;border-radius:inherit;z-index:1}
+.tc-link:focus-visible{outline:none}
+.tc-link:focus-visible::after{outline:3px solid var(--red);outline-offset:4px}
+.tourcard .btn,.tourcard a:not(.tc-link){position:relative;z-index:2}
+.tourcard{cursor:pointer;transition:transform .25s ease,box-shadow .25s ease}
+.tourcard:hover{transform:translateY(-3px);box-shadow:0 2px 4px rgba(27,36,64,.08),0 22px 48px rgba(27,36,64,.18)}
+.tourcard:hover .tc-link{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.tour-grid.one{grid-template-columns:minmax(0,1fr)}
+.feat-tour{grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:56px;padding:40px;align-items:center}
+.feat-tour .tc-stamp{max-width:420px;width:100%;justify-self:center}
+.feat-tour .tc-info{gap:14px}
+.feat-tour .d3{font-size:36px;line-height:42px}
+.feat-tour .tc-facts{grid-template-columns:repeat(3,minmax(0,1fr))}
+.tc-kick{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+@media (max-width:980px){.feat-tour{grid-template-columns:minmax(0,1fr);gap:24px;padding:24px}.feat-tour .tc-stamp{max-width:300px;justify-self:start}.feat-tour .d3{font-size:28px;line-height:34px}.feat-tour .tc-facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:720px){.walk-t{font-size:28px}}
+@media (prefers-reduced-motion:reduce){.tourcard{transition:none}.tourcard:hover{transform:none}}

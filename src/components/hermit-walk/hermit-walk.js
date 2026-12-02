@@ -2,20 +2,20 @@
  *
  * Markup (works without JS: a still illustration plus the steps as plain content):
  *   <section data-hermit-walk>
- *     <div class="walk-art" id="hw-art"><img src="/assets/img/hermit-walk.svg" alt="…" width="1100" height="900"></div>
+ *     <div class="walk-art" id="walk-art"><img src="/assets/img/hermit-walk.svg" alt="…" width="1100" height="900"></div>
  *     <ol class="walk-steps"><li class="walk-step">…</li> ×4</ol>
+ *     <span class="walk-l" data-k="short" hidden>Short</span>   (optional: translated labels for texts inside the art)
  *   </section>
  *
  * With JS the image is replaced (inside a shadow root, so page re-renders never touch it) by the same SVG,
- * inline and animated: the Hermit follows #hw-route as the steps scroll past the reading line.
+ * inline and animated: the Hermit (and a companion, if the art has one) follows #hw-route as the steps
+ * scroll past the reading line. Step n ends at checkpoint n+1 (the art's .hw-cp markers); the last step at the route's end.
  * Native scrolling only: nothing listens to wheel/touch, nothing calls scrollTo.
  */
 (function (root) {
   'use strict';
   if (typeof document === 'undefined') return;
 
-  var SVGNS = 'http://www.w3.org/2000/svg';
-  var STAGES = [0, 0.25, 0.5, 0.75, 1];
   var STRIDE = 30;               // art px per full walk cycle (two steps)
   var cache = {};                // svg text by url
 
@@ -24,13 +24,17 @@
     'svg{display:block;position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}',
     // outline rules repeated here: some hosts strip <style> from uploaded SVG files
     '.l{stroke:#1B2440;stroke-opacity:.62;stroke-width:1px;stroke-linejoin:round}.t{stroke-width:.6px}',
-    '.hw-progress{transition:none}',
     '.hw-cp ellipse:first-child{transition:fill .3s}',
     '.hw-cp.is-done ellipse:first-child{fill:#C13F29}.hw-cp.is-done text{fill:#FBF6EC}',
+    'text[data-label]{font-family:"Courier Prime","Courier New",monospace}',
     '.hw-poi .hw-pop{opacity:0;transform:translateY(6px) scale(.85);transform-box:fill-box;transform-origin:50% 100%;transition:opacity .35s ease,transform .45s cubic-bezier(.2,1.4,.4,1)}',
     '.hw-poi.is-near .hw-pop{opacity:1;transform:none}',
     '.hw-poi.is-past .hw-pop{opacity:.42;transform:none}',
-    '.hw-poi-detail.is-past .hw-pop,.hw-poi-detour.is-past .hw-pop{opacity:.7}',
+    // ground overlays fade rather than pop; the three walks clear away once chosen, the planned line stays as the road not taken
+    '.hw-poi-pace .hw-pop,.hw-poi-planned .hw-pop{transform:none;transition:opacity .5s ease}',
+    '.hw-poi-pace.is-past .hw-pop,.hw-poi-pace-tags.is-past .hw-pop{opacity:0}',
+    '.hw-poi-planned.is-past .hw-pop{opacity:.3}',
+    '.hw-poi-join.is-past .hw-pop{opacity:0}',
     '.hw-waves path{opacity:0}',
     '.is-listening .hw-waves path{animation:hw-wave 1.6s ease-out infinite}',
     '.is-listening .hw-waves .w2{animation-delay:.25s}.is-listening .hw-waves .w3{animation-delay:.5s}',
@@ -56,16 +60,87 @@
   function setAttr(el, name, val) { if (el && el.getAttribute(name) !== val) el.setAttribute(name, val); }
   function toggle(el, cls, on) { if (el && el.classList.contains(cls) !== on) el.classList.toggle(cls, on); }
 
+  /* one walking figure: the Hermit or the companion. Same skeleton, joints rotated by attribute. */
+  function Actor(g, scale) {
+    var q = function (s) { return g.querySelectorAll(s); };
+    var legs = q('.hw-leg'), arms = q('.hw-arm');
+    this.g = g; this.scale = scale;
+    this.body = g.querySelector('.hw-h-body');
+    this.legB = legs[0]; this.legF = legs[1];
+    this.shinB = this.legB.querySelector('.hw-shin'); this.shinF = this.legF.querySelector('.hw-shin');
+    this.armB = arms[0]; this.armF = arms[1];
+    this.foreB = this.armB.querySelector('.hw-fore'); this.foreF = this.armF.querySelector('.hw-fore');
+    this.head = g.querySelector('.hw-head'); this.phones = g.querySelector('.hw-phones'); this.cup = g.querySelector('.hw-cup');
+    this.pos = 0; this.phase = 0; this.amp = 0; this.face = 1; this.faceShown = 1; this.slot = -1; this.y = 0;
+    g.removeAttribute('transform');
+  }
+
+  /* pose: a = walk amplitude, p = gestures {up, point, back, wave, put, phones, nod, t} */
+  Actor.prototype.draw = function (pt, p, a) {
+    var s = Math.sin(this.phase);
+    var fs = Math.abs(this.faceShown) < 0.12 ? 0.12 * (this.faceShown < 0 ? -1 : 1) : this.faceShown;
+    var bob = -Math.abs(Math.cos(this.phase)) * 1.4 * a + 0.7 * a;
+    setAttr(this.g, 'transform', 'translate(' + pt.x.toFixed(1) + ' ' + pt.y.toFixed(1) + ') scale(' + (this.scale * fs).toFixed(3) + ' ' + this.scale + ')');
+    setAttr(this.body, 'transform', 'translate(0 ' + bob.toFixed(2) + ') ' + rot(4 * a, 0, 0));
+    var kneeF = (s < 0 ? 34 * -s : 6 * s) * a, kneeB = (s > 0 ? 34 * s : 6 * -s) * a;
+    setAttr(this.legF, 'transform', rot(-26 * s * a, 0, -26));
+    setAttr(this.legB, 'transform', rot(26 * s * a, 0, -26));
+    setAttr(this.shinF, 'transform', rot(kneeF, 0, -13.6));
+    setAttr(this.shinB, 'transform', rot(kneeB, 0, -13.6));
+    var shF = 24 * s * a, shB = -22 * s * a, elF = -14 * a - 6, elB = -10 * a - 4;
+    var reach = Math.max(p.point || 0, p.put || 0);
+    if (reach > 0) { shF = lerp(shF, (p.put || 0) > (p.point || 0) ? -160 : -112, reach); elF = lerp(elF, (p.put || 0) > (p.point || 0) ? -40 : -12, reach); }
+    if (p.wave > 0) { shF = lerp(shF, -150 + 14 * Math.sin(p.t * 9), p.wave); elF = lerp(elF, -20, p.wave); }
+    setAttr(this.armF, 'transform', rot(shF, 0, -45));
+    setAttr(this.armB, 'transform', rot(shB, 0, -45));
+    setAttr(this.foreF, 'transform', rot(elF, 0, -35.5));
+    setAttr(this.foreB, 'transform', rot(elB, 0, -35.5));
+    var tilt = -13 * (p.up || 0) + 5 * Math.sin((p.t || 0) * 9) * (p.nod || 0);
+    var headT = rot(tilt, 0, -48.5);
+    if ((p.back || 0) > 0.5) headT = 'translate(1.6 0) scale(-1 1) ' + headT;
+    setAttr(this.head, 'transform', headT);
+    if (this.phones && p.phones !== undefined) {
+      var ph = 1 - p.phones;
+      setAttr(this.phones, 'transform', 'translate(' + (-1.2 * ph).toFixed(2) + ' ' + (11.5 * ph).toFixed(2) + ') ' + rot(-18 * ph, 1, -58));
+    }
+    toggle(this.g, 'is-listening', p.phones === undefined || p.phones > 0.95);
+  };
+
+  /* advance along the route; returns the ground point */
+  Actor.prototype.walk = function (w, target, dt, reduce, rate) {
+    var prev = this.pos;
+    if (reduce) this.pos = target;
+    else {
+      this.pos += (target - this.pos) * Math.min(1, dt * rate);
+      if (Math.abs(target - this.pos) < 0.0004) this.pos = target;
+    }
+    var dPos = this.pos - prev, dist = dPos * w.len;
+    var moving = !reduce && Math.abs(dist) > 0.05;
+    this.phase += Math.abs(dist) / STRIDE * Math.PI * 2;
+    this.amp = reduce ? 0 : lerp(this.amp, moving ? 1 : 0, Math.min(1, dt * (moving ? 8 : 6)));
+    var L = this.pos * w.len;
+    var pt = w.route.getPointAtLength(L);
+    var a = w.route.getPointAtLength(Math.min(w.len, L + 2)), b = w.route.getPointAtLength(Math.max(0, L - 2));
+    var dx = a.x - b.x;
+    if (moving && Math.abs(dx) > 0.2) this.face = (dx * (dPos > 0 ? 1 : -1)) > 0 ? 1 : -1;
+    this.moving = moving;
+    this.tx = a.x - b.x; this.ty = a.y - b.y;
+    return pt;
+  };
+
+  Actor.prototype.turn = function (dt, reduce) {
+    this.faceShown = reduce ? this.face : lerp(this.faceShown, this.face, Math.min(1, dt * 12));
+  };
+
   function HermitWalk(section) {
     this.section = section;
     this.host = section.querySelector('.walk-art');
     this.steps = Array.prototype.slice.call(section.querySelectorAll('.walk-step'));
     this.mq = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
-    this.pos = 0; this.target = 0; this.prep = 0; this.prepShown = 0;
-    this.phase = 0; this.amp = 0; this.face = 1; this.faceShown = 1;
-    this.cam = null; this.idle = 0; this.idleNext = 2.5; this.idleKind = null; this.idleT = 0;
+    this.target = 0; this.prep = 0; this.prepShown = 0;
+    this.cam = null; this.idle = 0; this.idleNext = 2.5; this.idleKind = null; this.idleT = 0; this.clock = 0;
     this.visible = false; this.raf = 0; this.last = 0; this.ready = false;
-    this.gest = { up: 0, point: 0, back: 0, cup: 0, nod: 0, put: 0 };
+    this.gest = { up: 0, point: 0, back: 0, nod: 0, put: 0, phones: 0 };
     var self = this;
     this.tick = function (t) { self.frame(t); };
     this.onScroll = function () { self.wake(); };
@@ -107,28 +182,35 @@
     this.prog = q('.hw-progress');
     this.prog.style.strokeDasharray = this.len + ' ' + (this.len + 10);
     this.objects = q('.hw-objects');
-    this.hermit = q('.hw-hermit');
-    this.hermit.removeAttribute('transform');
-    this.body = q('.hw-h-body');
-    var legs = svg.querySelectorAll('.hw-leg'), arms = svg.querySelectorAll('.hw-arm');
-    this.legB = legs[0]; this.legF = legs[1];
-    this.shinB = this.legB.querySelector('.hw-shin'); this.shinF = this.legF.querySelector('.hw-shin');
-    this.armB = arms[0]; this.armF = arms[1];
-    this.foreB = this.armB.querySelector('.hw-fore'); this.foreF = this.armF.querySelector('.hw-fore');
-    this.head = q('.hw-head'); this.phones = q('.hw-phones'); this.cup = q('.hw-cup');
+    this.hermit = new Actor(q('.hw-hermit'), 1.12);
+    var cg = q('.hw-companion');
+    this.mate = cg ? new Actor(cg, 1.06) : null;
+    this.joinAt = cg ? +cg.getAttribute('data-join') || 0 : 0;
+    if (this.mate) { this.mate.pos = this.joinAt; this.mate.face = -1; this.mate.faceShown = -1; }
+    this.actors = this.mate ? [this.hermit, this.mate] : [this.hermit];
     this.cps = Array.prototype.slice.call(svg.querySelectorAll('.hw-cp'));
+    this.stages = this.cps.map(function (c) { return +c.getAttribute('data-at'); }).sort(function (a, b) { return a - b; });
+    while (this.stages.length < this.steps.length) this.stages.push(this.stages.length / this.steps.length);
+    this.stages = this.stages.slice(0, this.steps.length).concat([1]);
     this.pois = Array.prototype.slice.call(svg.querySelectorAll('.hw-poi')).map(function (el) {
       return { el: el, at: +el.getAttribute('data-at'), span: +el.getAttribute('data-span'), act: (el.getAttribute('data-act') || '').split(' ') };
     });
-    // depth list of everything the Hermit can stand behind or in front of
-    this.depthKids = Array.prototype.slice.call(this.objects.children).filter(function (n) { return n !== this.hermit; }, this);
+    // texts inside the art, in the page's language
+    var labels = this.section.querySelectorAll('.walk-l[data-k]');
+    for (var i = 0; i < labels.length; i++) {
+      var tx = svg.querySelectorAll('[data-label="' + labels[i].getAttribute('data-k') + '"]');
+      for (var j = 0; j < tx.length; j++) tx[j].textContent = labels[i].textContent.trim().toUpperCase();
+    }
+    // depth list of everything the walkers can stand behind or in front of
+    var movers = this.actors.map(function (a) { return a.g; });
+    this.depthKids = Array.prototype.slice.call(this.objects.children).filter(function (n) { return movers.indexOf(n) < 0; });
     this.depths = this.depthKids.map(function (n) { return +n.getAttribute('data-d') || 0; });
-    this.slot = -1;
     this.ready = true;
     document.documentElement.classList.add('walk-js');
     this.measure();
     this.target = this.readScroll();
-    this.pos = this.target;
+    this.hermit.pos = this.target;
+    if (this.mate) this.mate.pos = this.mateTarget(this.target);
     this.prepShown = this.prep;
     this.observe();
     this.wake();
@@ -152,7 +234,7 @@
   HermitWalk.prototype.measure = function () {
     var r = this.host.getBoundingClientRect();
     this.cw = Math.max(1, r.width); this.ch = Math.max(1, r.height);
-    // zoom: keep the Hermit readable; show the whole town only when it already fits that scale
+    // zoom: keep the walkers readable; show the whole town only when it already fits that scale
     var fit = Math.min(this.cw / this.W, this.ch / this.H);
     var min = this.cw < 600 ? 0.78 : 0.86;
     this.zoom = this.mq.matches ? fit : Math.max(fit, min);
@@ -167,31 +249,36 @@
     this.camKey = '';
   };
 
-  /* scroll -> route progress. Knots: each step's centre (stage 1..4 checkpoints), then the list's end (the café). */
+  /* scroll -> route progress. Knots: each step's centre (checkpoints 01..04), then the route's end. */
   HermitWalk.prototype.readScroll = function () {
     var vh = window.innerHeight || 800;
     var stage = this.host.getBoundingClientRect();
-    var sticky = getComputedStyle(this.host.parentNode).position === 'sticky' && stage.width > (window.innerWidth * 0.8);
-    var line = sticky ? stage.bottom + (vh - stage.bottom) * 0.5 : vh * 0.5;
-    var knots = this.steps.map(function (s) { var b = s.getBoundingClientRect(); return b.top + b.height / 2; });
-    if (!knots.length) return 0;
-    // the café (route end) is reached while the art is still pinned: before the list's end lifts the sticky stage
     var stageEl = this.host.parentNode;
+    var sticky = getComputedStyle(stageEl).position === 'sticky' && stage.width > (window.innerWidth * 0.8);
+    var line = sticky ? stage.bottom + (vh - stage.bottom) * 0.5 : vh * 0.5;
+    // desktop: a scene starts when its step is centred. Phones (little room under the art): it starts as the step comes
+    // into view below the art, so the text you can read always belongs to the scene that is playing
+    var knots = this.steps.map(function (s) { var b = s.getBoundingClientRect(); return sticky ? b.top + b.height * 0.15 : b.top + b.height / 2; });
+    if (!knots.length) return 0;
+    // the end is reached while the art is still pinned: before the list's end lifts the sticky stage
     var pinBottom = (parseFloat(getComputedStyle(stageEl).top) || 0) + stageEl.offsetHeight;
     var listBottom = this.steps[0].parentNode.getBoundingClientRect().bottom;
     knots.push(Math.max(knots[knots.length - 1] + 40, listBottom - Math.max(0, pinBottom - line) - 24));
     this.prep = clamp((line - (knots[0] - vh * 0.35)) / (vh * 0.35), 0, 1);
     var k = -1;
     for (var i = 0; i < knots.length; i++) if (line >= knots[i]) k = i;
-    // phones (art pinned on top, little room for text): highlight the step nearest the line, switching halfway
-    var near = k;
-    if (sticky && k >= 0 && k < this.steps.length - 1 && line - knots[k] > (knots[k + 1] - knots[k]) / 2) near = k + 1;
-    this.activeStep = k < 0 ? (this.prep > 0.3 ? 0 : -1) : Math.min(near, this.steps.length - 1);
+    this.activeStep = k < 0 ? (this.prep > 0.3 ? 0 : -1) : Math.min(k, this.steps.length - 1);
     if (k < 0) return 0;
     if (k >= knots.length - 1) return 1;
     var t = clamp((line - knots[k]) / Math.max(1, knots[k + 1] - knots[k]), 0, 1);
     if (this.mq.matches) t = 0;   // reduced motion: jump between checkpoints only
-    return lerp(STAGES[k], STAGES[k + 1], t);
+    return lerp(this.stages[k], this.stages[k + 1], t);
+  };
+
+  /* the companion waits at her spot until the Hermit reaches her, then walks a little behind him */
+  HermitWalk.prototype.mateTarget = function (p) {
+    var lag = 30 / this.len;
+    return p < this.joinAt ? this.joinAt : Math.max(this.joinAt, p - lag);
   };
 
   HermitWalk.prototype.stop = function () {
@@ -214,44 +301,43 @@
     if (!this.host.isConnected) return HermitWalk.remount(this);
     if (!this.host.shadowRoot || !this.host.shadowRoot.contains(this.svg)) { this.ready = false; return this.build(); }
     var dt = this.last ? Math.min(0.05, (now - this.last) / 1000) : 0.016;
-    this.last = now;
+    this.last = now; this.clock += dt;
     var reduce = this.mq.matches;
     this.target = this.readScroll();
-
-    // move along the route (distance-based walk cycle: no moonwalking)
-    var prev = this.pos;
-    if (reduce) this.pos = this.target;
-    else {
-      this.pos += (this.target - this.pos) * Math.min(1, dt * 5.5);
-      if (Math.abs(this.target - this.pos) < 0.0004) this.pos = this.target;
-    }
     this.prepShown = reduce ? this.prep : lerp(this.prepShown, this.prep, Math.min(1, dt * 6));
-    var dPos = this.pos - prev;
-    var dist = dPos * this.len;
-    var moving = !reduce && Math.abs(dist) > 0.05;
-    this.phase += Math.abs(dist) / STRIDE * Math.PI * 2;
-    this.amp = reduce ? 0 : lerp(this.amp, moving ? 1 : 0, Math.min(1, dt * (moving ? 8 : 5)));
-    if (moving) { this.idle = 0; this.idleKind = null; }
-    else this.idle += dt;
 
-    var L = this.pos * this.len;
-    var pt = this.route.getPointAtLength(L);
-    var ahead = this.route.getPointAtLength(Math.min(this.len, L + 2));
-    var behind = this.route.getPointAtLength(Math.max(0, L - 2));
-    var dx = ahead.x - behind.x;
-    if (moving && Math.abs(dx) > 0.2) this.face = (dx * (dPos > 0 ? 1 : -1)) > 0 ? 1 : -1;
-    else if (this.pos === 0 && !moving) this.face = 1;
-    this.faceShown = reduce ? this.face : lerp(this.faceShown, this.face, Math.min(1, dt * 12));
-    var fs = Math.abs(this.faceShown) < 0.12 ? 0.12 * (this.faceShown < 0 ? -1 : 1) : this.faceShown;
+    var H = this.hermit, M = this.mate;
+    var pt = H.walk(this, this.target, dt, reduce, 5.5);
+    if (H.pos === 0 && !H.moving) H.face = 1;
+    H.turn(dt, reduce);
+    var mp = null;
+    if (M) {
+      var waiting = H.pos < this.joinAt - 0.002;
+      mp = M.walk(this, this.mateTarget(H.pos), dt, reduce, 6.5);
+      if (waiting && !M.moving) M.face = pt.x >= mp.x ? 1 : -1;   // turn to face the Hermit while waiting
+      M.turn(dt, reduce);
+      // walk beside him, not in single file: half a step towards the viewer
+      if (!waiting) mp = { x: mp.x, y: mp.y + 7 };
+      this.mateWaiting = waiting;
+    }
+    if (H.moving || (M && M.moving)) { this.idle = 0; this.idleKind = null; } else this.idle += dt;
 
     this.gestures(dt, reduce);
-    this.pose(pt, fs);
-    this.depth(pt.y);
+    var g = this.gest;
+    H.draw(pt, { up: g.up, point: g.point, back: g.back, put: g.put, phones: g.phones, nod: g.nod, t: this.idleT }, H.amp);
+    if (M) {
+      var wave = this.mateWaiting ? clamp(1 - (this.joinAt - H.pos) / 0.12, 0, 1) : 0;
+      M.draw(mp, { up: g.up, back: g.back * 0, wave: reduce ? 0 : wave, nod: g.nod, t: this.clock }, M.amp);
+      M.y = mp.y;
+    }
+    H.y = pt.y;
+    this.depth();
     this.story();
     this.camera(pt, dt, reduce);
 
-    var settled = this.pos === this.target && this.amp < 0.002 && Math.abs(this.faceShown - this.face) < 0.002 && this.camSettled && Math.abs(this.prepShown - this.prep) < 0.002;
-    // keep ticking while visible (idle gestures), at full rate only when something moves
+    var settled = H.pos === this.target && H.amp < 0.002 && Math.abs(H.faceShown - H.face) < 0.002 && this.camSettled &&
+      Math.abs(this.prepShown - this.prep) < 0.002 && (!M || (M.amp < 0.002 && Math.abs(M.faceShown - M.face) < 0.002));
+    // keep ticking while visible (idle gestures, waving), at full rate only when something moves
     if (this.visible && !document.hidden) {
       if (settled && reduce) { var self = this; this.poll = setTimeout(function () { self.wake(); }, 250); return; }
       this.raf = requestAnimationFrame(this.tick);
@@ -259,8 +345,8 @@
   };
 
   HermitWalk.prototype.gestures = function (dt, reduce) {
-    var near = { up: 0, point: 0, back: 0, cup: 0 };
-    var p = this.pos;
+    var near = { up: 0, point: 0, back: 0 };
+    var p = this.hermit.pos;
     this.pois.forEach(function (o) {
       var d = Math.abs(p - o.at), w = clamp(1 - d / o.span, 0, 1);
       if (w <= 0) return;
@@ -269,13 +355,11 @@
         if (a === 'look-up') near.up = Math.max(near.up, w);
         if (a === 'point') near.point = Math.max(near.point, w);
         if (a === 'look-back') near.back = Math.max(near.back, w);
-        if (a === 'cup') near.cup = Math.max(near.cup, w);
       });
     });
-    if (p >= 0.985) near.cup = 1;
     // idle: an occasional look around or a nod to the story, only while standing still
     var nod = 0;
-    if (!reduce && this.idle > this.idleNext && !near.cup) {
+    if (!reduce && this.idle > this.idleNext && near.up < 0.5) {
       if (!this.idleKind) { this.idleKind = Math.random() < 0.5 ? 'back' : 'nod'; this.idleT = 0; }
       this.idleT += dt;
       var w2 = clamp(Math.sin(Math.PI * clamp(this.idleT / 1.8, 0, 1)), 0, 1);
@@ -286,59 +370,33 @@
     var k = reduce ? 1 : Math.min(1, dt * 7), g = this.gest;
     g.up = lerp(g.up, near.up, k); g.point = lerp(g.point, near.point, k);
     g.back = reduce ? near.back : lerp(g.back, near.back, Math.min(1, dt * 10));
-    g.cup = lerp(g.cup, near.cup, k); g.nod = nod;
+    g.nod = nod;
     var put = this.prepShown;      // 0 = headphones round the neck, 1 = on the ears
     g.put = (put > 0.02 && put < 0.98) ? Math.sin(Math.PI * put) : 0;
     g.phones = put;
   };
 
-  HermitWalk.prototype.pose = function (pt, fs) {
-    var g = this.gest, a = this.amp, s = Math.sin(this.phase), c = Math.cos(this.phase);
-    var bob = -Math.abs(Math.cos(this.phase)) * 1.4 * a + 0.7 * a;
-    var lean = 4 * a;
-    setAttr(this.hermit, 'transform', 'translate(' + pt.x.toFixed(1) + ' ' + pt.y.toFixed(1) + ') scale(' + (1.12 * fs).toFixed(3) + ' 1.12)');
-    setAttr(this.body, 'transform', 'translate(0 ' + bob.toFixed(2) + ') ' + rot(lean, 0, 0));
-    // legs: hip swing, knee bends on the forward swing
-    var hipF = -26 * s * a, hipB = 26 * s * a;
-    var kneeF = (s < 0 ? 34 * -s : 6 * s) * a, kneeB = (s > 0 ? 34 * s : 6 * -s) * a;
-    setAttr(this.legF, 'transform', rot(hipF, 0, -26));
-    setAttr(this.legB, 'transform', rot(hipB, 0, -26));
-    setAttr(this.shinF, 'transform', rot(kneeF, 0, -13.6));
-    setAttr(this.shinB, 'transform', rot(kneeB, 0, -13.6));
-    // arms swing opposite the legs, then blend into gestures
-    var shF = 24 * s * a, shB = -22 * s * a, elF = -14 * a - 6, elB = -10 * a - 4;
-    var reach = Math.max(g.point, g.put);
-    shF = lerp(shF, g.put > g.point ? -160 : -112, reach); elF = lerp(elF, g.put > g.point ? -40 : -12, reach);
-    shF = lerp(shF, -28, g.cup); elF = lerp(elF, -96, g.cup);
-    setAttr(this.armF, 'transform', rot(shF, 0, -45));
-    setAttr(this.armB, 'transform', rot(shB, 0, -45));
-    setAttr(this.foreF, 'transform', rot(elF, 0, -35.5));
-    setAttr(this.foreB, 'transform', rot(elB, 0, -35.5));
-    // head: look up at a story, back at a detail, nod along
-    var tilt = -13 * g.up + 6 * Math.sin(this.phase * 0.5) * a * 0.3 + 5 * Math.sin((this.idleT || 0) * 9) * g.nod;
-    var headT = rot(tilt, 0, -48.5);
-    if (g.back > 0.5) headT = 'translate(1.6 0) scale(-1 1) ' + headT;
-    setAttr(this.head, 'transform', headT);
-    // headphones: from round the neck up onto the ears
-    var ph = 1 - g.phones;
-    setAttr(this.phones, 'transform', 'translate(' + (-1.2 * ph).toFixed(2) + ' ' + (11.5 * ph).toFixed(2) + ') ' + rot(-18 * ph, 1, -58));
-    toggle(this.svg, 'is-listening', g.phones > 0.95);
-    setAttr(this.cup, 'opacity', g.cup.toFixed(2));
-  };
-
-  /* painter's order: the Hermit sits between the objects whose ground line is behind / in front of his feet */
-  HermitWalk.prototype.depth = function (y) {
-    var d = this.depths, lo = 0, hi = d.length;
-    while (lo < hi) { var m = (lo + hi) >> 1; if (d[m] <= y) lo = m + 1; else hi = m; }
-    if (lo === this.slot) return;
-    this.slot = lo;
-    this.objects.insertBefore(this.hermit, this.depthKids[lo] || null);
+  /* painter's order: each walker sits between the objects whose ground line is behind / in front of its feet */
+  HermitWalk.prototype.depth = function () {
+    var d = this.depths, kids = this.depthKids, objects = this.objects;
+    var order = this.actors.slice().sort(function (a, b) { return a.y - b.y; });   // back to front
+    var key = order.map(function (a) {
+      var lo = 0, hi = d.length;
+      while (lo < hi) { var m = (lo + hi) >> 1; if (d[m] <= a.y) lo = m + 1; else hi = m; }
+      a.slot = lo;
+      return lo + (a === this.hermit ? 'h' : 'm');
+    }, this).join(',');
+    if (key === this.depthKey) return;
+    this.depthKey = key;
+    // inserting back-to-front before the same neighbour keeps the walkers in the right order among themselves
+    order.forEach(function (a) { objects.insertBefore(a.g, kids[a.slot] || null); });
   };
 
   HermitWalk.prototype.story = function () {
-    var p = this.pos;
+    var p = this.hermit.pos;
     this.setProgress(p);
-    for (var i = 0; i < this.cps.length; i++) toggle(this.cps[i], 'is-done', p >= +this.cps[i].getAttribute('data-at') - 0.001 && this.prepShown > 0.5);
+    var prep = this.prepShown;
+    for (var i = 0; i < this.cps.length; i++) toggle(this.cps[i], 'is-done', p >= +this.cps[i].getAttribute('data-at') - 0.001 && prep > 0.5);
     this.pois.forEach(function (o) {
       toggle(o.el, 'is-near', Math.abs(p - o.at) < o.span);
       toggle(o.el, 'is-past', p >= o.at + o.span);
@@ -359,7 +417,7 @@
     var tx, ty;
     if (vw >= W && vh >= H) { tx = W / 2; ty = H / 2; }
     else {
-      tx = pt.x + 40 * this.face; ty = pt.y - 30;
+      tx = pt.x + 40 * this.hermit.face; ty = pt.y - 40;
       tx = vw >= W ? W / 2 : clamp(tx, vw / 2, W - vw / 2);
       ty = vh >= H ? H / 2 : clamp(ty, vh / 2, H - vh / 2);
     }

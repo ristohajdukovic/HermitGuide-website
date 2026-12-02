@@ -42,7 +42,7 @@ TITLES = {  # pages whose canvas file has no SEO title/description of its own
                'Answers about Hermit Guide self-guided audio walking tours in Vienna: how it works, offline use, prices, and how to reach support on WhatsApp or email.'),
 }
 # canvas URLs of the Hermit Walk illustration (placeholder + uploaded blob) -> site asset
-HW_ART = ('__HW_ART__', '/_blob/dd7bf3e1fe878e7cd01bf0a0cc4cdda5')
+HW_ART = ('__HW_ART__', '/_blob/dd7bf3e1fe878e7cd01bf0a0cc4cdda5', '/_blob/5020b519fdf0ad78a6e92fb08615cc73')
 LOGO_BLOBS = ('/_blob/f6d2cc9449ef749007c3cc0f6ff7d0ec', '/_blob/772d5becbd8ed4de3e480e780a5aaabc')
 ATTRS = ('aria-label', 'alt', 'placeholder', 'title', 'data-offline', 'data-l')
 OFFLINE_MSG = 'This form is not connected yet. Please write to us by email for now.'

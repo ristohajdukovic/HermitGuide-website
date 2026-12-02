@@ -31,7 +31,9 @@ Button with icon **and** the word "Menu" (turns into ✕ "Close"). Opens a full-
 
 ### Hermit Walk (homepage story section)
 
-Navy `.night` section after the tours: four steps beside a pinned isometric old-town illustration where the Hermit walks the route as you scroll. City-independent by design (no real landmarks); destination pages can get their own illustration from the same generator. Details: `src/components/hermit-walk/README.md`.
+Navy `.night` section `#ask` after the tours: the four guide features (bring someone along, set your pace, take a detour, ask the city) beside a pinned isometric old-town illustration where the Hermit and a companion walk the route as you scroll. City-independent by design (no real landmarks); destination pages can get their own illustration from the same generator. Details: `src/components/hermit-walk/README.md`.
+
+The tour card is clickable as a whole: the title link stretches over the card (`.tc-link::after`); the button stays on top. On the homepage it is the full-width featured card (`.feat-tour`).
 
 Note: `.pm` uses `overflow-x:clip` (with `hidden` as the fallback). `hidden` turns the page wrapper into a scroll container and disables `position:sticky` for the header and the pinned art.
 
