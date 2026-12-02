@@ -150,9 +150,16 @@ for r in live_rules:
 
 # ------------------------------------------------------------------ 4. breakpoints: four tiers
 BP = {'480': '560', '640': '720', '760': '720', '860': '980', '900': '980', '1080': '1180'}
+# Task 01.1: card grids that went to one column at 640px move to the small-phone tier (560), not 720:
+# at 641-720px the content is 609-687px wide and two columns of cards fit (one column made 660px-wide tour stamps)
+GRID_640 = {'.lc-grid', '.tl-grid', '.hw-steps,.hw-tips,.hw-grid', '.team,.kit,.pm .ct-grid.four,.pr-logos', '.ga-grid'}
+# three-column card grids that went to two columns at 1080px move to 980, not 1180: two columns at 1081-1180px
+# made city stamps and kit cards about 520px wide; three columns of 285-355px fit there
+GRID_1080 = {'.lc-grid', '.hw-grid', '.hw-samples', '.kit'}
 for r in rules:
     if not r['media']: continue
-    new = re.sub(r'\(max-width:\s*(\d+)px\)', lambda m: f"(max-width:{BP.get(m.group(1), m.group(1))}px)", r['media'])
+    bp = dict(BP, **({'640': '560'} if r['sel'] in GRID_640 else {}), **({'1080': '980'} if r['sel'] in GRID_1080 else {}))
+    new = re.sub(r'\(max-width:\s*(\d+)px\)', lambda m: f"(max-width:{bp.get(m.group(1), m.group(1))}px)", r['media'])
     if new != r['media']:
         LOG['breakpoints'].append(f"{r['media']} -> {new}  {r['sel']}"); r['media'] = new
 
@@ -189,22 +196,69 @@ for r in rules:
             v = 'var(--ls-label)'
         nd.append((p, v, imp))
     r['decls'] = nd
-# 5c. pills: .pill, .pill-solid and the story-card city tag share one pill
-for r in find('.pill-solid'):
-    decl_set(r, 'font-size', 'var(--fs-label-sm)'); LOG['pills'].append('.pill-solid font-size 13px -> 11px (same as .pill)')
+# 5c. label roles (Task 01.1): decorative stamp/passport text may be 11px; functional labels are 12-13px.
+#     Status and availability (Coming soon, Free, counts), category tags and swatch codes -> --fs-label (12px).
+#     Pills (.pill, .pill-solid "Featured tour") keep 13px. Stamp issue lines ("Issued 2026") stay 11px.
+ROLE_STATUS = {'.fo-s', '.pmc-soon', '.rt-free', '.hw-soon', '.stamp-badge', '.pmc-tag'}   # .sw .mono (hex codes in the press-kit preview thumbnail) stays 11px: decorative preview
+for r in rules:
+    if not r['keep'] or r['sel'].startswith('@'): continue
+    parts = {x.strip() for x in r['sel'].split(',')}
+    if parts and parts <= ROLE_STATUS and any(p == 'font-size' for p, _, _ in r['decls']):
+        old_v = next(v for p, v, _ in r['decls'] if p == 'font-size')
+        if old_v != 'var(--fs-label)':
+            decl_set(r, 'font-size', 'var(--fs-label)'); LOG['label roles'].append(f"{r['sel']} font-size {old_v} -> 12px (functional status/category)")
+# 5c2. size exceptions (Task 01.1): walk step titles use the large-H3 role like the featured tour title;
+#      the contact card uses the standard phone card padding
+for r in rules:
+    if not r['keep'] or r['sel'] != '.walk-t': continue
+    m = r['media'] or ''
+    d = {p: v for p, v, _ in r['decls']}
+    if not m and d.get('font-size') == '34px':
+        decl_set(r, 'font-size', 'var(--fs-h3-lg)'); LOG['size exceptions'].append('.walk-t 34px -> --fs-h3-lg 36px')
+    if not m and d.get('line-height') == '40px':
+        decl_set(r, 'line-height', '42px')
+    if '980' in m and d.get('line-height') == '34px':
+        decl_set(r, 'line-height', '42px')
+    if '720' in m and d.get('font-size') == '28px':
+        decl_set(r, 'line-height', '34px')
+for r in rules:
+    if r['keep'] and r['sel'] == '.ct-card' and '720' in (r['media'] or '') and any(p == 'padding' and v == '22px' for p, v, _ in r['decls']):
+        decl_set(r, 'padding', 'var(--space-lg)'); LOG['size exceptions'].append('.ct-card phone padding 22px -> 24px')
+# 5c3. a 12px status pill must not break inside a narrow story card: it moves to its own line instead
+EXTRA_RULES_PRE = [('components', '', '.pmc-soon', [('white-space', 'nowrap', False)]),
+                   ('components', '', '.pmc-tags', [('flex-wrap', 'wrap', False), ('row-gap', '6px', False)])]
+LOG['label roles'].append('.pmc-soon nowrap, .pmc-tags wraps (EN "Coming soon" broke onto 2 lines at 320 and 760-980px)')
+# 5c4. focus rings (Task 01.1): the mustard ring is 1.6:1 on cream and paper; on light surfaces every ring uses
+#      --color-focus (red, 3.7:1 on paper, 3.4:1 on navy). Mustard stays only where the surface is always dark.
+DARK_CTX = re.compile(r'\.ft3\b|depb|\.night\b')
+for r in rules:
+    if not r['keep'] or r['sel'].startswith('@') or 'focus' not in r['sel'] or DARK_CTX.search(r['sel']): continue
+    nd = []
+    for p_, v, imp in r['decls']:
+        if p_ in ('outline', 'outline-color') and re.search(r'var\(--mustard\)|#e9b24c', v, re.I):
+            LOG['focus'].append(f"{r['sel']} {p_}: mustard -> --color-focus"); v = re.sub(r'var\(--mustard\)|#e9b24c', 'var(--color-focus)', v, flags=re.I)
+        nd.append((p_, v, imp))
+    r['decls'] = nd
+for r in find('.pm :focus-visible'):
+    r['decls'] = [(p_, v.replace('var(--red)', 'var(--color-focus)'), i) for p_, v, i in r['decls']]
 # 5d. contrast: inactive walk steps stay readable (no whole-block fading below 4.5:1)
 for r in find('.walk-js .walk-step'):
     decl_set(r, 'opacity', '.72'); LOG['contrast'].append('.walk-js .walk-step opacity .42 -> .72')
 for r in find('.walk-js .walk-step.is-done'):
     decl_set(r, 'opacity', '.84'); LOG['contrast'].append('.walk-js .walk-step.is-done opacity .6 -> .84')
 # 5e. filter options with no results: readable, status carried by the count, not by fading
-EXTRA_RULES = []
+EXTRA_RULES = list(EXTRA_RULES_PRE)
+# Task 01.1: long German colour names ("Briefkastenrot") ran into the next swatch column (also before, at 700 and 1081px)
+EXTRA_RULES.append(('components', '', '.sw b', [('hyphens', 'auto', False), ('overflow-wrap', 'anywhere', False)]))
+# Task 01.1: inline presentation styles moved into the components they belong to
+EXTRA_RULES.append(('components', '', '.tiny', [('font-size', 'var(--fs-caption)', False), ('color', 'var(--color-text-muted)', False)]))
+EXTRA_RULES.append(('components', '', '.tc-info>p', [('color', 'var(--color-text-muted)', False)]))
 EXTRA_RULES.append(('components', '', '.fo:disabled .fo-l,.fo[aria-disabled=true] .fo-l', [('color', 'var(--color-text-muted)', False)]))
 LOG['contrast'].append('disabled filter options: label colour #8A8170 (2.8:1) -> --color-text-muted (6.6:1)')
 # 5f. touch targets: the phone mockup's skip buttons get a 44px hit area without changing their look
 EXTRA_RULES.append(('components', '', '.sk', [('position', 'relative', False)]))
-EXTRA_RULES.append(('components', '', '.sk::after', [('content', '""', False), ('position', 'absolute', False), ('inset', '-3px', False)]))
-LOG['touch targets'].append('.sk (phone mockup skip, 38px) -> 44px hit area via ::after')
+EXTRA_RULES.append(('components', '', '.sk::after', [('content', '""', False), ('position', 'absolute', False), ('inset', '-4px', False)]))
+LOG['touch targets'].append('.sk (phone mockup skip, 38px on screen) -> 44px hit area via ::after (inset -4px, mockup scale .8)')
 # 5f2. the footer download row wraps by itself instead of needing a 360px breakpoint
 for r in rules:
     if r['keep'] and r['sel'] == '.ft3-dl' and r['media'] and '360px' in r['media']:

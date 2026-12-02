@@ -154,7 +154,6 @@ def head(lang, title, desc, path, extra=''):
 <link rel="preload" href="/assets/fonts/courier-prime-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/fonts.css">
 <link rel="stylesheet" href="/assets/css/site.css">
-<script>/* review switch: ?ds=2 loads the consolidated design system (site-v2.css), ?ds=1 goes back (kept while browsing) */try{{var d=new URLSearchParams(location.search).get('ds');if(d)sessionStorage.setItem('hg-ds',d);if(sessionStorage.getItem('hg-ds')==='2'){{var l=document.querySelector('link[href$="/site.css"]');if(l)l.href=l.href.replace(/site[.]css$/,'site-v2.css')}}}}catch(e){{}}</script>
 <style>body{{margin:0}}a{{color:inherit}}a:hover{{color:inherit}}</style>{extra}
 </head>
 '''
@@ -282,7 +281,6 @@ def build():
     for d in ('css', 'img', 'fonts'):
         (OUT / 'assets' / d).mkdir(parents=True, exist_ok=True)
     shutil.copy(SRC / 'css/site.css', OUT / 'assets/css/site.css')
-    shutil.copy(SRC / 'css/site-v2.css', OUT / 'assets/css/site-v2.css')   # review version (?ds=2)
     shutil.copy(SRC / 'css/fonts.css', OUT / 'assets/css/fonts.css')
     shutil.copy(SRC / 'js/dc.js', OUT / 'assets/js/dc.js')
     shutil.copy(SRC / 'js/idiomorph.esm.js', OUT / 'assets/js/idiomorph.esm.js')

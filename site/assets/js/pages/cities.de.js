@@ -19,16 +19,6 @@ const SENT = [
 const STARTS = []; (function () { let n = 0; SENT.forEach((s) => { STARTS.push(n); n += s.length + 1; }); })();
 const TOTAL = SENT.join(' ').length;
 const DUR = 38;
-const LEN = [
-  { story: '13 min', finish: '1 h 30', stops: '8 von 12 Stationen', desc: 'Kurz: die Highlights. Die 8 wichtigsten Stationen, jeweils mit der wesentlichen Geschichte.' },
-  { story: '23 min', finish: '2 h', stops: '10 von 12 Stationen', desc: 'Ausgewogen: 10 Stationen, mit der Hauptgeschichte und den besten Details.' },
-  { story: '36 min', finish: '2 h 30', stops: 'Alle 12 Stationen', desc: 'Voll: jede Station, jede Geschichte, jede Randbemerkung. Für einen langsamen, neugierigen Nachmittag.' }
-];
-const DET = [
-  { name: 'Mozarthaus, Domgasse', story: 'Wo Mozart den Figaro schrieb', mins: '+15 min für deinen Spaziergang' },
-  { name: 'Naschmarkt', story: "Wiens Bauch, älter als der Ring", mins: '+20 min für deinen Spaziergang' },
-  { name: 'Postsparkasse', story: "Otto Wagners Bank aus Bolzen und Licht", mins: '+12 min für deinen Spaziergang' }
-];
 const fmt = (s) => Math.floor(s / 60) + ':' + String(Math.round(s % 60)).padStart(2, '0');
 class Component extends DCLogic {
   constructor(props) {
@@ -43,7 +33,7 @@ class Component extends DCLogic {
         if (t) t.focus();
       }, 40);
     };
-    this.state = { menuOpen: false, q: '', focus: false, n: 1, playing: false, sent: -1, prog: 0, transcript: false, ft: 0, dt: 0, dtTaken: false, dtKept: false };
+    this.state = { menuOpen: false, q: '', focus: false, playing: false, sent: -1, prog: 0 };
   }
   speakFrom(idx) {
     const synth = (typeof window !== 'undefined') ? window.speechSynthesis : null;
@@ -81,16 +71,7 @@ class Component extends DCLogic {
     const results = raw.map((r) => ({ ...r, go: () => this.setState({ focus: false }) }));
     const cur = s.sent < 0 ? 0 : s.sent;
     const prog = Math.min(1, Math.max(0, s.prog || 0));
-    const wave = [];
-    for (let i = 0; i < 48; i++) wave.push({ h: 6 + Math.round(26 * Math.abs(Math.sin(i * 1.73) * Math.cos(i * 0.41))), cls: s.playing && i < Math.round(prog * 48) ? 'on' : '' });
-    const setN = (i) => () => this.setState({ n: i });
-    const ft = s.ft || 0;
-    const setFt = (i) => () => this.setState({ ft: i });
     return {
-      ft0: ft === 0, ft1: ft === 1, ft2: ft === 2, ft3: ft === 3,
-      fs0: ft === 0 ? 'true' : 'false', fs1: ft === 1 ? 'true' : 'false', fs2: ft === 2 ? 'true' : 'false', fs3: ft === 3 ? 'true' : 'false',
-      setFt0: setFt(0), setFt1: setFt(1), setFt2: setFt(2), setFt3: setFt(3),
-      ftLabel: 'ft-t' + ft,
       menuOpen: s.menuOpen,
       menuOpenStr: s.menuOpen ? 'true' : 'false',
       menuLabel: s.menuOpen ? 'Schließen' : 'Menü',
@@ -116,22 +97,7 @@ class Component extends DCLogic {
       total: fmt(DUR),
       caption: s.sent >= 0 ? SENT[s.sent] : (prog >= 1 ? 'Das war Station 1. In der App startet die Geschichte von Station 2, sobald du die Secession erreichst.' : 'Drück auf Play, um Station 1 zu hören. Diese Vorschau liest die Stimme deines Geräts vor, die App spielt die aufgenommene Erzählung.'),
       askPlanned: !!this.props.askPlanned, pmCls: this.props.oneFont ? 'pm one-font' : 'pm',
-      showReviews: !!this.props.showReviews,
-      n0: s.n === 0 ? 'true' : 'false', n1: s.n === 1 ? 'true' : 'false', n2: s.n === 2 ? 'true' : 'false',
-      setN0: setN(0), setN1: setN(1), setN2: setN(2),
-      nStory: LEN[s.n].story, nFinish: LEN[s.n].finish, nDesc: LEN[s.n].desc, nStops: LEN[s.n].stops, nBarCls: 'len-bar l' + s.n, nDotsCls: 'len-dots k' + s.n,
-      dt0: s.dt === 0 ? 'true' : 'false', dt1: s.dt === 1 ? 'true' : 'false', dt2: s.dt === 2 ? 'true' : 'false',
-      setDt0: () => this.setState({ dt: 0, dtTaken: false, dtKept: false }), setDt1: () => this.setState({ dt: 1, dtTaken: false, dtKept: false }), setDt2: () => this.setState({ dt: 2, dtTaken: false, dtKept: false }),
-      dtName: DET[s.dt].name, dtStory: DET[s.dt].story, dtMins: DET[s.dt].mins,
-      dtTakenStr: s.dtTaken ? 'true' : 'false', dtTakeLabel: s.dtTaken ? 'Hinzugefügt ✓' : 'Umweg nehmen',
-      dtStatus: s.dtTaken ? 'Zu deiner Route hinzugefügt. Dein Guide führt dich hin, erzählt die Geschichte und bringt dich zurück.' : (s.dtKept ? 'Kein Problem. Deine Route bleibt, wie sie ist.' : 'Kaiserliches Wien hat 3 vorbereitete Umwege. Frag jederzeit nach einem.'),
-      takeDetour: () => this.setState({ dtTaken: !this.state.dtTaken, dtKept: false }), keepWalking: () => this.setState({ dtTaken: false, dtKept: true }),
-      timeLabel: s.playing ? fmt(prog * DUR) + ' / ' + fmt(DUR) : fmt(DUR),
-      wave: wave,
-      transcript: s.transcript,
-      transcriptStr: s.transcript ? 'true' : 'false',
-      transcriptLabel: s.transcript ? 'Transkript ausblenden' : 'Transkript lesen',
-      toggleTranscript: () => this.setState({ transcript: !this.state.transcript })
+      showReviews: !!this.props.showReviews
     };
   }
 }
