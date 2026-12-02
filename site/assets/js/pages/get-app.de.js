@@ -122,7 +122,7 @@ class Component extends DCLogic {
       elapsed: fmt(prog * DUR),
       total: fmt(DUR),
       caption: s.sent >= 0 ? SENT[s.sent] : (prog >= 1 ? 'Das war Station 1. In der App startet die Geschichte von Station 2, sobald du die Secession erreichst.' : 'Drück auf Play, um Station 1 zu hören. Diese Vorschau liest die Stimme deines Geräts vor, die App spielt die aufgenommene Erzählung.'),
-      askPlanned: !!this.props.askPlanned,
+      askPlanned: !!this.props.askPlanned, pmCls: this.props.oneFont ? 'pm one-font' : 'pm',
       showReviews: !!this.props.showReviews,
       n0: s.n === 0 ? 'true' : 'false', n1: s.n === 1 ? 'true' : 'false', n2: s.n === 2 ? 'true' : 'false',
       setN0: setN(0), setN1: setN(1), setN2: setN(2),
@@ -143,4 +143,4 @@ class Component extends DCLogic {
   }
 }
 
-mount(Component, {"askPlanned": false, "showReviews": false});
+mount(Component, {"askPlanned": false, "showReviews": false, "oneFont": false});

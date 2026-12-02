@@ -1280,3 +1280,14 @@ a.depb-e.next{justify-content:flex-start}
 .rt-stop,.rt-story{scroll-margin-top:96px}
 .rt-story:target{background:rgba(233,178,76,.22);border-radius:8px}
 @media (max-width:1180px){.depb-e.next{display:flex;padding-top:14px;padding-bottom:16px}.depb-c{font-size:13px}}
+
+/* ---- round 22: one-font version (canvas prop "oneFont", site ?font=one): Plus Jakarta Sans everywhere ---- */
+.one-font,.one-font *{font-family:'Plus Jakarta Sans',ui-sans-serif,system-ui,sans-serif!important}
+.one-font .mono{letter-spacing:.07em;font-weight:700}
+.one-font .hand{font-weight:700;letter-spacing:-.015em;line-height:1.2}
+.one-font .pmc-t{font-size:22px}
+.one-font .st-grid .pmc-t{font-size:20px}
+.one-font .st-title{font-size:26px}
+.one-font .rt-story .hand{font-size:17px}
+.one-font .depb-c,.one-font .pmc-tag,.one-font .fo-s{letter-spacing:.06em}
+@media (max-width:720px){.one-font .pmc-t{font-size:19px}}

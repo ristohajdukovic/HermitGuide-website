@@ -29,6 +29,8 @@ import { DCLogic, mount } from '../dc.js';
     '.hw-cp ellipse:first-child{transition:fill .3s}',
     '.hw-cp.is-done ellipse:first-child{fill:#C13F29}.hw-cp.is-done text{fill:#FBF6EC}',
     'text[data-label]{font-family:"Courier Prime","Courier New",monospace}',
+    // the page's one-font version reaches into the art too
+    '.one-font text{font-family:"Plus Jakarta Sans",ui-sans-serif,system-ui,sans-serif!important}',
     '.hw-poi .hw-pop{opacity:0;transform:translateY(6px) scale(.85);transform-box:fill-box;transform-origin:50% 100%;transition:opacity .35s ease,transform .45s cubic-bezier(.2,1.4,.4,1)}',
     '.hw-poi.is-near .hw-pop{opacity:1;transform:none}',
     '.hw-poi.is-past .hw-pop{opacity:.42;transform:none}',
@@ -305,6 +307,7 @@ import { DCLogic, mount } from '../dc.js';
     var dt = this.last ? Math.min(0.05, (now - this.last) / 1000) : 0.016;
     this.last = now; this.clock += dt;
     var reduce = this.mq.matches;
+    toggle(this.svg, 'one-font', !!this.host.closest('.one-font'));
     this.target = this.readScroll();
     this.prepShown = reduce ? this.prep : lerp(this.prepShown, this.prep, Math.min(1, dt * 6));
 
@@ -577,7 +580,7 @@ class Component extends DCLogic {
       elapsed: fmt(prog * DUR),
       total: fmt(DUR),
       caption: s.sent >= 0 ? SENT[s.sent] : (prog >= 1 ? 'That was stop 1. In the app, the story of stop 2 starts when you reach the Secession.' : 'Press play to hear stop 1. This preview is read by your device\'s voice; the app plays the recorded narration.'),
-      askPlanned: !!this.props.askPlanned,
+      askPlanned: !!this.props.askPlanned, pmCls: this.props.oneFont ? 'pm one-font' : 'pm',
       showReviews: !!this.props.showReviews,
       n0: s.n === 0 ? 'true' : 'false', n1: s.n === 1 ? 'true' : 'false', n2: s.n === 2 ? 'true' : 'false',
       setN0: setN(0), setN1: setN(1), setN2: setN(2),
@@ -598,4 +601,4 @@ class Component extends DCLogic {
   }
 }
 
-mount(Component, {"askPlanned": false, "showReviews": false});
+mount(Component, {"askPlanned": false, "showReviews": false, "oneFont": false});

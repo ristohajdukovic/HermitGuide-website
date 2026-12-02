@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>/* review switch: ?font=one shows the one-font version, ?font=original goes back (kept while browsing) */try{var f=new URLSearchParams(location.search).get('font');if(f)sessionStorage.setItem('hg-font',f);if(sessionStorage.getItem('hg-font')==='one')document.documentElement.classList.add('one-font')}catch(e){}</script>
 <title>Page not found — Hermit Guide</title>
 <meta name="description" content="Hermit Guide is a self-guided walking audio tour app from Vienna: stories on the way, told from a local point of view.">
 <meta property="og:type" content="website">
@@ -65,7 +66,7 @@
 <div class="ft3-site">
 <h2 class="ft3-h">Hermit Guide</h2>
 <nav aria-label="Footer"><ul class="ft3-links"><li><a href="/tours/">Our tours</a></li><li><a href="/tours/imperial-vienna/">Imperial Vienna</a></li><li><a href="/cities/">Cities</a></li><li><a href="/how-it-works/">How it works</a></li><li><a href="/#ask">Ask your guide</a></li><li><a href="/stories/">Stories between the stops</a></li><li><a href="/help/">FAQ</a></li><li><a href="/help/#contact">Support</a></li><li><a href="/about/">About us</a></li><li><a href="/press/">Press</a></li><li><a href="/partners/">Partner with us</a></li><li><a href="/contact/">Contact</a></li></ul></nav>
-<div class="ft3-follow"><h2 class="ft3-h ft3-h-sm">Follow us</h2><p class="ft3-handle">@HermitGuide</p><ul class="ft3-social"><li><a href="https://www.facebook.com/HermitGuide" class="ft3-soc" target="_blank" rel="noopener" aria-label="Hermit Guide on Facebook">Facebook</a></li><li><a href="https://www.instagram.com/hermitguide/" class="ft3-soc" target="_blank" rel="noopener" aria-label="Hermit Guide on Instagram">Instagram</a></li><li><a href="https://www.tiktok.com/@hermitguide" class="ft3-soc" target="_blank" rel="noopener" aria-label="Hermit Guide on TikTok">TikTok</a></li></ul></div>
+<div class="ft3-follow"><h2 class="ft3-h ft3-h-sm">Follow us</h2><ul class="ft3-social"><li><a href="https://www.facebook.com/HermitGuide" class="ft3-soc" target="_blank" rel="noopener" aria-label="Hermit Guide on Facebook">Facebook</a></li><li><a href="https://www.instagram.com/hermitguidecom/" class="ft3-soc" target="_blank" rel="noopener" aria-label="Hermit Guide on Instagram">Instagram</a></li><li><a href="https://www.tiktok.com/@hermitguide" class="ft3-soc" target="_blank" rel="noopener" aria-label="Hermit Guide on TikTok">TikTok</a></li></ul></div>
 </div>
 </div>
 <div class="ft3-bot">
@@ -77,7 +78,7 @@
 </div>
 </div>
 <template id="dc-tpl">
-<div class="pm">
+<div class="{{pmCls}}">
 <header class="hdr" onKeyDown="{{menuKey}}">
 <div class="wrap">
 <div class="hdr-row">
@@ -100,7 +101,7 @@
 <nav id="mnav" class="mnav" aria-label="Menu">
 <ol class="ml-list"><li><a class="ml" href="/tours/"><span class="ml-n" aria-hidden="true">01</span><span class="ml-t">Tours</span><span class="ml-go" aria-hidden="true">→</span></a></li><li><a class="ml" href="/cities/"><span class="ml-n" aria-hidden="true">02</span><span class="ml-t">Cities</span><span class="ml-go" aria-hidden="true">→</span></a></li><li><a class="ml" href="/how-it-works/"><span class="ml-n" aria-hidden="true">03</span><span class="ml-t">How it works</span><span class="ml-go" aria-hidden="true">→</span></a></li><li><a class="ml" href="/stories/"><span class="ml-n" aria-hidden="true">04</span><span class="ml-t">Stories</span><span class="ml-go" aria-hidden="true">→</span></a></li><li><a class="ml" href="/help/"><span class="ml-n" aria-hidden="true">05</span><span class="ml-t">Help</span><span class="ml-go" aria-hidden="true">→</span></a></li></ol>
 <div class="mnav-end"><a class="btn btn-red" href="/get-app/">Get the app</a><div class="lang-sw lang-sw-menu" role="group" aria-label="Language" data-ls="menu"><a href="/about/" lang="en" hreflang="en" aria-current="true">English</a><a href="/de/about/" lang="de" hreflang="de">Deutsch</a></div></div>
-<p class="mn-soc"><span class="mono">@HermitGuide</span><a href="https://www.facebook.com/HermitGuide" target="_blank" rel="noopener">Facebook</a><a href="https://www.instagram.com/hermitguide/" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@hermitguide" target="_blank" rel="noopener">TikTok</a></p>
+<p class="mn-soc"><a href="https://www.facebook.com/HermitGuide" target="_blank" rel="noopener">Facebook</a><a href="https://www.instagram.com/hermitguidecom/" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@hermitguide" target="_blank" rel="noopener">TikTok</a></p>
 <svg class="mn-pm" viewBox="0 0 240 124" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 38c11-8 22 8 33 0s22-8 33 0 22 8 33 0"></path><path d="M4 62c11-8 22 8 33 0s22-8 33 0 22 8 33 0"></path><path d="M4 86c11-8 22 8 33 0s22-8 33 0 22 8 33 0"></path><circle cx="176" cy="62" r="56"></circle><circle cx="176" cy="62" r="40" stroke-width="1.4"></circle></g><defs><path id="mn-arc" d="M176 62m-48 0a48 48 0 1 1 96 0a48 48 0 1 1-96 0"></path></defs><text font-family="Courier Prime, monospace" font-size="10.5" font-weight="700" letter-spacing="2.2" fill="currentColor"><textPath href="#mn-arc">HERMIT GUIDE · AIR MAIL · HERMIT GUIDE · AIR MAIL ·</textPath></text><g fill="currentColor"><rect x="161" y="55" width="4" height="14" rx="2"></rect><rect x="168" y="49" width="4" height="26" rx="2"></rect><rect x="175" y="43" width="4" height="38" rx="2"></rect><rect x="182" y="49" width="4" height="26" rx="2"></rect><rect x="189" y="55" width="4" height="14" rx="2"></rect></g></svg>
 </nav>
 </sc-if>
@@ -121,7 +122,7 @@
 <div class="ft3-site">
 <h2 class="ft3-h">Hermit Guide</h2>
 <nav aria-label="Footer"><ul class="ft3-links"><li><a href="/tours/">Our tours</a></li><li><a href="/tours/imperial-vienna/">Imperial Vienna</a></li><li><a href="/cities/">Cities</a></li><li><a href="/how-it-works/">How it works</a></li><li><a href="/#ask">Ask your guide</a></li><li><a href="/stories/">Stories between the stops</a></li><li><a href="/help/">FAQ</a></li><li><a href="/help/#contact">Support</a></li><li><a href="/about/">About us</a></li><li><a href="/press/">Press</a></li><li><a href="/partners/">Partner with us</a></li><li><a href="/contact/">Contact</a></li></ul></nav>
-<div class="ft3-follow"><h2 class="ft3-h ft3-h-sm">Follow us</h2><p class="ft3-handle">@HermitGuide</p><ul class="ft3-social"><li><a href="https://www.facebook.com/HermitGuide" class="ft3-soc" target="_blank" rel="noopener" aria-label="Hermit Guide on Facebook">Facebook</a></li><li><a href="https://www.instagram.com/hermitguide/" class="ft3-soc" target="_blank" rel="noopener" aria-label="Hermit Guide on Instagram">Instagram</a></li><li><a href="https://www.tiktok.com/@hermitguide" class="ft3-soc" target="_blank" rel="noopener" aria-label="Hermit Guide on TikTok">TikTok</a></li></ul></div>
+<div class="ft3-follow"><h2 class="ft3-h ft3-h-sm">Follow us</h2><ul class="ft3-social"><li><a href="https://www.facebook.com/HermitGuide" class="ft3-soc" target="_blank" rel="noopener" aria-label="Hermit Guide on Facebook">Facebook</a></li><li><a href="https://www.instagram.com/hermitguidecom/" class="ft3-soc" target="_blank" rel="noopener" aria-label="Hermit Guide on Instagram">Instagram</a></li><li><a href="https://www.tiktok.com/@hermitguide" class="ft3-soc" target="_blank" rel="noopener" aria-label="Hermit Guide on TikTok">TikTok</a></li></ul></div>
 </div>
 </div>
 <div class="ft3-bot">

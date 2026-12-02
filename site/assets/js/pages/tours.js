@@ -136,7 +136,7 @@ class Component extends DCLogic {
       elapsed: fmt(prog * DUR),
       total: fmt(DUR),
       caption: s.sent >= 0 ? SENT[s.sent] : (prog >= 1 ? 'That was stop 1. In the app, the story of stop 2 starts when you reach the Secession.' : 'Press play to hear stop 1. This preview is read by your device\'s voice; the app plays the recorded narration.'),
-      askPlanned: !!this.props.askPlanned,
+      askPlanned: !!this.props.askPlanned, pmCls: this.props.oneFont ? 'pm one-font' : 'pm',
       showReviews: !!this.props.showReviews,
       n0: s.n === 0 ? 'true' : 'false', n1: s.n === 1 ? 'true' : 'false', n2: s.n === 2 ? 'true' : 'false',
       setN0: setN(0), setN1: setN(1), setN2: setN(2),
@@ -186,4 +186,4 @@ class Component extends DCLogic {
   }
 }
 
-mount(Component, {"askPlanned": false, "showReviews": false});
+mount(Component, {"askPlanned": false, "showReviews": false, "oneFont": false});

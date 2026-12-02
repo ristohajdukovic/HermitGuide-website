@@ -27,6 +27,8 @@
     '.hw-cp ellipse:first-child{transition:fill .3s}',
     '.hw-cp.is-done ellipse:first-child{fill:#C13F29}.hw-cp.is-done text{fill:#FBF6EC}',
     'text[data-label]{font-family:"Courier Prime","Courier New",monospace}',
+    // the page's one-font version reaches into the art too
+    '.one-font text{font-family:"Plus Jakarta Sans",ui-sans-serif,system-ui,sans-serif!important}',
     '.hw-poi .hw-pop{opacity:0;transform:translateY(6px) scale(.85);transform-box:fill-box;transform-origin:50% 100%;transition:opacity .35s ease,transform .45s cubic-bezier(.2,1.4,.4,1)}',
     '.hw-poi.is-near .hw-pop{opacity:1;transform:none}',
     '.hw-poi.is-past .hw-pop{opacity:.42;transform:none}',
@@ -303,6 +305,7 @@
     var dt = this.last ? Math.min(0.05, (now - this.last) / 1000) : 0.016;
     this.last = now; this.clock += dt;
     var reduce = this.mq.matches;
+    toggle(this.svg, 'one-font', !!this.host.closest('.one-font'));
     this.target = this.readScroll();
     this.prepShown = reduce ? this.prep : lerp(this.prepShown, this.prep, Math.min(1, dt * 6));
 

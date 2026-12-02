@@ -132,6 +132,7 @@ def head(lang, title, desc, path, extra=''):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>/* review switch: ?font=one shows the one-font version, ?font=original goes back (kept while browsing) */try{{var f=new URLSearchParams(location.search).get('font');if(f)sessionStorage.setItem('hg-font',f);if(sessionStorage.getItem('hg-font')==='one')document.documentElement.classList.add('one-font')}}catch(e){{}}</script>
 <title>{html.escape(title)}</title>
 <meta name="description" content="{html.escape(desc)}">
 <link rel="canonical" href="{url}">

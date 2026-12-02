@@ -97,3 +97,7 @@ Do the same for `www.hermitguide.com` inside the hermitguide.com zone (rule: *Ho
 ## Language switcher
 
 Header (`EN | DE`), mobile menu and footer (`English | Deutsch`): both languages always visible, the current one highlighted, each link goes to **the same page** in the other language. No flags (German is not one country) and no automatic redirect by location, so people and search engines always get the page they asked for. `hreflang` tags tell Google which page is which language.
+
+## Reviewing the one-font version
+
+Add `?font=one` to any page URL to see the whole site in Plus Jakarta Sans only (labels, story titles, the departure board and the walk illustration included). It stays on while you browse; `?font=original` switches back. In the canvas, each page has a "oneFont" toggle under Typography.
