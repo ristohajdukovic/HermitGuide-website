@@ -63,9 +63,11 @@
     "kind": "faq",
     "ids": [
       "what-is-a-self-guided-audio-walking-tour",
+      "how-does-the-audio-start",
+      "do-i-need-to-book-a-time",
       "can-i-try-it-for-free",
+      "can-i-walk-at-my-own-pace",
       "can-two-of-us-listen-together",
-      "how-long-does-a-walk-take-2",
       "does-it-work-without-internet"
     ]
   },
@@ -84,6 +86,7 @@
     "kind": "faq",
     "ids": [
       "what-is-a-self-guided-audio-walking-tour",
+      "how-does-the-audio-start",
       "audio-tour-or-guided-tour-which-is-better",
       "how-is-hermit-guide-different-from-other-audio-guide-apps",
       "does-it-work-on-iphone-and-android",
@@ -117,6 +120,8 @@
   "help.walk": {
     "kind": "faq",
     "ids": [
+      "do-i-need-to-book-a-time",
+      "can-i-walk-at-my-own-pace",
       "is-the-route-step-free",
       "do-i-need-tickets-for-the-sights",
       "can-i-walk-it-in-the-evening"

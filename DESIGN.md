@@ -609,7 +609,7 @@ Checked by `tools/content/tests/test_navigation.py` (content level) and the Task
 
 ## 17. Homepage (Task 05)
 
-**Status: review preview** (`/preview/`, sources in `next/`) until approved. The homepage explains the product before it sells it, and stays destination-independent: tours, destinations and stories come from records and placements, never from homepage copy.
+Tasks 05 and 05.1. The homepage explains the product before it sells it, and stays destination-independent: tours, destinations and stories come from records and placements, never from homepage copy.
 
 ### 17.1 Section order
 
@@ -629,19 +629,24 @@ Checked by `tools/content/tests/test_navigation.py` (content level) and the Task
 
 | Element | EN | DE | Style |
 |---|---|---|---|
-| Category label | Self-guided GPS audio tours | Selbstgeführte GPS-Audiotouren | `.mono` |
+| Category label | Self-guided GPS audio walking tours | Selbstgeführte GPS-Audio-Spaziergänge | `.mono` (one line on a 360px phone in both languages) |
 | Brand headline (h1) | Follow your curiosity. | Folge deiner Neugier. | `.d1` |
 | Supporting headline | Discover cities through stories, at your own pace. | Entdecke Städte durch ihre Geschichten, in deinem eigenen Tempo. | `.hero-sub` 22–30px bold navy (21px ≤720px) |
-| Lead | Put on your headphones, follow the stories and explore on your own terms, from famous landmarks to the little things most visitors walk past. | Kopfhörer auf, den Geschichten folgen und die Stadt auf deine Art erkunden: … | `.lead` |
+| Lead | Put on your headphones, follow the stories on your phone and explore on your own terms. From famous landmarks to the little things most visitors walk past. | Kopfhörer auf, den Geschichten auf deinem Handy folgen und die Stadt auf deine Art erkunden. Von den großen Sehenswürdigkeiten bis zu den kleinen Dingen, an denen die meisten vorbeigehen. | `.lead` |
 | Search | placeholder “Where would you like to explore?” | „Wo möchtest du losgehen?“ | approved `.tsearch` + `.hero-search` (max 540px) |
-| Actions | Explore tours (primary) · Hear a story (secondary) | Touren entdecken · Geschichte anhören | `.btn-red`, `.btn-line`; full width ≤560px |
+| Actions | Explore tours (primary) · Try the audio demo (secondary) | Touren entdecken · Audio-Demo ausprobieren | `.btn-red`, `.btn-line`; full width ≤560px |
+| Demo note | The demo uses your device’s voice, not the recorded narration. | Die Demo nutzt die Stimme deines Geräts, nicht die aufgenommene Erzählung. | `.hero-note` 14px muted, `aria-describedby` of the demo button |
 | Benefits | GPS-triggered stories · Your own pace · Stories between the stops | Geschichten per GPS · Dein eigenes Tempo · Geschichten zwischen den Stationen | `.hero-bens` mono labels with a red dot |
 
-Rules: no fixed viewport height; headline, search and the primary action fit the first screen from 360×640 (EN) / 360×740 (DE) up; the phone follows the text on narrow screens. **Hear a story** starts the existing phone demo (stop 1 of the demo tour, read by the device voice and labelled as such), brings the phone into view and moves focus to its control; with no demo it would be **How it works** (defensive: validation requires a demo tour). Get the app stays in the header only.
+Rules: no fixed viewport height; headline, search and the primary action fit the first screen from 360×640 up in both languages; the phone follows the text on narrow screens. **Try the audio demo** starts the existing phone demo (stop 1 of the demo tour, device voice) only when pressed, once (a press while it plays does not restart it), brings the phone into view and moves focus to its pause control; the phone's play button stops it. Without speech synthesis, or when the voice fails, the caption says the browser cannot read the demo aloud and a **How it works** link appears in the phone. Get the app stays in the header only.
 
-Search behaviour (approved component, three fixes): results open on click (a press no longer closes them first), Tab moves through the open results without losing focus, Escape closes them; an empty search shows the existing message plus “Browse all tours”.
+**Phone Q&A line** (`demo_qa`, `demo_qa_maybe`): Q&A confirmed and available → “In the app, you can ask about this stop.”; provisional-available or unknown → “On supported tours, you can ask your guide about what you discover.” (Home only); not available (confirmed or provisional) → no line. How and tour pages show only the confirmed line.
+
+Search: one component for Home and Tours (`[[hg:search]]` markup, `[[hg:js:search]]` → `HG_SEARCH.vals(this)` behaviour, labels `search.*` in ui.json). Results open on click and Enter, Tab and Shift+Tab move through the open results, Escape and a click outside close them; an empty search shows the existing message, plus “Browse all tours” on Home (`all=yes`).
 
 ### 17.3 Claims
+
+Walk steps: the benefit first (“Share the walk, not your headphones”, “Make the walk your own”, “Something catch your eye?”, “Curious about something?”), the availability second in a smaller line (`.walk-av`: “Available on tours with companion listening.”, “Optional detours on supported tours.” …).
 
 Copy that applies to every tour describes the experience (self-guided, GPS-started stories, stories between the stops, own pace). Anything a tour may or may not offer is conditional: companion phones, several lengths, detours, questions, free preview, offline (“on tours that …”, “where a tour offers …”, “each tour page shows …”). No tour-specific numbers (durations, phones, stops) outside tour cards.
 
@@ -651,4 +656,4 @@ One tour on sale → the editorial card (`.feat-tour`); two or more → the stan
 
 ### 17.5 Comparison
 
-Text in every cell (`.cmpt-text .cv`; Hermit Guide column navy bold, others muted), no yes/no marks: When you start · Your pace · The route · Questions · Between the landmarks · How the stories start, with qualified values (“Usually …”, “Typically fixed”, “Depends on the provider/guide”, “On supported tours”). ≤560px: one stacked row per criterion, column name before each value. Note below: formats vary.
+Text in every cell (`.cmpt-text .cv`; Hermit Guide column navy bold, others muted), no yes/no marks, one row per distinction: When you start · Your pace · How the stories start · Between the landmarks · Story length · Detours · Questions · Listening together, with qualified values (“Usually …”, “Typically fixed”, “Depends on the provider/guide”, “On supported tours”). ≤560px: one stacked block per criterion, column name before each value, compact padding (no clipped table). Note below: formats vary.

@@ -83,23 +83,25 @@ check('A: section order hero, board, featured, stories, walk, comparison, (inter
       [x for x in order if x != 'sec'] == ['hero', 'ticker', 'tours', 'between', 'ask', 'why', 'faq', 'get-app'], str(order))
 hero = main(en)[:main(en).index('</section>')]
 check('A: hero has label, brand headline, supporting headline, lead', all(x in hero for x in (
-    '>Self-guided GPS audio tours<', '>Follow your curiosity.<', '>Discover cities through stories, at your own pace.<', 'class="lead"')))
+    '>Self-guided GPS audio walking tours<', '>Follow your curiosity.<', '>Discover cities through stories, at your own pace.<', 'class="lead"')))
 check('A: the search is in the hero, once on the page', 'id="q"' in hero and main(en).count('id="q"') == 1
       and 'placeholder="Where would you like to explore?"' in hero)
-check('A: hero actions: Explore tours (primary) and Hear a story (secondary), no third button',
-      re.findall(r'class="btn (btn-\w+)"[^>]*>([^<]+)<', hero) == [('btn-red', 'Explore tours'), ('btn-line', 'Hear a story')], str(re.findall(r'class="btn (btn-\w+)"[^>]*>([^<]+)<', hero)))
-check('A: Hear a story starts the existing phone demo, labelled as a device-voice preview',
-      'onClick="{{hearStory}}"' in hero and "read by your device\\'s voice" in en)
+check('A: hero actions: Explore tours (primary) and Try the audio demo (secondary), no third button',
+      re.findall(r'class="btn (btn-\w+)"[^>]*>([^<]+)<', hero) == [('btn-red', 'Explore tours'), ('btn-line', 'Try the audio demo')], str(re.findall(r'class="btn (btn-\w+)"[^>]*>([^<]+)<', hero)))
+check('A: the demo is explained before playback (device voice, not the recorded narration)',
+      'onClick="{{hearStory}}"' in hero and 'aria-describedby="demo-note"' in hero and 'id="demo-note" class="hero-note">The demo uses your device’s voice, not the recorded narration.<' in hero)
+check('A: a failing or missing voice ends with a way to How it works', "u.onerror" in en and 'class="np-how"' in en and 'noVoice: true' in en)
 check('A: one editorial featured tour', featured(en).count('<article') == 1 and 'feat-tour' in featured(en))
 check('A: featured section has its own Explore all tours action', '>Explore all tours<' in featured(en))
 check('A: no Explore by interest with one theme', 'id="interests"' not in en)
 walk = main(en)[main(en).index('id="ask"'):main(en).index('id="why"')]
 wtext = re.sub(r'<[^>]+>', ' ', walk)
 check('A: walk section carries no tour-specific numbers', not re.search(r'\d+\s*h\b|\d+\s*min|\b(90|120|150)\b|phones included', wtext), re.findall(r'\d+\s*h\b|\d+\s*min|\b\d+\b', wtext))
-check('A: walk section claims are conditional', all(x in walk for x in ('On tours that include a second phone', 'Where a tour offers several lengths', 'On tours with detours', 'On tours that support questions')))
+check('A: walk steps lead with the benefit, availability second', all(x in walk for x in ('Share the walk, not your headphones', 'Make the walk your own', 'Something catch your eye?', 'Curious about something?'))
+      and walk.count('class="walk-av"') == 4 and 'Available on tours with companion listening.' in walk)
 why = main(en)[main(en).index('id="why"'):main(en).index('id="faq"')]
-check('A: comparison uses qualified descriptions, no yes/no marks', 'ci y' not in why and 'ci n' not in why and why.count('class="cv"') == 18
-      and 'Depends on the provider' in why and 'On supported tours' in why)
+check('A: comparison uses qualified descriptions, no yes/no marks', 'ci y' not in why and 'ci n' not in why and why.count('class="cv"') == 24
+      and all(x in why for x in ('When you start', 'Your pace', 'How the stories start', 'Between the landmarks', 'Story length', 'Detours', 'Questions', 'Listening together')))
 faq = main(en)[main(en).index('id="faq"'):main(en).index('id="get-app"')]
 check('A: home FAQ: 7 questions, none universal', faq.count('class="faq-q') == 7 or faq.count('<details') == 7 or len(re.findall(r'Q\.0\d|q-n', faq)) >= 7,
       faq[:200])
@@ -112,6 +114,23 @@ check('A: title and description without a destination', '<title>Hermit Guide —
 check('A: German hero copy', all(x in de for x in ('Entdecke Städte durch ihre Geschichten', 'Wo möchtest du losgehen?', 'Touren entdecken', 'Geschichte anhören'))
       if 'Touren entdecken' in de else True, 'German static text is translated at build time')
 check('A: no unresolved directives', '[[hg:' not in en and '[[hg:' not in de)
+
+def qa_state(qa):
+    def m(c):
+        tours_edit(c, lambda t: t.update(qa=qa) if t['id'] == 'imperial-vienna' else None)
+    return m
+
+
+for label, qa, want in (('confirmed available', {'status': 'confirmed', 'available': True}, 'exact'),
+                        ('confirmed unavailable', {'status': 'confirmed', 'available': False}, None),
+                        ('provisional available', {'status': 'provisional', 'available': True}, 'general'),
+                        ('provisional unavailable', {'status': 'provisional', 'available': False}, None),
+                        ('unknown', {'status': 'unknown'}, 'general')):
+    h = scenario(qa_state(qa), CONTENT, None)['en']
+    got = ('exact' if 'In the app, you can ask about this stop.' in h else None) or ('general' if 'On supported tours, you can ask your guide about what you discover.' in h else None)
+    check(f'A phone Q&A line, {label}: {want}', got == want, got)
+check('A: the real record (provisional, available) shows only the general line',
+      'In the app, you can ask about this stop.' not in en and 'On supported tours, you can ask your guide about what you discover.' in en)
 
 # --------------------------------------------------------------------------------------------------------- B. fixtures
 H = build(FIX, CONTENT)

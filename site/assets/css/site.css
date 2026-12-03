@@ -1034,3 +1034,39 @@ main[tabindex="-1"]:focus{outline:none}   /* skip-link target: focus moves here,
 @media (max-width:720px){.ft4-nav{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 16px}.ft4 .ft3-qr{display:none}}
 @media (max-width:560px){.ft4-g:last-child{grid-column:1/-1}}   /* Support holds the language switcher: full width on small phones */
 @media (prefers-reduced-motion:reduce){.skip{transition:none}}
+
+/* ==== Task 05 · Homepage (DESIGN.md §17) ================================================================ */
+/* Hero: category label, brand headline, supporting headline, lead, search, two actions, three benefits */
+.hero-home .hero-copy{gap:20px}
+.pm .hero-sub{margin:-6px 0 0;max-width:560px;font-size:clamp(22px,.9vw + 17px,30px);line-height:1.2;font-weight:var(--fw-bold);letter-spacing:-.01em;color:var(--navy)}
+.hero-search{width:100%;max-width:540px;z-index:12}
+.hero-bens{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px 22px}
+.hero-bens li{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-mono);font-size:var(--fs-label);line-height:var(--lh-label);font-weight:var(--fw-bold);letter-spacing:var(--ls-label);text-transform:uppercase;color:var(--navy)}
+.hero-bens li::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--red);flex:none}
+@media (max-width:980px){.hero-home .hero-grid{gap:40px}}
+@media (max-width:720px){.hero-search input{font-size:16px;min-height:56px}.hero-search .go{top:4px}.hero-home .hero-grid{padding-top:36px}.hero-home .hero-copy{gap:16px}.pm .hero-home .hero-sub{margin-top:-4px;font-size:21px;line-height:1.25}}
+.tpop-all{display:flex;align-items:center;min-height:44px;padding:0 12px;font-weight:var(--fw-bold);color:var(--red-ink);text-decoration:underline;text-underline-offset:4px}
+/* Featured tours / interests: section heading above the cards */
+.feat-head{margin-bottom:40px}
+.pm .feat-empty{margin:0;padding:24px 28px;border:var(--border-strong) dashed var(--line);border-radius:var(--radius-card);font-size:18px;line-height:28px;color:var(--muted)}
+/* Comparison with qualified descriptions (text in every cell instead of yes/no marks) */
+.cmpt-text td .cv{display:inline-block;font-size:15px;line-height:21px;font-weight:var(--fw-semibold);color:var(--muted)}
+.cmpt-text td.hg .cv{color:var(--navy);font-weight:var(--fw-bold)}
+@media (max-width:720px){.cmpt-text td .cv{font-size:13px;line-height:18px}}
+@media (max-width:560px){.cmpt.cmpt-text tbody tr{grid-template-columns:minmax(0,1fr);gap:4px}.cmpt.cmpt-text tbody td{flex-direction:row;align-items:baseline;justify-content:flex-start;text-align:left;gap:12px;padding:8px 10px}.cmpt.cmpt-text tbody td::before{flex:0 0 104px}.cmpt-text td .cv{font-size:14px;line-height:19px}}
+/* Explore by interest: one card per theme with tours on sale */
+.int-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:24px}
+.int-card{display:flex;flex-direction:column;gap:4px;padding:24px;background:var(--card);border:var(--border-strong) solid var(--line);border-radius:var(--radius-card);box-shadow:var(--shadow)}
+.pm .int-t{margin:0;font-size:26px;line-height:32px;color:var(--navy)}
+.pm .int-n{color:var(--red-ink)}
+.int-tours{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column}
+.int-tours li{display:flex;flex-direction:column;padding:4px 0 8px;border-top:1px solid var(--line)}
+.int-tours a{display:inline-flex;align-items:center;min-height:44px;font-weight:var(--fw-bold);color:var(--navy);text-decoration:underline;text-decoration-color:rgba(27,36,64,.3);text-underline-offset:4px}
+.int-tours a:hover{text-decoration-color:var(--red)}
+/* Final conversion: next steps, no store badges (those live on the Get the app page) */
+.pm .getapp-lead{max-width:560px;margin:-8px 0 0}
+/* Task 05.1: demo note (before playback), walk availability lines, compact mobile comparison */
+.pm .hero-note{margin:-8px 0 0;font-size:14px;line-height:20px;color:var(--muted)}
+.pm .walk-av{margin-top:-4px;font-size:14px;line-height:21px;color:rgba(251,246,236,.78)}
+.np-how{align-self:flex-start;font-size:13px;font-weight:var(--fw-bold);color:var(--red-ink);text-decoration:underline;text-underline-offset:3px;display:inline-flex;align-items:center;min-height:32px}
+@media (max-width:560px){.cmpt.cmpt-text tbody tr{padding:10px 8px 8px;gap:2px}.cmpt.cmpt-text tbody th{padding:0 2px 4px}.cmpt.cmpt-text tbody td{padding:5px 8px;border-radius:8px}.cmpt.cmpt-text tbody td::before{flex:0 0 96px}.cmpt-text td .cv{font-size:14px;line-height:18px}}

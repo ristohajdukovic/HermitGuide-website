@@ -2,9 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Hermit Guide — every street, narrated</title>
+<title>Hermit Guide — Self-guided GPS audio walking tours</title>
+<meta name="description" content="Discover cities through stories with Hermit Guide. Explore at your own pace, hear the stories behind landmarks and discover what lies between the stops.">
 <script src="./support.js"></script>
-<link rel="stylesheet" href="/_blob/ef09752903fa46b562f58fae516545c6">
+<link rel="stylesheet" href="/_blob/2d6760a5744120b57b552d1958c00a1e">
 </head>
 <body>
 <x-dc>
@@ -41,13 +42,30 @@ body{margin:0}
 </header>
 <main id="top" tabindex="-1" inert="{{menuOpen}}">
 
-<section class="hero hero-full" aria-labelledby="hero-h">
+<section class="hero hero-full hero-home" aria-labelledby="hero-h">
 <div class="wrap hero-grid">
 <div class="hero-copy">
-<span class="mono">GPS self-guided walking audio tours</span>
+<span class="mono">Self-guided GPS audio walking tours</span>
 <h1 id="hero-h" class="serif d1">Follow your curiosity.</h1>
-<p class="lead">Explore cities your own way with GPS-powered audio walking tours. Hear stories where they happened, ask questions, and change your route wherever your curiosity takes you.</p>
-<div class="hero-ctas"><a class="btn btn-red" href="PM-Tours.dc.html">See all tours</a></div>
+<p class="serif hero-sub">Discover cities through stories, at your own pace.</p>
+<p class="lead">Put on your headphones, follow the stories on your phone and explore on your own terms. From famous landmarks to the little things most visitors walk past.</p>
+<div class="tsearch hero-search" role="search">
+<label class="sr" for="q">Search for a tour or a city</label>
+<input id="q" type="search" autocomplete="off" placeholder="Where would you like to explore?" role="combobox" aria-autocomplete="list" aria-controls="q-pop" aria-expanded="{{showPopStr}}" value="{{q}}" onChange="{{onQ}}" onFocus="{{onFocus}}" onBlur="{{onBlur}}" onKeyDown="{{onKey}}">
+<button type="button" class="go" aria-label="Search" onClick="{{onFocus}}" onBlur="{{onBlur}}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg></button>
+<sc-if value="{{showPop}}" hint-placeholder-val="{{ false }}">
+<div id="q-pop" class="tpop" role="listbox" aria-label="Results">
+<span class="tpop-l">{{popLabel}}</span>
+<sc-for list="{{results}}" as="r" hint-placeholder-count="3">
+<a class="tres" role="option" href="{{r.href}}" onClick="{{r.go}}" onBlur="{{onBlur}}"><span class="tres-b">{{r.badge}}</span><span class="tres-txt"><span class="tres-t">{{r.title}}</span><span class="mono tres-s">{{r.sub}}</span></span></a>
+</sc-for>
+<sc-if value="{{noResults}}" hint-placeholder-val="{{ false }}"><p class="tpop-empty">No tour for “{{q}}” yet. Vienna is available today; more cities are coming soon.</p><a class="tpop-all" href="PM-Tours.dc.html" onClick="{{closePop}}" onBlur="{{onBlur}}">Browse all tours</a></sc-if>
+</div>
+</sc-if>
+</div>
+<div class="hero-ctas"><a class="btn btn-red" href="PM-Tours.dc.html">Explore tours</a><button type="button" class="btn btn-line" aria-describedby="demo-note" onClick="{{hearStory}}">Try the audio demo</button></div>
+<p id="demo-note" class="hero-note">The demo uses your device’s voice, not the recorded narration.</p>
+<ul class="hero-bens"><li>GPS-triggered stories</li><li>Your own pace</li><li>Stories between the stops</li></ul>
 </div>
 <div class="hero-media"><div class="phone hero-ph">
 <div class="screen light" style="height: 748px;"><span class="notch" aria-hidden="true"></span>
@@ -69,7 +87,8 @@ body{margin:0}
 <button type="button" class="sk" aria-label="Next sentence" onClick="{{fwd}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 6l6 6-6 6M5 6l6 6-6 6"></path></svg></button>
 </div>
 <p class="np-cap" aria-live="polite">{{caption}}</p>
-<p class="np-ask-cap">In the app, you can ask about this stop.</p>
+<sc-if value="{{noVoice}}" hint-placeholder-val="{{ false }}"><a class="np-how" href="PM-How.dc.html">How it works</a></sc-if>
+<p class="np-ask-cap">On supported tours, you can ask your guide about what you discover.</p>
 </div>
 </div></div></div>
 </div>
@@ -89,23 +108,7 @@ body{margin:0}
 
 <section id="tours" class="sec" aria-labelledby="tours-h">
 <div class="wrap">
-<div class="tours-head">
-<div class="head-stack"><span class="mono">Our tours</span><h2 id="tours-h" class="serif d2">Your adventure starts here.</h2><p class="lead">Find a tour and discover the stories waiting around the next corner.</p></div>
-<div class="tsearch" role="search">
-<label class="sr" for="q">Search for a tour or a city</label>
-<input id="q" type="search" autocomplete="off" placeholder="Search a city or tour" role="combobox" aria-autocomplete="list" aria-controls="q-pop" aria-expanded="{{showPopStr}}" value="{{q}}" onChange="{{onQ}}" onFocus="{{onFocus}}" onBlur="{{onBlur}}">
-<button type="button" class="go" aria-label="Search" onClick="{{onFocus}}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg></button>
-<sc-if value="{{showPop}}" hint-placeholder-val="{{ false }}">
-<div id="q-pop" class="tpop" role="listbox" aria-label="Results">
-<span class="tpop-l">{{popLabel}}</span>
-<sc-for list="{{results}}" as="r" hint-placeholder-count="3">
-<a class="tres" role="option" href="{{r.href}}" onMouseDown="{{r.go}}"><span class="tres-b">{{r.badge}}</span><span class="tres-txt"><span class="tres-t">{{r.title}}</span><span class="mono tres-s">{{r.sub}}</span></span></a>
-</sc-for>
-<sc-if value="{{noResults}}" hint-placeholder-val="{{ false }}"><p class="tpop-empty">No tour for “{{q}}” yet. Vienna is available today; more cities are coming soon.</p></sc-if>
-</div>
-</sc-if>
-</div>
-</div>
+<div class="head-stack feat-head"><span class="mono">Featured tours</span><h2 id="tours-h" class="serif d2">Your adventure starts here.</h2><p class="lead">A few walks we would start with. The catalogue has every tour, including the ones coming soon.</p></div>
 <div class="tour-grid one">
 <article class="tourcard feat-tour" aria-labelledby="t1-h">
 <div class="tc-stamp"><div class="stamp"><div class="stamp-in"><div class="stamp-art"><svg class="art" viewBox="0 0 120 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="120" height="100" fill="#F2D0C3"></rect><circle cx="97" cy="21" r="10" fill="#D2452F"></circle><path d="M5 13 q5 -4 10 0 t10 0 t10 0 M5 19 q5 -4 10 0 t10 0 t10 0" fill="none" stroke="#D2452F" stroke-width="1.6" stroke-linecap="round"></path><path d="M33 41 L43 25 L77 25 L87 41z" fill="#4F8F80"></path><path d="M43 25 L77 25" stroke="#FBF6EC" stroke-width="1.2"></path><rect x="2" y="54" width="11" height="34" fill="#1B2440"></rect><rect x="107" y="54" width="11" height="34" fill="#1B2440"></rect><rect x="5" y="60" width="5" height="8" rx="2.5" fill="#FBF6EC"></rect><rect x="110" y="60" width="5" height="8" rx="2.5" fill="#FBF6EC"></rect><rect x="12" y="41" width="96" height="47" fill="#1B2440"></rect><rect x="12" y="38.5" width="96" height="3" fill="#1B2440"></rect><path d="M25.5 60 v-8 a4.5 4.5 0 0 1 9 0 v8z" fill="#FBF6EC"></path><path d="M40.5 60 v-8 a4.5 4.5 0 0 1 9 0 v8z" fill="#FBF6EC"></path><path d="M55.5 60 v-8 a4.5 4.5 0 0 1 9 0 v8z" fill="#FBF6EC"></path><path d="M70.5 60 v-8 a4.5 4.5 0 0 1 9 0 v8z" fill="#FBF6EC"></path><path d="M85.5 60 v-8 a4.5 4.5 0 0 1 9 0 v8z" fill="#FBF6EC"></path><rect x="12" y="63.5" width="96" height="1.6" fill="#E9B24C"></rect><path d="M24.5 88 v-11 a5.5 5.5 0 0 1 11 0 v11z" fill="#F2D0C3"></path><path d="M39.5 88 v-11 a5.5 5.5 0 0 1 11 0 v11z" fill="#F2D0C3"></path><path d="M54.5 88 v-11 a5.5 5.5 0 0 1 11 0 v11z" fill="#F2D0C3"></path><path d="M69.5 88 v-11 a5.5 5.5 0 0 1 11 0 v11z" fill="#F2D0C3"></path><path d="M84.5 88 v-11 a5.5 5.5 0 0 1 11 0 v11z" fill="#F2D0C3"></path><rect x="0" y="88" width="120" height="12" fill="#94D7C2"></rect></svg><svg class="cancel" width="96" height="96" viewBox="0 0 100 100" aria-hidden="true" style="right:-14px;bottom:-14px;transform:rotate(-14deg)"><circle cx="50" cy="50" r="40" fill="none" stroke="#33458A" stroke-width="2.4"></circle><circle cx="50" cy="50" r="34" fill="none" stroke="#33458A" stroke-width="1.2"></circle><text x="50" y="47" text-anchor="middle" font-family="Courier Prime, monospace" font-weight="700" font-size="12" fill="#33458A" letter-spacing="1.5">WIEN</text><text x="50" y="62" text-anchor="middle" font-family="Courier Prime, monospace" font-weight="700" font-size="10" fill="#33458A" letter-spacing="1">LIVE</text><path d="M-40 38 q8 -6 16 0 t16 0 t16 0 M-40 50 q8 -6 16 0 t16 0 t16 0 M-40 62 q8 -6 16 0 t16 0 t16 0" fill="none" stroke="#33458A" stroke-width="2" transform="translate(30 0)" opacity=".85"></path></svg></div><div class="stamp-row"><span class="stamp-name">Imperial Vienna</span></div><span class="stamp-iss">Issued 2026</span></div></div></div>
@@ -125,41 +128,41 @@ body{margin:0}
 </div>
 </article>
 </div>
-<p class="see-all"><a class="btn btn-line" href="PM-Tours.dc.html">See all tours</a></p>
+<p class="see-all"><a class="btn btn-line" href="PM-Tours.dc.html">Explore all tours</a></p>
+</div>
+</section>
+
+<section id="between" class="sec band" aria-labelledby="between-h">
+<div class="wrap">
+<div class="sbs-head">
+<span class="mono">Stories between the stops</span>
+<h2 id="between-h" class="serif d2">The best stories aren't always at the landmarks.</h2>
+<p class="lead">Between the landmarks, many tours only give you directions. We tell stories: a few minutes about a forgotten character, a strange coincidence, a local legend or an event that happened in the street you are walking down. You arrive at each stop already curious, and a city starts to feel familiar.</p>
+</div>
+<ul class="pmc-grid"><li><a class="stamp pmc" href="PM-Tour-Imperial-Vienna.dc.html#story-01-02"><div class="stamp-in"><svg class="pmc-ico" viewBox="0 0 56 64" aria-hidden="true"><rect x="4" y="4" width="48" height="56" rx="2" fill="#FBF6EC" stroke="#33458A" stroke-width="3" stroke-dasharray="0.1 5.2" stroke-linecap="round"></rect><rect x="9" y="9" width="38" height="46" rx="1.5" fill="none" stroke="#33458A" stroke-width="1.4"></rect><path d="M28 46c-4.5-2.6-9.5-3.2-14-1.6V29c4.5-1.6 9.5-1 14 1.6zM28 46c4.5-2.6 9.5-3.2 14-1.6V29c-4.5-1.6-9.5-1-14 1.6z" fill="#F3E8D4" stroke="#33458A" stroke-width="1.8" stroke-linejoin="round"></path><path d="M17.5 34.4c2.8-.6 5.6-.2 7.6 .9M17.5 38.6c2.8-.6 5.6-.2 7.6 .9M38.5 34.4c-2.8-.6-5.6-.2-7.6 .9M38.5 38.6c-2.8-.6-5.6-.2-7.6 .9" fill="none" stroke="#33458A" stroke-opacity=".55" stroke-width="1.2" stroke-linecap="round"></path><path d="M23.5 23.5a6.4 6.4 0 0 1 9 0M20.4 20a10.8 10.8 0 0 1 15.2 0M17.4 16.6a15 15 0 0 1 21.2 0" fill="none" stroke="#C13F29" stroke-width="1.8" stroke-linecap="round"></path></svg><span class="pmc-txt"><span class="hand pmc-t">How Mozart made a living</span><span class="pmc-tag">Vienna</span></span></div></a></li><li><a class="stamp pmc" href="PM-Tour-Imperial-Vienna.dc.html#story-02-03"><div class="stamp-in"><svg class="pmc-ico" viewBox="0 0 56 64" aria-hidden="true"><rect x="4" y="4" width="48" height="56" rx="2" fill="#FBF6EC" stroke="#33458A" stroke-width="3" stroke-dasharray="0.1 5.2" stroke-linecap="round"></rect><rect x="9" y="9" width="38" height="46" rx="1.5" fill="none" stroke="#33458A" stroke-width="1.4"></rect><path d="M28 46c-4.5-2.6-9.5-3.2-14-1.6V29c4.5-1.6 9.5-1 14 1.6zM28 46c4.5-2.6 9.5-3.2 14-1.6V29c-4.5-1.6-9.5-1-14 1.6z" fill="#F3E8D4" stroke="#33458A" stroke-width="1.8" stroke-linejoin="round"></path><path d="M17.5 34.4c2.8-.6 5.6-.2 7.6 .9M17.5 38.6c2.8-.6 5.6-.2 7.6 .9M38.5 34.4c-2.8-.6-5.6-.2-7.6 .9M38.5 38.6c-2.8-.6-5.6-.2-7.6 .9" fill="none" stroke="#33458A" stroke-opacity=".55" stroke-width="1.2" stroke-linecap="round"></path><path d="M23.5 23.5a6.4 6.4 0 0 1 9 0M20.4 20a10.8 10.8 0 0 1 15.2 0M17.4 16.6a15 15 0 0 1 21.2 0" fill="none" stroke="#C13F29" stroke-width="1.8" stroke-linecap="round"></path></svg><span class="pmc-txt"><span class="hand pmc-t">A church built for its patron</span><span class="pmc-tag">Vienna</span></span></div></a></li><li><a class="stamp pmc" href="PM-Tour-Imperial-Vienna.dc.html#story-08-09"><div class="stamp-in"><svg class="pmc-ico" viewBox="0 0 56 64" aria-hidden="true"><rect x="4" y="4" width="48" height="56" rx="2" fill="#FBF6EC" stroke="#33458A" stroke-width="3" stroke-dasharray="0.1 5.2" stroke-linecap="round"></rect><rect x="9" y="9" width="38" height="46" rx="1.5" fill="none" stroke="#33458A" stroke-width="1.4"></rect><path d="M28 46c-4.5-2.6-9.5-3.2-14-1.6V29c4.5-1.6 9.5-1 14 1.6zM28 46c4.5-2.6 9.5-3.2 14-1.6V29c-4.5-1.6-9.5-1-14 1.6z" fill="#F3E8D4" stroke="#33458A" stroke-width="1.8" stroke-linejoin="round"></path><path d="M17.5 34.4c2.8-.6 5.6-.2 7.6 .9M17.5 38.6c2.8-.6 5.6-.2 7.6 .9M38.5 34.4c-2.8-.6-5.6-.2-7.6 .9M38.5 38.6c-2.8-.6-5.6-.2-7.6 .9" fill="none" stroke="#33458A" stroke-opacity=".55" stroke-width="1.2" stroke-linecap="round"></path><path d="M23.5 23.5a6.4 6.4 0 0 1 9 0M20.4 20a10.8 10.8 0 0 1 15.2 0M17.4 16.6a15 15 0 0 1 21.2 0" fill="none" stroke="#C13F29" stroke-width="1.8" stroke-linecap="round"></path></svg><span class="pmc-txt"><span class="hand pmc-t">Pastry from Bohemian kitchens</span><span class="pmc-tag">Vienna</span></span></div></a></li></ul>
+<p class="see-all"><a class="btn btn-line" href="PM-Stories.dc.html">More about our stories</a></p>
 </div>
 </section>
 
 <section id="ask" class="sec night walk" data-hermit-walk="" aria-labelledby="ask-h">
 <div class="wrap">
-<div class="sec-head"><div><div class="kick-row"><span class="mono">Your personal guide</span><sc-if value="{{askPlanned}}" hint-placeholder-val="{{ false }}"><span class="pill">Ask the city: planned · online only</span></sc-if></div><h2 id="ask-h" class="serif d2">A guide that fits around your curiosity.</h2><p class="lead">More than an app: a personal guide and storyteller in your pocket. Scroll on and walk a tour with the Hermit.</p></div></div>
+<div class="sec-head"><div><div class="kick-row"><span class="mono">Your personal guide</span><sc-if value="{{askPlanned}}" hint-placeholder-val="{{ false }}"><span class="pill">Ask the city: planned · online only</span></sc-if></div><h2 id="ask-h" class="serif d2">A guide that fits around your curiosity.</h2><p class="lead">Every walk is yours to shape. What you can change depends on the tour, and each tour page shows its options. Scroll on and walk a tour with the Hermit.</p></div></div>
 <div class="walk-grid">
 <div class="walk-stage"><div class="walk-art" id="walk-art"><img src="/_blob/5020b519fdf0ad78a6e92fb08615cc73" alt="Illustration: the Hermit and a companion, both wearing headphones, walk a winding route through an old European town. They choose between a short, a balanced and a full walk, take a detour through a park past a bandstand, and stop in front of a great domed cathedral to ask about it." width="1100" height="900" loading="lazy" decoding="async"></div></div>
-<ol class="walk-steps"><li class="walk-step"><span class="mono walk-n">01</span><h3 class="serif walk-t">Bring someone along</h3><p>Buy once, keep it for life. 2 phones included: a companion walks with you on their own phone.</p></li><li class="walk-step"><span class="mono walk-n">02</span><h3 class="serif walk-t">Set your pace</h3><p>Short 1 h 30 · Balanced 2 h · Full 2 h 30. Pick what fits your day.</p></li><li class="walk-step"><span class="mono walk-n">03</span><h3 class="serif walk-t">Take a detour</h3><p>Tell your guide what you love and it suggests a detour, with its own story and the minutes it adds.</p></li><li class="walk-step"><span class="mono walk-n">04</span><h3 class="serif walk-t">Ask the city</h3><p>Ask about anything you see. Your guide answers about the place in front of you, in seconds.</p></li></ol>
+<ol class="walk-steps"><li class="walk-step"><span class="mono walk-n">01</span><h3 class="serif walk-t">Bring someone along</h3><p>Share the walk, not your headphones: a companion listens along on their own phone.</p><p class="walk-av">Available on tours with companion listening.</p></li><li class="walk-step"><span class="mono walk-n">02</span><h3 class="serif walk-t">Set your pace</h3><p>Make the walk your own: stop, pause and carry on whenever you like.</p><p class="walk-av">Supported tours also come in different lengths, from the essentials to the complete experience.</p></li><li class="walk-step"><span class="mono walk-n">03</span><h3 class="serif walk-t">Take a detour</h3><p>Something catch your eye? Your guide suggests a detour, with its own story and the time it adds.</p><p class="walk-av">Optional detours on supported tours.</p></li><li class="walk-step"><span class="mono walk-n">04</span><h3 class="serif walk-t">Ask the city</h3><p>Curious about something? Ask your guide about the place in front of you.</p><p class="walk-av">Available on supported tours.</p></li></ol>
 </div>
 <span class="walk-l" data-k="short" hidden="">Short</span><span class="walk-l" data-k="balanced" hidden="">Balanced</span><span class="walk-l" data-k="full" hidden="">Full</span>
-<p class="walk-cta"><a class="btn btn-red" href="PM-Tours.dc.html">See all tours</a><a class="btn btn-line" href="PM-How.dc.html">How it works</a></p>
+<p class="walk-cta"><a class="btn btn-line" href="PM-How.dc.html">How it works</a></p>
 </div>
 </section>
 
-<section id="why" class="sec band" aria-labelledby="why-h">
+<section id="why" class="sec" aria-labelledby="why-h">
 <div class="wrap">
-<div class="sec-head"><div><span class="mono">Why Hermit Guide</span><h2 id="why-h" class="serif d2">Not just another audio tour.</h2><p class="lead why-lead">Traditional guided tours follow the group. Most conventional audio walks follow a predefined recording. <strong>Hermit Guide gives you the stories, freedom, and flexibility to make the experience your own.</strong></p></div></div>
-<div class="cmpt-wrap"><table class="cmpt"><caption class="sr">How Hermit Guide compares with a guided group tour and a standard audio tour</caption><thead><tr><td class="cf"></td><th scope="col" class="hg">Hermit Guide</th><th scope="col"><span class="lg">Guided group tour</span><span class="sh" aria-hidden="true">Guided tour</span></th><th scope="col"><span class="lg">Standard audio tour</span><span class="sh" aria-hidden="true">Audio tour</span></th></tr></thead><tbody><tr><th scope="row"><span class="cf-t">Start whenever you like</span><span class="cf-d">No fixed departure times or booking slots</span></th><td class="hg" data-l="Hermit Guide"><span class="ci y" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><span class="sr">Yes</span></td><td data-l="Guided tour"><span class="ci n" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></span><span class="sr">No</span></td><td data-l="Audio tour"><span class="ci y" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><span class="sr">Yes</span></td></tr><tr><th scope="row"><span class="cf-t">Ask questions on the spot</span><span class="cf-d">About the place or story in front of you</span></th><td class="hg" data-l="Hermit Guide"><span class="ci y" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><span class="sr">Yes</span></td><td data-l="Guided tour"><span class="ci y" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><span class="sr">Yes</span></td><td data-l="Audio tour"><span class="ci n" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></span><span class="sr">No</span></td></tr><tr><th scope="row"><span class="cf-t">Change your route as you go</span><span class="cf-d">Add, skip or swap stops mid-walk</span></th><td class="hg" data-l="Hermit Guide"><span class="ci y" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><span class="sr">Yes</span></td><td data-l="Guided tour"><span class="ci n" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></span><span class="sr">No</span></td><td data-l="Audio tour"><span class="ci n" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></span><span class="sr">No</span></td></tr><tr><th scope="row"><span class="cf-t">Stories between the landmarks</span><span class="cf-d">Not just at the famous sights</span></th><td class="hg" data-l="Hermit Guide"><span class="ci y" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><span class="sr">Yes</span></td><td data-l="Guided tour"><span class="cpart">Depends on the guide</span></td><td data-l="Audio tour"><span class="ci n" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></span><span class="sr">No</span></td></tr><tr><th scope="row"><span class="cf-t">Stories play where they happened</span><span class="cf-d">Triggered by GPS as you arrive</span></th><td class="hg" data-l="Hermit Guide"><span class="ci y" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><span class="sr">Yes</span></td><td data-l="Guided tour"><span class="ci y" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><span class="sr">Yes</span></td><td data-l="Audio tour"><span class="cpart">Some apps</span></td></tr></tbody><tfoot><tr><td class="cf"></td><td class="hg"><a class="btn btn-red cmpt-cta" href="PM-Tours.dc.html">See all tours</a></td><td></td><td></td></tr></tfoot></table></div><p class="cmpt-note">Compared with how these formats usually work. Individual tours and apps vary.</p>
+<div class="sec-head"><div><span class="mono">Why Hermit Guide</span><h2 id="why-h" class="serif d2">Not just another audio tour.</h2><p class="lead why-lead">Guided group tours run on a schedule. Many audio tours play a fixed recording along a fixed route. <strong>Hermit Guide is built around stories, and around your own way of walking.</strong></p></div></div>
+<div class="cmpt-wrap"><table class="cmpt cmpt-text"><caption class="sr">How Hermit Guide compares with a guided group tour and a standard audio tour</caption><thead><tr><td class="cf"></td><th scope="col" class="hg">Hermit Guide</th><th scope="col"><span class="lg">Guided group tour</span><span class="sh" aria-hidden="true">Guided tour</span></th><th scope="col"><span class="lg">Standard audio tour</span><span class="sh" aria-hidden="true">Audio tour</span></th></tr></thead><tbody><tr><th scope="row"><span class="cf-t">When you start</span><span class="cf-d">Booking and departure times</span></th><td class="hg" data-l="Hermit Guide"><span class="cv">Whenever you like</span></td><td data-l="Guided tour"><span class="cv">At set times</span></td><td data-l="Audio tour"><span class="cv">Usually whenever you like</span></td></tr><tr><th scope="row"><span class="cf-t">Your pace</span><span class="cf-d">Stopping, pausing, lingering</span></th><td class="hg" data-l="Hermit Guide"><span class="cv">Your own</span></td><td data-l="Guided tour"><span class="cv">The group’s</span></td><td data-l="Audio tour"><span class="cv">Usually your own</span></td></tr><tr><th scope="row"><span class="cf-t">How the stories start</span><span class="cf-d">At each place</span></th><td class="hg" data-l="Hermit Guide"><span class="cv">By GPS, where they happened</span></td><td data-l="Guided tour"><span class="cv">When the guide tells them</span></td><td data-l="Audio tour"><span class="cv">GPS or play button, by provider</span></td></tr><tr><th scope="row"><span class="cf-t">Between the landmarks</span><span class="cf-d">What you hear on the way</span></th><td class="hg" data-l="Hermit Guide"><span class="cv">Stories written for the walk</span></td><td data-l="Guided tour"><span class="cv">Depends on the guide</span></td><td data-l="Audio tour"><span class="cv">Depends on the provider</span></td></tr><tr><th scope="row"><span class="cf-t">Story length</span><span class="cf-d">Shorter or longer narration</span></th><td class="hg" data-l="Hermit Guide"><span class="cv">Several lengths on supported tours</span></td><td data-l="Guided tour"><span class="cv">Usually fixed</span></td><td data-l="Audio tour"><span class="cv">Usually one version</span></td></tr><tr><th scope="row"><span class="cf-t">Detours</span><span class="cf-d">Adding a side trip</span></th><td class="hg" data-l="Hermit Guide"><span class="cv">Optional, on supported tours</span></td><td data-l="Guided tour"><span class="cv">Set by the guide</span></td><td data-l="Audio tour"><span class="cv">Typically fixed</span></td></tr><tr><th scope="row"><span class="cf-t">Questions</span><span class="cf-d">About what is in front of you</span></th><td class="hg" data-l="Hermit Guide"><span class="cv">On supported tours</span></td><td data-l="Guided tour"><span class="cv">Ask the guide</span></td><td data-l="Audio tour"><span class="cv">Depends on the provider</span></td></tr><tr><th scope="row"><span class="cf-t">Listening together</span><span class="cf-d">A companion on their own phone</span></th><td class="hg" data-l="Hermit Guide"><span class="cv">On tours with companion listening</span></td><td data-l="Guided tour"><span class="cv">The whole group listens</span></td><td data-l="Audio tour"><span class="cv">Depends on the provider</span></td></tr></tbody></table></div><p class="cmpt-note">Compared with how these formats usually work. Individual tours, guides and apps vary.</p>
 </div>
 </section>
 
-<section id="between" class="sec" aria-labelledby="between-h">
-<div class="wrap">
-<div class="sbs-head">
-<span class="mono">Stories between the stops</span>
-<h2 id="between-h" class="serif d2">The best stories aren't always at the landmarks.</h2>
-<p class="lead">Every place you visit is full of forgotten characters, curious tidbits, chance encounters, legends and anecdotes that most visitors never hear. Our stories bring them to you, so a city stops being a list of sights and starts to feel familiar.</p>
-</div>
-<ol class="sbs-points"><li><span class="mono sbs-n">01</span><h3>What a story is</h3><p>A few minutes about a forgotten character, a strange coincidence, a local legend or an anecdote, told about the street you are standing in.</p></li><li><span class="mono sbs-n">02</span><h3>Why between the stops</h3><p>On most tours, the walk from one landmark to the next is just directions. That is where we tell our stories, so no part of the walk is dead time.</p></li><li><span class="mono sbs-n">03</span><h3>What it changes</h3><p>You arrive at each stop already curious, and you leave knowing the people and moments behind the place, not only its name and date.</p></li></ol>
-<ul class="pmc-grid"><li><a class="stamp pmc" href="PM-Tour-Imperial-Vienna.dc.html#story-01-02"><div class="stamp-in"><svg class="pmc-ico" viewBox="0 0 56 64" aria-hidden="true"><rect x="4" y="4" width="48" height="56" rx="2" fill="#FBF6EC" stroke="#33458A" stroke-width="3" stroke-dasharray="0.1 5.2" stroke-linecap="round"></rect><rect x="9" y="9" width="38" height="46" rx="1.5" fill="none" stroke="#33458A" stroke-width="1.4"></rect><path d="M28 46c-4.5-2.6-9.5-3.2-14-1.6V29c4.5-1.6 9.5-1 14 1.6zM28 46c4.5-2.6 9.5-3.2 14-1.6V29c-4.5-1.6-9.5-1-14 1.6z" fill="#F3E8D4" stroke="#33458A" stroke-width="1.8" stroke-linejoin="round"></path><path d="M17.5 34.4c2.8-.6 5.6-.2 7.6 .9M17.5 38.6c2.8-.6 5.6-.2 7.6 .9M38.5 34.4c-2.8-.6-5.6-.2-7.6 .9M38.5 38.6c-2.8-.6-5.6-.2-7.6 .9" fill="none" stroke="#33458A" stroke-opacity=".55" stroke-width="1.2" stroke-linecap="round"></path><path d="M23.5 23.5a6.4 6.4 0 0 1 9 0M20.4 20a10.8 10.8 0 0 1 15.2 0M17.4 16.6a15 15 0 0 1 21.2 0" fill="none" stroke="#C13F29" stroke-width="1.8" stroke-linecap="round"></path></svg><span class="pmc-txt"><span class="hand pmc-t">How Mozart made a living</span><span class="pmc-tag">Vienna</span></span></div></a></li><li><a class="stamp pmc" href="PM-Tour-Imperial-Vienna.dc.html#story-02-03"><div class="stamp-in"><svg class="pmc-ico" viewBox="0 0 56 64" aria-hidden="true"><rect x="4" y="4" width="48" height="56" rx="2" fill="#FBF6EC" stroke="#33458A" stroke-width="3" stroke-dasharray="0.1 5.2" stroke-linecap="round"></rect><rect x="9" y="9" width="38" height="46" rx="1.5" fill="none" stroke="#33458A" stroke-width="1.4"></rect><path d="M28 46c-4.5-2.6-9.5-3.2-14-1.6V29c4.5-1.6 9.5-1 14 1.6zM28 46c4.5-2.6 9.5-3.2 14-1.6V29c-4.5-1.6-9.5-1-14 1.6z" fill="#F3E8D4" stroke="#33458A" stroke-width="1.8" stroke-linejoin="round"></path><path d="M17.5 34.4c2.8-.6 5.6-.2 7.6 .9M17.5 38.6c2.8-.6 5.6-.2 7.6 .9M38.5 34.4c-2.8-.6-5.6-.2-7.6 .9M38.5 38.6c-2.8-.6-5.6-.2-7.6 .9" fill="none" stroke="#33458A" stroke-opacity=".55" stroke-width="1.2" stroke-linecap="round"></path><path d="M23.5 23.5a6.4 6.4 0 0 1 9 0M20.4 20a10.8 10.8 0 0 1 15.2 0M17.4 16.6a15 15 0 0 1 21.2 0" fill="none" stroke="#C13F29" stroke-width="1.8" stroke-linecap="round"></path></svg><span class="pmc-txt"><span class="hand pmc-t">A church built for its patron</span><span class="pmc-tag">Vienna</span></span></div></a></li><li><a class="stamp pmc" href="PM-Tour-Imperial-Vienna.dc.html#story-08-09"><div class="stamp-in"><svg class="pmc-ico" viewBox="0 0 56 64" aria-hidden="true"><rect x="4" y="4" width="48" height="56" rx="2" fill="#FBF6EC" stroke="#33458A" stroke-width="3" stroke-dasharray="0.1 5.2" stroke-linecap="round"></rect><rect x="9" y="9" width="38" height="46" rx="1.5" fill="none" stroke="#33458A" stroke-width="1.4"></rect><path d="M28 46c-4.5-2.6-9.5-3.2-14-1.6V29c4.5-1.6 9.5-1 14 1.6zM28 46c4.5-2.6 9.5-3.2 14-1.6V29c-4.5-1.6-9.5-1-14 1.6z" fill="#F3E8D4" stroke="#33458A" stroke-width="1.8" stroke-linejoin="round"></path><path d="M17.5 34.4c2.8-.6 5.6-.2 7.6 .9M17.5 38.6c2.8-.6 5.6-.2 7.6 .9M38.5 34.4c-2.8-.6-5.6-.2-7.6 .9M38.5 38.6c-2.8-.6-5.6-.2-7.6 .9" fill="none" stroke="#33458A" stroke-opacity=".55" stroke-width="1.2" stroke-linecap="round"></path><path d="M23.5 23.5a6.4 6.4 0 0 1 9 0M20.4 20a10.8 10.8 0 0 1 15.2 0M17.4 16.6a15 15 0 0 1 21.2 0" fill="none" stroke="#C13F29" stroke-width="1.8" stroke-linecap="round"></path></svg><span class="pmc-txt"><span class="hand pmc-t">Pastry from Bohemian kitchens</span><span class="pmc-tag">Vienna</span></span></div></a></li></ul>
-<p class="see-all"><a class="btn btn-line" href="PM-Stories.dc.html">More about our stories</a></p>
-</div>
-</section>
 <sc-if value="{{showReviews}}" hint-placeholder-val="{{ false }}">
 <section class="sec band" aria-labelledby="rev-h">
 <div class="wrap" style="display: flex; flex-direction: column; gap: 28px;">
@@ -177,15 +180,16 @@ body{margin:0}
 <section id="faq" class="sec" aria-labelledby="faq-h">
 <div class="wrap two faq-two">
 <div class="faq-side"><span class="mono">FAQ</span><h2 id="faq-h" class="serif d2">Frequently asked questions</h2><p class="lead">The questions we hear most. Price, offline use, accessibility and more are on the FAQ page.</p><a class="btn btn-line faq-all" href="PM-FAQ.dc.html">See all questions</a></div>
-<div class="faq"><details open><summary><span class="qn">Q.01</span><span class="qt">What is a self-guided audio walking tour?</span><span class="pm-i" aria-hidden="true"></span></summary><p>A walk you take at your own pace, with stories on your phone. GPS starts each story when you reach the place, so you can look up instead of at a map.</p></details><details><summary><span class="qn">Q.02</span><span class="qt">Can I try it for free?</span><span class="pm-i" aria-hidden="true"></span></summary><p>Yes. First 2 stops free on every tour, with a few questions to the guide. No account needed.</p></details><details><summary><span class="qn">Q.03</span><span class="qt">Can two of us listen together?</span><span class="pm-i" aria-hidden="true"></span></summary><p>Yes. 2 phones included: a companion follows on their own phone at no extra cost.</p></details><details><summary><span class="qn">Q.04</span><span class="qt">How long does a walk take?</span><span class="pm-i" aria-hidden="true"></span></summary><p>Every tour comes in three lengths, Short, Balanced and Full, and its page shows the times. Pause any time and finish another day.</p></details><details><summary><span class="qn">Q.05</span><span class="qt">Does it work without internet?</span><span class="pm-i" aria-hidden="true"></span></summary><p>Yes, once the tour is downloaded. Stories, photos and the map play offline; live questions need a connection.</p></details></div>
+<div class="faq"><details open><summary><span class="qn">Q.01</span><span class="qt">What is a self-guided GPS audio tour?</span><span class="pm-i" aria-hidden="true"></span></summary><p>A walk you take on your own, with stories on your phone instead of a guide beside you. There is no group and no fixed meeting time, and you walk at your own pace.</p></details><details><summary><span class="qn">Q.02</span><span class="qt">How does the audio start?</span><span class="pm-i" aria-hidden="true"></span></summary><p>By GPS. In the app, each story starts when you reach the place it is about, so you can look around instead of at your screen.</p></details><details><summary><span class="qn">Q.03</span><span class="qt">Do I need to book a time?</span><span class="pm-i" aria-hidden="true"></span></summary><p>No. There are no time slots and no meeting point: start whenever you are ready.</p></details><details><summary><span class="qn">Q.04</span><span class="qt">Can I try a tour before buying?</span><span class="pm-i" aria-hidden="true"></span></summary><p>Yes, on tours with a free preview: their first stops play before you buy. Each tour page shows its preview.</p></details><details><summary><span class="qn">Q.05</span><span class="qt">Can I walk at my own pace?</span><span class="pm-i" aria-hidden="true"></span></summary><p>Yes. Stop for a coffee, pause the story and carry on when you are ready. Where a tour offers several lengths, you also choose how much of it to walk; the tour page shows its options.</p></details><details><summary><span class="qn">Q.06</span><span class="qt">Can I walk with a companion?</span><span class="pm-i" aria-hidden="true"></span></summary><p>On tours that include a second phone, yes: a companion follows on their own phone at no extra cost. Each tour page shows how many phones one purchase covers.</p></details><details><summary><span class="qn">Q.07</span><span class="qt">Does the tour work offline?</span><span class="pm-i" aria-hidden="true"></span></summary><p>Once a tour is downloaded, its stories play without a connection; each tour page shows what works offline. On tours that offer questions to the guide, asking needs a connection.</p></details></div>
 </div>
 </section>
 
 <section id="get-app" class="getapp" aria-labelledby="dl-h">
 <div class="wrap getapp-in">
 <span class="getapp-icon"><img src="/_blob/772d5becbd8ed4de3e480e780a5aaabc" alt=""></span>
-<h2 id="dl-h" class="serif getapp-h">Download the Hermit Guide app</h2>
-<div class="getapp-btns"><a class="sbadge" href="#app-store"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"></rect><path d="M10.5 18.5h3"></path></svg><span><small>Download on the</small><b>App Store</b></span></a><a class="sbadge" href="#google-play"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 3v18l14.5-9z"></path></svg><span><small>GET IT ON</small><b>Google Play</b></span></a></div>
+<h2 id="dl-h" class="serif getapp-h">Your next walk starts here.</h2>
+<p class="lead getapp-lead">Pick a tour, then take it with you in the Hermit Guide app.</p>
+<div class="getapp-btns"><a class="btn btn-red" href="PM-Tours.dc.html">Explore tours</a><a class="btn btn-line" href="PM-GetApp.dc.html">Get the app</a></div>
 </div>
 </section>
 
@@ -676,6 +680,28 @@ body{margin:0}
 })(typeof window !== 'undefined' ? window : this);
 /* ---- end Hermit Walk ---- */
 const HG_INDEX = [{"badge": "IV", "title": "Imperial Vienna", "sub": "Tour · Vienna · 1 h 30 – 2 h 30 · €6.99", "href": "PM-Tour-Imperial-Vienna.dc.html", "keys": "imperial history habsburg hofburg opera tour walk"}, {"badge": "VIE", "title": "Vienna", "sub": "City · Austria · available now", "href": "PM-City-Vienna.dc.html", "keys": "wien vienna austria city"}, {"badge": "PRG", "title": "Prague", "sub": "City · Czechia · coming soon", "href": "PM-Cities.dc.html#prague", "keys": "prague praha czech"}, {"badge": "BTS", "title": "Bratislava", "sub": "City · Slovakia · coming soon", "href": "PM-Cities.dc.html#bratislava", "keys": "bratislava slovakia"}, {"badge": "BUD", "title": "Budapest", "sub": "City · Hungary · coming soon", "href": "PM-Cities.dc.html#budapest", "keys": "budapest hungary"}, {"badge": "LJU", "title": "Ljubljana", "sub": "City · Slovenia · coming soon", "href": "PM-Cities.dc.html#ljubljana", "keys": "ljubljana slovenia"}, {"badge": "ZAG", "title": "Zagreb", "sub": "City · Croatia · coming soon", "href": "PM-Cities.dc.html#zagreb", "keys": "zagreb croatia"}, {"badge": "KRK", "title": "Kraków", "sub": "City · Poland · coming soon", "href": "PM-Cities.dc.html#krakow", "keys": "krakow kraków poland"}];
+const HG_SEARCH = {
+  labels: {"popular": "Popular right now", "one": "{n} result", "other": "{n} results"},
+  vals(c) {
+    const s = c.state, q = s.q || '', t = q.trim().toLowerCase();
+    const raw = t ? HG_INDEX.filter((it) => t.split(/\s+/).every((w) => (it.title + ' ' + it.sub + ' ' + it.keys).toLowerCase().indexOf(w) !== -1)) : HG_INDEX.slice(0, 3);
+    const close = () => { clearTimeout(c._bt); c.setState({ focus: false }); };
+    return {
+      q: q,
+      onQ: (e) => c.setState({ q: e.target.value, focus: true }),
+      onFocus: () => { clearTimeout(c._bt); c.setState({ focus: true }); },
+      // focus moving inside the search (field, button, results) keeps the results open; leaving closes them
+      onBlur: (e) => { const n = e && e.relatedTarget; if (n && n.closest && n.closest('.tsearch')) return; clearTimeout(c._bt); c._bt = setTimeout(() => c.setState({ focus: false }), 180); },
+      onKey: (e) => { if (e.key === 'Escape' && c.state.focus) { e.preventDefault(); close(); } },
+      closePop: close,
+      showPop: s.focus,
+      showPopStr: s.focus ? 'true' : 'false',
+      popLabel: t ? HG_SEARCH.labels[raw.length === 1 ? 'one' : 'other'].replace('{n}', raw.length) : HG_SEARCH.labels.popular,
+      results: raw.map((r) => ({ ...r, go: close })),
+      noResults: !!t && raw.length === 0,
+    };
+  },
+};
 const SENT = ["Welcome to the Vienna State Opera, the first stop of Imperial Vienna.", "This was the first great building on the new Ringstrasse, and it opened in May 1869 with Mozart's Don Giovanni.", "The Viennese were not impressed.", "The street in front was raised after building began, so the house seemed to sink, and people mocked it as a sunken box.", "Now turn toward the Ring. On the way to the Secession, you'll hear how Mozart actually paid his rent."];
 const STARTS = []; (function () { let n = 0; SENT.forEach((s) => { STARTS.push(n); n += s.length + 1; }); })();
 const TOTAL = SENT.join(' ').length;
@@ -719,7 +745,7 @@ class Component extends DCLogic {
   speakFrom(idx) {
     const synth = (typeof window !== 'undefined') ? window.speechSynthesis : null;
     this._u = null;
-    if (!synth || typeof SpeechSynthesisUtterance === 'undefined') { this.setState({ playing: true, sent: idx, prog: STARTS[idx] / TOTAL }); return; }
+    if (!synth || typeof SpeechSynthesisUtterance === 'undefined') { this.setState({ playing: false, noVoice: true, sent: idx, prog: STARTS[idx] / TOTAL }); return; }
     synth.cancel();
     const text = SENT.slice(idx).join(' ');
     const base = STARTS[idx];
@@ -736,6 +762,8 @@ class Component extends DCLogic {
       this.setState({ sent: si, prog: abs / TOTAL });
     };
     u.onend = () => { if (this._u !== u) return; this._u = null; this.setState({ playing: false, sent: -1, prog: 1 }); };
+    // a voice that fails to play (no voices, blocked audio) ends the demo with a way on; a stop by the visitor is no failure
+    u.onerror = (e) => { if (this._u !== u || (e && (e.error === 'interrupted' || e.error === 'canceled'))) return; this._u = null; this.setState({ playing: false, noVoice: true }); };
     this._u = u;
     this.setState({ playing: true, sent: idx, prog: base / TOTAL });
     synth.speak(u);
@@ -746,23 +774,25 @@ class Component extends DCLogic {
   }
   renderVals() {
     const s = this.state;
-    const q = s.q || '';
-    const t = q.trim().toLowerCase();
-    const raw = t ? HG_INDEX.filter((it) => t.split(/\s+/).every((w) => (it.title + ' ' + it.sub + ' ' + it.keys).toLowerCase().indexOf(w) !== -1)) : HG_INDEX.slice(0, 3);
-    const results = raw.map((r) => ({ ...r, go: () => this.setState({ focus: false }) }));
     const cur = s.sent < 0 ? 0 : s.sent;
     const prog = Math.min(1, Math.max(0, s.prog || 0));
     return {
       ...HG_NAV.vals(this),
-      q: q,
-      onQ: (e) => this.setState({ q: e.target.value, focus: true }),
-      onFocus: () => { clearTimeout(this._bt); this.setState({ focus: true }); },
-      onBlur: () => { this._bt = setTimeout(() => this.setState({ focus: false }), 180); },
-      showPop: s.focus,
-      showPopStr: s.focus ? 'true' : 'false',
-      popLabel: t ? (raw.length + (raw.length === 1 ? ' result' : ' results')) : 'Popular right now',
-      results: results,
-      noResults: !!t && raw.length === 0,
+      ...HG_SEARCH.vals(this),
+      // "Hear a story": start the phone demo (stop 1, read by the device voice and labelled as such) and bring the phone
+      // into view on narrow screens, where it sits below the hero text
+      hearStory: () => {   // "Try the audio demo": one press starts the demo once (a press while it plays does not restart it)
+        if (!this.state.playing) this.speakFrom((this.state.sent < 0 || this.state.prog >= 1) ? 0 : this.state.sent);
+        if (typeof document === 'undefined') return;
+        const ph = document.querySelector('.hero-ph'), pl = ph && ph.querySelector('.pl');
+        if (!ph) return;
+        const r = ph.getBoundingClientRect();
+        if (r.top < 0 || r.bottom > window.innerHeight) {
+          const still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          ph.scrollIntoView({ block: 'center', behavior: still ? 'auto' : 'smooth' });
+        }
+        if (pl) setTimeout(() => pl.focus({ preventScroll: true }), 60);
+      },
       playing: s.playing,
       paused: !s.playing,
       playLabel: s.playing ? 'Pause the story' : "Play the story of stop 1, Vienna State Opera",
@@ -772,7 +802,8 @@ class Component extends DCLogic {
       progPct: Math.round(prog * 100),
       elapsed: fmt(prog * DUR),
       total: fmt(DUR),
-      caption: s.sent >= 0 ? SENT[s.sent] : (prog >= 1 ? "That was stop 1. In the app, the story of stop 2 starts when you reach the Secession." : 'Press play to hear stop 1. This preview is read by your device\'s voice; the app plays the recorded narration.'),
+      noVoice: !!s.noVoice,
+      caption: s.noVoice ? 'Your browser cannot read the demo aloud. How it works shows what the app does.' : s.sent >= 0 ? SENT[s.sent] : (prog >= 1 ? "That was stop 1. In the app, the story of stop 2 starts when you reach the Secession." : 'Press play to hear stop 1. This preview is read by your device\'s voice; the app plays the recorded narration.'),
       askPlanned: !!this.props.askPlanned, pmCls: this.props.oneFont ? 'pm one-font' : 'pm',
       showReviews: !!this.props.showReviews
     };

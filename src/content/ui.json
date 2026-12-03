@@ -425,16 +425,16 @@
   "home.bring": {
     "claim": "devices",
     "en": {
-      "uniform": "Buy once, keep it for life. {all.devices_included}: a companion walks with you on their own phone.",
-      "all": "Buy once, keep it for life. At least {all.devices_min} phones included: a companion walks with you on their own phone.",
-      "some": "Buy once, keep it for life. On selected tours, a companion walks with you on their own phone.",
-      "none": "Buy once, keep it for life. Each tour page shows how many phones one purchase covers."
+      "uniform": "Available on tours with companion listening.",
+      "all": "Available on tours with companion listening.",
+      "some": "Available on tours with companion listening.",
+      "none": "Each tour page shows how many phones one purchase covers."
     },
     "de": {
-      "uniform": "Einmal kaufen, für immer behalten. {all.devices_included}: Eine Begleitung geht auf ihrem eigenen Handy mit.",
-      "all": "Einmal kaufen, für immer behalten. Mindestens {all.devices_min} Handys inklusive: Eine Begleitung geht auf ihrem eigenen Handy mit.",
-      "some": "Einmal kaufen, für immer behalten. Bei ausgewählten Touren geht eine Begleitung auf ihrem eigenen Handy mit.",
-      "none": "Einmal kaufen, für immer behalten. Auf jeder Tourseite steht, für wie viele Handys ein Kauf gilt."
+      "uniform": "Bei Touren mit Begleitfunktion.",
+      "all": "Bei Touren mit Begleitfunktion.",
+      "some": "Bei Touren mit Begleitfunktion.",
+      "none": "Jede Tourseite zeigt, wie viele Handys ein Kauf umfasst."
     }
   },
   "home.pace": {
@@ -719,33 +719,33 @@
     }
   },
   "faq.try_free": {
-    "claim": "preview_qa",
+    "claim": "preview",
     "en": {
-      "uniform": "Yes. {all.preview} on every tour, with a few questions to the guide. No account needed.",
-      "all": "Yes. The first stops of every tour are free, with a few questions to the guide. No account needed.",
-      "some": "On selected tours, yes: the first stops are free. Each tour page shows its free preview. No account needed.",
-      "none": "Each tour page shows whether it has a free preview. No account needed."
+      "uniform": "Yes, on tours with a free preview: their first stops play before you buy. Each tour page shows its preview.",
+      "all": "Yes, on tours with a free preview: their first stops play before you buy. Each tour page shows its preview.",
+      "some": "On tours with a free preview, yes: their first stops play before you buy. Each tour page shows whether it has one.",
+      "none": "Each tour page shows whether it has a free preview."
     },
     "de": {
-      "uniform": "Ja. {all.preview} bei jeder Tour, mit ein paar Fragen an den Guide. Kein Konto nötig.",
-      "all": "Ja. Die ersten Stationen jeder Tour sind kostenlos, mit ein paar Fragen an den Guide. Kein Konto nötig.",
-      "some": "Bei ausgewählten Touren ja: Die ersten Stationen sind kostenlos. Jede Tourseite zeigt ihre kostenlose Vorschau. Kein Konto nötig.",
-      "none": "Jede Tourseite zeigt, ob es eine kostenlose Vorschau gibt. Kein Konto nötig."
+      "uniform": "Ja, bei Touren mit kostenloser Vorschau: Ihre ersten Stationen kannst du vor dem Kauf hören. Jede Tourseite zeigt ihre Vorschau.",
+      "all": "Ja, bei Touren mit kostenloser Vorschau: Ihre ersten Stationen kannst du vor dem Kauf hören. Jede Tourseite zeigt ihre Vorschau.",
+      "some": "Bei Touren mit kostenloser Vorschau, ja: Ihre ersten Stationen kannst du vor dem Kauf hören. Jede Tourseite zeigt, ob es eine gibt.",
+      "none": "Jede Tourseite zeigt, ob es eine kostenlose Vorschau gibt."
     }
   },
   "faq.companion": {
     "claim": "devices",
     "en": {
-      "uniform": "Yes. {all.devices_included}: a companion follows on their own phone at no extra cost.",
-      "all": "Yes. At least {all.devices_min} phones are included: a companion follows on their own phone at no extra cost.",
-      "some": "On selected tours: a second phone is included, so a companion follows on their own phone at no extra cost. Each tour page shows what is included.",
+      "uniform": "On tours that include a second phone, yes: a companion follows on their own phone at no extra cost. Each tour page shows how many phones one purchase covers.",
+      "all": "On tours that include more than one phone, yes: a companion follows on their own phone at no extra cost. Each tour page shows how many phones one purchase covers.",
+      "some": "On tours that include a second phone, yes: a companion follows on their own phone at no extra cost. Each tour page shows how many phones one purchase covers.",
       "none": "Each tour page shows how many phones one purchase covers."
     },
     "de": {
-      "uniform": "Ja. {all.devices_included}: Deine Begleitung folgt auf dem eigenen Handy, ohne Aufpreis.",
-      "all": "Ja. Mindestens {all.devices_min} Handys sind inklusive: Deine Begleitung folgt auf dem eigenen Handy, ohne Aufpreis.",
-      "some": "Bei ausgewählten Touren ist ein zweites Handy inklusive: Deine Begleitung folgt auf dem eigenen Handy, ohne Aufpreis. Auf jeder Tourseite steht, was enthalten ist.",
-      "none": "Auf jeder Tourseite steht, für wie viele Handys ein Kauf gilt."
+      "uniform": "Bei Touren mit einem zweiten Handy, ja: Deine Begleitung folgt auf dem eigenen Handy, ohne Aufpreis. Jede Tourseite zeigt, wie viele Handys ein Kauf umfasst.",
+      "all": "Bei Touren mit mehr als einem Handy, ja: Deine Begleitung folgt auf dem eigenen Handy, ohne Aufpreis. Jede Tourseite zeigt, wie viele Handys ein Kauf umfasst.",
+      "some": "Bei Touren mit einem zweiten Handy, ja: Deine Begleitung folgt auf dem eigenen Handy, ohne Aufpreis. Jede Tourseite zeigt, wie viele Handys ein Kauf umfasst.",
+      "none": "Jede Tourseite zeigt, wie viele Handys ein Kauf umfasst."
     }
   },
   "nav.home": {
@@ -919,5 +919,53 @@
   "page.terms": {
     "en": "Terms and conditions",
     "de": "AGB"
+  },
+  "search.label": {
+    "en": "Search for a tour or a city",
+    "de": "Suche nach einer Tour oder einer Stadt"
+  },
+  "search.button": {
+    "en": "Search",
+    "de": "Suchen"
+  },
+  "search.results": {
+    "en": "Results",
+    "de": "Ergebnisse"
+  },
+  "search.all": {
+    "en": "Browse all tours",
+    "de": "Alle Touren ansehen"
+  },
+  "search.placeholder": {
+    "en": "Search a city or tour",
+    "de": "Stadt oder Tour suchen"
+  },
+  "search.placeholder.home": {
+    "en": "Where would you like to explore?",
+    "de": "Wo möchtest du losgehen?"
+  },
+  "search.popular": {
+    "en": "Popular right now",
+    "de": "Gerade beliebt"
+  },
+  "search.n_results": {
+    "en": {
+      "one": "{n} result",
+      "other": "{n} results"
+    },
+    "de": {
+      "one": "{n} Ergebnis",
+      "other": "{n} Ergebnisse"
+    }
+  },
+  "home.interest.count": {
+    "en": {
+      "one": "{n} tour:",
+      "other": "{n} tours, including:"
+    },
+    "de": {
+      "one": "{n} Tour:",
+      "other": "{n} Touren, darunter:"
+    }
   }
 }

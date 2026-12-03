@@ -5,7 +5,7 @@
 <title>Audio walking tours — Hermit Guide</title>
 <meta name="description" content="All Hermit Guide self-guided audio walking tours. Filter by city, theme and availability.">
 <script src="./support.js"></script>
-<link rel="stylesheet" href="/_blob/ef09752903fa46b562f58fae516545c6">
+<link rel="stylesheet" href="/_blob/2d6760a5744120b57b552d1958c00a1e">
 </head>
 <body>
 <x-dc>
@@ -25,20 +25,7 @@ body{margin:0}
 [[hg:crumbs]]
 <div class="tours-head" style="margin-top: 14px;">
 <div class="head-stack"><h1 id="tours-h" class="serif d1">Our tours</h1><p class="lead">Self-guided audio walking tours. Pick a city, pick a story.</p></div>
-<div class="tsearch" role="search">
-<label class="sr" for="q">Search for a tour or a city</label>
-<input id="q" type="search" autocomplete="off" placeholder="Search a city or tour" role="combobox" aria-autocomplete="list" aria-controls="q-pop" aria-expanded="{{showPopStr}}" value="{{q}}" onChange="{{onQ}}" onFocus="{{onFocus}}" onBlur="{{onBlur}}">
-<button type="button" class="go" aria-label="Search" onClick="{{onFocus}}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg></button>
-<sc-if value="{{showPop}}" hint-placeholder-val="{{ false }}">
-<div id="q-pop" class="tpop" role="listbox" aria-label="Results">
-<span class="tpop-l">{{popLabel}}</span>
-<sc-for list="{{results}}" as="r" hint-placeholder-count="3">
-<a class="tres" role="option" href="{{r.href}}" onMouseDown="{{r.go}}"><span class="tres-b">{{r.badge}}</span><span class="tres-txt"><span class="tres-t">{{r.title}}</span><span class="mono tres-s">{{r.sub}}</span></span></a>
-</sc-for>
-<sc-if value="{{noResults}}" hint-placeholder-val="{{ false }}"><p class="tpop-empty">[[hg:t:search.empty]]</p></sc-if>
-</div>
-</sc-if>
-</div>
+[[hg:search]]
 </div>
 <div class="feat-label"><span class="mono">Featured tour</span></div>
 [[hg:featured list=tours.featured]]
@@ -76,6 +63,7 @@ body{margin:0}
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"askPlanned": {"editor": "boolean", "default": false, "section": "Content"}, "showReviews": {"editor": "boolean", "default": false, "section": "Content"}, "oneFont": {"editor": "boolean", "default": false, "section": "Typography"}, "$preview": {"width": 1440, "height": 3400}}'>
 [[hg:js:search_index]]
+[[hg:js:search]]
 [[hg:js:demo]]
 const STARTS = []; (function () { let n = 0; SENT.forEach((s) => { STARTS.push(n); n += s.length + 1; }); })();
 const TOTAL = SENT.join(' ').length;
@@ -129,23 +117,11 @@ class Component extends DCLogic {
     if (s.sort === 'az') idx.sort((a, b) => TOUR_F[a].name.localeCompare(TOUR_F[b].name));
     if (s.sort === 'soon') idx.sort((a, b) => (TOUR_F[b].live - TOUR_F[a].live) || TOUR_F[a].name.localeCompare(TOUR_F[b].name));
     const ord = []; idx.forEach((ti, pos) => { ord[ti] = pos; });
-    const q = s.q || '';
-    const t = q.trim().toLowerCase();
-    const raw = t ? HG_INDEX.filter((it) => t.split(/\s+/).every((w) => (it.title + ' ' + it.sub + ' ' + it.keys).toLowerCase().indexOf(w) !== -1)) : HG_INDEX.slice(0, 3);
-    const results = raw.map((r) => ({ ...r, go: () => this.setState({ focus: false }) }));
     const cur = s.sent < 0 ? 0 : s.sent;
     const prog = Math.min(1, Math.max(0, s.prog || 0));
     const v = {
       ...HG_NAV.vals(this),
-      q: q,
-      onQ: (e) => this.setState({ q: e.target.value, focus: true }),
-      onFocus: () => { clearTimeout(this._bt); this.setState({ focus: true }); },
-      onBlur: () => { this._bt = setTimeout(() => this.setState({ focus: false }), 180); },
-      showPop: s.focus,
-      showPopStr: s.focus ? 'true' : 'false',
-      popLabel: t ? (raw.length + (raw.length === 1 ? ' result' : ' results')) : 'Popular right now',
-      results: results,
-      noResults: !!t && raw.length === 0,
+      ...HG_SEARCH.vals(this),
       playing: s.playing,
       paused: !s.playing,
       playLabel: s.playing ? 'Pause the story' : [[hg:js:text:phone.play]],

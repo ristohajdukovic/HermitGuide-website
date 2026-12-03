@@ -465,6 +465,28 @@ import { DCLogic, mount } from '../dc.js';
 })(typeof window !== 'undefined' ? window : this);
 /* ---- end Hermit Walk ---- */
 const HG_INDEX = [{"badge": "IV", "title": "Kaiserliches Wien", "sub": "Tour · Wien · 1 h 30 – 2 h 30 · 6,99 €", "href": "/de/tours/imperial-vienna/", "keys": "kaiserlich kaiserliches imperial geschichte history habsburg hofburg oper opera tour spaziergang walk"}, {"badge": "VIE", "title": "Wien", "sub": "Stadt · Österreich · jetzt verfügbar", "href": "/de/cities/vienna/", "keys": "wien vienna österreich austria stadt city"}, {"badge": "PRG", "title": "Prag", "sub": "Stadt · Tschechien · demnächst", "href": "/de/cities/#prague", "keys": "prag prague praha tschechien czech"}, {"badge": "BTS", "title": "Bratislava", "sub": "Stadt · Slowakei · demnächst", "href": "/de/cities/#bratislava", "keys": "bratislava pressburg slowakei slovakia"}, {"badge": "BUD", "title": "Budapest", "sub": "Stadt · Ungarn · demnächst", "href": "/de/cities/#budapest", "keys": "budapest ungarn hungary"}, {"badge": "LJU", "title": "Ljubljana", "sub": "Stadt · Slowenien · demnächst", "href": "/de/cities/#ljubljana", "keys": "ljubljana laibach slowenien slovenia"}, {"badge": "ZAG", "title": "Zagreb", "sub": "Stadt · Kroatien · demnächst", "href": "/de/cities/#zagreb", "keys": "zagreb agram kroatien croatia"}, {"badge": "KRK", "title": "Krakau", "sub": "Stadt · Polen · demnächst", "href": "/de/cities/#krakow", "keys": "krakau krakow kraków polen poland"}];
+const HG_SEARCH = {
+  labels: {"popular": "Gerade beliebt", "one": "{n} Ergebnis", "other": "{n} Ergebnisse"},
+  vals(c) {
+    const s = c.state, q = s.q || '', t = q.trim().toLowerCase();
+    const raw = t ? HG_INDEX.filter((it) => t.split(/\s+/).every((w) => (it.title + ' ' + it.sub + ' ' + it.keys).toLowerCase().indexOf(w) !== -1)) : HG_INDEX.slice(0, 3);
+    const close = () => { clearTimeout(c._bt); c.setState({ focus: false }); };
+    return {
+      q: q,
+      onQ: (e) => c.setState({ q: e.target.value, focus: true }),
+      onFocus: () => { clearTimeout(c._bt); c.setState({ focus: true }); },
+      // focus moving inside the search (field, button, results) keeps the results open; leaving closes them
+      onBlur: (e) => { const n = e && e.relatedTarget; if (n && n.closest && n.closest('.tsearch')) return; clearTimeout(c._bt); c._bt = setTimeout(() => c.setState({ focus: false }), 180); },
+      onKey: (e) => { if (e.key === 'Escape' && c.state.focus) { e.preventDefault(); close(); } },
+      closePop: close,
+      showPop: s.focus,
+      showPopStr: s.focus ? 'true' : 'false',
+      popLabel: t ? HG_SEARCH.labels[raw.length === 1 ? 'one' : 'other'].replace('{n}', raw.length) : HG_SEARCH.labels.popular,
+      results: raw.map((r) => ({ ...r, go: close })),
+      noResults: !!t && raw.length === 0,
+    };
+  },
+};
 const SENT = ["Willkommen an der Wiener Staatsoper, der ersten Station von Kaiserliches Wien.", "Sie war der erste große Bau an der neuen Ringstraße und wurde im Mai 1869 mit Mozarts Don Giovanni eröffnet.", "Die Wiener waren nicht beeindruckt.", "Die Straße davor wurde nach Baubeginn angehoben, sodass das Haus zu versinken schien, und man verspottete es als versunkene Kiste.", "Jetzt dreh dich zum Ring. Auf dem Weg zur Secession hörst du, wie Mozart eigentlich seine Miete zahlte."];
 const STARTS = []; (function () { let n = 0; SENT.forEach((s) => { STARTS.push(n); n += s.length + 1; }); })();
 const TOTAL = SENT.join(' ').length;
@@ -508,7 +530,7 @@ class Component extends DCLogic {
   speakFrom(idx) {
     const synth = (typeof window !== 'undefined') ? window.speechSynthesis : null;
     this._u = null;
-    if (!synth || typeof SpeechSynthesisUtterance === 'undefined') { this.setState({ playing: true, sent: idx, prog: STARTS[idx] / TOTAL }); return; }
+    if (!synth || typeof SpeechSynthesisUtterance === 'undefined') { this.setState({ playing: false, noVoice: true, sent: idx, prog: STARTS[idx] / TOTAL }); return; }
     synth.cancel();
     const text = SENT.slice(idx).join(' ');
     const base = STARTS[idx];
@@ -525,6 +547,8 @@ class Component extends DCLogic {
       this.setState({ sent: si, prog: abs / TOTAL });
     };
     u.onend = () => { if (this._u !== u) return; this._u = null; this.setState({ playing: false, sent: -1, prog: 1 }); };
+    // a voice that fails to play (no voices, blocked audio) ends the demo with a way on; a stop by the visitor is no failure
+    u.onerror = (e) => { if (this._u !== u || (e && (e.error === 'interrupted' || e.error === 'canceled'))) return; this._u = null; this.setState({ playing: false, noVoice: true }); };
     this._u = u;
     this.setState({ playing: true, sent: idx, prog: base / TOTAL });
     synth.speak(u);
@@ -535,23 +559,25 @@ class Component extends DCLogic {
   }
   renderVals() {
     const s = this.state;
-    const q = s.q || '';
-    const t = q.trim().toLowerCase();
-    const raw = t ? HG_INDEX.filter((it) => t.split(/\s+/).every((w) => (it.title + ' ' + it.sub + ' ' + it.keys).toLowerCase().indexOf(w) !== -1)) : HG_INDEX.slice(0, 3);
-    const results = raw.map((r) => ({ ...r, go: () => this.setState({ focus: false }) }));
     const cur = s.sent < 0 ? 0 : s.sent;
     const prog = Math.min(1, Math.max(0, s.prog || 0));
     return {
       ...HG_NAV.vals(this),
-      q: q,
-      onQ: (e) => this.setState({ q: e.target.value, focus: true }),
-      onFocus: () => { clearTimeout(this._bt); this.setState({ focus: true }); },
-      onBlur: () => { this._bt = setTimeout(() => this.setState({ focus: false }), 180); },
-      showPop: s.focus,
-      showPopStr: s.focus ? 'true' : 'false',
-      popLabel: t ? (raw.length + (raw.length === 1 ? ' Ergebnis' : ' Ergebnisse')) : 'Gerade beliebt',
-      results: results,
-      noResults: !!t && raw.length === 0,
+      ...HG_SEARCH.vals(this),
+      // "Hear a story": start the phone demo (stop 1, read by the device voice and labelled as such) and bring the phone
+      // into view on narrow screens, where it sits below the hero text
+      hearStory: () => {   // "Try the audio demo": one press starts the demo once (a press while it plays does not restart it)
+        if (!this.state.playing) this.speakFrom((this.state.sent < 0 || this.state.prog >= 1) ? 0 : this.state.sent);
+        if (typeof document === 'undefined') return;
+        const ph = document.querySelector('.hero-ph'), pl = ph && ph.querySelector('.pl');
+        if (!ph) return;
+        const r = ph.getBoundingClientRect();
+        if (r.top < 0 || r.bottom > window.innerHeight) {
+          const still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          ph.scrollIntoView({ block: 'center', behavior: still ? 'auto' : 'smooth' });
+        }
+        if (pl) setTimeout(() => pl.focus({ preventScroll: true }), 60);
+      },
       playing: s.playing,
       paused: !s.playing,
       playLabel: s.playing ? 'Geschichte pausieren' : "Geschichte von Station 1 abspielen, Wiener Staatsoper",
@@ -561,7 +587,8 @@ class Component extends DCLogic {
       progPct: Math.round(prog * 100),
       elapsed: fmt(prog * DUR),
       total: fmt(DUR),
-      caption: s.sent >= 0 ? SENT[s.sent] : (prog >= 1 ? "Das war Station 1. In der App startet die Geschichte von Station 2, sobald du die Secession erreichst." : 'Drück auf Play, um Station 1 zu hören. Diese Vorschau liest die Stimme deines Geräts vor, die App spielt die aufgenommene Erzählung.'),
+      noVoice: !!s.noVoice,
+      caption: s.noVoice ? 'Dein Browser kann die Demo nicht vorlesen. Unter „So funktioniert’s“ siehst du, was die App kann.' : s.sent >= 0 ? SENT[s.sent] : (prog >= 1 ? "Das war Station 1. In der App startet die Geschichte von Station 2, sobald du die Secession erreichst." : 'Drück auf Play, um Station 1 zu hören. Diese Vorschau liest die Stimme deines Geräts vor, die App spielt die aufgenommene Erzählung.'),
       askPlanned: !!this.props.askPlanned, pmCls: this.props.oneFont ? 'pm one-font' : 'pm',
       showReviews: !!this.props.showReviews
     };

@@ -465,6 +465,28 @@ import { DCLogic, mount } from '../dc.js';
 })(typeof window !== 'undefined' ? window : this);
 /* ---- end Hermit Walk ---- */
 const HG_INDEX = [{"badge": "HL", "title": "Harbour Lights", "sub": "Tour · Port Aster · 1 h 15 – 2 h 20 · €8.99", "href": "/preview/fixtures/tours/harbour-lights/", "keys": "harbour lights port aster history nature"}, {"badge": "MAM", "title": "Merchants and Mints", "sub": "Tour · Port Aster · 1 h 15 – 2 h 20 · €7.99", "href": "/preview/fixtures/tours/merchants-and-mints/", "keys": "merchants and mints port aster history"}, {"badge": "PAA", "title": "Port Aster After Dark", "sub": "Tour · Port Aster · 45 min – 1 h 35 · €12.99", "href": "/preview/fixtures/tours/port-aster-after-dark/", "keys": "port aster after dark port aster nightlife history"}, {"badge": "LTW", "title": "The Extraordinarily Long Afternoon Walk Through the Merchant Quarters and Forgotten Harbour Lanes of Port Aster", "sub": "Tour · Port Aster · 1 h 15 – 2 h 20 · €6.50", "href": "/preview/fixtures/tours/long-title-walk/", "keys": "the extraordinarily long afternoon walk through the merchant quarters and forgotten harbour lanes of port aster port aster history food & drink"}, {"badge": "EA", "title": "Elm Avenue", "sub": "Tour · Elmbridge · 50 min · €5.00", "href": "/preview/fixtures/tours/elm-avenue/", "keys": "elm avenue elmbridge nature"}, {"badge": "BOE", "title": "Bridges of Elmbridge", "sub": "Tour · Elmbridge · 1 h 15 – 2 h 20 · €9.90", "href": "/preview/fixtures/tours/bridges-of-elmbridge/", "keys": "bridges of elmbridge elmbridge history art"}, {"badge": "RS", "title": "River Snow", "sub": "Tour · Vellenstadt · 2 h – 4 h · CHF 14.90", "href": "/preview/fixtures/tours/river-snow/", "keys": "river snow vellenstadt nature"}, {"badge": "VMH", "title": "Vellen Music Halls", "sub": "Tour · Vellenstadt · 1 h 15 – 2 h 20 · 290.00 Kč", "href": "/preview/fixtures/tours/vellen-music-halls/", "keys": "vellen music halls vellenstadt music"}, {"badge": "OTV", "title": "Old Town Vellen", "sub": "Tour · Vellenstadt · 1 h 15 – 2 h 20 · €9.99", "href": "/preview/fixtures/tours/old-town-vellen/", "keys": "old town vellen vellenstadt history"}, {"badge": "CC", "title": "Cormorant Coast", "sub": "Tour · Saint-Aubrelle-sur-la-Grande-Rivière-des-Cormorans · 1 h 15 – 2 h 20 · €11.00", "href": "/preview/fixtures/tours/cormorant-coast/", "keys": "cormorant coast saint-aubrelle-sur-la-grande-rivière-des-cormorans nature"}, {"badge": "AM", "title": "Aubrelle Markets", "sub": "Tour · Saint-Aubrelle-sur-la-Grande-Rivière-des-Cormorans · 1 h 15 – 2 h 20 · €4.50", "href": "/preview/fixtures/tours/aubrelle-markets/", "keys": "aubrelle markets saint-aubrelle-sur-la-grande-rivière-des-cormorans food & drink"}, {"badge": "KTS", "title": "Kiyora Temple Steps", "sub": "Tour · Kiyora · 1 h 15 – 2 h 20 · ¥1,200", "href": "/preview/fixtures/tours/kiyora-temple-steps/", "keys": "kiyora temple steps kiyora history"}, {"badge": "KNM", "title": "Kiyora Night Market", "sub": "Tour · Kiyora · 1 h 15 – 2 h 20 · ¥980", "href": "/preview/fixtures/tours/kiyora-night-market/", "keys": "kiyora night market kiyora food & drink nightlife"}, {"badge": "KG", "title": "Kiyora Gardens", "sub": "Tour · Kiyora · 1 h 15 – 2 h 20 · ¥1,500", "href": "/preview/fixtures/tours/kiyora-gardens/", "keys": "kiyora gardens kiyora nature"}, {"badge": "GM", "title": "Greywater Mills", "sub": "Tour · Greywater · 1 h 15 – 2 h 20 · €8.00", "href": "/preview/fixtures/tours/greywater-mills/", "keys": "greywater mills greywater history"}, {"badge": "PAS", "title": "Port Aster", "sub": "City · Northmark · available now", "href": "/preview/fixtures/cities/port-aster/", "keys": "port aster port aster fixture"}, {"badge": "ELM", "title": "Elmbridge", "sub": "City · Northmark · available now", "href": "/preview/fixtures/cities/elmbridge/", "keys": "elmbridge elmbridge fixture"}, {"badge": "OLD", "title": "Oldmere", "sub": "City · Northmark · coming soon", "href": "/preview/fixtures/cities/oldmere/", "keys": "oldmere oldmere fixture"}, {"badge": "VEL", "title": "Vellenstadt", "sub": "City · Vellen Lake Republic · available now", "href": "/preview/fixtures/cities/vellenstadt/", "keys": "vellenstadt vellenstadt fixture"}, {"badge": "SAB", "title": "Saint-Aubrelle-sur-la-Grande-Rivière-des-Cormorans", "sub": "City · Vellen Lake Republic · available now", "href": "/preview/fixtures/cities/saint-aubrelle/", "keys": "saint aubrelle saint-aubrelle-sur-la-grande-rivière-des-cormorans fixture"}, {"badge": "KIY", "title": "Kiyora", "sub": "City · Asterra · available now", "href": "/preview/fixtures/cities/kiyora/", "keys": "kiyora kiyora fixture"}, {"badge": "LAN", "title": "Lantern Bay", "sub": "City · Northmark · coming soon", "href": "/preview/fixtures/cities/lantern-bay/", "keys": "lantern bay lantern bay fixture"}, {"badge": "GRY", "title": "Greywater", "sub": "City · Vellen Lake Republic · coming soon", "href": "/preview/fixtures/cities/greywater/", "keys": "greywater greywater fixture"}];
+const HG_SEARCH = {
+  labels: {"popular": "Popular right now", "one": "{n} result", "other": "{n} results"},
+  vals(c) {
+    const s = c.state, q = s.q || '', t = q.trim().toLowerCase();
+    const raw = t ? HG_INDEX.filter((it) => t.split(/\s+/).every((w) => (it.title + ' ' + it.sub + ' ' + it.keys).toLowerCase().indexOf(w) !== -1)) : HG_INDEX.slice(0, 3);
+    const close = () => { clearTimeout(c._bt); c.setState({ focus: false }); };
+    return {
+      q: q,
+      onQ: (e) => c.setState({ q: e.target.value, focus: true }),
+      onFocus: () => { clearTimeout(c._bt); c.setState({ focus: true }); },
+      // focus moving inside the search (field, button, results) keeps the results open; leaving closes them
+      onBlur: (e) => { const n = e && e.relatedTarget; if (n && n.closest && n.closest('.tsearch')) return; clearTimeout(c._bt); c._bt = setTimeout(() => c.setState({ focus: false }), 180); },
+      onKey: (e) => { if (e.key === 'Escape' && c.state.focus) { e.preventDefault(); close(); } },
+      closePop: close,
+      showPop: s.focus,
+      showPopStr: s.focus ? 'true' : 'false',
+      popLabel: t ? HG_SEARCH.labels[raw.length === 1 ? 'one' : 'other'].replace('{n}', raw.length) : HG_SEARCH.labels.popular,
+      results: raw.map((r) => ({ ...r, go: close })),
+      noResults: !!t && raw.length === 0,
+    };
+  },
+};
 const SENT = ["This is a fictional demonstration stop.", "Nothing here describes a real place."];
 const STARTS = []; (function () { let n = 0; SENT.forEach((s) => { STARTS.push(n); n += s.length + 1; }); })();
 const TOTAL = SENT.join(' ').length;
@@ -508,7 +530,7 @@ class Component extends DCLogic {
   speakFrom(idx) {
     const synth = (typeof window !== 'undefined') ? window.speechSynthesis : null;
     this._u = null;
-    if (!synth || typeof SpeechSynthesisUtterance === 'undefined') { this.setState({ playing: true, sent: idx, prog: STARTS[idx] / TOTAL }); return; }
+    if (!synth || typeof SpeechSynthesisUtterance === 'undefined') { this.setState({ playing: false, noVoice: true, sent: idx, prog: STARTS[idx] / TOTAL }); return; }
     synth.cancel();
     const text = SENT.slice(idx).join(' ');
     const base = STARTS[idx];
@@ -525,6 +547,8 @@ class Component extends DCLogic {
       this.setState({ sent: si, prog: abs / TOTAL });
     };
     u.onend = () => { if (this._u !== u) return; this._u = null; this.setState({ playing: false, sent: -1, prog: 1 }); };
+    // a voice that fails to play (no voices, blocked audio) ends the demo with a way on; a stop by the visitor is no failure
+    u.onerror = (e) => { if (this._u !== u || (e && (e.error === 'interrupted' || e.error === 'canceled'))) return; this._u = null; this.setState({ playing: false, noVoice: true }); };
     this._u = u;
     this.setState({ playing: true, sent: idx, prog: base / TOTAL });
     synth.speak(u);
@@ -535,30 +559,14 @@ class Component extends DCLogic {
   }
   renderVals() {
     const s = this.state;
-    const q = s.q || '';
-    const t = q.trim().toLowerCase();
-    const raw = t ? HG_INDEX.filter((it) => t.split(/\s+/).every((w) => (it.title + ' ' + it.sub + ' ' + it.keys).toLowerCase().indexOf(w) !== -1)) : HG_INDEX.slice(0, 3);
-    const results = raw.map((r) => ({ ...r, go: () => this.setState({ focus: false }) }));
     const cur = s.sent < 0 ? 0 : s.sent;
     const prog = Math.min(1, Math.max(0, s.prog || 0));
     return {
       ...HG_NAV.vals(this),
-      q: q,
-      onQ: (e) => this.setState({ q: e.target.value, focus: true }),
-      onFocus: () => { clearTimeout(this._bt); this.setState({ focus: true }); },
-      // the results stay open while focus moves within the search (field, button, results); a pointer press no longer
-      // closes them before the click lands (Task 05: results now open on click and on Enter)
-      onBlur: (e) => { const n = e && e.relatedTarget; if (n && n.closest && n.closest('.tsearch')) return; clearTimeout(this._bt); this._bt = setTimeout(() => this.setState({ focus: false }), 180); },
-      onKey: (e) => { if (e.key === 'Escape' && this.state.focus) { e.preventDefault(); this.setState({ focus: false }); } },
-      showPop: s.focus,
-      showPopStr: s.focus ? 'true' : 'false',
-      popLabel: t ? (raw.length + (raw.length === 1 ? ' result' : ' results')) : 'Popular right now',
-      results: results,
-      noResults: !!t && raw.length === 0,
-      closePop: () => this.setState({ focus: false }),
+      ...HG_SEARCH.vals(this),
       // "Hear a story": start the phone demo (stop 1, read by the device voice and labelled as such) and bring the phone
       // into view on narrow screens, where it sits below the hero text
-      hearStory: () => {
+      hearStory: () => {   // "Try the audio demo": one press starts the demo once (a press while it plays does not restart it)
         if (!this.state.playing) this.speakFrom((this.state.sent < 0 || this.state.prog >= 1) ? 0 : this.state.sent);
         if (typeof document === 'undefined') return;
         const ph = document.querySelector('.hero-ph'), pl = ph && ph.querySelector('.pl');
@@ -579,7 +587,8 @@ class Component extends DCLogic {
       progPct: Math.round(prog * 100),
       elapsed: fmt(prog * DUR),
       total: fmt(DUR),
-      caption: s.sent >= 0 ? SENT[s.sent] : (prog >= 1 ? "That was stop 1. In the app, the story of stop 2 starts when you reach the Lighthouse Steps." : 'Press play to hear stop 1. This preview is read by your device\'s voice; the app plays the recorded narration.'),
+      noVoice: !!s.noVoice,
+      caption: s.noVoice ? 'Your browser cannot read the demo aloud. How it works shows what the app does.' : s.sent >= 0 ? SENT[s.sent] : (prog >= 1 ? "That was stop 1. In the app, the story of stop 2 starts when you reach the Lighthouse Steps." : 'Press play to hear stop 1. This preview is read by your device\'s voice; the app plays the recorded narration.'),
       askPlanned: !!this.props.askPlanned, pmCls: this.props.oneFont ? 'pm one-font' : 'pm',
       showReviews: !!this.props.showReviews
     };

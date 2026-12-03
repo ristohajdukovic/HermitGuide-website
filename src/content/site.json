@@ -56,5 +56,13 @@
       ],
       "note": "their copy describes asking your guide questions as part of every walk"
     }
-  ]
+  ],
+  "homepage": {
+    "_doc": "Task 05 homepage settings (DESIGN.md §17). featured_max: most featured tours shown (placement home.featured, tours on sale only). interest: the Explore-by-interest section appears only when at least min_themes themes have tours on sale; each lists up to tours_per_theme tours.",
+    "featured_max": 6,
+    "interest": {
+      "min_themes": 3,
+      "tours_per_theme": 3
+    }
+  }
 }

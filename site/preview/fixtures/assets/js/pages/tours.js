@@ -1,5 +1,27 @@
 import { DCLogic, mount } from '../dc.js';
 const HG_INDEX = [{"badge": "HL", "title": "Harbour Lights", "sub": "Tour · Port Aster · 1 h 15 – 2 h 20 · €8.99", "href": "/preview/fixtures/tours/harbour-lights/", "keys": "harbour lights port aster history nature"}, {"badge": "MAM", "title": "Merchants and Mints", "sub": "Tour · Port Aster · 1 h 15 – 2 h 20 · €7.99", "href": "/preview/fixtures/tours/merchants-and-mints/", "keys": "merchants and mints port aster history"}, {"badge": "PAA", "title": "Port Aster After Dark", "sub": "Tour · Port Aster · 45 min – 1 h 35 · €12.99", "href": "/preview/fixtures/tours/port-aster-after-dark/", "keys": "port aster after dark port aster nightlife history"}, {"badge": "LTW", "title": "The Extraordinarily Long Afternoon Walk Through the Merchant Quarters and Forgotten Harbour Lanes of Port Aster", "sub": "Tour · Port Aster · 1 h 15 – 2 h 20 · €6.50", "href": "/preview/fixtures/tours/long-title-walk/", "keys": "the extraordinarily long afternoon walk through the merchant quarters and forgotten harbour lanes of port aster port aster history food & drink"}, {"badge": "EA", "title": "Elm Avenue", "sub": "Tour · Elmbridge · 50 min · €5.00", "href": "/preview/fixtures/tours/elm-avenue/", "keys": "elm avenue elmbridge nature"}, {"badge": "BOE", "title": "Bridges of Elmbridge", "sub": "Tour · Elmbridge · 1 h 15 – 2 h 20 · €9.90", "href": "/preview/fixtures/tours/bridges-of-elmbridge/", "keys": "bridges of elmbridge elmbridge history art"}, {"badge": "RS", "title": "River Snow", "sub": "Tour · Vellenstadt · 2 h – 4 h · CHF 14.90", "href": "/preview/fixtures/tours/river-snow/", "keys": "river snow vellenstadt nature"}, {"badge": "VMH", "title": "Vellen Music Halls", "sub": "Tour · Vellenstadt · 1 h 15 – 2 h 20 · 290.00 Kč", "href": "/preview/fixtures/tours/vellen-music-halls/", "keys": "vellen music halls vellenstadt music"}, {"badge": "OTV", "title": "Old Town Vellen", "sub": "Tour · Vellenstadt · 1 h 15 – 2 h 20 · €9.99", "href": "/preview/fixtures/tours/old-town-vellen/", "keys": "old town vellen vellenstadt history"}, {"badge": "CC", "title": "Cormorant Coast", "sub": "Tour · Saint-Aubrelle-sur-la-Grande-Rivière-des-Cormorans · 1 h 15 – 2 h 20 · €11.00", "href": "/preview/fixtures/tours/cormorant-coast/", "keys": "cormorant coast saint-aubrelle-sur-la-grande-rivière-des-cormorans nature"}, {"badge": "AM", "title": "Aubrelle Markets", "sub": "Tour · Saint-Aubrelle-sur-la-Grande-Rivière-des-Cormorans · 1 h 15 – 2 h 20 · €4.50", "href": "/preview/fixtures/tours/aubrelle-markets/", "keys": "aubrelle markets saint-aubrelle-sur-la-grande-rivière-des-cormorans food & drink"}, {"badge": "KTS", "title": "Kiyora Temple Steps", "sub": "Tour · Kiyora · 1 h 15 – 2 h 20 · ¥1,200", "href": "/preview/fixtures/tours/kiyora-temple-steps/", "keys": "kiyora temple steps kiyora history"}, {"badge": "KNM", "title": "Kiyora Night Market", "sub": "Tour · Kiyora · 1 h 15 – 2 h 20 · ¥980", "href": "/preview/fixtures/tours/kiyora-night-market/", "keys": "kiyora night market kiyora food & drink nightlife"}, {"badge": "KG", "title": "Kiyora Gardens", "sub": "Tour · Kiyora · 1 h 15 – 2 h 20 · ¥1,500", "href": "/preview/fixtures/tours/kiyora-gardens/", "keys": "kiyora gardens kiyora nature"}, {"badge": "GM", "title": "Greywater Mills", "sub": "Tour · Greywater · 1 h 15 – 2 h 20 · €8.00", "href": "/preview/fixtures/tours/greywater-mills/", "keys": "greywater mills greywater history"}, {"badge": "PAS", "title": "Port Aster", "sub": "City · Northmark · available now", "href": "/preview/fixtures/cities/port-aster/", "keys": "port aster port aster fixture"}, {"badge": "ELM", "title": "Elmbridge", "sub": "City · Northmark · available now", "href": "/preview/fixtures/cities/elmbridge/", "keys": "elmbridge elmbridge fixture"}, {"badge": "OLD", "title": "Oldmere", "sub": "City · Northmark · coming soon", "href": "/preview/fixtures/cities/oldmere/", "keys": "oldmere oldmere fixture"}, {"badge": "VEL", "title": "Vellenstadt", "sub": "City · Vellen Lake Republic · available now", "href": "/preview/fixtures/cities/vellenstadt/", "keys": "vellenstadt vellenstadt fixture"}, {"badge": "SAB", "title": "Saint-Aubrelle-sur-la-Grande-Rivière-des-Cormorans", "sub": "City · Vellen Lake Republic · available now", "href": "/preview/fixtures/cities/saint-aubrelle/", "keys": "saint aubrelle saint-aubrelle-sur-la-grande-rivière-des-cormorans fixture"}, {"badge": "KIY", "title": "Kiyora", "sub": "City · Asterra · available now", "href": "/preview/fixtures/cities/kiyora/", "keys": "kiyora kiyora fixture"}, {"badge": "LAN", "title": "Lantern Bay", "sub": "City · Northmark · coming soon", "href": "/preview/fixtures/cities/lantern-bay/", "keys": "lantern bay lantern bay fixture"}, {"badge": "GRY", "title": "Greywater", "sub": "City · Vellen Lake Republic · coming soon", "href": "/preview/fixtures/cities/greywater/", "keys": "greywater greywater fixture"}];
+const HG_SEARCH = {
+  labels: {"popular": "Popular right now", "one": "{n} result", "other": "{n} results"},
+  vals(c) {
+    const s = c.state, q = s.q || '', t = q.trim().toLowerCase();
+    const raw = t ? HG_INDEX.filter((it) => t.split(/\s+/).every((w) => (it.title + ' ' + it.sub + ' ' + it.keys).toLowerCase().indexOf(w) !== -1)) : HG_INDEX.slice(0, 3);
+    const close = () => { clearTimeout(c._bt); c.setState({ focus: false }); };
+    return {
+      q: q,
+      onQ: (e) => c.setState({ q: e.target.value, focus: true }),
+      onFocus: () => { clearTimeout(c._bt); c.setState({ focus: true }); },
+      // focus moving inside the search (field, button, results) keeps the results open; leaving closes them
+      onBlur: (e) => { const n = e && e.relatedTarget; if (n && n.closest && n.closest('.tsearch')) return; clearTimeout(c._bt); c._bt = setTimeout(() => c.setState({ focus: false }), 180); },
+      onKey: (e) => { if (e.key === 'Escape' && c.state.focus) { e.preventDefault(); close(); } },
+      closePop: close,
+      showPop: s.focus,
+      showPopStr: s.focus ? 'true' : 'false',
+      popLabel: t ? HG_SEARCH.labels[raw.length === 1 ? 'one' : 'other'].replace('{n}', raw.length) : HG_SEARCH.labels.popular,
+      results: raw.map((r) => ({ ...r, go: close })),
+      noResults: !!t && raw.length === 0,
+    };
+  },
+};
 const SENT = ["This is a fictional demonstration stop.", "Nothing here describes a real place."];
 const STARTS = []; (function () { let n = 0; SENT.forEach((s) => { STARTS.push(n); n += s.length + 1; }); })();
 const TOTAL = SENT.join(' ').length;
@@ -83,23 +105,11 @@ class Component extends DCLogic {
     if (s.sort === 'az') idx.sort((a, b) => TOUR_F[a].name.localeCompare(TOUR_F[b].name));
     if (s.sort === 'soon') idx.sort((a, b) => (TOUR_F[b].live - TOUR_F[a].live) || TOUR_F[a].name.localeCompare(TOUR_F[b].name));
     const ord = []; idx.forEach((ti, pos) => { ord[ti] = pos; });
-    const q = s.q || '';
-    const t = q.trim().toLowerCase();
-    const raw = t ? HG_INDEX.filter((it) => t.split(/\s+/).every((w) => (it.title + ' ' + it.sub + ' ' + it.keys).toLowerCase().indexOf(w) !== -1)) : HG_INDEX.slice(0, 3);
-    const results = raw.map((r) => ({ ...r, go: () => this.setState({ focus: false }) }));
     const cur = s.sent < 0 ? 0 : s.sent;
     const prog = Math.min(1, Math.max(0, s.prog || 0));
     const v = {
       ...HG_NAV.vals(this),
-      q: q,
-      onQ: (e) => this.setState({ q: e.target.value, focus: true }),
-      onFocus: () => { clearTimeout(this._bt); this.setState({ focus: true }); },
-      onBlur: () => { this._bt = setTimeout(() => this.setState({ focus: false }), 180); },
-      showPop: s.focus,
-      showPopStr: s.focus ? 'true' : 'false',
-      popLabel: t ? (raw.length + (raw.length === 1 ? ' result' : ' results')) : 'Popular right now',
-      results: results,
-      noResults: !!t && raw.length === 0,
+      ...HG_SEARCH.vals(this),
       playing: s.playing,
       paused: !s.playing,
       playLabel: s.playing ? 'Pause the story' : "Play the story of stop 1, Harbour Gate",

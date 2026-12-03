@@ -263,9 +263,60 @@ class Renderer:
             links = ''.join(f'<li><a href="{self.href("tour", t["id"])}">{esc(self.tour_view(t, "title"))}</a>'
                             f'<span class="mono">{esc(self.tour_view(t, "destination"))}</span></li>' for t in ts[:per])
             items.append(f'<li class="int-card"><h3 class="serif int-t">{esc(self.L(th["name"]))}</h3>'
-                         f'<p class="mono int-n">{esc(self.ui("count.tours", n=len(ts)))}</p>'
+                         f'<p class="mono int-n">{esc(self.ui("home.interest.count", n=len(ts)))}</p>'
                          f'<ul class="int-tours">{links}</ul></li>')
         return '<ul class="int-grid">' + ''.join(items) + '</ul>'
+
+    # ------------------------------------------------------------------------------------------------ search
+    # Task 05.1: one destination/tour search for Home and Tours (markup here, behaviour in js:search = HG_SEARCH, data in
+    # js:search_index). Results open on click and on Enter, stay open while focus moves inside the search, close on
+    # Escape and when focus or a pointer leaves it.
+    SEARCH_ICON = ('<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" '
+                   'stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>')
+
+    def search(self, args):
+        ui = self.ui
+        cls = 'tsearch' + (' ' + args['class'] if args.get('class') else '')
+        more = (f'<a class="tpop-all" href="{self.cat.static_link("PM-Tours")}" onClick="{{{{closePop}}}}" onBlur="{{{{onBlur}}}}">'
+                f'{esc(ui("search.all"))}</a>') if args.get('all') == 'yes' else ''
+        return (f'<div class="{cls}" role="search">\n<label class="sr" for="q">{esc(ui("search.label"))}</label>\n'
+                f'<input id="q" type="search" autocomplete="off" placeholder="{esc_attr(ui(args.get("placeholder", "search.placeholder")))}" role="combobox" '
+                f'aria-autocomplete="list" aria-controls="q-pop" aria-expanded="{{{{showPopStr}}}}" value="{{{{q}}}}" onChange="{{{{onQ}}}}" '
+                f'onFocus="{{{{onFocus}}}}" onBlur="{{{{onBlur}}}}" onKeyDown="{{{{onKey}}}}">\n'
+                f'<button type="button" class="go" aria-label="{esc_attr(ui("search.button"))}" onClick="{{{{onFocus}}}}" onBlur="{{{{onBlur}}}}">{self.SEARCH_ICON}</button>\n'
+                f'<sc-if value="{{{{showPop}}}}" hint-placeholder-val="{{{{ false }}}}">\n'
+                f'<div id="q-pop" class="tpop" role="listbox" aria-label="{esc_attr(ui("search.results"))}">\n<span class="tpop-l">{{{{popLabel}}}}</span>\n'
+                f'<sc-for list="{{{{results}}}}" as="r" hint-placeholder-count="3">\n'
+                f'<a class="tres" role="option" href="{{{{r.href}}}}" onClick="{{{{r.go}}}}" onBlur="{{{{onBlur}}}}"><span class="tres-b">{{{{r.badge}}}}</span>'
+                f'<span class="tres-txt"><span class="tres-t">{{{{r.title}}}}</span><span class="mono tres-s">{{{{r.sub}}}}</span></span></a>\n</sc-for>\n'
+                f'<sc-if value="{{{{noResults}}}}" hint-placeholder-val="{{{{ false }}}}"><p class="tpop-empty">{self.directive("t:search.empty", {})}</p>{more}</sc-if>\n'
+                f'</div>\n</sc-if>\n</div>')
+
+    def js_search(self):
+        labels = {'popular': self.ui('search.popular'), 'one': self.ui('search.n_results', n=1).replace('1', '{n}', 1),
+                  'other': self.ui('search.n_results', n=2).replace('2', '{n}', 1)}
+        return ('const HG_SEARCH = {\n'
+                f'  labels: {js(labels)},\n'
+                '  vals(c) {\n'
+                "    const s = c.state, q = s.q || '', t = q.trim().toLowerCase();\n"
+                "    const raw = t ? HG_INDEX.filter((it) => t.split(/\\s+/).every((w) => (it.title + ' ' + it.sub + ' ' + it.keys).toLowerCase().indexOf(w) !== -1)) : HG_INDEX.slice(0, 3);\n"
+                '    const close = () => { clearTimeout(c._bt); c.setState({ focus: false }); };\n'
+                '    return {\n'
+                '      q: q,\n'
+                '      onQ: (e) => c.setState({ q: e.target.value, focus: true }),\n'
+                '      onFocus: () => { clearTimeout(c._bt); c.setState({ focus: true }); },\n'
+                "      // focus moving inside the search (field, button, results) keeps the results open; leaving closes them\n"
+                "      onBlur: (e) => { const n = e && e.relatedTarget; if (n && n.closest && n.closest('.tsearch')) return; clearTimeout(c._bt); c._bt = setTimeout(() => c.setState({ focus: false }), 180); },\n"
+                "      onKey: (e) => { if (e.key === 'Escape' && c.state.focus) { e.preventDefault(); close(); } },\n"
+                '      closePop: close,\n'
+                '      showPop: s.focus,\n'
+                "      showPopStr: s.focus ? 'true' : 'false',\n"
+                "      popLabel: t ? HG_SEARCH.labels[raw.length === 1 ? 'one' : 'other'].replace('{n}', raw.length) : HG_SEARCH.labels.popular,\n"
+                '      results: raw.map((r) => ({ ...r, go: close })),\n'
+                '      noResults: !!t && raw.length === 0,\n'
+                '    };\n'
+                '  },\n'
+                '};')
 
     def demo_tour(self):
         if self.page.get('kind') == 'tour':
@@ -894,6 +945,10 @@ class Renderer:
             return self.tour_cards(tours, variant)
         if name == 'themes':
             return self.interest_cards()
+        if name == 'search':
+            return self.search(args)
+        if name == 'js:search':
+            return self.js_search()
         if name == 'stories':
             if 'list' in args:
                 return self.story_cards(self.placement(args['list']))
@@ -1020,9 +1075,12 @@ class Renderer:
             spec = self.cat.placements.get('demo')
             t = self.cat.get('tour', spec['id']) if spec else None
             return bool(t and t.get('_page') and t['_stops'] and (t.get('demo') or {}).get('sentences'))
-        if name == 'demo_qa':          # "In the app, you can ask about this stop." only for a tour with conversational Q&A
-            t = self.demo_tour()
-            return self.shown(t.get('qa')) and t['qa'].get('available') is True
+        if name == 'demo_qa':          # "In the app, you can ask about this stop." only where Q&A is confirmed for the tour
+            qa = self.demo_tour().get('qa') or {}
+            return qa.get('status') == 'confirmed' and qa.get('available') is True
+        if name == 'demo_qa_maybe':    # Task 05.1: provisional or unknown Q&A → the general, conditional capability line;
+            qa = self.demo_tour().get('qa') or {}       # nothing where Q&A is (provisionally or finally) not available
+            return not self.condition('demo_qa') and not (self.shown(qa) and qa.get('available') is False)
         if name == 'tours':
             return bool(p['_tours'])
         if name == 'featured':         # Home: at least one featured tour that is on sale and has a page

@@ -589,7 +589,8 @@ The homepage has no product facts of its own. What it shows comes from:
 | Stories | `home.stories` (any destination) |
 | FAQ | `home.faq` → records in `faqs/help.json` (the same records appear on the Help page) |
 | Explore by interest | theme records + tours on sale; shown only when `homepage.interest.min_themes` themes qualify; `tours_per_theme` links each |
-| Phone demo, “Hear a story” | `demo` placement (required) |
+| Phone demo, “Try the audio demo” | `demo` placement (required); the Q&A line follows the demo tour's `qa` (confirmed / provisional / unknown) |
+| Search (Home, Tours) | `search.*` labels in `ui.json`; index from the records (`[[hg:js:search_index]]`) |
 | Conditional sentences | `ui.json` claim keys (`home.bring`, `faq.try_free`, `faq.companion`): every form is conditional, because provisional product data is not verified product data |
 
 **Adding a tour** needs no homepage change: add it to `home.featured` to feature it; its themes count toward Explore by interest automatically.

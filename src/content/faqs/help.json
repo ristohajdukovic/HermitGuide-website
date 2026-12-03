@@ -95,12 +95,12 @@
       "type": "global"
     },
     "q": {
-      "en": "What is a self-guided audio walking tour?",
-      "de": "Was ist ein selbstgeführter Audio-Stadtspaziergang?"
+      "en": "What is a self-guided GPS audio tour?",
+      "de": "Was ist eine selbstgeführte GPS-Audiotour?"
     },
     "a": {
-      "en": "A walk you take at your own pace, with stories on your phone. GPS starts each story when you reach the place, so you can look up instead of at a map.",
-      "de": "Ein Spaziergang in deinem eigenen Tempo, mit Geschichten auf deinem Handy. GPS startet jede Geschichte, sobald du am Ort bist, so schaust du nach oben statt auf eine Karte."
+      "en": "A walk you take on your own, with stories on your phone instead of a guide beside you. There is no group and no fixed meeting time, and you walk at your own pace.",
+      "de": "Ein Spaziergang auf eigene Faust, mit Geschichten auf deinem Handy statt einem Guide neben dir. Es gibt keine Gruppe und keinen festen Treffpunkt, und du gehst in deinem eigenen Tempo."
     }
   },
   {
@@ -113,8 +113,8 @@
       "de": "Audiotour oder Führung: Was ist besser?"
     },
     "a": {
-      "en": "They are different. A guided tour sets the time and pace; an audio tour lets you start and stop when you like. Hermit Guide also answers your questions, like a guide would.",
-      "de": "Sie sind verschieden. Eine Führung gibt Zeit und Tempo vor, eine Audiotour lässt dich starten und stoppen, wann du willst. Hermit Guide beantwortet außerdem deine Fragen, wie ein Guide."
+      "en": "They are different. A guided tour sets the time and pace; an audio tour lets you start and stop when you like. On tours that support questions, Hermit Guide also answers them, like a guide would.",
+      "de": "Sie sind verschieden. Eine Führung gibt Zeit und Tempo vor, eine Audiotour lässt dich starten und stoppen, wann du willst. Bei Touren mit Fragefunktion beantwortet Hermit Guide deine Fragen außerdem, wie ein Guide."
     }
   },
   {
@@ -127,8 +127,8 @@
       "de": "Was unterscheidet Hermit Guide von anderen Audioguide-Apps?"
     },
     "a": {
-      "en": "Stories play between the stops too, not only at the landmarks. You can ask your guide anything, take detours and choose a short, balanced or full walk.",
-      "de": "Geschichten laufen auch zwischen den Stationen, nicht nur bei den Sehenswürdigkeiten. Du kannst deinen Guide alles fragen, Umwege nehmen und einen kurzen, ausgewogenen oder vollen Spaziergang wählen."
+      "en": "Stories play between the stops too, not only at the landmarks. On supported tours you can also ask your guide questions, take detours and choose a shorter or longer walk.",
+      "de": "Geschichten laufen auch zwischen den Stationen, nicht nur bei den Sehenswürdigkeiten. Bei unterstützten Touren kannst du deinem Guide außerdem Fragen stellen, Umwege nehmen und einen kürzeren oder längeren Spaziergang wählen."
     }
   },
   {
@@ -195,8 +195,8 @@
       "type": "global"
     },
     "q": {
-      "en": "Can I try it for free?",
-      "de": "Kann ich es kostenlos ausprobieren?"
+      "en": "Can I try a tour before buying?",
+      "de": "Kann ich eine Tour vor dem Kauf ausprobieren?"
     },
     "a": {
       "en": "{ui:faq.try_free}",
@@ -225,8 +225,8 @@
       "type": "global"
     },
     "q": {
-      "en": "Can two of us listen together?",
-      "de": "Können wir zu zweit zuhören?"
+      "en": "Can I walk with a companion?",
+      "de": "Kann ich mit Begleitung gehen?"
     },
     "a": {
       "en": "{ui:faq.companion}",
@@ -239,12 +239,12 @@
       "type": "global"
     },
     "q": {
-      "en": "Does it work without internet?",
-      "de": "Funktioniert es ohne Internet?"
+      "en": "Does the tour work offline?",
+      "de": "Funktioniert die Tour offline?"
     },
     "a": {
-      "en": "Yes, once the tour is downloaded. Stories, photos and the map play offline; live questions need a connection.",
-      "de": "Ja, sobald die Tour heruntergeladen ist. Geschichten, Fotos und Karte laufen offline, Live-Fragen brauchen eine Verbindung."
+      "en": "Once a tour is downloaded, its stories play without a connection; each tour page shows what works offline. On tours that offer questions to the guide, asking needs a connection.",
+      "de": "Sobald eine Tour heruntergeladen ist, laufen ihre Geschichten ohne Verbindung; jede Tourseite zeigt, was offline funktioniert. Bei Touren mit Fragen an den Guide brauchst du dafür eine Verbindung."
     }
   },
   {
@@ -287,8 +287,8 @@
       "de": "Kann ich dem Guide Fragen stellen?"
     },
     "a": {
-      "en": "Yes. Ask by voice or text about the place in front of you. Questions need a connection.",
-      "de": "Ja. Frag per Sprache oder Text zum Ort vor dir. Fragen brauchen eine Verbindung."
+      "en": "On tours that support questions, yes: ask about the place in front of you. Asking needs a connection; each tour page shows whether the tour offers it.",
+      "de": "Bei Touren mit Fragefunktion, ja: Frag zum Ort vor dir. Fragen brauchen eine Verbindung; jede Tourseite zeigt, ob die Tour das anbietet."
     }
   },
   {
@@ -346,8 +346,50 @@
       "de": "Wie lange dauert ein Spaziergang?"
     },
     "a": {
-      "en": "Every tour comes in three lengths, Short, Balanced and Full, and its page shows the times. Pause any time and finish another day.",
-      "de": "Jede Tour gibt es in drei Längen, Kurz, Ausgewogen und Voll, die Zeiten stehen auf ihrer Seite. Mach jederzeit Pause und beende sie an einem anderen Tag."
+      "en": "It depends on the tour: each tour page shows how long it takes and, where a tour offers several lengths, the time for each. You can pause whenever you like.",
+      "de": "Das hängt von der Tour ab: Jede Tourseite zeigt die Dauer und, wo eine Tour mehrere Längen hat, die Zeit für jede. Du kannst pausieren, wann du willst."
+    }
+  },
+  {
+    "id": "how-does-the-audio-start",
+    "scope": {
+      "type": "global"
+    },
+    "q": {
+      "en": "How does the audio start?",
+      "de": "Wie starten die Geschichten?"
+    },
+    "a": {
+      "en": "By GPS. In the app, each story starts when you reach the place it is about, so you can look around instead of at your screen.",
+      "de": "Per GPS. In der App startet jede Geschichte, sobald du an ihrem Ort ankommst, so schaust du dich um statt aufs Handy."
+    }
+  },
+  {
+    "id": "do-i-need-to-book-a-time",
+    "scope": {
+      "type": "global"
+    },
+    "q": {
+      "en": "Do I need to book a time?",
+      "de": "Muss ich einen Termin buchen?"
+    },
+    "a": {
+      "en": "No. There are no time slots and no meeting point: start whenever you are ready.",
+      "de": "Nein. Es gibt keine Zeitfenster und keinen Treffpunkt: Du startest, wann du bereit bist."
+    }
+  },
+  {
+    "id": "can-i-walk-at-my-own-pace",
+    "scope": {
+      "type": "global"
+    },
+    "q": {
+      "en": "Can I walk at my own pace?",
+      "de": "Kann ich in meinem eigenen Tempo gehen?"
+    },
+    "a": {
+      "en": "Yes. Stop for a coffee, pause the story and carry on when you are ready. Where a tour offers several lengths, you also choose how much of it to walk; the tour page shows its options.",
+      "de": "Ja. Mach eine Kaffeepause, halte die Geschichte an und geh weiter, wann du willst. Wo eine Tour mehrere Längen hat, wählst du auch, wie viel du gehst; die Tourseite zeigt die Möglichkeiten."
     }
   }
 ]
