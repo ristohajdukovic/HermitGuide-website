@@ -250,13 +250,20 @@ def build_page(name, lang, qr):
           f"\n\nmount(Component, {json.dumps(props)});\n")
     (OUT / f'assets/js/pages/{js_name}.js').write_text(js, encoding='utf-8')
     extra = ''
+    crumbs = re.search(r'<nav class="crumbs[^"]*"[^>]*data-hg-crumbs><ol>(.*?)</ol></nav>', body)
+    if crumbs:   # Task 04: BreadcrumbList from the same trail the page shows (shared breadcrumb renderer only)
+        trail = re.findall(r'<li>(?:<a href="([^"]*)">|<span aria-current="page">)(.*?)</(?:a|span)></li>', crumbs.group(1))
+        ld = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": i, "name": html.unescape(t), "item": SITE + (h or prefix + path)}
+            for i, (h, t) in enumerate(trail, 1)]}
+        extra += f'\n<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>'
     if name == 'PM-Home':
         ld = {"@context": "https://schema.org", "@graph": [
             {"@type": "Organization", "name": "Hermit Guide", "url": SITE + '/',
              "logo": SITE + '/assets/img/icon-512.png',
              "address": {"@type": "PostalAddress", "addressLocality": "Vienna", "addressCountry": "AT"}},
             {"@type": "WebSite", "name": "Hermit Guide", "url": SITE + '/', "inLanguage": ["en", "de"]}]}
-        extra = f'\n<script type="application/ld+json">{json.dumps(ld)}</script>'
+        extra += f'\n<script type="application/ld+json">{json.dumps(ld)}</script>'
     page = (head(lang, title, desc, path, extra) +
             f'<body>\n<div id="dc-root">\n{body}\n</div>\n'
             f'<template id="dc-tpl">\n{body}\n</template>\n'
@@ -279,6 +286,9 @@ def build_404(lang):
                f'<div class="hero-ctas pg-ctas"><a class="btn btn-red" href="{prefix}/">{t("Back to the start")}</a>'
                f'<a class="btn btn-line" href="{prefix}/tours/">{t("See our tours")}</a></div></div></div></section></main>')
     nf = re.sub(r'<main id="top">.*?</main>', lambda _: nf_main, about, flags=re.S)
+    if 'data-hg-nav' in nf:   # Task 04: shared navigation — the 404 is no page of its own: language links go to each
+        nf = lang_switch(nf, lang, '/')                       # language's home, and no link claims to be the current page
+        nf = nf.replace(' aria-current="page"', '')
     nf = re.sub(r'<title>.*?</title>', f'<title>{t("Page not found — Hermit Guide")}</title>', nf)
     nf = re.sub(r'<link rel="(canonical|alternate)"[^>]*>\n', '', nf)
     nf = nf.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<meta name="robots" content="noindex">')
@@ -293,10 +303,8 @@ def build():
         (OUT / 'assets' / d).mkdir(parents=True, exist_ok=True)
     shutil.copy(SRC / 'css/site.css', OUT / 'assets/css/site.css')
     shutil.copy(SRC / 'css/fonts.css', OUT / 'assets/css/fonts.css')
-    shutil.copy(SRC / 'js/dc.js', OUT / 'assets/js/dc.js')
-    shutil.copy(SRC / 'js/idiomorph.esm.js', OUT / 'assets/js/idiomorph.esm.js')
-    if (SRC / 'js/states.js').exists():
-        shutil.copy(SRC / 'js/states.js', OUT / 'assets/js/states.js')
+    for f in sorted((SRC / 'js').glob('*.js')):     # dc.js, idiomorph.esm.js and the shared modules dc.js imports
+        shutil.copy(f, OUT / 'assets/js' / f.name)
     for f in (SRC / 'img').iterdir():
         shutil.copy(f, OUT / 'assets/img' / f.name)
     shutil.copy(SRC / 'img/favicon.ico', OUT / 'favicon.ico')

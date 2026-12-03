@@ -181,6 +181,42 @@ section('metadata', 'Metadata, breadcrumbs and icons', 'The same fact always loo
         grid(ex('Fact list', pick('tours/imperial-vienna', '.hero-facts')), ex('Compact duration line', pick('tours', '.lc-len')),
              ex('Breadcrumbs', pick('tours/imperial-vienna', '.crumbs')), ex('Language switch', pick('', '.lang-sw.hdr-cta') + ' ' + pick('', '.lang-sw-ft')),
              ex('Feature icons', '<div class="ds-inline">' + pick('tours/imperial-vienna', '.inc .stico', 0, 4) + '</div>', wide=True)))
+# ---------------------------------------------------------------- Task 04: global navigation (only when the build uses the shared renderers)
+if page('').select_one('header.hdr[data-hg-nav]'):
+    def menu_of(rel):
+        """The mobile menu lives in the page template (it is rendered only while open): copy it from there, static."""
+        m = copy.copy(page(rel).select_one('#dc-tpl #mnav'))
+        for t in [m] + m.find_all(True):
+            for a in list(t.attrs):
+                if '{{' in (t[a] if isinstance(t[a], str) else ' '.join(t[a])):
+                    del t[a]
+        sfx = '-ds-' + (rel.replace('/', '-') or 'home')
+        for t in m.find_all(True):                      # ids stay unique on the showcase page (the postmark arc path)
+            if t.has_attr('id'):
+                t['id'] += sfx
+            if t.name == 'textpath' and t.get('href', '').startswith('#'):
+                t['href'] += sfx
+        m['id'] = 'mnav' + sfx
+        m['style'] = 'position:relative;top:auto;height:auto;animation:none;padding-top:28px'
+        return f'<div class="hdr" style="position:relative;backdrop-filter:none">{m}</div>'
+    long_crumb = soup(pick('tours/imperial-vienna', '.crumbs'))
+    long_crumb.select('li span[aria-current]')[0].string = 'A very long walk title: from the old harbour wall to the last tram stop at the edge of the city'
+    section('navigation', 'Global navigation', 'One implementation for every page (DESIGN.md §16): header, mobile menu, breadcrumbs, language switcher and footer are rendered from content/navigation.json. Never edit them in a template.',
+            'Header: current page (tint + red rule), section of a tour or destination page (navy + thin rule). Menu: current page tag, section underline. Breadcrumbs: static, tour (with destination link), destination, German, long title. Footer: with and without the download block.',
+            grid(ex('Header, current page (Tours)', pick('tours', '.hdr .hdr-row'), wide=True),
+                 ex('Header, section of a tour page, German', pick('de/tours/imperial-vienna', '.hdr .hdr-row'), wide=True),
+                 ex('Mobile menu, current page (Destinations)', menu_of('cities'), note='Shown open and static here; on the site it opens below 981px.'),
+                 ex('Mobile menu, tour page (section), German', menu_of('de/tours/imperial-vienna')),
+                 ex('Breadcrumbs, tour with destination link', pick('tours/imperial-vienna', '.crumbs-row'), wide=True),
+                 ex('Breadcrumbs, destination, German', pick('de/cities/vienna', '.crumbs'), wide=True),
+                 ex('Breadcrumbs, static page', pick('contact', '.crumbs'), wide=True),
+                 ex('Breadcrumbs, long title ' + DEMO, str(long_crumb), wide=True),
+                 ex('Language switcher: header, menu, footer', '<div class="ds-inline">' + pick('', '.lang-sw.hdr-cta') + menu_of('').split('<div class="mnav-end">')[1].split('</div></div>')[0].split('</a>', 1)[1] + '</div>'
+                    + '<div class="night" style="padding:16px;margin-top:12px;border-radius:12px;background:var(--navy)"><div class="ft4">' + pick('', '.lang-sw-ft') + '</div></div>')))
+    section('footer', 'Footer', 'Brand column (logo, tagline, description, follow us) and four link groups; legal row below. The download block (QR code and store badges) appears only on pages without the get-app band.',
+            'With download block (Contact), without (Tours).',
+            grid(ex('Footer without a get-app band on the page (Contact)', pick('contact', '#site-footer'), wide=True),
+                 ex('Footer, German, after a get-app band (Tours)', pick('de/tours', '#site-footer'), wide=True)))
 sample = pick('how-it-works', '.hw-sample')
 SOON = '<span class="hw-soon">Sample coming soon</span>'
 assert SOON in sample

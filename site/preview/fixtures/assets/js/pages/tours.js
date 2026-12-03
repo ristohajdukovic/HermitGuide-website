@@ -8,11 +8,11 @@ const fmt = (s) => Math.floor(s / 60) + ':' + String(Math.round(s % 60)).padStar
 const TOUR_F = [{"name": "Harbour Lights", "live": true, "ct": ["northmark"], "ci": ["port-aster"], "th": ["history", "nature"], "av": ["now"], "du": ["d2"], "pr": ["free", "u10"], "la": ["en", "de"]}, {"name": "Merchants and Mints", "live": true, "ct": ["northmark"], "ci": ["port-aster"], "th": ["history"], "av": ["now"], "du": ["d2"], "pr": ["free", "u10"], "la": ["en"]}, {"name": "Port Aster After Dark", "live": true, "ct": ["northmark"], "ci": ["port-aster"], "th": ["nightlife", "history"], "av": ["now"], "du": ["d2"], "pr": [], "la": ["en", "fr", "it"]}, {"name": "The Extraordinarily Long Afternoon Walk Through the Merchant Quarters and Forgotten Harbour Lanes of Port Aster", "live": true, "ct": ["northmark"], "ci": ["port-aster"], "th": ["history", "food"], "av": ["now"], "du": ["d2"], "pr": ["free", "u10"], "la": ["en"]}, {"name": "Fish Market Flavours", "live": false, "ct": ["northmark"], "ci": ["port-aster"], "th": ["food"], "av": ["soon"], "du": [], "pr": [], "la": []}, {"name": "Pier Sketches", "live": false, "ct": ["northmark"], "ci": ["port-aster"], "th": ["art"], "av": ["soon"], "du": [], "pr": [], "la": []}, {"name": "Elm Avenue", "live": true, "ct": ["northmark"], "ci": ["elmbridge"], "th": ["nature"], "av": ["now"], "du": ["d1"], "pr": ["free", "u10"], "la": ["de"]}, {"name": "Bridges of Elmbridge", "live": false, "ct": ["northmark"], "ci": ["elmbridge"], "th": ["history", "art"], "av": [], "du": ["d2"], "pr": ["free", "u10"], "la": ["en"]}, {"name": "Oldmere Cellars", "live": false, "ct": ["northmark"], "ci": ["oldmere"], "th": ["history"], "av": ["soon"], "du": [], "pr": [], "la": []}, {"name": "Oldmere Gardens", "live": false, "ct": ["northmark"], "ci": ["oldmere"], "th": ["nature"], "av": ["soon"], "du": [], "pr": [], "la": []}, {"name": "Oldmere Songs", "live": false, "ct": ["northmark"], "ci": ["oldmere"], "th": ["music"], "av": ["soon"], "du": [], "pr": [], "la": []}, {"name": "River Snow", "live": true, "ct": ["vellen"], "ci": ["vellenstadt"], "th": ["nature"], "av": ["now"], "du": ["d3"], "pr": ["free"], "la": ["de", "fr"]}, {"name": "Vellen Music Halls", "live": true, "ct": ["vellen"], "ci": ["vellenstadt"], "th": ["music"], "av": ["now"], "du": ["d2"], "pr": ["free"], "la": ["en", "de"]}, {"name": "Old Town Vellen", "live": true, "ct": ["vellen"], "ci": ["vellenstadt"], "th": ["history"], "av": ["now"], "du": ["d2"], "pr": ["free", "u10"], "la": ["en"]}, {"name": "Vellen Lakeshore", "live": false, "ct": ["vellen"], "ci": ["vellenstadt"], "th": ["nature"], "av": ["soon"], "du": [], "pr": [], "la": []}, {"name": "Cormorant Coast", "live": true, "ct": ["vellen"], "ci": ["saint-aubrelle"], "th": ["nature"], "av": ["now"], "du": ["d2"], "pr": ["free"], "la": ["en", "fr"]}, {"name": "Aubrelle Markets", "live": true, "ct": ["vellen"], "ci": ["saint-aubrelle"], "th": ["food"], "av": ["now"], "du": ["d2"], "pr": ["free", "u10"], "la": ["en"]}, {"name": "Aubrelle Bell Towers", "live": false, "ct": ["vellen"], "ci": ["saint-aubrelle"], "th": ["history"], "av": ["soon"], "du": [], "pr": [], "la": []}, {"name": "Kiyora Temple Steps", "live": true, "ct": ["asterra"], "ci": ["kiyora"], "th": ["history"], "av": ["now"], "du": ["d2"], "pr": ["free"], "la": ["en"]}, {"name": "Kiyora Night Market", "live": true, "ct": ["asterra"], "ci": ["kiyora"], "th": ["food", "nightlife"], "av": ["now"], "du": ["d2"], "pr": ["free"], "la": ["en"]}, {"name": "Kiyora Gardens", "live": true, "ct": ["asterra"], "ci": ["kiyora"], "th": ["nature"], "av": ["now"], "du": ["d2"], "pr": ["free"], "la": ["en"]}, {"name": "Kiyora Harbour Lights", "live": false, "ct": ["asterra"], "ci": ["kiyora"], "th": ["history"], "av": ["soon"], "du": [], "pr": [], "la": []}, {"name": "Greywater Mills", "live": false, "ct": ["vellen"], "ci": ["greywater"], "th": ["history"], "av": [], "du": ["d2"], "pr": ["free", "u10"], "la": ["en"]}];
 const F_GROUPS = {"ct": ["northmark", "vellen", "asterra"], "ci": ["port-aster", "elmbridge", "oldmere", "vellenstadt", "saint-aubrelle", "kiyora", "greywater"], "th": ["history", "food", "nature", "music", "art", "nightlife"], "av": ["now", "soon"], "du": ["d1", "d2", "d3"], "pr": ["free", "u10"], "la": ["en", "de", "fr", "it"]};
 const F_KEYS = {"ct": {"northmark": "ct_northmark", "vellen": "ct_vellen", "asterra": "ct_asterra"}, "ci": {"port-aster": "ci_port_aster", "elmbridge": "ci_elmbridge", "oldmere": "ci_oldmere", "vellenstadt": "ci_vellenstadt", "saint-aubrelle": "ci_saint_aubrelle", "kiyora": "ci_kiyora", "greywater": "ci_greywater"}, "th": {"history": "th_history", "food": "th_food", "nature": "th_nature", "music": "th_music", "art": "th_art", "nightlife": "th_nightlife"}, "av": {"now": "av_now", "soon": "av_soon"}, "du": {"d1": "du_d1", "d2": "du_d2", "d3": "du_d3"}, "pr": {"free": "pr_free", "u10": "pr_u10"}, "la": {"en": "la_en", "de": "la_de", "fr": "la_fr", "it": "la_it"}};
-class Component extends DCLogic {
-  constructor(props) {
-    super(props);
-    this.setMenu = (open, refocus) => {
-      this.setState({ menuOpen: open });
+const HG_NAV = {
+  labels: {"menu": "Menu", "close": "Close"},
+  init(c) {
+    c.setMenu = (open, refocus) => {
+      c.setState({ menuOpen: open });
       if (typeof document === 'undefined') return;
       document.documentElement.classList.toggle('menu-open', open);
       setTimeout(() => {
@@ -21,6 +21,27 @@ class Component extends DCLogic {
         if (t) t.focus();
       }, 40);
     };
+    if (typeof window === 'undefined') return;
+    const shut = () => { if (c.state.menuOpen) c.setMenu(false); };
+    window.addEventListener('pageshow', shut);
+    try { window.matchMedia('(min-width: 981px)').addEventListener('change', (e) => { if (e.matches) shut(); }); } catch (e) {}
+  },
+  vals(c) {
+    const open = !!c.state.menuOpen;
+    return {
+      menuOpen: open,
+      menuOpenStr: open ? 'true' : 'false',
+      menuLabel: open ? HG_NAV.labels.close : HG_NAV.labels.menu,
+      toggleMenu: () => c.setMenu(!c.state.menuOpen),
+      menuKey: (e) => { if (e.key === 'Escape' && c.state.menuOpen) c.setMenu(false, true); },
+      menuPick: (e) => { if (c.state.menuOpen && e.target.closest && e.target.closest('a')) c.setMenu(false); },
+    };
+  },
+};
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    HG_NAV.init(this);
     this.state = { menuOpen: false, q: '', focus: false, playing: false, sent: -1, prog: 0, fth: 0, fav: 0, sel: {}, sort: 'rec', fOpen: false };
   }
   speakFrom(idx) {
@@ -70,11 +91,7 @@ class Component extends DCLogic {
     const cur = s.sent < 0 ? 0 : s.sent;
     const prog = Math.min(1, Math.max(0, s.prog || 0));
     const v = {
-      menuOpen: s.menuOpen,
-      menuOpenStr: s.menuOpen ? 'true' : 'false',
-      menuLabel: s.menuOpen ? 'Close' : 'Menu',
-      toggleMenu: () => this.setMenu(!this.state.menuOpen),
-      menuKey: (e) => { if (e.key === 'Escape' && this.state.menuOpen) this.setMenu(false, true); },
+      ...HG_NAV.vals(this),
       q: q,
       onQ: (e) => this.setState({ q: e.target.value, focus: true }),
       onFocus: () => { clearTimeout(this._bt); this.setState({ focus: true }); },

@@ -81,6 +81,9 @@ class Catalog:
         self.ui = cfg('ui')
         self.placements = _read(r / 'placements.json')
         self.pages = cfg('pages')
+        # Task 04: shared navigation (header, menu, breadcrumbs, footer). Optional: older content sets have none.
+        nav = [d / 'navigation.json' for d in (r, self.base) if d and (d / 'navigation.json').exists()]
+        self.navigation = _read(nav[0]) if nav else None
         self.countries = _records(r, 'countries', 'country', True)
         self.themes = _records(r, 'themes', 'theme', True)
         self.features = _records(r if (r / 'features.json').exists() or not self.base else self.base, 'features', 'feature', True)
@@ -585,6 +588,7 @@ class Catalog:
             c['_destinations'] = [d for d in self.destinations if d['country'] == c['id'] and d['publication'] == 'published']
         self._claims()
         self._placement_targets()
+        self._navigation()
 
     def _claims(self):
         """Site-wide copy adapts to the catalogue: for each claim, every available tour has it with one value (uniform),
@@ -625,6 +629,31 @@ class Catalog:
                 self.issues.append(Issue('warning', 'site claim', rule['claim'], 'site.json',
                                          'editorial_claims', f'"{rule["claim"]}" available on every available tour',
                                          f'catalogue state is {st}; review the editorial copy on {", ".join(rule["pages"])}: {rule["note"]}'))
+
+    def _navigation(self):
+        """Navigation entries must name pages that exist and labels that exist in every locale."""
+        nav = self.navigation
+        if not nav:
+            return
+        static = {p['name'] for p in self.pages['static']}
+        entries = [('home', nav['home']), ('cta', nav['cta'])] + [(f'primary.{e["id"]}', e) for e in nav['primary']]
+        for g in nav['footer']['groups']:
+            entries.append((f'footer.{g["id"]}', {'label': g['label']}))
+            entries += [(f'footer.{g["id"]}', e) for e in g['links'] if not e.get('language')]
+        entries += [('footer.legal', e) for e in nav['footer']['legal']]
+        entries += [(f'pages.{p["name"]}', {'label': p['label']}) for p in self.pages['static'] if 'label' in p]
+        for where, e in entries:
+            if 'page' in e and e['page'] not in static:
+                self.issues.append(Issue('error', 'navigation', where, 'navigation.json', 'page', 'a static page from pages.json', f'got {e["page"]!r}'))
+            lab = self.ui.get(e.get('label'))
+            if not lab or any(loc not in lab for loc in self.locs):
+                self.issues.append(Issue('error', 'navigation', where, 'navigation.json', 'label', 'a ui.json key with text in every locale', f'got {e.get("label")!r}'))
+        kinds = [k for e in nav['primary'] for k in e.get('kinds', [])]
+        if len(kinds) != len(set(kinds)):
+            self.issues.append(Issue('error', 'navigation', 'primary', 'navigation.json', 'kinds', 'each page kind under one section', f'got {kinds}'))
+        feat = nav['footer'].get('featured')
+        if feat and feat.get('placement') not in self.placements:
+            self.issues.append(Issue('error', 'navigation', 'footer.featured', 'navigation.json', 'placement', 'a placement from placements.json', f'got {feat.get("placement")!r}'))
 
     def _placement_targets(self):
         """Required single placements must point at a record that can fill them; redirects at a page that exists."""

@@ -1,0 +1,17 @@
+{
+  "id": "bratislava",
+  "slug": "bratislava",
+  "code": "BTS",
+  "country": "slovakia",
+  "publication": "published",
+  "order": 30,
+  "name": {
+    "en": "Bratislava",
+    "de": "Bratislava"
+  },
+  "card_art": "cards/bratislava.svg",
+  "search_keywords": {
+    "en": "bratislava slovakia",
+    "de": "bratislava pressburg slowakei slovakia"
+  }
+}

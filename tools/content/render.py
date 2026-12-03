@@ -658,6 +658,164 @@ class Renderer:
             return js(self.ui('phone.caption_end', next=self.L(nxt.get('name_in_sentence') or nxt['name'])))
         raise KeyError(key)
 
+    # ---------------------------------------------------------------------------------------- navigation
+    # Task 04: one implementation of the header, mobile menu, breadcrumbs and footer for every page. Configuration in
+    # content/navigation.json, labels in ui.json, page context from the page registry; markup here, style in site.css,
+    # behaviour in js:nav (menu) and js/nav.js (language links keep the query and anchor). DESIGN.md §16.
+    def nav(self):
+        if not self.cat.navigation:
+            raise KeyError('navigation directives need content/navigation.json')
+        return self.cat.navigation
+
+    def section(self):
+        """The primary item a page belongs to: the item for the page itself, or the one whose kinds hold the page kind."""
+        kind, name = self.page.get('kind'), self.page.get('name')
+        for e in self.nav()['primary']:
+            if (kind == 'static' and e['page'] == name) or kind in e.get('kinds', []):
+                return e
+        return None
+
+    def cur(self, page, cls=''):
+        """aria-current="page" only on a link to this very page; the section of an entity page gets a visual state."""
+        classes = [cls] if cls else []
+        attr = ''
+        if page == self.page.get('name'):
+            attr = ' aria-current="page"'
+        elif self.page.get('kind') != 'static' and (self.section() or {}).get('page') == page:
+            classes.append('is-section')
+        return (f' class="{" ".join(classes)}"' if classes else '') + attr
+
+    def lang_sw(self, kind):
+        """Placeholder switcher: tools/build.py fills in the links for each page and language (one implementation)."""
+        cls = {'hdr': 'lang-sw hdr-cta', 'menu': 'lang-sw lang-sw-menu', 'ft': 'lang-sw lang-sw-ft'}[kind]
+        names = {'en': 'English', 'de': 'Deutsch'}          # each language named in itself (no flags)
+        links = ''
+        for loc in self.cat.locs:
+            name = names.get(loc, loc.upper())
+            text, label = (loc.upper(), f' aria-label="{name}"') if kind == 'hdr' else (name, '')
+            on = ' aria-current="true"' if loc == self.loc else ''
+            links += f'<a href="#lang-{loc}" lang="{loc}" hreflang="{loc}"{label}{on}>{text}</a>'
+        return f'<div class="{cls}" role="group" aria-label="{esc_attr(self.ui("nav.language"))}" data-ls="{kind}">{links}</div>'
+
+    def header(self):
+        nav, link, ui = self.nav(), self.cat.static_link, self.ui
+        items = nav['primary']
+        desk = ''.join(f'<a href="{link(e["page"])}"{self.cur(e["page"])}>{esc(ui(e["label"]))}</a>' for e in items)
+        here = f'<span class="ml-here" aria-hidden="true">{esc(ui("nav.current"))}</span>'
+        menu = ''.join(
+            f'<li><a href="{link(e["page"])}"{self.cur(e["page"], "ml")}><span class="ml-n" aria-hidden="true">{i:02d}</span>'
+            f'<span class="ml-t">{esc(ui(e["label"]))}</span>'
+            + (here if e['page'] == self.page.get('name') else '<span class="ml-go" aria-hidden="true">→</span>') + '</a></li>'
+            for i, e in enumerate(items, 1))
+        cta = nav['cta']
+        soc = ''.join(f'<a href="{esc_attr(x["href"])}" target="_blank" rel="noopener">{esc(x["name"])}</a>' for x in nav['social'])
+        return (
+            f'<a class="skip" href="#top">{esc(ui("nav.skip"))}</a>\n'
+            f'<header class="hdr" data-hg-nav onKeyDown="{{{{menuKey}}}}">\n<div class="wrap">\n<div class="hdr-row">\n'
+            f'<a class="brand" href="{link(nav["home"]["page"])}" aria-label="{esc_attr(ui("nav.home_label"))}"'
+            + (' aria-current="page"' if self.page.get('name') == nav['home']['page'] else '') + f'>{media(self.cat, "nav/logo.html")}</a>\n'
+            f'<nav class="nav" aria-label="{esc_attr(ui("nav.main"))}">{desk}</nav>\n'
+            f'<div class="hdr-end">\n{self.lang_sw("hdr")}\n'
+            f'<a href="{link(cta["page"])}"{self.cur(cta["page"], "btn btn-red hdr-cta")}>{media(self.cat, "nav/get-app.svg")}{esc(ui(cta["label"]))}</a>\n'
+            f'<button class="menu-btn" type="button" aria-expanded="{{{{menuOpenStr}}}}" aria-controls="mnav" onClick="{{{{toggleMenu}}}}">'
+            f'<span class="mb-ico" aria-hidden="true"><i></i><i></i><i></i></span><span class="mb-lbl">{{{{menuLabel}}}}</span></button>\n'
+            f'</div>\n</div>\n<sc-if value="{{{{menuOpen}}}}" hint-placeholder-val="{{{{ false }}}}">\n'
+            f'<nav id="mnav" class="mnav" aria-label="{esc_attr(ui("nav.menu_nav"))}" onClick="{{{{menuPick}}}}">\n<ol class="ml-list">{menu}</ol>\n'
+            f'<div class="mnav-end"><a href="{link(cta["page"])}"{self.cur(cta["page"], "btn btn-red")}>{esc(ui(cta["label"]))}</a>{self.lang_sw("menu")}</div>\n'
+            f'<p class="mn-soc">{soc}</p>\n{media(self.cat, "nav/menu-postmark.svg")}\n</nav>\n</sc-if>\n</div>\n</header>')
+
+    def crumbs(self):
+        """Home → section → page, from the page registry and the records; the last item is the current page."""
+        nav, link = self.nav(), self.cat.static_link
+        kind, rec = self.page.get('kind'), self.page.get('rec')
+        trail = [(self.ui(nav['home']['label']), link(nav['home']['page']))]
+        if kind == 'static':
+            entry = next(p for p in self.cat.pages['static'] if p['name'] == self.page['name'])
+            trail.append((self.ui(entry['label']), None))
+        else:
+            sec = self.section()
+            if sec:
+                trail.append((self.ui(sec['label']), link(sec['page'])))
+            trail.append((self.view(rec, 'title' if kind == 'tour' else 'name'), None))
+        items = ''.join(f'<li><a href="{h}">{esc(t)}</a></li>' if h else f'<li><span aria-current="page">{esc(t)}</span></li>' for t, h in trail)
+        out = f'<nav class="crumbs mono" aria-label="{esc_attr(self.ui("nav.breadcrumb"))}" data-hg-crumbs><ol>{items}</ol></nav>'
+        if kind == 'tour':          # contextual link from a tour to its destination (when the destination has a page)
+            d = self.cat.get('destination', rec['destination'])
+            if d and d.get('_page'):
+                out = (f'<div class="crumbs-row">{out}<a class="crumbs-ctx mono" href="{self.href("destination", d["id"])}">'
+                       f'{esc(self.ui("nav.tour_destination", name=self.L(d["name"])))}<span aria-hidden="true"> →</span></a></div>')
+        return out
+
+    def footer(self):
+        nav, link, ui = self.nav(), self.cat.static_link, self.ui
+        ft = nav['footer']
+
+        def a(e):
+            href = link(e['page']) + (f'#{e["anchor"]}' if e.get('anchor') else '')
+            cur = ' aria-current="page"' if e['page'] == self.page.get('name') and not e.get('anchor') else ''
+            return f'<a href="{href}"{cur}>{esc(ui(e["label"]))}</a>'
+        groups = ''
+        for g in ft['groups']:
+            lis = ''.join(f'<li class="ft4-lang">{self.lang_sw("ft")}</li>' if e.get('language') else f'<li>{a(e)}</li>' for e in g['links'])
+            feat = ft.get('featured')
+            if feat and feat.get('group') == g['id']:
+                lis += ''.join(f'<li><a href="{self.href("tour", t["id"])}">{esc(self.L(t["title"]))}</a></li>'
+                               for t in self.placement(feat['placement']) if t.get('_page'))
+            groups += f'<div class="ft4-g"><h2 class="ft4-gh">{esc(ui(g["label"]))}</h2><ul class="ft4-links">{lis}</ul></div>'
+        # the download block repeats the get-app band, so it is shown only on pages without one
+        dl = '' if 'id="get-app"' in getattr(self, '_tpl', '') else (
+            f'<div class="ft3-dl"><div class="ft3-qr">{media(self.cat, "nav/qr.svg")}</div>'
+            f'<div class="ft3-badges">{media(self.cat, "nav/store-badges.html")}</div></div>')
+        soc = ''.join(f'<li><a href="{esc_attr(x["href"])}" class="ft3-soc" target="_blank" rel="noopener" '
+                      f'aria-label="{esc_attr(ui("nav.social_label", name=x["name"]))}">{esc(x["name"])}</a></li>' for x in nav['social'])
+        legal = ''.join(f'<li>{a(e)}</li>' for e in ft['legal'])
+        return (
+            f'<footer id="site-footer" class="ft ft3 ft4" data-hg-nav>\n<div class="wrap">\n<div class="ft4-top">\n'
+            f'<div class="ft4-brand">\n<a class="ft4-logo" href="{link(nav["home"]["page"])}" aria-label="{esc_attr(ui("nav.home_label"))}">'
+            f'{media(self.cat, "nav/logo.html")}<span class="ft4-name" aria-hidden="true">Hermit Guide</span></a>\n'
+            f'<p class="ft4-tag serif">{esc(ui("footer.tagline"))}</p>\n<p class="ft4-desc">{esc(ui("footer.description"))}</p>\n'
+            + (dl + '\n' if dl else '') +
+            f'<div class="ft3-follow"><h2 class="ft3-h ft3-h-sm">{esc(ui("nav.follow"))}</h2><ul class="ft3-social">{soc}</ul></div>\n</div>\n'
+            f'<nav class="ft4-nav" aria-label="{esc_attr(ui("footer.label"))}">{groups}</nav>\n</div>\n'
+            f'<div class="ft3-bot">\n<p>{esc(ui("footer.copyright"))}</p>\n'
+            f'<nav aria-label="{esc_attr(ui("footer.legal"))}"><ul class="ft3-legal">{legal}</ul></nav>\n</div>\n</div>\n</footer>')
+
+    def js_nav(self):
+        """Menu behaviour shared by every page (DCLogic, so Idiomorph keeps the state): HG_NAV.init(this) in the
+        constructor and ...HG_NAV.vals(this) in renderVals. Escape closes and returns focus to the menu button; a link
+        choice, a desktop-width viewport or a page restored from the back/forward cache closes it; page content and
+        footer are inert and the page does not scroll while it is open."""
+        labels = {'menu': self.ui('nav.menu'), 'close': self.ui('nav.close')}
+        return ('const HG_NAV = {\n'
+                f'  labels: {js(labels)},\n'
+                '  init(c) {\n'
+                '    c.setMenu = (open, refocus) => {\n'
+                '      c.setState({ menuOpen: open });\n'
+                "      if (typeof document === 'undefined') return;\n"
+                "      document.documentElement.classList.toggle('menu-open', open);\n"
+                '      setTimeout(() => {\n'
+                "        ['top', 'site-footer'].forEach((id) => { const el = document.getElementById(id); if (el) el.inert = open; });\n"
+                "        const t = open ? document.querySelector('#mnav a') : (refocus ? document.querySelector('.menu-btn') : null);\n"
+                '        if (t) t.focus();\n'
+                '      }, 40);\n'
+                '    };\n'
+                "    if (typeof window === 'undefined') return;\n"
+                '    const shut = () => { if (c.state.menuOpen) c.setMenu(false); };\n'
+                "    window.addEventListener('pageshow', shut);\n"
+                "    try { window.matchMedia('(min-width: 981px)').addEventListener('change', (e) => { if (e.matches) shut(); }); } catch (e) {}\n"
+                '  },\n'
+                '  vals(c) {\n'
+                '    const open = !!c.state.menuOpen;\n'
+                '    return {\n'
+                "      menuOpen: open,\n      menuOpenStr: open ? 'true' : 'false',\n"
+                '      menuLabel: open ? HG_NAV.labels.close : HG_NAV.labels.menu,\n'
+                '      toggleMenu: () => c.setMenu(!c.state.menuOpen),\n'
+                "      menuKey: (e) => { if (e.key === 'Escape' && c.state.menuOpen) c.setMenu(false, true); },\n"
+                "      menuPick: (e) => { if (c.state.menuOpen && e.target.closest && e.target.closest('a')) c.setMenu(false); },\n"
+                '    };\n'
+                '  },\n'
+                '};')
+
     # ---------------------------------------------------------------------------------------- dispatcher
     def directive(self, name, args):
         p = self.page.get('rec')
@@ -801,6 +959,14 @@ class Renderer:
             return self.js_text(name[8:])
         if name == 'footer_tours':
             return ''.join(f'<li><a href="{self.href("tour", t["id"])}">{esc(self.L(t["title"]))}</a></li>' for t in self.placement('footer.tours') if t['_page'])
+        if name == 'header':
+            return self.header()
+        if name == 'crumbs':
+            return self.crumbs()
+        if name == 'footer':
+            return self.footer()
+        if name == 'js:nav':
+            return self.js_nav()
         if name == 'link':
             return self.cat.static_link(args['page'])
         if name == 'href':
@@ -831,6 +997,7 @@ class Renderer:
         raise KeyError(f'unknown condition {name!r}')
 
     def render(self, template, where='template'):
+        self._tpl = template                               # the footer checks whether the page has its own get-app band
         inner = re.compile(r'\[\[hg:if:([\w-]+)\]\]\n?((?:(?!\[\[hg:if:).)*?)\[\[hg:endif\]\]\n?', re.S)
         while inner.search(template):                       # innermost blocks first, so blocks can nest
             template = inner.sub(lambda m: m.group(2) if self.condition(m.group(1)) else '', template)

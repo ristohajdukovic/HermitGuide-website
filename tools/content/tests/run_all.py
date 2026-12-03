@@ -26,6 +26,7 @@ run('invalid records are rejected (unit tests)', [sys.executable, str(ROOT / 'to
 run('add / change / unpublish workflow', [sys.executable, str(ROOT / 'tools/content/tests/test_workflow.py')])
 run('mutations of the real catalogue', [sys.executable, str(ROOT / 'tools/content/tests/test_mutation.py')])
 run('mixed catalogues and destination pages', [sys.executable, str(ROOT / 'tools/content/tests/test_catalogue_states.py')])
+run('shared navigation for any catalogue', [sys.executable, str(ROOT / 'tools/content/tests/test_navigation.py')])
 run('counts and currency formats', [sys.executable, str(ROOT / 'tools/content/tests/test_counts.py')])
 with tempfile.TemporaryDirectory() as a, tempfile.TemporaryDirectory() as b:
     for d in (a, b):

@@ -1,0 +1,125 @@
+{
+  "_doc": "Editorial selections. They reference record ids only; product facts always come from the records.",
+  "home.featured": {
+    "kind": "tour",
+    "ids": [
+      "imperial-vienna"
+    ]
+  },
+  "tours.featured": {
+    "kind": "tour",
+    "ids": [
+      "imperial-vienna"
+    ]
+  },
+  "demo": {
+    "kind": "tour",
+    "id": "imperial-vienna",
+    "_doc": "Tour whose first stop is shown in the phone preview on Home and How it works."
+  },
+  "board.live": {
+    "kind": "destination",
+    "ids": [
+      "vienna"
+    ]
+  },
+  "home.stories": {
+    "kind": "story",
+    "ids": [
+      "how-mozart-made-a-living",
+      "a-church-built-for-its-patron",
+      "pastry-from-bohemian-kitchens"
+    ]
+  },
+  "stories.index": {
+    "kind": "story",
+    "ids": [
+      "how-mozart-made-a-living",
+      "pastry-from-bohemian-kitchens",
+      "a-centre-of-jewish-learning",
+      "the-bakers-who-heard-the-tunnels"
+    ]
+  },
+  "stories.hero": {
+    "kind": "story",
+    "id": "how-mozart-made-a-living"
+  },
+  "stories.from": {
+    "kind": "tour",
+    "id": "imperial-vienna"
+  },
+  "press.first_tour": {
+    "kind": "tour",
+    "id": "imperial-vienna"
+  },
+  "footer.tours": {
+    "kind": "tour",
+    "ids": [
+      "imperial-vienna"
+    ],
+    "_doc": "Tour links in the footer of every page, after \"Our tours\"."
+  },
+  "home.faq": {
+    "kind": "faq",
+    "ids": [
+      "what-is-a-self-guided-audio-walking-tour",
+      "can-i-try-it-for-free",
+      "can-two-of-us-listen-together",
+      "how-long-does-a-walk-take-2",
+      "does-it-work-without-internet"
+    ]
+  },
+  "help.vienna": {
+    "kind": "faq",
+    "ids": [
+      "what-is-the-best-walking-tour-in-vienna-for-a-first-visit",
+      "can-i-do-a-self-guided-walking-tour-of-vienna",
+      "are-there-free-walking-tours-in-vienna",
+      "where-do-walking-tours-in-vienna-start",
+      "how-long-does-it-take-to-see-viennas-old-town-on-foot",
+      "when-is-the-best-time-for-a-walking-tour-in-vienna"
+    ]
+  },
+  "help.audio": {
+    "kind": "faq",
+    "ids": [
+      "what-is-a-self-guided-audio-walking-tour",
+      "audio-tour-or-guided-tour-which-is-better",
+      "how-is-hermit-guide-different-from-other-audio-guide-apps",
+      "does-it-work-on-iphone-and-android",
+      "can-i-listen-without-headphones"
+    ]
+  },
+  "help.tours": {
+    "kind": "faq",
+    "ids": [
+      "how-long-does-a-walk-take",
+      "which-cities-can-i-walk"
+    ]
+  },
+  "help.price": {
+    "kind": "faq",
+    "ids": [
+      "can-i-try-it-for-free",
+      "how-much-does-a-tour-cost",
+      "can-two-of-us-listen-together"
+    ]
+  },
+  "help.app": {
+    "kind": "faq",
+    "ids": [
+      "does-it-work-without-internet",
+      "which-languages-are-available",
+      "do-i-have-to-join-a-group",
+      "can-i-ask-the-guide-questions"
+    ]
+  },
+  "help.walk": {
+    "kind": "faq",
+    "ids": [
+      "is-the-route-step-free",
+      "do-i-need-tickets-for-the-sights",
+      "can-i-walk-it-in-the-evening"
+    ]
+  }
+}

@@ -495,4 +495,112 @@ Use the standard component unless the content type is genuinely different (a sta
 
 **Stress test section** (`#stress`): catalogue stamp cards with 10, 50 and 100+ character titles, short and long German descriptions, five narration languages, 4 to 21 stops, 45 min to 4 h 45, standard and discounted prices in €, CHF, £ and ¥, available and coming soon, and with no description, image, price or metadata; tour cards with long titles, long CTAs, all facts and none; destination cards with short, long, accented and Greek names, long country names, 1 to 48 tours and no image; story cards with short and long titles, long destination tags, no tag; a long FAQ, long filter labels with two selected options and four-digit counts, a long validation message and long metadata values. Checked automatically for overlap, clipping, truncation, empty separators, pill wrapping, image height and footer alignment per row (`tools/design-system/task02/t021_checks.py`).
 
+**Navigation sections** (`#navigation`, `#footer`, Task 04): header states, the mobile menu shown open and static, breadcrumbs (tour with destination link, destination, static, German, long title), the three language switchers and both footer variants. They are built only when the pages use the shared navigation renderers (now: `/preview/design-system/`).
+
 **Reviewing a change:** build the site, open `/design-system/`, check the component in every state and in the stress grid, then run the checks in `tools/design-system/`.
+
+## 16. Global navigation, header and footer (Task 04)
+
+**Status: review preview** (`/preview/`, sources in `next/`) until approved; the default site still uses the hand-written header and footer of Task 03.1. One implementation per component: never edit navigation markup in a template or a generated file.
+
+### 16.1 Where things live
+
+| Concern | Authoritative location |
+|---|---|
+| Items, order, footer groups, social links, featured items | `content/navigation.json` |
+| Labels (EN/DE) | `content/ui.json`, keys `nav.*`, `footer.*`, `page.*` |
+| Page names in breadcrumbs | `content/pages.json` → `label` (a `ui.json` key) per static page; tour and destination names from their records |
+| Page context (current page, section) | page registry (`kind`, `name`) — computed, never listed by hand |
+| Markup | `tools/content/render.py` → `header()`, `crumbs()`, `footer()`, `lang_sw()` (directives `[[hg:header]]`, `[[hg:crumbs]]`, `[[hg:footer]]`) |
+| Menu behaviour | `render.py` → `js_nav()` (directive `[[hg:js:nav]]`; templates call `HG_NAV.init(this)` and `...HG_NAV.vals(this)`) |
+| Language links (per page) | `tools/build.py` → `lang_switch()`; query and anchor kept by `js/nav.js` |
+| Breadcrumb metadata | `tools/build.py` → `BreadcrumbList` JSON-LD from the rendered trail |
+| Style | `css/site.css`, block “Task 04 · Global navigation” (header and menu rules stay with their components above it) |
+
+### 16.2 Information architecture
+
+| | EN | DE | URL |
+|---|---|---|---|
+| Logo | Hermit Guide, home | Hermit Guide, Startseite | `/` · `/de/` |
+| 1 | Tours | Touren | `/tours/` |
+| 2 | Destinations | Reiseziele | `/cities/` (URL kept) |
+| 3 | How it works | So funktioniert’s | `/how-it-works/` |
+| 4 | Stories | Geschichten | `/stories/` |
+| 5 | Help | Hilfe | `/help/` |
+| CTA | Get the app | App herunterladen | `/get-app/` |
+
+No per-destination items, no mega-menu, no destination as a top-level item: destinations are reached from Destinations, tours from Tours. The menu is the same five items for 1 or 100 destinations.
+
+### 16.3 Desktop header (≥981px)
+
+| Rule | Value |
+|---|---|
+| Height | 68px row + 1px rule = 69px (`--hdr-h`); sticky, `z-index:30`, paper at 92% with 8px blur |
+| Width | same `.wrap` as the page content (max 1280px, 32px gutter): logo and CTA align with the content edges |
+| Order | logo · nav (centred, takes the free space) · language switch · CTA |
+| Nav type | mono, uppercase, 13px, 1px tracking (981–1180px: 12.5px, 0.5px, 8px padding so long German labels fit), 48px tall targets, no wrapping |
+| Current page | navy text, 7% navy tint, 3px red rule at the bottom, `aria-current="page"` |
+| Section (tour, destination pages) | navy text and a 2px navy rule, **no** `aria-current` (class `is-section`) |
+| Hover | navy text and tint (no rule) — distinct from current |
+| Focus | 3px focus outline (`--color-focus`) with 2px offset, on every header control |
+| Anchors and focus | `html{scroll-padding-top: var(--hdr-h) + 16px}`: anchor targets and focused elements stop below the header; per-section `scroll-margin` values were removed |
+| Skip link | first focus stop, “Skip to content” → `#top` |
+
+### 16.4 Mobile and tablet menu (≤980px)
+
+Disclosure pattern: a `button` with `aria-expanded` and `aria-controls="mnav"` opens a `nav` (“Menu”) below the header. Airmail stripe and postmark kept.
+
+| Behaviour | Rule |
+|---|---|
+| Content | 5 numbered items, Get the app, language switch (full names), social links; logo (home) and the Close button stay visible |
+| Current page | red title and a “You are here” postmark tag in place of the arrow, `aria-current="page"`; section of a tour/destination page: red underline |
+| Open | focus to the first item; `main` and footer `inert`; page scroll locked (`html.menu-open`) |
+| Close | Close button, Escape (focus back to the menu button), choosing any link, widening to ≥981px, returning via back/forward cache |
+| Scrolling | the panel scrolls on its own (`overflow-y:auto`, `overscroll-behavior:contain`); safe-area padding at the bottom |
+| Short landscape (≤520px tall) | tighter rows (52px), postmark hidden — brand exception: the only height query besides the homepage hero |
+| Alignment | menu content starts at the page gutter, like the logo (32px tablet, 16px phone) |
+| Motion | 220ms slide-in; none with reduced motion |
+
+### 16.5 Active states
+
+Derived, never listed by hand: a static page is current on the item whose `page` is the page; tour and destination pages belong to the item whose `kinds` include their kind (`tour` → Tours, `destination` → Destinations, `story` → Stories once story pages exist). `aria-current="page"` appears only on links to the page itself (header, menu, footer, breadcrumb end); ancestors get the visual `is-section` state only.
+
+### 16.6 Language switcher
+
+| | Header | Menu | Footer |
+|---|---|---|---|
+| Text | EN · DE (accessible names “English”, “Deutsch”) | English · Deutsch | English · Deutsch |
+| Current | filled navy pill, `aria-current="true"` | same | filled paper pill |
+| Group name | “Language” / “Sprache” | same | same |
+
+No flags. Each link goes to the corresponding localized page (`lang`, `hreflang`); `js/nav.js` adds the current query (e.g. `?font=one`) and anchor when the link is used. **Fallback:** without JavaScript the plain localized page; on the 404 page, each language’s home. **Adding a language:** a locale in `locales.json` with its UI strings, `LANGS` and `LANG_NAMES` in `tools/build.py`, and its self-name in `render.py` → `lang_sw()`; the three switchers update together.
+
+### 16.7 Breadcrumbs
+
+| Page | Trail |
+|---|---|
+| Tour | Home → Tours → tour title, plus a contextual link “Explore {destination}” to the tour’s destination page (if it has one) |
+| Destination | Home → Destinations → destination name |
+| Story (when story pages exist) | Home → Stories → story title (the Stories item has `kinds: ["story"]`) |
+| Static page | Home → page label (`pages.json`) |
+| Home, Help | none (top level) |
+
+`nav` (“Breadcrumb”) with an ordered list; separators are CSS (`content:"/" / ""`, not announced); the last item is text with `aria-current="page"`; long titles wrap (`overflow-wrap:anywhere`). The same trail becomes `BreadcrumbList` JSON-LD in the page head.
+
+### 16.8 Footer
+
+| Part | Content |
+|---|---|
+| Brand column | logo + name (home link), tagline “Follow your curiosity.”, description (no city branding), download block, Follow us |
+| Download block | QR code + store badges, **only on pages without the get-app band** (decided by the renderer from the template), hidden QR ≤720px |
+| Explore | All tours, Destinations, Stories (+ featured tours from `footer.featured` if configured: 0/1/many) |
+| The experience | How it works, Get the app |
+| Hermit Guide | About us, Partners, Press |
+| Support | Help centre, Contact, language switcher |
+| Legal row | © line · Imprint, Privacy, Terms, Cookies |
+
+Layout: brand column + 4 groups (≥1181px); groups below the brand column (≤1180px); 2 groups per row ≤720px, Support full width ≤560px. Group headings: mono 13px mustard on navy (7.3:1). Links: 16px bold, 44px targets. Collapsible groups were not added: at 320px the footer is fully readable without them, and hiding links behind toggles would cost a tap for every link.
+
+### 16.9 Accessibility checks (not a compliance claim)
+
+Checked by `tools/content/tests/test_navigation.py` (content level) and the Task 04 browser QA (report): one `aria-current="page"` per link set, keyboard order, Escape and focus return, inert background, scroll lock, focus never hidden under the sticky header, targets ≥24px (navigation links ≥44px), contrast of navigation text, reduced motion, 200% zoom (CSS 720 and 640px wide).

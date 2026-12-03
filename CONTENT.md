@@ -38,9 +38,10 @@ src/content/                      ← AUTHORITATIVE: edit these
   stories/<destination>.json      the single collection of stories
   faqs/<file>.json                FAQ records (global, destination or tour scope)
   placements.json                 editorial selections by id
-  pages.json                      static pages only (tour and destination pages are derived)
+  pages.json                      static pages only (tour and destination pages are derived); label = breadcrumb name
+  navigation.json                 header, menu, breadcrumb sections, footer groups, social links (Task 04, §15)
   ui.json                         stable translation keys for everything the renderers write
-  media/{stamps,cards,icons}/     SVG art referenced by records
+  media/{stamps,cards,icons,nav}/ SVG art referenced by records; nav/ = logo, QR code, store badges, menu postmark
 src/templates/                    ← LAYOUT: change only for design work
   pages/PM-*.dc.html · destination.dc.html · tour.dc.html
 src/i18n/de.json                  German for static template text only (no product facts)
@@ -413,7 +414,9 @@ Edit the JSON, run `npm run content:validate`, then `npm run build`, and check t
     reason.
 16. **Build a review version:** put the changed `content/` and/or `templates/` under `next/`, with the same layout as `src/`.
     `npm run build` then builds them into `/preview/` (noindex) next to the unchanged site. Delete `next/` afterwards.
-17. **Sync the canvas:** `npm run build` regenerates `src/canvas/PM-*.dc.html`. Publish those files to the Claude Design canvas,
+17. **Change the navigation:** edit `navigation.json` (items, footer groups, social links) and the `nav.*` / `footer.*`
+    labels in `ui.json` (§15). Never edit a header or footer in a template.
+18. **Sync the canvas:** `npm run build` regenerates `src/canvas/PM-*.dc.html`. Publish those files to the Claude Design canvas,
     then run `npm run canvas:check -- --canvas <folder with the canvas pages>`.
 
 ## 11. Remaining editorial exceptions
@@ -548,3 +551,24 @@ The app is not integrated. The app repository is out of scope and was not inspec
 
 Navigation entries and playback data belong to the app and are never rendered. A future sync can write the shared fields
 into these records (same ids, `proposed` until approved) without changing any template.
+
+## 15. Navigation configuration (Task 04)
+
+`content/navigation.json` drives the header, mobile menu, breadcrumbs and footer of every page (design rules: DESIGN.md §16).
+Validation checks that every `page` exists in `pages.json`, every `label` exists in `ui.json` in every locale, a page kind
+belongs to one section only, and a featured placement exists.
+
+| Key | Meaning |
+|---|---|
+| `home` | logo target and the first breadcrumb (`page`, `label`) |
+| `primary[]` | header and menu items in order: `id`, `page`, `label`, optional `kinds` (page kinds that belong to the item: `tour`, `destination`, `story`) |
+| `cta` | the header and menu call to action (Get the app) |
+| `social[]` | `name` (brand name, not translated) and `href`; used in the menu and footer |
+| `footer.groups[]` | `id`, `label`, `links[]` of `{page, label[, anchor]}` or `{language: true}` (the switcher) |
+| `footer.featured` | `null`, or `{placement, group}`: appends the placement's tours that have a page to that group (0 adds nothing) |
+| `footer.legal[]` | legal row links |
+
+**Adding a section** (for example story pages): add the item to `primary` with its `kinds`, add the label to `ui.json`
+(EN and DE), and the page to `pages.json`. Active states, breadcrumbs and BreadcrumbList metadata follow automatically.
+**New tours and destinations** need nothing here: their breadcrumbs and active state come from their kind.
+

@@ -1,0 +1,572 @@
+import { DCLogic, mount } from '../dc.js';
+/* ---- Hermit Walk component (src/components/hermit-walk/hermit-walk.js) ---- */
+/* Hermit Walk — scroll-driven story walk. Self-contained, no dependencies.
+ *
+ * Markup (works without JS: a still illustration plus the steps as plain content):
+ *   <section data-hermit-walk>
+ *     <div class="walk-art" id="walk-art"><img src="/preview/assets/img/hermit-walk.svg" alt="…" width="1100" height="900"></div>
+ *     <ol class="walk-steps"><li class="walk-step">…</li> ×4</ol>
+ *     <span class="walk-l" data-k="short" hidden>Short</span>   (optional: translated labels for texts inside the art)
+ *   </section>
+ *
+ * With JS the image is replaced (inside a shadow root, so page re-renders never touch it) by the same SVG,
+ * inline and animated: the Hermit (and a companion, if the art has one) follows #hw-route as the steps
+ * scroll past the reading line. Step n ends at checkpoint n+1 (the art's .hw-cp markers); the last step at the route's end.
+ * Native scrolling only: nothing listens to wheel/touch, nothing calls scrollTo.
+ */
+(function (root) {
+  'use strict';
+  if (typeof document === 'undefined') return;
+
+  var STRIDE = 30;               // art px per full walk cycle (two steps)
+  var cache = {};                // svg text by url
+
+  var SHADOW_CSS = [
+    ':host{display:block;position:relative;width:100%;height:100%;overflow:hidden;contain:layout paint}',
+    'svg{display:block;position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}',
+    // outline rules repeated here: some hosts strip <style> from uploaded SVG files
+    '.l{stroke:#1B2440;stroke-opacity:.62;stroke-width:1px;stroke-linejoin:round}.t{stroke-width:.6px}',
+    '.hw-cp ellipse:first-child{transition:fill .3s}',
+    '.hw-cp.is-done ellipse:first-child{fill:#C13F29}.hw-cp.is-done text{fill:#FBF6EC}',
+    'text[data-label]{font-family:"Courier Prime","Courier New",monospace}',
+    // the page's one-font version reaches into the art too
+    '.one-font text{font-family:"Plus Jakarta Sans",ui-sans-serif,system-ui,sans-serif!important}',
+    '.hw-poi .hw-pop{opacity:0;transform:translateY(6px) scale(.85);transform-box:fill-box;transform-origin:50% 100%;transition:opacity .35s ease,transform .45s cubic-bezier(.2,1.4,.4,1)}',
+    '.hw-poi.is-near .hw-pop{opacity:1;transform:none}',
+    '.hw-poi.is-past .hw-pop{opacity:.42;transform:none}',
+    // ground overlays fade rather than pop; the three walks clear away once chosen, the planned line stays as the road not taken
+    '.hw-poi-pace .hw-pop,.hw-poi-planned .hw-pop{transform:none;transition:opacity .5s ease}',
+    '.hw-poi-pace.is-past .hw-pop,.hw-poi-pace-tags.is-past .hw-pop{opacity:0}',
+    '.hw-poi-planned.is-past .hw-pop{opacity:.3}',
+    '.hw-poi-join.is-past .hw-pop{opacity:0}',
+    '.hw-waves path{opacity:0}',
+    '.is-listening .hw-waves path{animation:hw-wave 1.6s ease-out infinite}',
+    '.is-listening .hw-waves .w2{animation-delay:.25s}.is-listening .hw-waves .w3{animation-delay:.5s}',
+    '@keyframes hw-wave{0%{opacity:0}25%{opacity:.95}100%{opacity:0}}',
+    '.hw-passer{animation:hw-pass 11s linear infinite;animation-play-state:paused}',
+    '.hw-passer.p2{animation-delay:-5.5s}',
+    '.hw-pb{transform:scale(-1,1)}',
+    '.is-on .hw-passer,.is-on .hw-pl{animation-play-state:running}',
+    '@keyframes hw-pass{from{transform:translate(var(--pa-x),var(--pa-y))}to{transform:translate(var(--pb-x),var(--pb-y))}}',
+    '.hw-pl{animation:hw-step .7s ease-in-out infinite alternate;animation-play-state:paused;transform-origin:0 -12px}',
+    '.hw-pl.b{animation-direction:alternate-reverse}',
+    '@keyframes hw-step{from{transform:rotate(-16deg)}to{transform:rotate(16deg)}}',
+    '.hw-water{animation:hw-water 2.4s ease-in-out infinite;animation-play-state:paused}',
+    '.is-on .hw-water{animation-play-state:running}',
+    '@keyframes hw-water{50%{opacity:.55}}',
+    '@media (prefers-reduced-motion:reduce){.hw-passer,.hw-pl,.hw-water,.is-listening .hw-waves path{animation:none}.is-listening .hw-waves path{opacity:.8}.hw-poi .hw-pop{transition:none}.hw-passer.p1{transform:translate(calc((var(--pa-x) + var(--pb-x))/2),calc((var(--pa-y) + var(--pb-y))/2))}.hw-passer.p2{display:none}}'
+  ].join('\n');
+
+  function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
+  function ease(t) { return t * t * (3 - 2 * t); }
+  function lerp(a, b, t) { return a + (b - a) * t; }
+  function rot(a, x, y) { return 'rotate(' + a.toFixed(2) + ' ' + x + ' ' + y + ')'; }
+  function setAttr(el, name, val) { if (el && el.getAttribute(name) !== val) el.setAttribute(name, val); }
+  function toggle(el, cls, on) { if (el && el.classList.contains(cls) !== on) el.classList.toggle(cls, on); }
+
+  /* one walking figure: the Hermit or the companion. Same skeleton, joints rotated by attribute. */
+  function Actor(g, scale) {
+    var q = function (s) { return g.querySelectorAll(s); };
+    var legs = q('.hw-leg'), arms = q('.hw-arm');
+    this.g = g; this.scale = scale;
+    this.body = g.querySelector('.hw-h-body');
+    this.legB = legs[0]; this.legF = legs[1];
+    this.shinB = this.legB.querySelector('.hw-shin'); this.shinF = this.legF.querySelector('.hw-shin');
+    this.armB = arms[0]; this.armF = arms[1];
+    this.foreB = this.armB.querySelector('.hw-fore'); this.foreF = this.armF.querySelector('.hw-fore');
+    this.head = g.querySelector('.hw-head'); this.phones = g.querySelector('.hw-phones'); this.cup = g.querySelector('.hw-cup');
+    this.pos = 0; this.phase = 0; this.amp = 0; this.face = 1; this.faceShown = 1; this.slot = -1; this.y = 0;
+    g.removeAttribute('transform');
+  }
+
+  /* pose: a = walk amplitude, p = gestures {up, point, back, wave, put, phones, nod, t} */
+  Actor.prototype.draw = function (pt, p, a) {
+    var s = Math.sin(this.phase);
+    var fs = Math.abs(this.faceShown) < 0.12 ? 0.12 * (this.faceShown < 0 ? -1 : 1) : this.faceShown;
+    var bob = -Math.abs(Math.cos(this.phase)) * 1.4 * a + 0.7 * a;
+    setAttr(this.g, 'transform', 'translate(' + pt.x.toFixed(1) + ' ' + pt.y.toFixed(1) + ') scale(' + (this.scale * fs).toFixed(3) + ' ' + this.scale + ')');
+    setAttr(this.body, 'transform', 'translate(0 ' + bob.toFixed(2) + ') ' + rot(4 * a, 0, 0));
+    var kneeF = (s < 0 ? 34 * -s : 6 * s) * a, kneeB = (s > 0 ? 34 * s : 6 * -s) * a;
+    setAttr(this.legF, 'transform', rot(-26 * s * a, 0, -26));
+    setAttr(this.legB, 'transform', rot(26 * s * a, 0, -26));
+    setAttr(this.shinF, 'transform', rot(kneeF, 0, -13.6));
+    setAttr(this.shinB, 'transform', rot(kneeB, 0, -13.6));
+    var shF = 24 * s * a, shB = -22 * s * a, elF = -14 * a - 6, elB = -10 * a - 4;
+    var reach = Math.max(p.point || 0, p.put || 0);
+    if (reach > 0) { shF = lerp(shF, (p.put || 0) > (p.point || 0) ? -160 : -112, reach); elF = lerp(elF, (p.put || 0) > (p.point || 0) ? -40 : -12, reach); }
+    if (p.wave > 0) { shF = lerp(shF, -150 + 14 * Math.sin(p.t * 9), p.wave); elF = lerp(elF, -20, p.wave); }
+    setAttr(this.armF, 'transform', rot(shF, 0, -45));
+    setAttr(this.armB, 'transform', rot(shB, 0, -45));
+    setAttr(this.foreF, 'transform', rot(elF, 0, -35.5));
+    setAttr(this.foreB, 'transform', rot(elB, 0, -35.5));
+    var tilt = -13 * (p.up || 0) + 5 * Math.sin((p.t || 0) * 9) * (p.nod || 0);
+    var headT = rot(tilt, 0, -48.5);
+    if ((p.back || 0) > 0.5) headT = 'translate(1.6 0) scale(-1 1) ' + headT;
+    setAttr(this.head, 'transform', headT);
+    if (this.phones && p.phones !== undefined) {
+      var ph = 1 - p.phones;
+      setAttr(this.phones, 'transform', 'translate(' + (-1.2 * ph).toFixed(2) + ' ' + (11.5 * ph).toFixed(2) + ') ' + rot(-18 * ph, 1, -58));
+    }
+    toggle(this.g, 'is-listening', p.phones === undefined || p.phones > 0.95);
+  };
+
+  /* advance along the route; returns the ground point */
+  Actor.prototype.walk = function (w, target, dt, reduce, rate) {
+    var prev = this.pos;
+    if (reduce) this.pos = target;
+    else {
+      this.pos += (target - this.pos) * Math.min(1, dt * rate);
+      if (Math.abs(target - this.pos) < 0.0004) this.pos = target;
+    }
+    var dPos = this.pos - prev, dist = dPos * w.len;
+    var moving = !reduce && Math.abs(dist) > 0.05;
+    this.phase += Math.abs(dist) / STRIDE * Math.PI * 2;
+    this.amp = reduce ? 0 : lerp(this.amp, moving ? 1 : 0, Math.min(1, dt * (moving ? 8 : 6)));
+    var L = this.pos * w.len;
+    var pt = w.route.getPointAtLength(L);
+    var a = w.route.getPointAtLength(Math.min(w.len, L + 2)), b = w.route.getPointAtLength(Math.max(0, L - 2));
+    var dx = a.x - b.x;
+    if (moving && Math.abs(dx) > 0.2) this.face = (dx * (dPos > 0 ? 1 : -1)) > 0 ? 1 : -1;
+    this.moving = moving;
+    this.tx = a.x - b.x; this.ty = a.y - b.y;
+    return pt;
+  };
+
+  Actor.prototype.turn = function (dt, reduce) {
+    this.faceShown = reduce ? this.face : lerp(this.faceShown, this.face, Math.min(1, dt * 12));
+  };
+
+  function HermitWalk(section) {
+    this.section = section;
+    this.host = section.querySelector('.walk-art');
+    this.steps = Array.prototype.slice.call(section.querySelectorAll('.walk-step'));
+    this.mq = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
+    this.target = 0; this.prep = 0; this.prepShown = 0;
+    this.cam = null; this.idle = 0; this.idleNext = 2.5; this.idleKind = null; this.idleT = 0; this.clock = 0;
+    this.visible = false; this.raf = 0; this.last = 0; this.ready = false;
+    this.gest = { up: 0, point: 0, back: 0, nod: 0, put: 0, phones: 0 };
+    var self = this;
+    this.tick = function (t) { self.frame(t); };
+    this.onScroll = function () { self.wake(); };
+    this.build();
+  }
+
+  HermitWalk.prototype.build = function () {
+    var self = this, img = this.host && this.host.querySelector('img');
+    if (!img) return;
+    var url = img.getAttribute('src');
+    this.host.__hw = this;
+    var go = function (txt) {
+      if (!self.host.isConnected || self.host.__hw !== self) return;
+      var doc = new DOMParser().parseFromString(txt, 'image/svg+xml');
+      var svg = doc.documentElement;
+      if (!svg || svg.nodeName.toLowerCase() !== 'svg') return;
+      var sr = self.host.shadowRoot || self.host.attachShadow({ mode: 'open' });
+      sr.innerHTML = '';
+      var st = document.createElement('style'); st.textContent = SHADOW_CSS; sr.appendChild(st);
+      svg = document.importNode(svg, true);
+      var t = svg.querySelector('title'); if (t) t.remove();
+      svg.removeAttribute('aria-labelledby');
+      svg.setAttribute('aria-label', img.getAttribute('alt') || '');
+      sr.appendChild(svg);
+      self.wire(svg);
+    };
+    if (cache[url]) return go(cache[url]);
+    fetch(url).then(function (r) { return r.ok ? r.text() : Promise.reject(r.status); })
+      .then(function (txt) { cache[url] = txt; go(txt); })
+      .catch(function () { /* keep the still image */ });
+  };
+
+  HermitWalk.prototype.wire = function (svg) {
+    var q = function (s) { return svg.querySelector(s); };
+    this.svg = svg;
+    this.W = +svg.getAttribute('data-w'); this.H = +svg.getAttribute('data-h');
+    this.route = q('#hw-route');
+    this.len = this.route.getTotalLength();
+    this.prog = q('.hw-progress');
+    this.prog.style.strokeDasharray = this.len + ' ' + (this.len + 10);
+    this.objects = q('.hw-objects');
+    this.hermit = new Actor(q('.hw-hermit'), 1.12);
+    var cg = q('.hw-companion');
+    this.mate = cg ? new Actor(cg, 1.06) : null;
+    this.joinAt = cg ? +cg.getAttribute('data-join') || 0 : 0;
+    if (this.mate) { this.mate.pos = this.joinAt; this.mate.face = -1; this.mate.faceShown = -1; }
+    this.actors = this.mate ? [this.hermit, this.mate] : [this.hermit];
+    this.cps = Array.prototype.slice.call(svg.querySelectorAll('.hw-cp'));
+    this.stages = this.cps.map(function (c) { return +c.getAttribute('data-at'); }).sort(function (a, b) { return a - b; });
+    while (this.stages.length < this.steps.length) this.stages.push(this.stages.length / this.steps.length);
+    this.stages = this.stages.slice(0, this.steps.length).concat([1]);
+    this.pois = Array.prototype.slice.call(svg.querySelectorAll('.hw-poi')).map(function (el) {
+      return { el: el, at: +el.getAttribute('data-at'), span: +el.getAttribute('data-span'), act: (el.getAttribute('data-act') || '').split(' ') };
+    });
+    // texts inside the art, in the page's language
+    var labels = this.section.querySelectorAll('.walk-l[data-k]');
+    for (var i = 0; i < labels.length; i++) {
+      var tx = svg.querySelectorAll('[data-label="' + labels[i].getAttribute('data-k') + '"]');
+      for (var j = 0; j < tx.length; j++) tx[j].textContent = labels[i].textContent.trim().toUpperCase();
+    }
+    // depth list of everything the walkers can stand behind or in front of
+    var movers = this.actors.map(function (a) { return a.g; });
+    this.depthKids = Array.prototype.slice.call(this.objects.children).filter(function (n) { return movers.indexOf(n) < 0; });
+    this.depths = this.depthKids.map(function (n) { return +n.getAttribute('data-d') || 0; });
+    this.ready = true;
+    document.documentElement.classList.add('walk-js');
+    this.measure();
+    this.target = this.readScroll();
+    this.hermit.pos = this.target;
+    if (this.mate) this.mate.pos = this.mateTarget(this.target);
+    this.prepShown = this.prep;
+    this.observe();
+    this.wake();
+  };
+
+  HermitWalk.prototype.observe = function () {
+    var self = this;
+    if ('IntersectionObserver' in window) {
+      this.io = new IntersectionObserver(function (es) {
+        self.visible = es[0].isIntersecting;
+        toggle(self.svg, 'is-on', self.visible && !self.mq.matches);
+        if (self.visible) self.wake();
+      }, { rootMargin: '120px 0px' });
+      this.io.observe(this.section);
+    } else { this.visible = true; }
+    window.addEventListener('scroll', this.onScroll, { passive: true });
+    this.onResize = function () { self.measure(); self.wake(); };
+    window.addEventListener('resize', this.onResize, { passive: true });
+  };
+
+  HermitWalk.prototype.measure = function () {
+    var r = this.host.getBoundingClientRect();
+    this.cw = Math.max(1, r.width); this.ch = Math.max(1, r.height);
+    // zoom: keep the walkers readable; show the whole town only when it already fits that scale
+    var fit = Math.min(this.cw / this.W, this.ch / this.H);
+    var min = this.cw < 600 ? 0.78 : 0.86;
+    this.zoom = this.mq.matches ? fit : Math.max(fit, min);
+    this.vw = this.cw / this.zoom; this.vh = this.ch / this.zoom;
+    // the SVG keeps its full size; the camera is a composited transform (no re-raster of the whole town per frame)
+    if (this.svg) {
+      this.svg.setAttribute('viewBox', '0 0 ' + this.W + ' ' + this.H);
+      this.svg.setAttribute('preserveAspectRatio', 'none');
+      this.svg.style.width = (this.W * this.zoom).toFixed(1) + 'px';
+      this.svg.style.height = (this.H * this.zoom).toFixed(1) + 'px';
+    }
+    this.camKey = '';
+  };
+
+  /* scroll -> route progress. Knots: each step's centre (checkpoints 01..04), then the route's end. */
+  HermitWalk.prototype.readScroll = function () {
+    var vh = window.innerHeight || 800;
+    var stage = this.host.getBoundingClientRect();
+    var stageEl = this.host.parentNode;
+    var sticky = getComputedStyle(stageEl).position === 'sticky' && stage.width > (window.innerWidth * 0.8);
+    var line = sticky ? stage.bottom + (vh - stage.bottom) * 0.5 : vh * 0.5;
+    // desktop: a scene starts when its step is centred. Phones (little room under the art): it starts as the step comes
+    // into view below the art, so the text you can read always belongs to the scene that is playing
+    var knots = this.steps.map(function (s) { var b = s.getBoundingClientRect(); return sticky ? b.top + b.height * 0.15 : b.top + b.height / 2; });
+    if (!knots.length) return 0;
+    // the end is reached while the art is still pinned: before the list's end lifts the sticky stage
+    var pinBottom = (parseFloat(getComputedStyle(stageEl).top) || 0) + stageEl.offsetHeight;
+    var listBottom = this.steps[0].parentNode.getBoundingClientRect().bottom;
+    knots.push(Math.max(knots[knots.length - 1] + 40, listBottom - Math.max(0, pinBottom - line) - 24));
+    this.prep = clamp((line - (knots[0] - vh * 0.35)) / (vh * 0.35), 0, 1);
+    var k = -1;
+    for (var i = 0; i < knots.length; i++) if (line >= knots[i]) k = i;
+    this.activeStep = k < 0 ? (this.prep > 0.3 ? 0 : -1) : Math.min(k, this.steps.length - 1);
+    if (k < 0) return 0;
+    if (k >= knots.length - 1) return 1;
+    var t = clamp((line - knots[k]) / Math.max(1, knots[k + 1] - knots[k]), 0, 1);
+    if (this.mq.matches) t = 0;   // reduced motion: jump between checkpoints only
+    return lerp(this.stages[k], this.stages[k + 1], t);
+  };
+
+  /* the companion waits at her spot until the Hermit reaches her, then walks a little behind him */
+  HermitWalk.prototype.mateTarget = function (p) {
+    var lag = 30 / this.len;
+    return p < this.joinAt ? this.joinAt : Math.max(this.joinAt, p - lag);
+  };
+
+  HermitWalk.prototype.stop = function () {
+    if (this.io) this.io.disconnect();
+    window.removeEventListener('scroll', this.onScroll);
+    window.removeEventListener('resize', this.onResize);
+    var i = live.indexOf(this); if (i >= 0) live.splice(i, 1);
+  };
+
+  HermitWalk.prototype.wake = function () {
+    clearTimeout(this.poll);
+    if (!this.ready || this.raf) return;
+    this.last = 0;
+    this.raf = requestAnimationFrame(this.tick);
+  };
+
+  HermitWalk.prototype.frame = function (now) {
+    this.raf = 0;
+    if (this.host.__hw !== this) return this.stop();
+    if (!this.host.isConnected) return HermitWalk.remount(this);
+    if (!this.host.shadowRoot || !this.host.shadowRoot.contains(this.svg)) { this.ready = false; return this.build(); }
+    var dt = this.last ? Math.min(0.05, (now - this.last) / 1000) : 0.016;
+    this.last = now; this.clock += dt;
+    var reduce = this.mq.matches;
+    toggle(this.svg, 'one-font', !!this.host.closest('.one-font'));
+    this.target = this.readScroll();
+    this.prepShown = reduce ? this.prep : lerp(this.prepShown, this.prep, Math.min(1, dt * 6));
+
+    var H = this.hermit, M = this.mate;
+    var pt = H.walk(this, this.target, dt, reduce, 5.5);
+    if (H.pos === 0 && !H.moving) H.face = 1;
+    H.turn(dt, reduce);
+    var mp = null;
+    if (M) {
+      var waiting = H.pos < this.joinAt - 0.002;
+      mp = M.walk(this, this.mateTarget(H.pos), dt, reduce, 6.5);
+      if (waiting && !M.moving) M.face = pt.x >= mp.x ? 1 : -1;   // turn to face the Hermit while waiting
+      M.turn(dt, reduce);
+      // walk beside him, not in single file: half a step towards the viewer
+      if (!waiting) mp = { x: mp.x, y: mp.y + 7 };
+      this.mateWaiting = waiting;
+    }
+    if (H.moving || (M && M.moving)) { this.idle = 0; this.idleKind = null; } else this.idle += dt;
+
+    this.gestures(dt, reduce);
+    var g = this.gest;
+    H.draw(pt, { up: g.up, point: g.point, back: g.back, put: g.put, phones: g.phones, nod: g.nod, t: this.idleT }, H.amp);
+    if (M) {
+      var wave = this.mateWaiting ? clamp(1 - (this.joinAt - H.pos) / 0.12, 0, 1) : 0;
+      M.draw(mp, { up: g.up, back: g.back * 0, wave: reduce ? 0 : wave, nod: g.nod, t: this.clock }, M.amp);
+      M.y = mp.y;
+    }
+    H.y = pt.y;
+    this.depth();
+    this.story();
+    this.camera(pt, dt, reduce);
+
+    var settled = H.pos === this.target && H.amp < 0.002 && Math.abs(H.faceShown - H.face) < 0.002 && this.camSettled &&
+      Math.abs(this.prepShown - this.prep) < 0.002 && (!M || (M.amp < 0.002 && Math.abs(M.faceShown - M.face) < 0.002));
+    // keep ticking while visible (idle gestures, waving), at full rate only when something moves
+    if (this.visible && !document.hidden) {
+      if (settled && reduce) { var self = this; this.poll = setTimeout(function () { self.wake(); }, 250); return; }
+      this.raf = requestAnimationFrame(this.tick);
+    }
+  };
+
+  HermitWalk.prototype.gestures = function (dt, reduce) {
+    var near = { up: 0, point: 0, back: 0 };
+    var p = this.hermit.pos;
+    this.pois.forEach(function (o) {
+      var d = Math.abs(p - o.at), w = clamp(1 - d / o.span, 0, 1);
+      if (w <= 0) return;
+      w = ease(w);
+      o.act.forEach(function (a) {
+        if (a === 'look-up') near.up = Math.max(near.up, w);
+        if (a === 'point') near.point = Math.max(near.point, w);
+        if (a === 'look-back') near.back = Math.max(near.back, w);
+      });
+    });
+    // idle: an occasional look around or a nod to the story, only while standing still
+    var nod = 0;
+    if (!reduce && this.idle > this.idleNext && near.up < 0.5) {
+      if (!this.idleKind) { this.idleKind = Math.random() < 0.5 ? 'back' : 'nod'; this.idleT = 0; }
+      this.idleT += dt;
+      var w2 = clamp(Math.sin(Math.PI * clamp(this.idleT / 1.8, 0, 1)), 0, 1);
+      if (this.idleKind === 'back') near.back = Math.max(near.back, w2 > 0.35 ? 1 : 0);
+      else nod = w2;
+      if (this.idleT > 1.8) { this.idleKind = null; this.idle = 0; this.idleNext = 3 + Math.random() * 3; }
+    }
+    var k = reduce ? 1 : Math.min(1, dt * 7), g = this.gest;
+    g.up = lerp(g.up, near.up, k); g.point = lerp(g.point, near.point, k);
+    g.back = reduce ? near.back : lerp(g.back, near.back, Math.min(1, dt * 10));
+    g.nod = nod;
+    var put = this.prepShown;      // 0 = headphones round the neck, 1 = on the ears
+    g.put = (put > 0.02 && put < 0.98) ? Math.sin(Math.PI * put) : 0;
+    g.phones = put;
+  };
+
+  /* painter's order: each walker sits between the objects whose ground line is behind / in front of its feet */
+  HermitWalk.prototype.depth = function () {
+    var d = this.depths, kids = this.depthKids, objects = this.objects;
+    var order = this.actors.slice().sort(function (a, b) { return a.y - b.y; });   // back to front
+    var key = order.map(function (a) {
+      var lo = 0, hi = d.length;
+      while (lo < hi) { var m = (lo + hi) >> 1; if (d[m] <= a.y) lo = m + 1; else hi = m; }
+      a.slot = lo;
+      return lo + (a === this.hermit ? 'h' : 'm');
+    }, this).join(',');
+    if (key === this.depthKey) return;
+    this.depthKey = key;
+    // inserting back-to-front before the same neighbour keeps the walkers in the right order among themselves
+    order.forEach(function (a) { objects.insertBefore(a.g, kids[a.slot] || null); });
+  };
+
+  HermitWalk.prototype.story = function () {
+    var p = this.hermit.pos;
+    this.setProgress(p);
+    var prep = this.prepShown;
+    for (var i = 0; i < this.cps.length; i++) toggle(this.cps[i], 'is-done', p >= +this.cps[i].getAttribute('data-at') - 0.001 && prep > 0.5);
+    this.pois.forEach(function (o) {
+      toggle(o.el, 'is-near', Math.abs(p - o.at) < o.span);
+      toggle(o.el, 'is-past', p >= o.at + o.span);
+    });
+    for (var j = 0; j < this.steps.length; j++) {
+      toggle(this.steps[j], 'is-active', j === this.activeStep);
+      toggle(this.steps[j], 'is-done', j < this.activeStep);
+    }
+  };
+
+  HermitWalk.prototype.setProgress = function (p) {
+    var off = (this.len * (1 - p)).toFixed(1);
+    if (this._off !== off) { this._off = off; this.prog.style.strokeDashoffset = off; }
+  };
+
+  HermitWalk.prototype.camera = function (pt, dt, reduce) {
+    var vw = this.vw, vh = this.vh, W = this.W, H = this.H;
+    var tx, ty;
+    if (vw >= W && vh >= H) { tx = W / 2; ty = H / 2; }
+    else {
+      tx = pt.x + 40 * this.hermit.face; ty = pt.y - 40;
+      tx = vw >= W ? W / 2 : clamp(tx, vw / 2, W - vw / 2);
+      ty = vh >= H ? H / 2 : clamp(ty, vh / 2, H - vh / 2);
+    }
+    if (!this.cam || reduce) this.cam = { x: tx, y: ty };
+    else { var k = Math.min(1, dt * 4); this.cam.x += (tx - this.cam.x) * k; this.cam.y += (ty - this.cam.y) * k; }
+    this.camSettled = Math.abs(tx - this.cam.x) < 0.3 && Math.abs(ty - this.cam.y) < 0.3;
+    var z = this.zoom;
+    var key = 'translate3d(' + (this.cw / 2 - this.cam.x * z).toFixed(1) + 'px,' + (this.ch / 2 - this.cam.y * z).toFixed(1) + 'px,0)';
+    if (key !== this.camKey) { this.camKey = key; this.svg.style.transform = key; }
+  };
+
+  /* ------------------------------------------------------------ mounting */
+  var live = [];
+  HermitWalk.remount = function (old) {
+    old.stop();
+    HermitWalk.init();
+  };
+  HermitWalk.init = function () {
+    var els = document.querySelectorAll('[data-hermit-walk]');
+    for (var i = 0; i < els.length; i++) {
+      var el = els[i], has = false;
+      for (var j = 0; j < live.length; j++) if (live[j].section === el) has = true;
+      var host = el.querySelector('.walk-art');
+      if (!has && host && host.querySelector('img') && !(host.__hw && live.indexOf(host.__hw) >= 0)) live.push(new HermitWalk(el));
+    }
+    return live;
+  };
+  /* For runtimes that render the page after load (and may re-create the section): retry a few times. */
+  HermitWalk.autoInit = function () {
+    var n = 0;
+    (function again() {
+      if (!HermitWalk.init().length && n++ < 40) setTimeout(again, 150);
+    })();
+  };
+  root.HermitWalk = HermitWalk;
+  if (!root.__hwNoAuto) {
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', HermitWalk.autoInit);
+    else HermitWalk.autoInit();
+  }
+})(typeof window !== 'undefined' ? window : this);
+/* ---- end Hermit Walk ---- */
+const HG_INDEX = [{"badge": "IV", "title": "Imperial Vienna", "sub": "Tour · Vienna · 1 h 30 – 2 h 30 · €6.99", "href": "/preview/tours/imperial-vienna/", "keys": "imperial history habsburg hofburg opera tour walk"}, {"badge": "VIE", "title": "Vienna", "sub": "City · Austria · available now", "href": "/preview/cities/vienna/", "keys": "wien vienna austria city"}, {"badge": "PRG", "title": "Prague", "sub": "City · Czechia · coming soon", "href": "/preview/cities/#prague", "keys": "prague praha czech"}, {"badge": "BTS", "title": "Bratislava", "sub": "City · Slovakia · coming soon", "href": "/preview/cities/#bratislava", "keys": "bratislava slovakia"}, {"badge": "BUD", "title": "Budapest", "sub": "City · Hungary · coming soon", "href": "/preview/cities/#budapest", "keys": "budapest hungary"}, {"badge": "LJU", "title": "Ljubljana", "sub": "City · Slovenia · coming soon", "href": "/preview/cities/#ljubljana", "keys": "ljubljana slovenia"}, {"badge": "ZAG", "title": "Zagreb", "sub": "City · Croatia · coming soon", "href": "/preview/cities/#zagreb", "keys": "zagreb croatia"}, {"badge": "KRK", "title": "Kraków", "sub": "City · Poland · coming soon", "href": "/preview/cities/#krakow", "keys": "krakow kraków poland"}];
+const SENT = ["Welcome to the Vienna State Opera, the first stop of Imperial Vienna.", "This was the first great building on the new Ringstrasse, and it opened in May 1869 with Mozart's Don Giovanni.", "The Viennese were not impressed.", "The street in front was raised after building began, so the house seemed to sink, and people mocked it as a sunken box.", "Now turn toward the Ring. On the way to the Secession, you'll hear how Mozart actually paid his rent."];
+const STARTS = []; (function () { let n = 0; SENT.forEach((s) => { STARTS.push(n); n += s.length + 1; }); })();
+const TOTAL = SENT.join(' ').length;
+const DUR = 38;
+const fmt = (s) => Math.floor(s / 60) + ':' + String(Math.round(s % 60)).padStart(2, '0');
+const HG_NAV = {
+  labels: {"menu": "Menu", "close": "Close"},
+  init(c) {
+    c.setMenu = (open, refocus) => {
+      c.setState({ menuOpen: open });
+      if (typeof document === 'undefined') return;
+      document.documentElement.classList.toggle('menu-open', open);
+      setTimeout(() => {
+        ['top', 'site-footer'].forEach((id) => { const el = document.getElementById(id); if (el) el.inert = open; });
+        const t = open ? document.querySelector('#mnav a') : (refocus ? document.querySelector('.menu-btn') : null);
+        if (t) t.focus();
+      }, 40);
+    };
+    if (typeof window === 'undefined') return;
+    const shut = () => { if (c.state.menuOpen) c.setMenu(false); };
+    window.addEventListener('pageshow', shut);
+    try { window.matchMedia('(min-width: 981px)').addEventListener('change', (e) => { if (e.matches) shut(); }); } catch (e) {}
+  },
+  vals(c) {
+    const open = !!c.state.menuOpen;
+    return {
+      menuOpen: open,
+      menuOpenStr: open ? 'true' : 'false',
+      menuLabel: open ? HG_NAV.labels.close : HG_NAV.labels.menu,
+      toggleMenu: () => c.setMenu(!c.state.menuOpen),
+      menuKey: (e) => { if (e.key === 'Escape' && c.state.menuOpen) c.setMenu(false, true); },
+      menuPick: (e) => { if (c.state.menuOpen && e.target.closest && e.target.closest('a')) c.setMenu(false); },
+    };
+  },
+};
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    HG_NAV.init(this);
+    this.state = { menuOpen: false, q: '', focus: false, playing: false, sent: -1, prog: 0 };
+  }
+  speakFrom(idx) {
+    const synth = (typeof window !== 'undefined') ? window.speechSynthesis : null;
+    this._u = null;
+    if (!synth || typeof SpeechSynthesisUtterance === 'undefined') { this.setState({ playing: true, sent: idx, prog: STARTS[idx] / TOTAL }); return; }
+    synth.cancel();
+    const text = SENT.slice(idx).join(' ');
+    const base = STARTS[idx];
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'en-GB'; u.rate = 0.96; u.pitch = 0.95;
+    const voices = synth.getVoices() || [];
+    const v = voices.find((x) => /en-GB/i.test(x.lang) && /natural|google|daniel|serena|arthur/i.test(x.name)) || voices.find((x) => /en-GB/i.test(x.lang)) || voices.find((x) => /^en/i.test(x.lang));
+    if (v) u.voice = v;
+    u.onboundary = (e) => {
+      if (this._u !== u) return;
+      const abs = base + (e.charIndex || 0);
+      let si = 0;
+      for (let k = 0; k < STARTS.length; k++) if (abs >= STARTS[k]) si = k;
+      this.setState({ sent: si, prog: abs / TOTAL });
+    };
+    u.onend = () => { if (this._u !== u) return; this._u = null; this.setState({ playing: false, sent: -1, prog: 1 }); };
+    this._u = u;
+    this.setState({ playing: true, sent: idx, prog: base / TOTAL });
+    synth.speak(u);
+  }
+  stopSpeech() {
+    this._u = null;
+    try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) {}
+  }
+  renderVals() {
+    const s = this.state;
+    const q = s.q || '';
+    const t = q.trim().toLowerCase();
+    const raw = t ? HG_INDEX.filter((it) => t.split(/\s+/).every((w) => (it.title + ' ' + it.sub + ' ' + it.keys).toLowerCase().indexOf(w) !== -1)) : HG_INDEX.slice(0, 3);
+    const results = raw.map((r) => ({ ...r, go: () => this.setState({ focus: false }) }));
+    const cur = s.sent < 0 ? 0 : s.sent;
+    const prog = Math.min(1, Math.max(0, s.prog || 0));
+    return {
+      ...HG_NAV.vals(this),
+      q: q,
+      onQ: (e) => this.setState({ q: e.target.value, focus: true }),
+      onFocus: () => { clearTimeout(this._bt); this.setState({ focus: true }); },
+      onBlur: () => { this._bt = setTimeout(() => this.setState({ focus: false }), 180); },
+      showPop: s.focus,
+      showPopStr: s.focus ? 'true' : 'false',
+      popLabel: t ? (raw.length + (raw.length === 1 ? ' result' : ' results')) : 'Popular right now',
+      results: results,
+      noResults: !!t && raw.length === 0,
+      playing: s.playing,
+      paused: !s.playing,
+      playLabel: s.playing ? 'Pause the story' : "Play the story of stop 1, Vienna State Opera",
+      togglePlay: () => { if (this.state.playing) { this.stopSpeech(); this.setState({ playing: false }); } else { const from = (this.state.sent < 0 || this.state.prog >= 1) ? 0 : this.state.sent; this.speakFrom(from); } },
+      back: () => { const i = Math.max(0, cur - 1); if (this.state.playing) this.speakFrom(i); else this.setState({ sent: i, prog: STARTS[i] / TOTAL }); },
+      fwd: () => { const i = Math.min(SENT.length - 1, cur + 1); if (this.state.playing) this.speakFrom(i); else this.setState({ sent: i, prog: STARTS[i] / TOTAL }); },
+      progPct: Math.round(prog * 100),
+      elapsed: fmt(prog * DUR),
+      total: fmt(DUR),
+      caption: s.sent >= 0 ? SENT[s.sent] : (prog >= 1 ? "That was stop 1. In the app, the story of stop 2 starts when you reach the Secession." : 'Press play to hear stop 1. This preview is read by your device\'s voice; the app plays the recorded narration.'),
+      askPlanned: !!this.props.askPlanned, pmCls: this.props.oneFont ? 'pm one-font' : 'pm',
+      showReviews: !!this.props.showReviews
+    };
+  }
+}
+
+mount(Component, {"askPlanned": false, "showReviews": false, "oneFont": false});
