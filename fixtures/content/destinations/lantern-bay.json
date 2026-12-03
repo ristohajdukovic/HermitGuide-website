@@ -1,0 +1,37 @@
+{
+  "fixture": true,
+  "id": "lantern-bay",
+  "slug": "lantern-bay",
+  "code": "LAN",
+  "country": "northmark",
+  "publication": "published",
+  "order": 70,
+  "name": {
+    "en": "Lantern Bay",
+    "de": "Laternenbucht"
+  },
+  "card_art": "cards/krakow.svg",
+  "search_keywords": {
+    "en": "lantern bay lantern bay fixture",
+    "de": "lantern bay laternenbucht fixture"
+  },
+  "local_name": "Lantern Bay",
+  "stamp": {
+    "art": "cards/krakow.svg",
+    "issued": 2027
+  },
+  "page": {
+    "hero_title": {
+      "en": "Lantern Bay, story by story.",
+      "de": "Laternenbucht, Geschichte für Geschichte."
+    },
+    "hero_lead": {
+      "en": "Fictional demonstration destination Lantern Bay. Every word on this page is test data.",
+      "de": "Fiktives Demonstrationsziel Laternenbucht. Jedes Wort auf dieser Seite ist Testinhalt."
+    },
+    "tours_heading": {
+      "en": "Pick your walk.",
+      "de": "Such dir deinen Spaziergang aus."
+    }
+  }
+}

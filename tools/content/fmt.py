@@ -4,6 +4,14 @@ All formats are configured in content/locales.json and content/currencies.json; 
 """
 
 
+# CLDR-style plural categories per rule (integers only; the site has no fractional counts)
+PLURAL_RULES = {
+    'one_other': lambda n: 'one' if n == 1 else 'other',                        # English, German
+    'one_few_other': lambda n: ('one' if n % 10 == 1 and n % 100 != 11 else     # e.g. Montenegrin, Croatian, Serbian
+                                'few' if n % 10 in (2, 3, 4) and n % 100 not in (12, 13, 14) else 'other'),
+}
+
+
 class Formatter:
     def __init__(self, locales, currencies, languages):
         self.locales = locales          # {'en': {...}, 'de': {...}}
@@ -20,14 +28,18 @@ class Formatter:
         return s.replace(',', '\x00').replace('.', cfg['decimal']).replace('\x00', cfg['group'])
 
     def word(self, n, loc, cap=False):
+        """Number word for small counts ("five"); any count without a word falls back to digits (21, 100, 500)."""
         words = self.L(loc)['number_words']
         w = words[n] if 0 <= n < len(words) else self.number(n, loc)
         return w[:1].upper() + w[1:] if cap else w
 
     def plural(self, n, forms, loc):
-        """forms: {'one': ..., 'other': ...} (CLDR categories; en and de use one/other)."""
-        cat = 'one' if n == 1 else 'other'
-        return forms.get(cat, forms.get('other'))
+        """Pick a plural form. forms: {'zero'?, 'one', 'few'?, 'many'?, 'other'}. The locale's "plural_rule" names a rule in
+        PLURAL_RULES; a new language with more categories adds its rule there and the extra forms in ui.json."""
+        if n == 0 and 'zero' in forms:          # optional explicit wording for an empty count, in any language
+            return forms['zero']
+        cat = PLURAL_RULES[self.L(loc).get('plural_rule', 'one_other')](n if n is not None else 0)
+        return forms.get(cat, forms['other'])
 
     # money ---------------------------------------------------------------------------------------------------------
     def money(self, amount_minor, currency, loc, trim=False):

@@ -9,7 +9,12 @@ from pathlib import Path
 
 PUBLICATION = ('draft', 'published', 'archived')
 AVAILABILITY = ('available', 'coming_soon', 'temporarily_unavailable')
-KNOWLEDGE = ('confirmed', 'planned', 'unannounced', 'unknown')   # for facts that may not be established yet
+# verification state of a fact: confirmed product information, a provisional website value, a value proposed by the
+# app handoff (never shown), a planned value (never shown as a fact), or nothing known yet
+STATES = ('confirmed', 'provisional', 'proposed', 'planned', 'unannounced', 'unknown')
+SHOWN = ('confirmed', 'provisional')                      # states the website may display
+ROLES = ('core', 'flexible', 'micro')                     # stop role within one tour
+CLAIM_FORMS = ('uniform', 'all', 'some', 'none')
 MODES = ('short', 'balanced', 'full')
 ROUTE_TYPES = ('point_to_point', 'circular')
 SLUG = re.compile(r'^[a-z0-9]+(?:-[a-z0-9]+)*$')
@@ -209,7 +214,7 @@ class Catalog:
             self.err(d, 'code', 'a 2–4 letter badge code for search results (e.g. VIE)', f'got {d.get("code")!r}')
         if self.is_public(d):
             self._media(d, 'card_art', d.get('card_art'))
-            if d.get('page'):
+            if d.get('page'):          # a page needs its own editorial content; tours are optional (Task 03.1)
                 self._media(d, 'stamp.art', (d.get('stamp') or {}).get('art'))
                 for key in ('hero_title', 'hero_lead', 'tours_heading'):
                     self.localized(d, f'page.{key}', d['page'].get(key))
@@ -225,6 +230,9 @@ class Catalog:
         elif coords.get('status') not in (None, 'unknown') or (coords.get('status') is None and not
                                                                all(isinstance(coords.get(k), (int, float)) for k in ('lat', 'lng'))):
             self.err(s, 'coordinates', '{"lat": number, "lng": number} or {"status": "unknown"}', f'got {coords!r}')
+        for key in ('location', 'access', 'name_in_sentence', 'street'):
+            if s.get(key) is not None:
+                self.localized(s, key, s.get(key))
         if s.get('art'):
             self._media(s, 'art', s['art'])
 
@@ -238,7 +246,8 @@ class Catalog:
         if s.get('excerpt') is not None:
             self.localized(s, 'excerpt', s.get('excerpt'))
 
-    def _known(self, t, field, value, allowed=KNOWLEDGE):
+    def _state(self, t, field, value, allowed=STATES):
+        """A fact object carries its verification state; unknown is explicit, never the same as missing, empty, false or zero."""
         if not isinstance(value, dict) or value.get('status') not in allowed:
             self.err(t, f'{field}.status', ' | '.join(allowed) + ' (unknown is never the same as empty, false or zero)',
                      f'got {value!r}' if value is not None else 'the field is missing')
@@ -260,7 +269,7 @@ class Catalog:
                 self._ref(t, f'themes[{i}]', 'theme', th)
         for key in ('title', 'summary'):
             self.localized(t, key, t.get(key))
-        for key in ('subtitle', 'description'):
+        for key in ('subtitle', 'description', 'seo_description'):
             if t.get(key) is not None:
                 self.localized(t, key, t.get(key))
         if not re.match(r'^[A-Z]{2,4}$', str(t.get('code', ''))):
@@ -269,11 +278,15 @@ class Catalog:
         if t.get('art') is not None:          # optional: a tour without its own stamp uses its destination's card art
             self._media(t, 'art', t.get('art'))
         sellable = pub == 'published' and av in ('available', 'temporarily_unavailable')
-        # commercial ----------------------------------------------------------------------------------------------
+        need = lambda field, st: sellable and st not in SHOWN and self.err(
+            t, f'{field}.status', 'confirmed or provisional for a published, purchasable tour',
+            f'got {st!r}; proposed, planned and unknown values are never shown as facts')
+        # commercial ---------------------------------------------------------------------------------------------
         com = t.get('commercial')
         if not isinstance(com, dict):
-            self.err(t, 'commercial', 'an object with price_status and, once announced, currency and price', 'missing')
+            self.err(t, 'commercial', 'an object with status, price_status and, once announced, currency and price', 'missing')
         else:
+            st = self._state(t, 'commercial', com)
             ps = com.get('price_status')
             if ps not in ('announced', 'unannounced'):
                 self.err(t, 'commercial.price_status', 'announced | unannounced (an unannounced price is not a free tour)', f'got {ps!r}')
@@ -281,6 +294,7 @@ class Catalog:
                 self.err(t, 'commercial.price_status', 'announced for a published, purchasable tour',
                          'a missing price must not silently become a free tour')
             if ps == 'announced':
+                need('commercial', st)
                 cur = com.get('currency')
                 if cur not in self.currencies:
                     self.err(t, 'commercial.currency', f'a supported ISO 4217 code ({", ".join(self.currencies)})', f'got {cur!r}')
@@ -316,94 +330,173 @@ class Catalog:
                     if promo.get('label') and promo['label'] not in self.ui.get('price.promotion', {}):
                         self.err(t, 'commercial.promotion.label', f'one of {sorted(self.ui.get("price.promotion", {}))}', f'got {promo["label"]!r}')
             ent = com.get('entitlement')
-            if sellable:
-                if not isinstance(ent, dict) or not isinstance(ent.get('devices'), int) or ent['devices'] < 1:
-                    self.err(t, 'commercial.entitlement.devices', 'the number of phones one purchase covers (integer ≥ 1)', f'got {ent!r}')
+            if sellable and (not isinstance(ent, dict) or not isinstance(ent.get('devices'), int) or ent['devices'] < 1):
+                self.err(t, 'commercial.entitlement.devices', 'the number of phones one purchase covers (integer ≥ 1)', f'got {ent!r}')
             if com.get('purchase_unit', 'tour') != 'tour':
                 self.err(t, 'commercial.purchase_unit', '"tour" (one purchase of one tour)', f'got {com.get("purchase_unit")!r}')
-        # facts that may be unknown -----------------------------------------------------------------------------
+        # facts that may be unknown, planned, proposed, provisional or confirmed --------------------------------------------
         pv = t.get('preview')
-        st = self._known(t, 'preview', pv, ('confirmed', 'none', 'unknown'))
-        if st == 'confirmed' and (not isinstance(pv.get('stops'), int) or pv['stops'] < 1):
-            self.err(t, 'preview.stops', 'the number of free stops (integer ≥ 1)', f'got {pv.get("stops")!r}')
+        st = self._state(t, 'preview', pv)
+        if st in SHOWN + ('proposed',) and (not isinstance(pv.get('stops'), int) or pv['stops'] < 0):
+            self.err(t, 'preview.stops', 'the number of free stops (integer; 0 = no free preview)', f'got {pv.get("stops")!r}')
+        need('preview', st)
         nar = t.get('narration')
-        st = self._known(t, 'narration', nar)
-        if st in ('confirmed', 'planned'):
+        st = self._state(t, 'narration', nar)
+        if st in SHOWN + ('planned', 'proposed'):
             langs = nar.get('languages')
             if not langs or any(l not in self.languages for l in langs):
                 self.err(t, 'narration.languages', f'a non-empty list of language ids ({", ".join(self.languages)})', f'got {langs!r}')
         elif st in ('unannounced', 'unknown') and nar.get('languages'):
             self.err(t, 'narration.languages', 'no languages while the status is ' + st, 'a placeholder language would match the language filter')
-        if sellable and st != 'confirmed':
-            self.err(t, 'narration.status', 'confirmed for a purchasable tour', f'got {st!r}')
+        need('narration', st)
+        qa = t.get('qa')
+        st = self._state(t, 'qa', qa)
+        if st in SHOWN + ('proposed', 'planned') and not isinstance(qa.get('available'), bool):
+            self.err(t, 'qa.available', 'true or false (conversational questions in the app for this tour)', f'got {qa.get("available")!r}')
+        aid = t.get('app_product_id')
+        if aid is not None:
+            st = self._state(t, 'app_product_id', aid)
+            if st != 'unknown' and not (isinstance(aid.get('value'), str) and aid['value']):
+                self.err(t, 'app_product_id.value', 'the app catalogue identifier (independent of the website id)', f'got {aid.get("value")!r}')
         du = t.get('durations')
-        st = self._known(t, 'durations', du, ('confirmed', 'provisional', 'unknown'))
-        if st in ('confirmed', 'provisional'):
+        st = self._state(t, 'durations', du)
+        if st in SHOWN + ('proposed',):
             modes = du.get('modes') or []
             ids = [m.get('id') for m in modes]
             if not modes or any(i not in MODES for i in ids) or len(set(ids)) != len(ids):
                 self.err(t, 'durations.modes', f'one entry per mode, ids from {MODES}', f'got {ids!r}')
-            mins = [m.get('minutes') for m in modes]
-            if any(not isinstance(m, int) or m <= 0 for m in mins):
-                self.err(t, 'durations.modes[].minutes', 'positive whole minutes', f'got {mins!r}')
+            mins = [m.get('experience_minutes') for m in modes]
+            if any(not isinstance(m, int) or isinstance(m, bool) or m <= 0 for m in mins):
+                self.err(t, 'durations.modes[].experience_minutes', 'positive whole minutes (estimated time on the walk)', f'got {mins!r}')
             elif mins != sorted(mins):
                 self.err(t, 'durations.modes', 'modes in increasing duration (short ≤ balanced ≤ full)', f'got {mins!r}')
+            for i, m in enumerate(modes):
+                au = m.get('audio')
+                ast = self._state(t, f'durations.modes[{i}].audio', au)
+                if ast not in (None, 'unknown', 'unannounced', 'planned') and (not isinstance(au.get('minutes'), int) or au['minutes'] <= 0):
+                    self.err(t, f'durations.modes[{i}].audio.minutes', 'measured narration length in whole minutes', f'got {au.get("minutes")!r}')
         dist = t.get('distance')
-        st = self._known(t, 'distance', dist, ('confirmed', 'provisional', 'unknown'))
-        if st in ('confirmed', 'provisional') and (not isinstance(dist.get('metres'), int) or dist['metres'] <= 0):
+        st = self._state(t, 'distance', dist)
+        if st in SHOWN + ('proposed',) and (not isinstance(dist.get('metres'), int) or dist['metres'] <= 0):
             self.err(t, 'distance.metres', 'a positive whole number of metres', f'got {dist.get("metres")!r}')
-        de = t.get('detours')
-        st = self._known(t, 'detours', de, ('confirmed', 'unknown'))
-        if st == 'confirmed' and not isinstance(de.get('items'), list):
-            self.err(t, 'detours.items', 'a list (empty list = zero confirmed detours)', f'got {de.get("items")!r}')
+        self._state(t, 'detours', t.get('detours'))
         for i, f in enumerate(t.get('features', [])):
-            self._ref(t, f'features[{i}]', 'feature', f)
-        # route ------------------------------------------------------------------------------------------------
+            if not isinstance(f, dict):
+                self.err(t, f'features[{i}]', '{"id": feature id, "status": confirmed | provisional | …}', f'got {f!r}')
+                continue
+            self._ref(t, f'features[{i}].id', 'feature', f.get('id'))
+            self._state(t, f'features[{i}]', f)
+        # route ----------------------------------------------------------------------------------------------------
         route = t.get('route')
         if route is None:
             if sellable:
                 self.err(t, 'route', 'a route with entries for a purchasable tour', 'missing')
+            self._samples(t, {})
             return
+        st = self._state(t, 'route', route)
+        need('route', st)
         if route.get('type') not in ROUTE_TYPES:
             self.err(t, 'route.type', ' | '.join(ROUTE_TYPES), f'got {route.get("type")!r}')
-        entries = route.get('entries') or []
-        stops = []
-        prev = None
-        for i, e in enumerate(entries):
-            kinds = [k for k in ('stop', 'story', 'detour', 'navigation') if k in e]
-            if len(kinds) != 1:
-                self.err(t, f'route.entries[{i}]', 'exactly one of stop | story | detour | navigation', f'got {sorted(e)}')
-                continue
-            k = kinds[0]
-            if k == 'stop':
-                s = self._ref(t, f'route.entries[{i}].stop', 'stop', e['stop'], public_needed=False)
-                if s and d and s.get('destination') != d.get('id'):
-                    self.err(t, f'route.entries[{i}].stop', f'a stop in {d.get("id")}', f'stop {e["stop"]!r} belongs to {s.get("destination")!r}')
-                stops.append(e['stop'])
-            elif k == 'story':
-                self._ref(t, f'route.entries[{i}].story', 'story', e['story'])
-                if prev != 'stop':
-                    self.err(t, f'route.entries[{i}]', 'a story placed between two stops', 'it does not follow a stop')
-            elif k == 'detour':
-                if (t.get('detours') or {}).get('status') != 'confirmed':
-                    self.err(t, f'route.entries[{i}]', 'detour entries only when detours.status is confirmed', 'detour data is not established')
-            prev = k
-        if entries:
-            if 'stop' not in entries[0] or 'stop' not in entries[-1]:
+        ids = {}
+
+        def entries(lst, where, core):
+            stops, prev = [], None
+            for i, e in enumerate(lst):
+                f = f'{where}[{i}]'
+                kinds = [k for k in ('stop', 'story', 'navigation') if k in e]
+                if len(kinds) != 1:
+                    self.err(t, f, 'exactly one of stop | story | navigation (detours are branches)', f'got {sorted(e)}')
+                    continue
+                eid = e.get('id')
+                if not isinstance(eid, str) or not ID.match(eid):
+                    self.err(t, f'{f}.id', 'a stable entry id, unique within the tour (e.g. "r01", "r01-story")', f'got {eid!r}')
+                elif eid in ids:
+                    self.err(t, f'{f}.id', 'an entry id unique within the tour (core route and branches)', f'"{eid}" is also used at {ids[eid]}')
+                else:
+                    ids[eid] = f
+                k = kinds[0]
+                if k == 'stop':
+                    s = self._ref(t, f'{f}.stop', 'stop', e['stop'], public_needed=False)
+                    if s and d and s.get('destination') != d.get('id'):
+                        self.err(t, f'{f}.stop', f'a stop in {d.get("id")}', f'stop {e["stop"]!r} belongs to {s.get("destination")!r}')
+                    if e.get('role', 'core') not in ROLES:
+                        self.err(t, f'{f}.role', ' | '.join(ROLES) + ' (the role belongs to this tour, not to the landmark)', f'got {e.get("role")!r}')
+                    stops.append(e)
+                elif k == 'story':
+                    self._ref(t, f'{f}.story', 'story', e['story'])
+                    if core and prev != 'stop':
+                        self.err(t, f, 'a walking story placed between two stops', 'it does not follow a stop')
+                prev = k
+            return stops
+
+        core = route.get('entries') or []
+        stops = entries(core, 'route.entries', True)
+        if core:
+            if 'stop' not in core[0] or 'stop' not in core[-1]:
                 self.err(t, 'route.entries', 'a route that starts and ends with a stop', 'first or last entry is not a stop')
-            body = stops[:-1] if route.get('type') == 'circular' and len(stops) > 1 and stops[0] == stops[-1] else stops
+            sids = [e['stop'] for e in stops]
+            body = sids[:-1] if route.get('type') == 'circular' and len(sids) > 1 and sids[0] == sids[-1] else sids
             if len(set(body)) != len(body):
                 self.err(t, 'route.entries', 'each stop once (a circular route may repeat the first stop at the end)', 'a stop repeats')
-            if route.get('type') == 'point_to_point' and len(stops) > 1 and stops[0] == stops[-1]:
+            if route.get('type') == 'point_to_point' and len(sids) > 1 and sids[0] == sids[-1]:
                 self.err(t, 'route.type', 'circular when the route returns to its first stop', 'point_to_point route ends where it starts')
+            numbered = [e for e in stops if e.get('role', 'core') != 'micro']
             pvs = (t.get('preview') or {}).get('stops')
-            if isinstance(pvs, int) and pvs > len(body):
-                self.err(t, 'preview.stops', f'at most the {len(body)} stops of the route', f'got {pvs}')
+            if isinstance(pvs, int) and pvs > len(numbered):
+                self.err(t, 'preview.stops', f'at most the {len(numbered)} numbered stops of the route', f'got {pvs}')
         elif sellable:
             self.err(t, 'route.entries', 'at least one stop', 'the route is empty')
+        order = {e.get('id'): i for i, e in enumerate(core)}
+        detours = 0
+        for b, br in enumerate(route.get('branches') or []):
+            f = f'route.branches[{b}]'
+            bid = br.get('id')
+            if not isinstance(bid, str) or not ID.match(bid) or bid in ids:
+                self.err(t, f'{f}.id', 'a stable branch id, unique within the tour', f'got {bid!r}')
+            else:
+                ids[bid] = f
+            if br.get('kind') not in ('detour', 'alternative'):
+                self.err(t, f'{f}.kind', 'detour (optional side trip) | alternative (another way between two points)', f'got {br.get("kind")!r}')
+            for end in ('leaves', 'rejoins'):
+                ref = br.get(end)
+                if ref not in order or 'stop' not in core[order[ref]]:
+                    self.err(t, f'{f}.{end}', 'the id of a stop entry on the core route', f'got {ref!r}')
+            if br.get('leaves') in order and br.get('rejoins') in order and order[br['rejoins']] < order[br['leaves']]:
+                self.err(t, f'{f}.rejoins', 'a point at or after the departure point', f'{br["rejoins"]} comes before {br["leaves"]}')
+            if not br.get('entries'):
+                self.err(t, f'{f}.entries', 'at least one stop or story on the branch', 'empty')
+            entries(br.get('entries') or [], f'{f}.entries', False)
+            for k in ('extra_metres', 'extra_minutes'):
+                v = br.get(k)
+                if v is not None and not (isinstance(v, dict) and v.get('status') in STATES and (v.get('status') not in SHOWN + ('proposed',)
+                                                                                                 or (isinstance(v.get('value'), int) and v['value'] >= 0))):
+                    self.err(t, f'{f}.{k}', '{"status": …, "value": whole number ≥ 0} or {"status": "unknown"}', f'got {v!r}')
+            if br.get('kind') == 'detour':
+                detours += 1
+                self.localized(t, f'{f}.title', br.get('title'))
+        dst = (t.get('detours') or {}).get('status')
+        if detours and dst not in SHOWN + ('proposed',):
+            self.err(t, 'detours.status', 'confirmed or provisional when the route has detour branches', f'got {dst!r} with {detours} detour branch(es)')
         if t.get('practical'):
             for k, v in t['practical'].items():
-                self.localized(t, f'practical.{k}', v)
+                if k == 'start':
+                    self.err(t, 'practical.start', 'no start sentence: it is derived from the route (stop location and access)',
+                             'remove it, and give the first stop "location" and "access" phrases instead')
+                else:
+                    self.localized(t, f'practical.{k}', v)
+        self._samples(t, ids)
+        if t.get('redirect_to') is not None:
+            if pub != 'archived':
+                self.err(t, 'redirect_to', 'only on an archived tour', f'the tour is {pub}')
+
+    def _samples(self, t, ids):
+        for i, s in enumerate(t.get('samples') or []):
+            if s.get('kind') not in ('stop', 'story', 'question'):
+                self.err(t, f'samples[{i}].kind', 'stop | story | question', f'got {s.get("kind")!r}')
+            elif s['kind'] == 'question':
+                self.localized(t, f'samples[{i}].text', s.get('text'))
+            elif s.get('entry') not in ids:
+                self.err(t, f'samples[{i}].entry', 'the id of a route entry of this tour', f'got {s.get("entry")!r}')
 
     def _faq(self, f):
         self.localized(f, 'q', f.get('q'))
@@ -446,46 +539,116 @@ class Catalog:
             t['_dest'] = self.get('destination', t['destination'])
             t['_page'] = t['publication'] == 'published' and t['availability'] in ('available', 'temporarily_unavailable') \
                 and t['_dest']['publication'] == 'published'
-            entries = (t.get('route') or {}).get('entries') or []
-            stops, pos, stories = [], 0, []
-            for e in entries:
+            route = t.get('route') or {}
+            core = route.get('entries') or []
+            if route.get('type') == 'circular' and len(core) > 1 and core[-1].get('stop') and core[-1].get('stop') == core[0].get('stop'):
+                core = core[:-1]
+            numbered, pos, stories, micro = [], 0, [], []
+            for e in core:
                 if 'stop' in e:
+                    if e.get('role', 'core') == 'micro':
+                        micro.append(e['stop'])
+                        continue
                     pos += 1
-                    stops.append(e['stop'])
+                    numbered.append(e)
                 elif 'story' in e:
                     stories.append((e['story'], pos, pos + 1))
-            if (t.get('route') or {}).get('type') == 'circular' and len(stops) > 1 and stops[0] == stops[-1]:
-                stops = stops[:-1]
-            t['_stops'], t['_stories'] = stops, stories
+            branches = route.get('branches') or []
+            branch_stops = [e['stop'] for b in branches for e in b.get('entries', []) if 'stop' in e]
+            all_stories = [e['story'] for e in core if 'story' in e] + [e['story'] for b in branches for e in b.get('entries', []) if 'story' in e]
+            t['_stops'] = [e['stop'] for e in numbered]          # numbered stops of the core route (core + flexible)
+            t['_entries'] = {e['id']: e for e in core + [x for b in branches for x in b.get('entries', [])] if 'id' in e}
+            t['_numbers'] = {e['id']: i + 1 for i, e in enumerate(numbered)}
+            t['_stories'] = stories                               # walking stories on the core route with their positions
+            t['_counts'] = {
+                'stops': len(numbered),
+                'core_stops': sum(1 for e in numbered if e.get('role', 'core') == 'core'),
+                'flexible_stops': sum(1 for e in numbered if e.get('role') == 'flexible'),
+                'micro_stops': len(micro),
+                'optional_stops': sum(1 for e in numbered if e.get('role') == 'flexible') + len(set(branch_stops)),
+                'stories_unique': len(set(all_stories)),
+                'story_occurrences': len(all_stories),
+                'detours': sum(1 for b in branches if b.get('kind') == 'detour'),
+                'alternatives': sum(1 for b in branches if b.get('kind') == 'alternative')}
         for d in self.destinations:
             ts = [t for t in pub if t['destination'] == d['id']]
             d['_tours'] = ts
             d['_available'] = [t for t in ts if t['availability'] == 'available']
             d['_soon'] = [t for t in ts if t['availability'] == 'coming_soon']
-            d['_page'] = d['publication'] == 'published' and any(t['_page'] for t in ts) and bool(d.get('page'))
+            d['_paused'] = [t for t in ts if t['availability'] == 'temporarily_unavailable']
+            # Task 03.1: a published destination with its own page content has a page, with or without tours
+            d['_page'] = d['publication'] == 'published' and bool(d.get('page'))
             d['_status'] = 'available' if d['_available'] else 'coming_soon'
         for s in self.stories:
             s['_tours'] = [(t, a, b) for t in pub if t['_page'] for (sid, a, b) in t['_stories'] if sid == s['id']]
         for c in self.countries:
             c['_destinations'] = [d for d in self.destinations if d['country'] == c['id'] and d['publication'] == 'published']
         self._claims()
+        self._placement_targets()
 
     def _claims(self):
-        """Site-wide sentences such as "First 2 stops free on every tour" must hold for every purchasable tour."""
+        """Site-wide copy adapts to the catalogue: for each claim, every available tour has it with one value (uniform),
+        every tour has it with different values (all), some tours have it (some) or none does (none)."""
         sell = [t for t in self.listed_tours if t['availability'] == 'available']
+        shown = lambda v: isinstance(v, dict) and v.get('status') in SHOWN
+        rules = {
+            'preview': (lambda t: shown(t['preview']) and t['preview'].get('stops', 0) > 0, lambda t: t['preview'].get('stops')),
+            'devices': (lambda t: t['commercial'].get('entitlement', {}).get('devices', 1) >= 2, lambda t: t['commercial']['entitlement']['devices']),
+            'qa': (lambda t: shown(t.get('qa')) and t['qa'].get('available') is True, lambda t: True),
+        }
+        rules['preview_qa'] = (lambda t: rules['preview'][0](t) and rules['qa'][0](t), rules['preview'][1])
         self.claims = {}
-        for name, get in (('preview_stops', lambda t: (t['preview'] or {}).get('stops') if t['preview'].get('status') == 'confirmed' else None),
-                          ('devices', lambda t: t['commercial'].get('entitlement', {}).get('devices'))):
-            vals = {get(t) for t in sell}
-            if len(vals) == 1 and None not in vals:
-                self.claims[name] = vals.pop()
+        for name, (has, value) in rules.items():
+            having = [t for t in sell if has(t)]
+            vals = {value(t) for t in having}
+            if not having:
+                state = 'none'
+            elif len(having) < len(sell):
+                state = 'some'
             else:
-                self.claims[name] = None
-                detail = ', '.join(f'{t["id"]}={get(t)}' for t in sell)
-                self.issues.append(Issue('error' if self.dataset == 'production' else 'warning', 'site claim', name,
-                                         'templates', f'all-tours.{name}',
-                                         'one value shared by every available tour (site-wide copy states it for "every tour")',
-                                         f'values differ: {detail}; reword the site-wide copy before publishing'))
+                state = 'uniform' if len(vals) == 1 else 'all'
+            self.claims[name] = {'state': state, 'value': vals.pop() if len(vals) == 1 else None,
+                                 'min': min((value(t) for t in having), default=None)}
+        for key, val in self.ui.items():
+            if isinstance(val, dict) and val.get('claim'):
+                for loc in self.locs:
+                    forms = val.get(loc)
+                    missing = [f for f in CLAIM_FORMS if not isinstance(forms, dict) or f not in forms]
+                    if missing:
+                        self.issues.append(Issue('error', 'ui string', key, 'ui.json', f'{key}.{loc}',
+                                                 f'one text per catalogue state ({", ".join(CLAIM_FORMS)})',
+                                                 f'missing {", ".join(missing)}: site-wide copy must stay true for any catalogue'))
+        for rule in self.site.get('editorial_claims', []):
+            st = self.claims.get(rule['claim'], {}).get('state')
+            if st not in ('uniform', 'all'):
+                # a warning, not an error: a tour without Q&A must not block publication, but the copy needs an editorial look
+                self.issues.append(Issue('warning', 'site claim', rule['claim'], 'site.json',
+                                         'editorial_claims', f'"{rule["claim"]}" available on every available tour',
+                                         f'catalogue state is {st}; review the editorial copy on {", ".join(rule["pages"])}: {rule["note"]}'))
+
+    def _placement_targets(self):
+        """Required single placements must point at a record that can fill them; redirects at a page that exists."""
+        for t in self.tours:
+            r = t.get('redirect_to')
+            if r is None:
+                continue
+            target = self.get(r.get('kind'), r.get('id')) if r.get('kind') in ('tour', 'destination') else None
+            if target is None or not target.get('_page'):
+                self.issues.append(Issue('error', 'tour', t['id'], t.file, 'redirect_to',
+                                         'a published tour or destination with a page (a genuinely relevant replacement)',
+                                         f'got {r!r}'))
+        for key, need in (('demo', 'a tour with a page, a route and a narration sample'),):
+            spec = self.placements.get(key)
+            if not spec:
+                continue
+            t = self.get(spec['kind'], spec['id'])
+            if t is None or t.get('publication') != 'published':
+                continue
+            if not t.get('_page'):          # e.g. every tour is coming soon: the phone preview is left out, nothing invented
+                self.issues.append(Issue('warning', 'placement', key, 'placements.json', f'{key}.id', need,
+                                         f'{spec["id"]!r} has no page right now; the phone preview on Home and How it works is hidden'))
+            elif not (t['_stops'] and (t.get('demo') or {}).get('sentences')):
+                self.issues.append(Issue('error', 'placement', key, 'placements.json', f'{key}.id', need, f'{spec["id"]!r} cannot fill it'))
 
     def errors(self):
         return [i for i in self.issues if i.level == 'error']

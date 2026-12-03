@@ -16,9 +16,12 @@
   <url><loc>/preview/fixtures/get-app/</loc></url>
   <url><loc>/preview/fixtures/cities/port-aster/</loc></url>
   <url><loc>/preview/fixtures/cities/elmbridge/</loc></url>
+  <url><loc>/preview/fixtures/cities/oldmere/</loc></url>
   <url><loc>/preview/fixtures/cities/vellenstadt/</loc></url>
   <url><loc>/preview/fixtures/cities/saint-aubrelle/</loc></url>
   <url><loc>/preview/fixtures/cities/kiyora/</loc></url>
+  <url><loc>/preview/fixtures/cities/lantern-bay/</loc></url>
+  <url><loc>/preview/fixtures/cities/greywater/</loc></url>
   <url><loc>/preview/fixtures/tours/harbour-lights/</loc></url>
   <url><loc>/preview/fixtures/tours/merchants-and-mints/</loc></url>
   <url><loc>/preview/fixtures/tours/port-aster-after-dark/</loc></url>
@@ -33,6 +36,7 @@
   <url><loc>/preview/fixtures/tours/kiyora-temple-steps/</loc></url>
   <url><loc>/preview/fixtures/tours/kiyora-night-market/</loc></url>
   <url><loc>/preview/fixtures/tours/kiyora-gardens/</loc></url>
+  <url><loc>/preview/fixtures/tours/greywater-mills/</loc></url>
   <url><loc>/preview/fixtures/de/</loc></url>
   <url><loc>/preview/fixtures/de/tours/</loc></url>
   <url><loc>/preview/fixtures/de/cities/</loc></url>
@@ -49,9 +53,12 @@
   <url><loc>/preview/fixtures/de/get-app/</loc></url>
   <url><loc>/preview/fixtures/de/cities/port-aster/</loc></url>
   <url><loc>/preview/fixtures/de/cities/elmbridge/</loc></url>
+  <url><loc>/preview/fixtures/de/cities/oldmere/</loc></url>
   <url><loc>/preview/fixtures/de/cities/vellenstadt/</loc></url>
   <url><loc>/preview/fixtures/de/cities/saint-aubrelle/</loc></url>
   <url><loc>/preview/fixtures/de/cities/kiyora/</loc></url>
+  <url><loc>/preview/fixtures/de/cities/lantern-bay/</loc></url>
+  <url><loc>/preview/fixtures/de/cities/greywater/</loc></url>
   <url><loc>/preview/fixtures/de/tours/harbour-lights/</loc></url>
   <url><loc>/preview/fixtures/de/tours/merchants-and-mints/</loc></url>
   <url><loc>/preview/fixtures/de/tours/port-aster-after-dark/</loc></url>
@@ -66,4 +73,5 @@
   <url><loc>/preview/fixtures/de/tours/kiyora-temple-steps/</loc></url>
   <url><loc>/preview/fixtures/de/tours/kiyora-night-market/</loc></url>
   <url><loc>/preview/fixtures/de/tours/kiyora-gardens/</loc></url>
+  <url><loc>/preview/fixtures/de/tours/greywater-mills/</loc></url>
 </urlset>

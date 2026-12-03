@@ -19,8 +19,12 @@
     "de": "Fiktive Demonstrationstour in Vellenstadt."
   },
   "art": "stamps/coffee-houses-of-vienna.svg",
+  "app_product_id": {
+    "status": "unknown"
+  },
   "issued": 2027,
   "commercial": {
+    "status": "provisional",
     "price_status": "announced",
     "currency": "CZK",
     "purchase_unit": "tour",
@@ -32,30 +36,43 @@
     }
   },
   "preview": {
-    "status": "confirmed",
+    "status": "provisional",
     "stops": 2
   },
   "narration": {
-    "status": "confirmed",
+    "status": "provisional",
     "languages": [
       "en",
       "de"
     ]
+  },
+  "qa": {
+    "status": "provisional",
+    "available": true
   },
   "durations": {
     "status": "provisional",
     "modes": [
       {
         "id": "short",
-        "minutes": 75
+        "experience_minutes": 75,
+        "audio": {
+          "status": "unknown"
+        }
       },
       {
         "id": "balanced",
-        "minutes": 105
+        "experience_minutes": 105,
+        "audio": {
+          "status": "unknown"
+        }
       },
       {
         "id": "full",
-        "minutes": 140
+        "experience_minutes": 140,
+        "audio": {
+          "status": "unknown"
+        }
       }
     ]
   },
@@ -67,42 +84,64 @@
     "status": "unknown"
   },
   "features": [
-    "stops-stories",
-    "pace",
-    "detours",
-    "offline"
+    {
+      "id": "stops-stories",
+      "status": "provisional"
+    },
+    {
+      "id": "pace",
+      "status": "provisional"
+    },
+    {
+      "id": "detours",
+      "status": "provisional"
+    },
+    {
+      "id": "offline",
+      "status": "provisional"
+    }
   ],
   "route": {
     "type": "point_to_point",
+    "status": "provisional",
     "entries": [
       {
-        "stop": "vellenstadt-vellenstadt-stop-a"
+        "id": "s01",
+        "stop": "vellenstadt-vellenstadt-stop-a",
+        "role": "core"
       },
       {
-        "stop": "vellenstadt-vellenstadt-stop-b"
+        "id": "s02",
+        "stop": "vellenstadt-vellenstadt-stop-b",
+        "role": "core"
       },
       {
-        "stop": "vellenstadt-vellenstadt-stop-c"
+        "id": "s03",
+        "stop": "vellenstadt-vellenstadt-stop-c",
+        "role": "core"
       },
       {
-        "stop": "vellenstadt-vellenstadt-stop-d"
+        "id": "s04",
+        "stop": "vellenstadt-vellenstadt-stop-d",
+        "role": "core"
       },
       {
-        "stop": "vellenstadt-vellenstadt-stop-e"
+        "id": "s05",
+        "stop": "vellenstadt-vellenstadt-stop-e",
+        "role": "core"
       },
       {
-        "stop": "vellenstadt-vellenstadt-stop-f"
+        "id": "s06",
+        "stop": "vellenstadt-vellenstadt-stop-f",
+        "role": "core"
       }
-    ]
+    ],
+    "branches": []
   },
   "practical": {
-    "start": {
-      "en": "Starts at the first fictional stop.",
-      "de": "Start an der ersten fiktiven Station."
-    },
-    "end": {
-      "en": "Ends at the last fictional stop.",
-      "de": "Ende an der letzten fiktiven Station."
+    "end_note": {
+      "en": "the last fictional stop",
+      "de": "die letzte fiktive Station"
     }
   },
   "seo_description": {

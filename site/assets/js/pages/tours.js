@@ -1,36 +1,13 @@
 import { DCLogic, mount } from '../dc.js';
-const HG_INDEX = [
-  { badge: 'IV', title: 'Imperial Vienna', sub: 'Tour · Vienna · 1 h 30 – 2 h 30 · €6.99', href: '/tours/imperial-vienna/', keys: 'imperial history habsburg hofburg opera tour walk' },
-  { badge: 'VIE', title: 'Vienna', sub: 'City · Austria · available now', href: '/cities/vienna/', keys: 'wien vienna austria city' },
-    { badge: 'PRG', title: 'Prague', sub: 'City · Czechia · coming soon', href: '/cities/#prague', keys: 'prague praha czech' },
-  { badge: 'BUD', title: 'Budapest', sub: 'City · Hungary · coming soon', href: '/cities/#budapest', keys: 'budapest hungary' },
-  { badge: 'BTS', title: 'Bratislava', sub: 'City · Slovakia · coming soon', href: '/cities/#bratislava', keys: 'bratislava slovakia' },
-  { badge: 'LJU', title: 'Ljubljana', sub: 'City · Slovenia · coming soon', href: '/cities/#ljubljana', keys: 'ljubljana slovenia' },
-  { badge: 'ZAG', title: 'Zagreb', sub: 'City · Croatia · coming soon', href: '/cities/#zagreb', keys: 'zagreb croatia' },
-  { badge: 'KRK', title: 'Kraków', sub: 'City · Poland · coming soon', href: '/cities/#krakow', keys: 'krakow kraków poland' }
-];
-const SENT = [
-  'Welcome to the Vienna State Opera, the first stop of Imperial Vienna.',
-  'This was the first great building on the new Ringstrasse, and it opened in May 1869 with Mozart\'s Don Giovanni.',
-  'The Viennese were not impressed.',
-  'The street in front was raised after building began, so the house seemed to sink, and people mocked it as a sunken box.',
-  'Now turn toward the Ring. On the way to the Secession, you\'ll hear how Mozart actually paid his rent.'
-];
+const HG_INDEX = [{"badge": "IV", "title": "Imperial Vienna", "sub": "Tour · Vienna · 1 h 30 – 2 h 30 · €6.99", "href": "/tours/imperial-vienna/", "keys": "imperial history habsburg hofburg opera tour walk"}, {"badge": "VIE", "title": "Vienna", "sub": "City · Austria · available now", "href": "/cities/vienna/", "keys": "wien vienna austria city"}, {"badge": "PRG", "title": "Prague", "sub": "City · Czechia · coming soon", "href": "/cities/#prague", "keys": "prague praha czech"}, {"badge": "BTS", "title": "Bratislava", "sub": "City · Slovakia · coming soon", "href": "/cities/#bratislava", "keys": "bratislava slovakia"}, {"badge": "BUD", "title": "Budapest", "sub": "City · Hungary · coming soon", "href": "/cities/#budapest", "keys": "budapest hungary"}, {"badge": "LJU", "title": "Ljubljana", "sub": "City · Slovenia · coming soon", "href": "/cities/#ljubljana", "keys": "ljubljana slovenia"}, {"badge": "ZAG", "title": "Zagreb", "sub": "City · Croatia · coming soon", "href": "/cities/#zagreb", "keys": "zagreb croatia"}, {"badge": "KRK", "title": "Kraków", "sub": "City · Poland · coming soon", "href": "/cities/#krakow", "keys": "krakow kraków poland"}];
+const SENT = ["Welcome to the Vienna State Opera, the first stop of Imperial Vienna.", "This was the first great building on the new Ringstrasse, and it opened in May 1869 with Mozart's Don Giovanni.", "The Viennese were not impressed.", "The street in front was raised after building began, so the house seemed to sink, and people mocked it as a sunken box.", "Now turn toward the Ring. On the way to the Secession, you'll hear how Mozart actually paid his rent."];
 const STARTS = []; (function () { let n = 0; SENT.forEach((s) => { STARTS.push(n); n += s.length + 1; }); })();
 const TOTAL = SENT.join(' ').length;
 const DUR = 38;
 const fmt = (s) => Math.floor(s / 60) + ':' + String(Math.round(s % 60)).padStart(2, '0');
-const TOUR_F = [
-  { name: 'Imperial Vienna', live: true, ct: ['austria'], ci: ['vienna'], th: ['history'], av: ['now'], du: ['d2'], pr: ['free', 'u10'], la: ['en', 'de'] },
-  { name: 'Smells of Vienna', live: false, ct: ['austria'], ci: ['vienna'], th: ['food'], av: ['soon'], du: [], pr: [], la: ['en'] },
-  { name: 'Dark History of Vienna', live: false, ct: ['austria'], ci: ['vienna'], th: ['history'], av: ['soon'], du: [], pr: [], la: ['en'] },
-  { name: 'Coffee Houses of Vienna', live: false, ct: ['austria'], ci: ['vienna'], th: ['food'], av: ['soon'], du: [], pr: [], la: ['en'] },
-  { name: 'Gardens & Parks of Vienna', live: false, ct: ['austria'], ci: ['vienna'], th: ['nature'], av: ['soon'], du: [], pr: [], la: ['en'] },
-  { name: 'Music of Vienna', live: false, ct: ['austria'], ci: ['vienna'], th: ['music'], av: ['soon'], du: [], pr: [], la: ['en'] }
-];
+const TOUR_F = [{"name": "Imperial Vienna", "live": true, "ct": ["austria"], "ci": ["vienna"], "th": ["history"], "av": ["now"], "du": ["d2"], "pr": ["free", "u10"], "la": ["en", "de"]}, {"name": "Smells of Vienna", "live": false, "ct": ["austria"], "ci": ["vienna"], "th": ["food"], "av": ["soon"], "du": [], "pr": [], "la": []}, {"name": "Dark History of Vienna", "live": false, "ct": ["austria"], "ci": ["vienna"], "th": ["history"], "av": ["soon"], "du": [], "pr": [], "la": []}, {"name": "Coffee Houses of Vienna", "live": false, "ct": ["austria"], "ci": ["vienna"], "th": ["food"], "av": ["soon"], "du": [], "pr": [], "la": []}, {"name": "Gardens & Parks of Vienna", "live": false, "ct": ["austria"], "ci": ["vienna"], "th": ["nature"], "av": ["soon"], "du": [], "pr": [], "la": []}, {"name": "Music of Vienna", "live": false, "ct": ["austria"], "ci": ["vienna"], "th": ["music"], "av": ["soon"], "du": [], "pr": [], "la": []}];
 const F_GROUPS = {"ct": ["austria"], "ci": ["vienna"], "th": ["history", "food", "nature", "music"], "av": ["now", "soon"], "du": ["d2", "d3"], "pr": ["free", "u10"], "la": ["en", "de"]};
-const TOUR_META = [{ th: 'history', live: true }, { th: 'food', live: false }, { th: 'history', live: false }, { th: 'food', live: false }, { th: 'nature', live: false }, { th: 'music', live: false }];
-const TH_KEYS = ['all', 'history', 'food', 'nature', 'music'];
+const F_KEYS = {"ct": {"austria": "ct_austria"}, "ci": {"vienna": "ci_vienna"}, "th": {"history": "th_history", "food": "th_food", "nature": "th_nature", "music": "th_music"}, "av": {"now": "av_now", "soon": "av_soon"}, "du": {"d2": "du_d2", "d3": "du_d3"}, "pr": {"free": "pr_free", "u10": "pr_u10"}, "la": {"en": "la_en", "de": "la_de"}};
 class Component extends DCLogic {
   constructor(props) {
     super(props);
@@ -78,10 +55,10 @@ class Component extends DCLogic {
     const s = this.state;
     const sel = s.sel || {};
     const active = Object.keys(sel).filter((k) => sel[k]);
-    const show = TOUR_F.map((t) => Object.keys(F_GROUPS).every((g) => { const on = F_GROUPS[g].filter((v) => sel[g + '_' + v]); return on.length === 0 || on.some((v) => t[g].indexOf(v) !== -1); }));
+    const show = TOUR_F.map((t) => Object.keys(F_GROUPS).every((g) => { const on = F_GROUPS[g].filter((v) => sel[F_KEYS[g][v]]); return on.length === 0 || on.some((v) => t[g].indexOf(v) !== -1); }));
     const shown = show.filter(Boolean).length;
     const nAvail = TOUR_F.filter((t, i) => show[i] && t.live).length;
-    const nSoon = TOUR_F.filter((t, i) => show[i] && !t.live).length;
+    const nSoon = TOUR_F.filter((t, i) => show[i] && t.av.indexOf('soon') !== -1).length;
     const idx = TOUR_F.map((t, i) => i);
     if (s.sort === 'az') idx.sort((a, b) => TOUR_F[a].name.localeCompare(TOUR_F[b].name));
     if (s.sort === 'soon') idx.sort((a, b) => (TOUR_F[b].live - TOUR_F[a].live) || TOUR_F[a].name.localeCompare(TOUR_F[b].name));
@@ -92,7 +69,7 @@ class Component extends DCLogic {
     const results = raw.map((r) => ({ ...r, go: () => this.setState({ focus: false }) }));
     const cur = s.sent < 0 ? 0 : s.sent;
     const prog = Math.min(1, Math.max(0, s.prog || 0));
-    return {
+    const v = {
       menuOpen: s.menuOpen,
       menuOpenStr: s.menuOpen ? 'true' : 'false',
       menuLabel: s.menuOpen ? 'Close' : 'Menu',
@@ -109,36 +86,16 @@ class Component extends DCLogic {
       noResults: !!t && raw.length === 0,
       playing: s.playing,
       paused: !s.playing,
-      playLabel: s.playing ? 'Pause the story' : 'Play the story of stop 1, Vienna State Opera',
+      playLabel: s.playing ? 'Pause the story' : "Play the story of stop 1, Vienna State Opera",
       togglePlay: () => { if (this.state.playing) { this.stopSpeech(); this.setState({ playing: false }); } else { const from = (this.state.sent < 0 || this.state.prog >= 1) ? 0 : this.state.sent; this.speakFrom(from); } },
       back: () => { const i = Math.max(0, cur - 1); if (this.state.playing) this.speakFrom(i); else this.setState({ sent: i, prog: STARTS[i] / TOTAL }); },
       fwd: () => { const i = Math.min(SENT.length - 1, cur + 1); if (this.state.playing) this.speakFrom(i); else this.setState({ sent: i, prog: STARTS[i] / TOTAL }); },
       progPct: Math.round(prog * 100),
       elapsed: fmt(prog * DUR),
       total: fmt(DUR),
-      caption: s.sent >= 0 ? SENT[s.sent] : (prog >= 1 ? 'That was stop 1. In the app, the story of stop 2 starts when you reach the Secession.' : 'Press play to hear stop 1. This preview is read by your device\'s voice; the app plays the recorded narration.'),
+      caption: s.sent >= 0 ? SENT[s.sent] : (prog >= 1 ? "That was stop 1. In the app, the story of stop 2 starts when you reach the Secession." : 'Press play to hear stop 1. This preview is read by your device\'s voice; the app plays the recorded narration.'),
       askPlanned: !!this.props.askPlanned, pmCls: this.props.oneFont ? 'pm one-font' : 'pm',
       showReviews: !!this.props.showReviews,
-      c_ct_austria: sel['ct_austria'] ? 'true' : 'false', t_ct_austria: () => this.setState({ sel: { ...this.state.sel, 'ct_austria': !this.state.sel['ct_austria'] } }),
-      c_ci_vienna: sel['ci_vienna'] ? 'true' : 'false', t_ci_vienna: () => this.setState({ sel: { ...this.state.sel, 'ci_vienna': !this.state.sel['ci_vienna'] } }),
-      c_th_history: sel['th_history'] ? 'true' : 'false', t_th_history: () => this.setState({ sel: { ...this.state.sel, 'th_history': !this.state.sel['th_history'] } }),
-      c_th_food: sel['th_food'] ? 'true' : 'false', t_th_food: () => this.setState({ sel: { ...this.state.sel, 'th_food': !this.state.sel['th_food'] } }),
-      c_th_nature: sel['th_nature'] ? 'true' : 'false', t_th_nature: () => this.setState({ sel: { ...this.state.sel, 'th_nature': !this.state.sel['th_nature'] } }),
-      c_th_music: sel['th_music'] ? 'true' : 'false', t_th_music: () => this.setState({ sel: { ...this.state.sel, 'th_music': !this.state.sel['th_music'] } }),
-      c_av_now: sel['av_now'] ? 'true' : 'false', t_av_now: () => this.setState({ sel: { ...this.state.sel, 'av_now': !this.state.sel['av_now'] } }),
-      c_av_soon: sel['av_soon'] ? 'true' : 'false', t_av_soon: () => this.setState({ sel: { ...this.state.sel, 'av_soon': !this.state.sel['av_soon'] } }),
-      c_du_d2: sel['du_d2'] ? 'true' : 'false', t_du_d2: () => this.setState({ sel: { ...this.state.sel, 'du_d2': !this.state.sel['du_d2'] } }),
-      c_du_d3: sel['du_d3'] ? 'true' : 'false', t_du_d3: () => this.setState({ sel: { ...this.state.sel, 'du_d3': !this.state.sel['du_d3'] } }),
-      c_pr_free: sel['pr_free'] ? 'true' : 'false', t_pr_free: () => this.setState({ sel: { ...this.state.sel, 'pr_free': !this.state.sel['pr_free'] } }),
-      c_pr_u10: sel['pr_u10'] ? 'true' : 'false', t_pr_u10: () => this.setState({ sel: { ...this.state.sel, 'pr_u10': !this.state.sel['pr_u10'] } }),
-      c_la_en: sel['la_en'] ? 'true' : 'false', t_la_en: () => this.setState({ sel: { ...this.state.sel, 'la_en': !this.state.sel['la_en'] } }),
-      c_la_de: sel['la_de'] ? 'true' : 'false', t_la_de: () => this.setState({ sel: { ...this.state.sel, 'la_de': !this.state.sel['la_de'] } }),
-      tc0: (show[0] ? 'lc-li' : 'lc-li is-off') + ' o' + ord[0],
-      tc1: (show[1] ? 'lc-li' : 'lc-li is-off') + ' o' + ord[1],
-      tc2: (show[2] ? 'lc-li' : 'lc-li is-off') + ' o' + ord[2],
-      tc3: (show[3] ? 'lc-li' : 'lc-li is-off') + ' o' + ord[3],
-      tc4: (show[4] ? 'lc-li' : 'lc-li is-off') + ' o' + ord[4],
-      tc5: (show[5] ? 'lc-li' : 'lc-li is-off') + ' o' + ord[5],
       tourCount: shown === 1 ? '1 tour' : shown + ' tours', noTours: shown === 0,
       showLabel: shown === 0 ? 'No tours' : [nAvail ? nAvail + ' available now' : '', nSoon ? nSoon + ' coming soon' : ''].filter(Boolean).join(' · '),
       nAvail: nAvail, nSoon: nSoon, bothKinds: nAvail > 0 && nSoon > 0,
@@ -149,6 +106,10 @@ class Component extends DCLogic {
       fpCls: s.fOpen ? 'fp is-open' : 'fp', fOpenStr: s.fOpen ? 'true' : 'false',
       openF: () => this.setState({ fOpen: true }), closeF: () => this.setState({ fOpen: false })
     };
+    // one checkbox binding per filter option and one class/order binding per catalogue card, generated from the content records
+    Object.keys(F_KEYS).forEach((g) => Object.keys(F_KEYS[g]).forEach((o) => { const k = F_KEYS[g][o]; v['c_' + k] = sel[k] ? 'true' : 'false'; v['t_' + k] = () => this.setState({ sel: { ...this.state.sel, [k]: !this.state.sel[k] } }); }));
+    TOUR_F.forEach((x, i) => { v['tc' + i] = show[i] ? 'lc-li' : 'lc-li is-off'; v['to' + i] = 'order:' + ord[i]; });
+    return v;
   }
 }
 

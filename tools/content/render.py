@@ -52,10 +52,17 @@ class Renderer:
     def ui(self, key, n=None, **bind):
         if key not in self.cat.ui:
             raise KeyError(f'missing UI string {key!r} in content/ui.json')
-        val = self.cat.ui[key]
-        if self.loc not in val:
+        entry = self.cat.ui[key]
+        if self.loc not in entry:
             raise KeyError(f'UI string {key!r} has no {self.loc} text')
-        val = val[self.loc]
+        val = entry[self.loc]
+        if n is None and entry.get('count'):                 # the count that picks the plural form comes from the catalogue
+            n = int(self.fill('{' + entry['count'] + '}', **bind))
+        if isinstance(val, dict) and entry.get('claim'):      # site-wide copy: one text per catalogue state
+            claim = self.cat.claims[entry['claim']]
+            val = val[claim['state']]
+            if n is None and isinstance(claim['value'], int) and not isinstance(claim['value'], bool):
+                n = claim['value']
         if isinstance(val, dict):
             val = self.f.plural(n, val, self.loc)
         return self.fill(val, n=n, **bind)
@@ -77,6 +84,8 @@ class Renderer:
     def resolve(self, name, bind):
         if name in bind and not isinstance(bind[name], dict):
             return bind[name]
+        if name.startswith('ui:'):                          # a UI string (e.g. a site-wide claim) inside record text
+            return self.ui(name[3:], **{k: v for k, v in bind.items() if k != 'n'})
         if ':' in name:                                   # tour:imperial-vienna.title
             kind_id, field = name.split('.', 1)
             kind, rid = kind_id.split(':')
@@ -94,15 +103,14 @@ class Renderer:
 
     def all_view(self, field):
         cat = self.cat
-        if field in ('preview_stops', 'devices'):
-            v = cat.claims.get(field)
-            return v if v is not None else self.ui('claim.varies')
-        if field == 'preview':      # a claim that does not hold for every tour is never given a made-up value
-            v = cat.claims.get('preview_stops')
-            return self.ui('preview.first_stops', n=v) if v is not None else self.ui('claim.varies')
-        if field == 'devices_included':
-            v = cat.claims.get('devices')
-            return self.ui('entitlement.devices_included', n=v) if v is not None else self.ui('claim.varies')
+        # only reached from the 'uniform' (or 'all', for *_min) form of a claim, so the value holds for every available tour
+        if field in ('preview', 'devices_included'):
+            claim = cat.claims['preview' if field == 'preview' else 'devices']
+            if claim['state'] != 'uniform':      # {all.*} values exist only where every available tour shares them
+                raise KeyError(f'{{all.{field}}} used outside the "uniform" form of a claim (state is {claim["state"]})')
+            return self.ui('preview.first_stops' if field == 'preview' else 'entitlement.devices_included', n=claim['value'])
+        if field in ('preview_min', 'devices_min'):
+            return cat.claims[field[:-4]]['min']
         live = [d for d in cat.destinations if d['publication'] == 'published' and d['_status'] == 'available']
         soon = [d for d in cat.destinations if d['publication'] == 'published' and d['_status'] == 'coming_soon']
         if field == 'available_destinations':
@@ -134,16 +142,18 @@ class Renderer:
         if field == 'full_title':
             return self.ui('tour.full_title', title=self.L(t['title']), subtitle=self.L(t['subtitle'])) if t.get('subtitle') else self.L(t['title'])
         if field == 'stops':
-            return len(t['_stops'])
+            return t['_counts']['stops']
         if field == 'stories':
             return len(t['_stories'])
+        if field in t.get('_counts', {}):
+            return t['_counts'][field]
         if field == 'stops_label':
-            return self.ui('count.stops', n=len(t['_stops']))
+            return self.ui('count.stops', n=t['_counts']['stops'])
         if field == 'duration_range':
-            m = [x['minutes'] for x in t['durations']['modes']]
+            m = [x['experience_minutes'] for x in t['durations']['modes']]
             return f.minutes_range(min(m), max(m), loc)
         if field == 'duration_modes':
-            return ' · '.join(f'{self.ui("mode." + x["id"])} {f.minutes(x["minutes"], loc)}' for x in t['durations']['modes'])
+            return ' · '.join(f'{self.ui("mode." + x["id"])} {f.minutes(x["experience_minutes"], loc)}' for x in t['durations']['modes'])
         if field == 'distance':
             return f.distance(t['distance']['metres'], loc)
         com = t['commercial']
@@ -169,11 +179,23 @@ class Renderer:
             return self.L(self.cat.get('country', t['_dest']['country'])['name'])
         if field == 'themes':
             return ' · '.join(self.L(self.cat.get('theme', x)['name']) for x in t['themes'])
-        if field in ('start', 'end', 'tickets'):
-            return self.L(t['practical'][field])
+        if field == 'tickets':
+            return self.L(t['practical']['tickets'])
         if field in ('start_stop', 'end_stop'):
-            sid = t['_stops'][0] if field == 'start_stop' else (t['route']['entries'][-1]['stop'])
-            return self.L(self.cat.get('stop', sid)['name'])
+            return self.L(self.end_stop(t, field == 'end_stop')['name'])
+        if field == 'start':                    # derived from the first and last stop: never typed twice
+            a, b = self.end_stop(t, False), self.end_stop(t, True)
+            loc_of = lambda s: self.L(s['location']) if s.get('location') else self.ui('route.at', name=self.L(s['name']))
+            circ = t['route']['type'] == 'circular'
+            key = 'route.start_end' + ('.circular' if circ else '') + ('.access' if a.get('access') else '')
+            return self.ui(key, start=loc_of(a), end=loc_of(b), access=self.L(a['access']) if a.get('access') else '')
+        if field == 'end':
+            note = (t.get('practical') or {}).get('end_note')
+            name = self.L(self.end_stop(t, True)['name'])
+            return self.ui('route.end_note', name=name, note=self.L(note)) if note else self.ui('route.end', name=name)
+        if field == 'preview_stop_names':       # "the State Opera and the Secession"
+            first = [self.cat.get('stop', s) for s in t['_stops'][:t['preview']['stops']]]
+            return f.join([self.L(s.get('name_in_sentence') or s['name']) for s in first], loc)
         if field == 'url':
             return self.links[('tour', t['id'])]
         raise KeyError(f'unknown tour field {field!r}')
@@ -192,6 +214,16 @@ class Renderer:
         raise KeyError(f'unknown destination field {field!r}')
 
     # ------------------------------------------------------------------------------------------- utilities
+    def end_stop(self, t, last):
+        entries = [e for e in t['route']['entries'] if 'stop' in e and e.get('role', 'core') != 'micro']
+        return self.cat.get('stop', (entries[-1] if last else entries[0])['stop'])
+
+    def shown(self, v):
+        return isinstance(v, dict) and v.get('status') in ('confirmed', 'provisional')
+
+    def has_preview(self, t):
+        return self.shown(t.get('preview')) and t['preview'].get('stops', 0) > 0
+
     def known(self, t, key):
         v = t.get(key) or {}
         return v.get('status') in ('confirmed', 'provisional')
@@ -224,13 +256,13 @@ class Renderer:
             return ''
         out = f'<span class="price"><b>{esc(self.tour_view(t, "price"))}</b>'
         ref = com.get('reference_price')
-        if ref:
+        if ref and ref.get('display', True):        # the data stays; display: false hides the comparison price
             out += (f'<s><span class="sr">{esc(self.ui("price.reference." + ref["kind"]))}</span>'
                     f'{esc(self.tour_view(t, "reference_price"))}</s>')
         if foot:
             tiny = []
             promo = com.get('promotion') or {}
-            if promo.get('label'):
+            if promo.get('label') and promo.get('display', True):
                 tiny.append(self.cat.ui['price.promotion'][promo['label']][self.loc])
             if com.get('entitlement'):
                 tiny.append(self.tour_view(t, 'devices_included'))
@@ -245,11 +277,11 @@ class Renderer:
         if self.known(t, 'distance'):
             rows.append(('fact.distance', self.tour_view(t, 'distance')))
         if t['_stops']:
-            rows.append(('fact.stops', str(len(t['_stops']))))
-        if t['narration']['status'] == 'confirmed':
+            rows.append(('fact.stops', str(t['_counts']['stops'])))
+        if self.shown(t['narration']):
             rows.append(('fact.audio', self.tour_view(t, 'languages')))
         if not hero:
-            if t['preview']['status'] == 'confirmed':
+            if self.has_preview(t):
                 rows.append(('fact.preview', self.tour_view(t, 'preview')))
             if t['commercial'].get('entitlement'):
                 rows.append(('fact.companion', self.tour_view(t, 'devices_included')))
@@ -286,12 +318,12 @@ class Renderer:
         style = ' style="margin-top: 40px;"' if variant == 'destination' else ''
         return f'<div class="{grid}"{style}>\n' + '\n'.join(self.tour_card(t, i + 1, variant) for i, t in enumerate(tours)) + '\n</div>'
 
-    def lc_card(self, t, i):
-        """Catalogue stamp card (one per listed tour); class/order bindings come from the generic catalogue script."""
+    def lc_card(self, t, i, bound=True):
+        """Catalogue stamp card; in the catalogue the class/order bindings come from the generic catalogue script."""
         tags = esc(self.ui('card.tags', destination=self.tour_view(t, 'destination'), themes=self.tour_view(t, 'themes')))
         art = self.stamp_art(self.art(t))
         title, summ = esc(self.L(t['title'])), esc(self.L(t['summary']))
-        li = f'<li class="{{{{tc{i}}}}}" style="{{{{to{i}}}}}">'
+        li = f'<li class="{{{{tc{i}}}}}" style="{{{{to{i}}}}}">' if bound else '<li class="lc-li">'
         if t['availability'] == 'coming_soon' or not t['_page']:
             soon = esc(self.ui('status.coming_soon'))
             return (f'{li}<div class="stamp lc lc-soon-card" aria-label="{esc_attr(self.ui("card.soon_label", name=self.L(t["title"])))}">'
@@ -301,7 +333,7 @@ class Renderer:
         badge = (f'<span class="stamp-badge soonb">{esc(self.ui("status.temporarily_unavailable"))}</span>'
                  if t['availability'] == 'temporarily_unavailable' else '')
         length = [self.tour_view(t, 'duration_range')] if self.known(t, 'durations') else []
-        length.append(self.ui('count.stops', n=len(t['_stops'])))
+        length.append(self.ui('count.stops', n=t['_counts']['stops']))
         return (f'{li}<a class="stamp lc" href="{self.href("tour", t["id"])}"><div class="stamp-in"><div class="stamp-art">{art}{badge}</div>'
                 f'<span class="mono lc-tags">{tags}</span><h3 class="lc-t">{title}</h3><p class="lc-p">{summ}</p>'
                 f'<div class="lc-foot"><span class="mono lc-len">{esc(" · ".join(length))}</span>{self.price(t)}</div></div></a></li>')
@@ -312,8 +344,8 @@ class Renderer:
     def city_card(self, d):
         art = self.stamp_art(d['card_art'])
         name, country = esc(self.L(d['name'])), esc(self.dest_view(d, 'country'))
-        if d['_page']:
-            parts = [self.ui('count.tours', n=len(d['_available']))]
+        if d['_page']:            # a destination page links its card, with or without tours (Task 03.1)
+            parts = [self.ui('count.tours', n=len(d['_available']))] if d['_available'] or not d['_soon'] else []
             if d['_soon']:
                 parts.append(self.ui('count.coming', n=len(d['_soon'])))
             return (f'<li class="lc-li"><a class="stamp lc" href="{self.href("destination", d["id"])}"><div class="stamp-in"><div class="stamp-art">{art}</div>'
@@ -365,9 +397,12 @@ class Renderer:
 
     # ---------------------------------------------------------------------------------------------- route
     def route(self, t):
-        stops = t['_stops']
-        n = len(stops)
-        free = t['preview'].get('stops', 0) if t['preview']['status'] == 'confirmed' else 0
+        n = t['_counts']['stops']
+        free = t['preview'].get('stops', 0) if self.has_preview(t) else 0
+        detours = {}
+        for b in t['route'].get('branches') or []:     # optional detours are listed after the stop where they leave
+            if b['kind'] == 'detour':
+                detours.setdefault(b['leaves'], []).append(b)
         split = (n + 1) // 2
         cols, cur, pos = [[], []], 0, 0
         entries = t['route']['entries']
@@ -375,6 +410,8 @@ class Renderer:
             entries = entries[:-1]
         prev_stop = False
         for e in entries:
+            if 'stop' in e and e.get('role', 'core') == 'micro':
+                continue                                # micro-stops are app data, not numbered website stops
             if 'stop' in e:
                 if prev_stop and pos != split:
                     cols[cur].append('<li class="rt-gap" aria-hidden="true"></li>')
@@ -386,14 +423,14 @@ class Renderer:
                 cols[cur].append(f'<li class="rt-stop" id="stop-{pos:02d}"><span class="rt-n">{pos:02d}</span>'
                                  f'<span class="rt-name">{esc(self.L(s["name"]))}</span>{tag}</li>')
                 prev_stop = True
+                for b in detours.get(e.get('id'), []):
+                    cols[cur].append(f'<li class="rt-story"><span class="sr">{esc(self.ui("route.detour_sr"))}</span>'
+                                     f'<span class="hand">{esc(self.L(b["title"]))}</span></li>')
+                    prev_stop = False
             elif 'story' in e:
                 s = self.cat.get('story', e['story'])
                 cols[cur].append(f'<li class="rt-story" id="story-{pos:02d}-{pos + 1:02d}"><span class="sr">{esc(self.ui("route.story_sr"))}</span>'
                                  f'<span class="hand">{esc(self.L(s["title"]))}</span></li>')
-                prev_stop = False
-            elif 'detour' in e:
-                cols[cur].append(f'<li class="rt-story"><span class="sr">{esc(self.ui("route.detour_sr"))}</span>'
-                                 f'<span class="hand">{esc(self.L(e["detour"]["title"]))}</span></li>')
                 prev_stop = False
         out = f'<ol class="rt-col" start="1">{"".join(cols[0])}</ol>'
         if cols[1]:
@@ -401,25 +438,28 @@ class Renderer:
         return f'<div class="rt">{out}</div>'
 
     def route_heading(self, t):
-        n, k = len(t['_stops']), len(t['_stories'])
+        n, k = t['_counts']['stops'], len(t['_stories'])
         key = 'route.heading.none' if k == 0 else ('route.heading.all' if k >= n - 1 else 'route.heading.most')
         return self.ui(key, n=n)
 
     def included(self, t):
         items = []
-        for fid in t.get('features', []):
+        for fo in t.get('features', []):
+            fid = fo['id']
             feat = self.cat.get('feature', fid)
             need = feat.get('requires')
-            if need == 'confirmed_detours' and not ((t.get('detours') or {}).get('status') == 'confirmed' and t['detours'].get('items')):
+            if not self.shown(fo) or feat.get('included') is False:
+                continue
+            if need == 'confirmed_detours' and not (self.shown(t.get('detours')) and t['_counts']['detours']):
                 continue
             if need == 'durations' and not self.known(t, 'durations'):
                 continue
             icon = media(self.cat, feat['icon'])
             if fid == 'stops-stories':
-                title = self.ui('feature.stops_stories.title', stops=self.ui('count.stops', n=len(t['_stops'])),
+                title = self.ui('feature.stops_stories.title', stops=self.ui('count.stops', n=t['_counts']['stops']),
                                 stories=self.ui('count.stories', n=len(t['_stories'])))
             elif fid == 'detours':
-                title = self.ui('count.detours', n=len(t['detours']['items']))
+                title = self.ui('count.detours', n=t['_counts']['detours'])
             else:
                 title = self.ui(f'feature.{fid}.title')
             text = self.tour_view(t, 'duration_modes') if fid == 'pace' else self.ui(f'feature.{fid}.text')
@@ -436,7 +476,7 @@ class Renderer:
         def balanced(t):
             if not self.known(t, 'durations'):
                 return None
-            modes = {m['id']: m['minutes'] for m in t['durations']['modes']}
+            modes = {m['id']: m['experience_minutes'] for m in t['durations']['modes']}
             return modes.get('balanced', list(modes.values())[len(modes) // 2])
 
         def in_bucket(m, b):
@@ -446,7 +486,7 @@ class Renderer:
         for t in tours:
             com = t['commercial']
             pr = []
-            if t['preview']['status'] == 'confirmed':
+            if self.has_preview(t):
                 pr.append('free')
             for p in prices:
                 if p['id'] != 'free' and com.get('price_status') == 'announced' and com['currency'] == p['currency'] \
@@ -456,7 +496,7 @@ class Renderer:
                          'ct': [t['_dest']['country']], 'ci': [t['destination']], 'th': list(t['themes']),
                          'av': ['now' if t['availability'] == 'available' else 'soon' if t['availability'] == 'coming_soon' else 'paused'],
                          'du': [b['id'] for b in buckets if in_bucket(balanced(t), b)], 'pr': pr,
-                         'la': list(t['narration']['languages']) if t['narration']['status'] == 'confirmed' else []})
+                         'la': list(t['narration']['languages']) if self.shown(t['narration']) else []})
         groups = {}
 
         def count(g, v):
@@ -471,12 +511,12 @@ class Renderer:
         used = {th for r in rows for th in r['th']}
         opts['th'] = [(th['id'], self.L(th['name']), True) for th in cat.themes if th['id'] in used]
         opts['av'] = [('now', self.ui('filter.available_now'), True), ('soon', self.ui('status.coming_soon'), True)]
-        any_mode = lambda b: any(in_bucket(m['minutes'], b) for t in tours if self.known(t, 'durations') for m in t['durations']['modes'])
+        any_mode = lambda b: any(in_bucket(m['experience_minutes'], b) for t in tours if self.known(t, 'durations') for m in t['durations']['modes'])
         opts['du'] = [(b['id'], self.ui(b['label']), any_mode(b)) for b in buckets]
         pr_opts = []
         for p in prices:
             if p['id'] == 'free':
-                ns = {t['preview']['stops'] for t in tours if t['preview']['status'] == 'confirmed'}
+                ns = {t['preview']['stops'] for t in tours if self.has_preview(t)}
                 label = self.ui('preview.first_stops', n=ns.pop()) if len(ns) == 1 else self.ui('filter.free_preview')
             else:
                 label = self.ui(p['label'], amount=f.money(p['below_minor'], p['currency'], self.loc, trim=True))
@@ -554,7 +594,7 @@ class Renderer:
 
     # ---------------------------------------------------------------------------------------------- board
     def board(self):
-        live = self.placement('board.live')
+        live = [d for d in self.placement('board.live') if d['_status'] == 'available' and d['_page']]   # "explore now" only when true
         soon = [d for d in self.cat.destinations if d['publication'] == 'published' and d['_status'] == 'coming_soon']
         out = ''
         for d in live:
@@ -584,8 +624,8 @@ class Renderer:
     def phone(self, part):
         t = self.demo_tour()
         first = self.cat.get('stop', t['_stops'][0])
-        n = len(t['_stops'])
-        free = t['preview']['status'] == 'confirmed'
+        n = t['_counts']['stops']
+        free = self.has_preview(t)
         if part == 'tour':
             return esc(self.L(t['title']))
         if part == 'stop_of':
@@ -667,12 +707,37 @@ class Renderer:
         if name == 'stories_lead':
             return esc(self.ui('dest.stories_lead', n=len(p['page']['stories'])))
         if name == 'tours_lead':
-            parts = []
-            if p['_available']:
-                parts.append(self.ui('dest.lead.available', n=len(p['_available'])))
-            if p['_soon']:
-                parts.append(self.ui('dest.lead.soon', n=len(p['_soon'])))
-            return esc(self.ui('dest.lead.join', a=parts[0], b=parts[1]) if len(parts) == 2 else self.ui('dest.lead.one', a=parts[0]))
+            a, so, pa = len(p['_available']), len(p['_soon']), len(p['_paused'])
+            if a and so:
+                return esc(self.ui('dest.lead.join', a=self.ui('dest.lead.available', n=a), b=self.ui('dest.lead.soon', n=so)))
+            if a:
+                return esc(self.ui('dest.lead.one', a=self.ui('dest.lead.available', n=a)))
+            if so:
+                return esc(self.ui('dest.lead.soon_only', n=so))
+            return esc(self.ui('dest.lead.paused', n=pa))
+        if name == 'dest_tours':      # tour cards for tours with pages; upcoming-only destinations show their stamp cards
+            pages = [t for t in p['_tours'] if t['_page']]
+            if pages:
+                return self.tour_cards(pages, 'destination')
+            return '<ul class="lc-grid" style="margin-top: 40px;">' + ''.join(self.lc_card(t, i, bound=False) for i, t in enumerate(p['_soon'])) + '</ul>'
+        if name == 'dest_tours_href':
+            return '#tours' if p['_tours'] else self.cat.static_link('PM-Tours')
+        if name == 'samples':          # How it works: sample references resolve to the tour's own stops and stories
+            t = self.placement(args['tour'][1:])[0] if args['tour'].startswith('@') else self.cat.get('tour', args['tour'])
+            out = []
+            for smp in t.get('samples', []):
+                if smp['kind'] == 'question':
+                    label = self.ui('sample.question.quoted', question=self.L(smp['text']))
+                else:
+                    e = t['_entries'][smp['entry']]
+                    label = self.L((self.cat.get('stop', e['stop']) if 'stop' in e else self.cat.get('story', e['story']))['name' if 'stop' in e else 'title'])
+                out.append(f'<li class="hw-sample"><button type="button" class="hw-play" disabled aria-label="{esc_attr(self.ui("sample.play_soon", name=label))}">'
+                           f'{media(self.cat, "icons/play.svg")}</button><span class="hw-s-txt"><span class="mono">{esc(self.ui("sample.kind." + smp["kind"]))}</span>'
+                           f'<b>{esc(label)}</b></span><span class="hw-soon">{esc(self.ui("sample.soon"))}</span></li>')
+            return ''.join(out)
+        if name == 'samples_lead':
+            t = self.placement(args['tour'][1:])[0]
+            return esc(self.ui('how.samples', n=len(t.get('samples', [])), tour=t))
         if name == 'catalogue':
             return self.catalogue()
         if name == 'filter':
@@ -690,15 +755,15 @@ class Renderer:
         if name == 'tour_cta':
             if p['availability'] == 'temporarily_unavailable':
                 return f'<span class="btn btn-line" aria-disabled="true">{esc(self.ui("status.temporarily_unavailable"))}</span>'
-            label = self.tour_view(p, 'preview') if p['preview']['status'] == 'confirmed' else self.ui('tour.cta.get_app')
+            label = self.tour_view(p, 'preview') if self.has_preview(p) else self.ui('tour.cta.get_app')
             return f'<a class="btn btn-red" href="{self.cat.static_link("PM-GetApp")}">{esc(label)}</a>'
         if name == 'route':
             return self.route(p)
         if name == 'route_heading':
             return esc(self.route_heading(p))
         if name == 'route_lead':
-            parts = [self.L(p['practical']['start'])]
-            if p['preview']['status'] == 'confirmed':
+            parts = [self.tour_view(p, 'start')]
+            if self.has_preview(p):
                 parts.append(self.tour_view(p, 'preview') + '.')
             return esc(' '.join(parts))
         if name == 'included':
@@ -710,19 +775,21 @@ class Renderer:
             return '<ul class="hw-grid">' + ''.join(f'<li class="hw-card">{media(self.cat, x["icon"])}<h3>{esc(self.L(x["title"]))}</h3><p>{esc(self.L(x["text"]))}</p></li>' for x in tips) + '</ul>'
         if name == 'plan':
             t = self.cat.get('tour', p['page']['plan_tour'])
-            rows = [('plan.start', self.L(t['practical']['start'])), ('plan.end', self.L(t['practical']['end']))]
+            rows = [('plan.start', self.tour_view(t, 'start')), ('plan.end', self.tour_view(t, 'end'))]
             if self.known(t, 'durations'):
                 rows.append(('plan.time', self.tour_view(t, 'duration_modes')))
-            if t['practical'].get('tickets'):
+            if (t.get('practical') or {}).get('tickets'):
                 rows.append(('plan.tickets', self.L(t['practical']['tickets'])))
             return '<dl class="know">\n' + ''.join(f'<div><dt class="mono">{esc(self.ui(k))}</dt><dd>{esc(v)}</dd></div>\n' for k, v in rows) + '</dl>'
         if name == 'story_hero':
             s = self.placement('stories.hero')[0]
-            t, a, b = s['_tours'][0]
             if args['part'] == 'title':
                 return esc(self.L(s['title']))
             if args['part'] == 'excerpt':
                 return esc(self.L(s['excerpt']))
+            if not s['_tours']:                # the story's tour has no page right now: name its destination only
+                return esc(self.L(self.cat.get('destination', s['destination'])['name']))
+            t, a, b = s['_tours'][0]
             return esc(self.ui('story.position', tour=self.L(t['title']), a=f'{a:02d}', b=f'{b:02d}'))
         if name == 'js:search_index':
             return self.search_index()
@@ -745,17 +812,28 @@ class Renderer:
         page = (p or {}).get('page') or {}
         if name == 'demo':
             return bool((p.get('demo') or {}).get('sentences'))
+        if name == 'demo_page':        # Home / How phone preview: only when the demo placement has a tour that can fill it
+            spec = self.cat.placements.get('demo')
+            t = self.cat.get('tour', spec['id']) if spec else None
+            return bool(t and t.get('_page') and t['_stops'] and (t.get('demo') or {}).get('sentences'))
+        if name == 'demo_qa':          # "In the app, you can ask about this stop." only for a tour with conversational Q&A
+            t = self.demo_tour()
+            return self.shown(t.get('qa')) and t['qa'].get('available') is True
+        if name == 'tours':
+            return bool(p['_tours'])
         if name in ('stories', 'local'):
             return bool(page.get(name))
         if name == 'plan':
-            return bool(page.get('plan_tour'))
+            t = self.cat.get('tour', page.get('plan_tour')) if page.get('plan_tour') else None
+            return bool(t and t.get('_page'))
         if name == 'faqs':
             return bool(page.get('faqs')) if p.kind == 'destination' else bool(self.faqs_for(p.kind, p['id']))
         raise KeyError(f'unknown condition {name!r}')
 
     def render(self, template, where='template'):
-        template = re.sub(r'\[\[hg:if:([\w-]+)\]\]\n?(.*?)\[\[hg:endif\]\]\n?',
-                          lambda m: m.group(2) if self.condition(m.group(1)) else '', template, flags=re.S)
+        inner = re.compile(r'\[\[hg:if:([\w-]+)\]\]\n?((?:(?!\[\[hg:if:).)*?)\[\[hg:endif\]\]\n?', re.S)
+        while inner.search(template):                       # innermost blocks first, so blocks can nest
+            template = inner.sub(lambda m: m.group(2) if self.condition(m.group(1)) else '', template)
 
         def rep(m):
             args = dict(a.split('=', 1) for a in m.group(2).split())

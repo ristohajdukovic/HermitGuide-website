@@ -1,0 +1,762 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Hermit Guide — every street, narrated</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/ef09752903fa46b562f58fae516545c6">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&amp;family=Caveat:wght@500..700&amp;family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&amp;display=swap">
+<style>
+body{margin:0}
+:where(a){color:inherit}
+</style>
+</helmet>
+<div class="{{pmCls}}">
+<header class="hdr" onKeyDown="{{menuKey}}">
+<div class="wrap">
+<div class="hdr-row">
+<a class="brand" href="PM-Home.dc.html" aria-label="Hermit Guide, home"><span class="appicon"><img src="/_blob/772d5becbd8ed4de3e480e780a5aaabc" alt=""></span></a>
+<nav class="nav" aria-label="Main">
+<a href="PM-Tours.dc.html">Tours</a>
+<a href="PM-Cities.dc.html">Cities</a>
+<a href="PM-How.dc.html">How it works</a>
+<a href="PM-Stories.dc.html">Stories</a>
+
+<a href="PM-FAQ.dc.html">Help</a>
+</nav>
+<div class="hdr-end">
+<div class="lang-sw hdr-cta" role="group" aria-label="Language" data-ls="hdr"><a href="#lang-en" lang="en" hreflang="en" aria-label="English" aria-current="true">EN</a><a href="#lang-de" lang="de" hreflang="de" aria-label="Deutsch">DE</a></div>
+<a class="btn btn-red hdr-cta" href="PM-GetApp.dc.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"></rect><circle cx="12" cy="11" r="3"></circle><path d="M9 17h6"></path></svg>Get the app</a>
+<button class="menu-btn" type="button" aria-expanded="{{menuOpenStr}}" aria-controls="mnav" onClick="{{toggleMenu}}"><span class="mb-ico" aria-hidden="true"><i></i><i></i><i></i></span><span class="mb-lbl">{{menuLabel}}</span></button>
+</div>
+</div>
+<sc-if value="{{menuOpen}}" hint-placeholder-val="{{ false }}">
+<nav id="mnav" class="mnav" aria-label="Menu">
+<ol class="ml-list"><li><a class="ml" href="PM-Tours.dc.html"><span class="ml-n" aria-hidden="true">01</span><span class="ml-t">Tours</span><span class="ml-go" aria-hidden="true">→</span></a></li><li><a class="ml" href="PM-Cities.dc.html"><span class="ml-n" aria-hidden="true">02</span><span class="ml-t">Cities</span><span class="ml-go" aria-hidden="true">→</span></a></li><li><a class="ml" href="PM-How.dc.html"><span class="ml-n" aria-hidden="true">03</span><span class="ml-t">How it works</span><span class="ml-go" aria-hidden="true">→</span></a></li><li><a class="ml" href="PM-Stories.dc.html"><span class="ml-n" aria-hidden="true">04</span><span class="ml-t">Stories</span><span class="ml-go" aria-hidden="true">→</span></a></li><li><a class="ml" href="PM-FAQ.dc.html"><span class="ml-n" aria-hidden="true">05</span><span class="ml-t">Help</span><span class="ml-go" aria-hidden="true">→</span></a></li></ol>
+<div class="mnav-end"><a class="btn btn-red" href="PM-GetApp.dc.html">Get the app</a><div class="lang-sw lang-sw-menu" role="group" aria-label="Language" data-ls="menu"><a href="#lang-en" lang="en" hreflang="en" aria-current="true">English</a><a href="#lang-de" lang="de" hreflang="de">Deutsch</a></div></div>
+<p class="mn-soc"><a href="https://www.facebook.com/HermitGuide" target="_blank" rel="noopener">Facebook</a><a href="https://www.instagram.com/hermitguidecom/" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@hermitguide" target="_blank" rel="noopener">TikTok</a></p>
+<svg class="mn-pm" viewBox="0 0 240 124" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 38c11-8 22 8 33 0s22-8 33 0 22 8 33 0"></path><path d="M4 62c11-8 22 8 33 0s22-8 33 0 22 8 33 0"></path><path d="M4 86c11-8 22 8 33 0s22-8 33 0 22 8 33 0"></path><circle cx="176" cy="62" r="56"></circle><circle cx="176" cy="62" r="40" stroke-width="1.4"></circle></g><defs><path id="mn-arc" d="M176 62m-48 0a48 48 0 1 1 96 0a48 48 0 1 1-96 0"></path></defs><text font-family="Courier Prime, monospace" font-size="10.5" font-weight="700" letter-spacing="2.2" fill="currentColor"><textPath href="#mn-arc">HERMIT GUIDE · AIR MAIL · HERMIT GUIDE · AIR MAIL ·</textPath></text><g fill="currentColor"><rect x="161" y="55" width="4" height="14" rx="2"></rect><rect x="168" y="49" width="4" height="26" rx="2"></rect><rect x="175" y="43" width="4" height="38" rx="2"></rect><rect x="182" y="49" width="4" height="26" rx="2"></rect><rect x="189" y="55" width="4" height="14" rx="2"></rect></g></svg>
+</nav>
+</sc-if>
+</div>
+</header>
+<main id="top">
+
+<section class="hero hero-full" aria-labelledby="hero-h">
+<div class="wrap hero-grid">
+<div class="hero-copy">
+<span class="mono">GPS self-guided walking audio tours</span>
+<h1 id="hero-h" class="serif d1">Follow your curiosity.</h1>
+<p class="lead">Explore cities your own way with GPS-powered audio walking tours. Hear stories where they happened, ask questions, and change your route wherever your curiosity takes you.</p>
+<div class="hero-ctas"><a class="btn btn-red" href="PM-Tours.dc.html">See all tours</a></div>
+</div>
+[[hg:if:demo_page]]
+<div class="hero-media"><div class="phone hero-ph">
+<div class="screen light" style="height: 748px;"><span class="notch" aria-hidden="true"></span>
+<div class="sbar"><span>9:41</span><svg width="44" height="14" viewBox="0 0 44 14" aria-hidden="true"><rect x="0" y="9" width="3" height="5" rx="1" fill="currentColor"></rect><rect x="5" y="6" width="3" height="8" rx="1" fill="currentColor"></rect><rect x="10" y="3" width="3" height="11" rx="1" fill="currentColor"></rect><rect x="15" y="0" width="3" height="14" rx="1" fill="currentColor"></rect><rect x="23" y="2" width="20" height="10" rx="3" fill="none" stroke="currentColor" stroke-width="1.5"></rect><rect x="25" y="4" width="14" height="6" rx="1.5" fill="currentColor"></rect></svg></div>
+<div class="np">
+<div style="display: flex; justify-content: space-between; align-items: center;"><span class="mono" style="font-size: 11px;">[[hg:phone part=tour]]</span><span class="pill" style="font-size: 11px; padding: 3px 9px;">[[hg:phone part=stop_of]]</span></div>
+<div class="np-art"><div class="stamp"><div class="stamp-in"><div class="stamp-art">[[hg:phone part=art]]</div><div class="stamp-row"><span class="stamp-name">[[hg:phone part=stamp_name]]</span><span class="stamp-val">N°01</span></div><span class="stamp-iss">[[hg:phone part=stamp_iss]]</span></div></div></div>
+<div style="display: flex; flex-direction: column; gap: 2px;">
+<div style="display: flex; align-items: center; gap: 10px;"><p class="serif" style="font-size: 28px; line-height: 1;">[[hg:phone part=stop_name]]</p><sc-if value="{{playing}}" hint-placeholder-val="{{ false }}"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span></sc-if></div>
+<span class="mono" style="font-size: 10px;">[[hg:phone part=here]]</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px;">
+<div class="np-bar" role="progressbar" aria-label="Story progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{progPct}}" aria-valuetext="{{elapsed}} / {{total}}"><i style="width: {{progPct}}%;"></i></div>
+<div style="display: flex; justify-content: space-between;"><span class="mono" style="font-size: 10px;">{{elapsed}}</span><span class="mono" style="font-size: 10px;">{{total}}</span></div>
+</div>
+<div class="np-ctrl">
+<button type="button" class="sk" aria-label="Previous sentence" onClick="{{back}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 18l-6-6 6-6M19 18l-6-6 6-6"></path></svg></button>
+<button type="button" class="pl" aria-label="{{playLabel}}" onClick="{{togglePlay}}"><sc-if value="{{playing}}" hint-placeholder-val="{{ false }}"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"></rect><rect x="14" y="5" width="4" height="14" rx="1"></rect></svg></sc-if><sc-if value="{{paused}}" hint-placeholder-val="{{ true }}"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"></path></svg></sc-if></button>
+<button type="button" class="sk" aria-label="Next sentence" onClick="{{fwd}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 6l6 6-6 6M5 6l6 6-6 6"></path></svg></button>
+</div>
+<p class="np-cap" aria-live="polite">{{caption}}</p>
+[[hg:if:demo_qa]]
+<p class="np-ask-cap">In the app, you can ask about this stop.</p>
+[[hg:endif]]
+</div>
+</div></div></div>
+[[hg:endif]]
+</div>
+</section>
+
+<section class="ticker depb" aria-labelledby="dest-h">
+<div class="wrap">
+<h2 id="dest-h" class="sr">Destinations</h2>
+<div class="depb-grid">
+[[hg:board]]
+</div>
+</div>
+</section>
+
+<section id="tours" class="sec" aria-labelledby="tours-h">
+<div class="wrap">
+<div class="tours-head">
+<div class="head-stack"><span class="mono">Our tours</span><h2 id="tours-h" class="serif d2">Your adventure starts here.</h2><p class="lead">Find a tour and discover the stories waiting around the next corner.</p></div>
+<div class="tsearch" role="search">
+<label class="sr" for="q">Search for a tour or a city</label>
+<input id="q" type="search" autocomplete="off" placeholder="Search a city or tour" role="combobox" aria-autocomplete="list" aria-controls="q-pop" aria-expanded="{{showPopStr}}" value="{{q}}" onChange="{{onQ}}" onFocus="{{onFocus}}" onBlur="{{onBlur}}">
+<button type="button" class="go" aria-label="Search" onClick="{{onFocus}}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg></button>
+<sc-if value="{{showPop}}" hint-placeholder-val="{{ false }}">
+<div id="q-pop" class="tpop" role="listbox" aria-label="Results">
+<span class="tpop-l">{{popLabel}}</span>
+<sc-for list="{{results}}" as="r" hint-placeholder-count="3">
+<a class="tres" role="option" href="{{r.href}}" onMouseDown="{{r.go}}"><span class="tres-b">{{r.badge}}</span><span class="tres-txt"><span class="tres-t">{{r.title}}</span><span class="mono tres-s">{{r.sub}}</span></span></a>
+</sc-for>
+<sc-if value="{{noResults}}" hint-placeholder-val="{{ false }}"><p class="tpop-empty">[[hg:t:search.empty]]</p></sc-if>
+</div>
+</sc-if>
+</div>
+</div>
+[[hg:featured list=home.featured variant=home]]
+<p class="see-all"><a class="btn btn-line" href="PM-Tours.dc.html">See all tours</a></p>
+</div>
+</section>
+
+<section id="ask" class="sec night walk" data-hermit-walk="" aria-labelledby="ask-h">
+<div class="wrap">
+<div class="sec-head"><div><div class="kick-row"><span class="mono">Your personal guide</span><sc-if value="{{askPlanned}}" hint-placeholder-val="{{ false }}"><span class="pill">Ask the city: planned · online only</span></sc-if></div><h2 id="ask-h" class="serif d2">A guide that fits around your curiosity.</h2><p class="lead">More than an app: a personal guide and storyteller in your pocket. Scroll on and walk a tour with the Hermit.</p></div></div>
+<div class="walk-grid">
+<div class="walk-stage"><div class="walk-art" id="walk-art"><img src="/_blob/5020b519fdf0ad78a6e92fb08615cc73" alt="Illustration: the Hermit and a companion, both wearing headphones, walk a winding route through an old European town. They choose between a short, a balanced and a full walk, take a detour through a park past a bandstand, and stop in front of a great domed cathedral to ask about it." width="1100" height="900" loading="lazy" decoding="async"></div></div>
+<ol class="walk-steps"><li class="walk-step"><span class="mono walk-n">01</span><h3 class="serif walk-t">Bring someone along</h3><p>[[hg:t:home.bring]]</p></li><li class="walk-step"><span class="mono walk-n">02</span><h3 class="serif walk-t">Set your pace</h3><p>[[hg:t:home.pace tour=@home.featured]]</p></li><li class="walk-step"><span class="mono walk-n">03</span><h3 class="serif walk-t">Take a detour</h3><p>Tell your guide what you love and it suggests a detour, with its own story and the minutes it adds.</p></li><li class="walk-step"><span class="mono walk-n">04</span><h3 class="serif walk-t">Ask the city</h3><p>Ask about anything you see. Your guide answers about the place in front of you, in seconds.</p></li></ol>
+</div>
+<span class="walk-l" data-k="short" hidden="">Short</span><span class="walk-l" data-k="balanced" hidden="">Balanced</span><span class="walk-l" data-k="full" hidden="">Full</span>
+<p class="walk-cta"><a class="btn btn-red" href="PM-Tours.dc.html">See all tours</a><a class="btn btn-line" href="PM-How.dc.html">How it works</a></p>
+</div>
+</section>
+
+<section id="why" class="sec band" aria-labelledby="why-h">
+<div class="wrap">
+<div class="sec-head"><div><span class="mono">Why Hermit Guide</span><h2 id="why-h" class="serif d2">Not just another audio tour.</h2><p class="lead why-lead">Traditional guided tours follow the group. Most conventional audio walks follow a predefined recording. <strong>Hermit Guide gives you the stories, freedom, and flexibility to make the experience your own.</strong></p></div></div>
+<div class="cmpt-wrap"><table class="cmpt"><caption class="sr">How Hermit Guide compares with a guided group tour and a standard audio tour</caption><thead><tr><td class="cf"></td><th scope="col" class="hg">Hermit Guide</th><th scope="col"><span class="lg">Guided group tour</span><span class="sh" aria-hidden="true">Guided tour</span></th><th scope="col"><span class="lg">Standard audio tour</span><span class="sh" aria-hidden="true">Audio tour</span></th></tr></thead><tbody><tr><th scope="row"><span class="cf-t">Start whenever you like</span><span class="cf-d">No fixed departure times or booking slots</span></th><td class="hg" data-l="Hermit Guide"><span class="ci y" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><span class="sr">Yes</span></td><td data-l="Guided tour"><span class="ci n" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></span><span class="sr">No</span></td><td data-l="Audio tour"><span class="ci y" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><span class="sr">Yes</span></td></tr><tr><th scope="row"><span class="cf-t">Ask questions on the spot</span><span class="cf-d">About the place or story in front of you</span></th><td class="hg" data-l="Hermit Guide"><span class="ci y" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><span class="sr">Yes</span></td><td data-l="Guided tour"><span class="ci y" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><span class="sr">Yes</span></td><td data-l="Audio tour"><span class="ci n" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></span><span class="sr">No</span></td></tr><tr><th scope="row"><span class="cf-t">Change your route as you go</span><span class="cf-d">Add, skip or swap stops mid-walk</span></th><td class="hg" data-l="Hermit Guide"><span class="ci y" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><span class="sr">Yes</span></td><td data-l="Guided tour"><span class="ci n" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></span><span class="sr">No</span></td><td data-l="Audio tour"><span class="ci n" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></span><span class="sr">No</span></td></tr><tr><th scope="row"><span class="cf-t">Stories between the landmarks</span><span class="cf-d">Not just at the famous sights</span></th><td class="hg" data-l="Hermit Guide"><span class="ci y" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><span class="sr">Yes</span></td><td data-l="Guided tour"><span class="cpart">Depends on the guide</span></td><td data-l="Audio tour"><span class="ci n" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></span><span class="sr">No</span></td></tr><tr><th scope="row"><span class="cf-t">Stories play where they happened</span><span class="cf-d">Triggered by GPS as you arrive</span></th><td class="hg" data-l="Hermit Guide"><span class="ci y" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><span class="sr">Yes</span></td><td data-l="Guided tour"><span class="ci y" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><span class="sr">Yes</span></td><td data-l="Audio tour"><span class="cpart">Some apps</span></td></tr></tbody><tfoot><tr><td class="cf"></td><td class="hg"><a class="btn btn-red cmpt-cta" href="PM-Tours.dc.html">See all tours</a></td><td></td><td></td></tr></tfoot></table></div><p class="cmpt-note">Compared with how these formats usually work. Individual tours and apps vary.</p>
+</div>
+</section>
+
+<section id="between" class="sec" aria-labelledby="between-h">
+<div class="wrap">
+<div class="sbs-head">
+<span class="mono">Stories between the stops</span>
+<h2 id="between-h" class="serif d2">The best stories aren't always at the landmarks.</h2>
+<p class="lead">Every place you visit is full of forgotten characters, curious tidbits, chance encounters, legends and anecdotes that most visitors never hear. Our stories bring them to you, so a city stops being a list of sights and starts to feel familiar.</p>
+</div>
+<ol class="sbs-points"><li><span class="mono sbs-n">01</span><h3>What a story is</h3><p>A few minutes about a forgotten character, a strange coincidence, a local legend or an anecdote, told about the street you are standing in.</p></li><li><span class="mono sbs-n">02</span><h3>Why between the stops</h3><p>On most tours, the walk from one landmark to the next is just directions. That is where we tell our stories, so no part of the walk is dead time.</p></li><li><span class="mono sbs-n">03</span><h3>What it changes</h3><p>You arrive at each stop already curious, and you leave knowing the people and moments behind the place, not only its name and date.</p></li></ol>
+<ul class="pmc-grid">[[hg:stories list=home.stories]]</ul>
+<p class="see-all"><a class="btn btn-line" href="PM-Stories.dc.html">More about our stories</a></p>
+</div>
+</section>
+<sc-if value="{{showReviews}}" hint-placeholder-val="{{ false }}">
+<section class="sec band" aria-labelledby="rev-h">
+<div class="wrap" style="display: flex; flex-direction: column; gap: 28px;">
+<p class="telegram" style="box-shadow: none; font-size: 14px;">Layout preview stop. Hidden on the live site until verified store reviews exist stop. Nothing here is a real review stop.</p>
+<h2 id="rev-h" class="serif d2">Postcards from walkers.</h2>
+<div class="grid3">
+<div class="airmail" style="padding: 8px;"><div style="background: #FBF6EC; padding: 24px; min-height: 180px; display: flex; flex-direction: column; gap: 12px;"><span class="ph">[A verified store review, quoted in full]</span><span class="mono" style="margin-top: auto;"><span class="ph">[Name]</span> · App Store</span></div></div>
+<div class="airmail" style="padding: 8px;"><div style="background: #FBF6EC; padding: 24px; min-height: 180px; display: flex; flex-direction: column; gap: 12px;"><span class="ph">[A verified store review, quoted in full]</span><span class="mono" style="margin-top: auto;"><span class="ph">[Name]</span> · Google Play</span></div></div>
+<div class="airmail" style="padding: 8px;"><div style="background: #FBF6EC; padding: 24px; min-height: 180px; display: flex; flex-direction: column; gap: 12px;"><span class="ph">[A verified store review, quoted in full]</span><span class="mono" style="margin-top: auto;"><span class="ph">[Name]</span> · App Store</span></div></div>
+</div>
+</div>
+</section>
+</sc-if>
+
+<section id="faq" class="sec" aria-labelledby="faq-h">
+<div class="wrap two faq-two">
+<div class="faq-side"><span class="mono">FAQ</span><h2 id="faq-h" class="serif d2">Frequently asked questions</h2><p class="lead">The questions we hear most. Price, offline use, accessibility and more are on the FAQ page.</p><a class="btn btn-line faq-all" href="PM-FAQ.dc.html">See all questions</a></div>
+<div class="faq">[[hg:faq list=home.faq]]</div>
+</div>
+</section>
+
+<section id="get-app" class="getapp" aria-labelledby="dl-h">
+<div class="wrap getapp-in">
+<span class="getapp-icon"><img src="/_blob/772d5becbd8ed4de3e480e780a5aaabc" alt=""></span>
+<h2 id="dl-h" class="serif getapp-h">Download the Hermit Guide app</h2>
+<div class="getapp-btns"><a class="sbadge" href="#app-store"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"></rect><path d="M10.5 18.5h3"></path></svg><span><small>Download on the</small><b>App Store</b></span></a><a class="sbadge" href="#google-play"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 3v18l14.5-9z"></path></svg><span><small>GET IT ON</small><b>Google Play</b></span></a></div>
+</div>
+</section>
+
+</main>
+<footer id="site-footer" class="ft ft3">
+<div class="wrap">
+<div class="ft3-top">
+<div class="ft3-about">
+<h2 class="ft3-h">About us</h2>
+<p>At Hermit Guide we connect curious travellers with places, through stories. Self-guided GPS audio walking tours, made in Vienna.</p>
+<div class="ft3-dl">
+<div class="ft3-qr"><svg class="qr-svg" viewBox="0 0 33 33" shape-rendering="crispEdges" role="img" aria-label="QR code to download the Hermit Guide app"><path d="M0 0h1v1h-1zM1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM5 0h1v1h-1zM6 0h1v1h-1zM9 0h1v1h-1zM11 0h1v1h-1zM15 0h1v1h-1zM18 0h1v1h-1zM19 0h1v1h-1zM21 0h1v1h-1zM22 0h1v1h-1zM23 0h1v1h-1zM26 0h1v1h-1zM27 0h1v1h-1zM28 0h1v1h-1zM29 0h1v1h-1zM30 0h1v1h-1zM31 0h1v1h-1zM32 0h1v1h-1zM0 1h1v1h-1zM6 1h1v1h-1zM8 1h1v1h-1zM11 1h1v1h-1zM12 1h1v1h-1zM13 1h1v1h-1zM15 1h1v1h-1zM16 1h1v1h-1zM17 1h1v1h-1zM19 1h1v1h-1zM21 1h1v1h-1zM23 1h1v1h-1zM26 1h1v1h-1zM32 1h1v1h-1zM0 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM6 2h1v1h-1zM9 2h1v1h-1zM11 2h1v1h-1zM16 2h1v1h-1zM22 2h1v1h-1zM26 2h1v1h-1zM28 2h1v1h-1zM29 2h1v1h-1zM30 2h1v1h-1zM32 2h1v1h-1zM0 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM6 3h1v1h-1zM9 3h1v1h-1zM10 3h1v1h-1zM11 3h1v1h-1zM12 3h1v1h-1zM13 3h1v1h-1zM17 3h1v1h-1zM19 3h1v1h-1zM22 3h1v1h-1zM23 3h1v1h-1zM26 3h1v1h-1zM28 3h1v1h-1zM29 3h1v1h-1zM30 3h1v1h-1zM32 3h1v1h-1zM0 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM6 4h1v1h-1zM8 4h1v1h-1zM9 4h1v1h-1zM12 4h1v1h-1zM17 4h1v1h-1zM22 4h1v1h-1zM23 4h1v1h-1zM26 4h1v1h-1zM28 4h1v1h-1zM29 4h1v1h-1zM30 4h1v1h-1zM32 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM9 5h1v1h-1zM11 5h1v1h-1zM13 5h1v1h-1zM17 5h1v1h-1zM21 5h1v1h-1zM22 5h1v1h-1zM23 5h1v1h-1zM24 5h1v1h-1zM26 5h1v1h-1zM32 5h1v1h-1zM0 6h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM24 6h1v1h-1zM26 6h1v1h-1zM27 6h1v1h-1zM28 6h1v1h-1zM29 6h1v1h-1zM30 6h1v1h-1zM31 6h1v1h-1zM32 6h1v1h-1zM9 7h1v1h-1zM11 7h1v1h-1zM13 7h1v1h-1zM16 7h1v1h-1zM17 7h1v1h-1zM18 7h1v1h-1zM20 7h1v1h-1zM21 7h1v1h-1zM22 7h1v1h-1zM23 7h1v1h-1zM0 8h1v1h-1zM2 8h1v1h-1zM4 8h1v1h-1zM6 8h1v1h-1zM9 8h1v1h-1zM10 8h1v1h-1zM12 8h1v1h-1zM15 8h1v1h-1zM16 8h1v1h-1zM17 8h1v1h-1zM19 8h1v1h-1zM21 8h1v1h-1zM22 8h1v1h-1zM23 8h1v1h-1zM24 8h1v1h-1zM28 8h1v1h-1zM31 8h1v1h-1zM0 9h1v1h-1zM2 9h1v1h-1zM4 9h1v1h-1zM8 9h1v1h-1zM12 9h1v1h-1zM14 9h1v1h-1zM16 9h1v1h-1zM20 9h1v1h-1zM21 9h1v1h-1zM24 9h1v1h-1zM25 9h1v1h-1zM26 9h1v1h-1zM27 9h1v1h-1zM1 10h1v1h-1zM2 10h1v1h-1zM3 10h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1zM13 10h1v1h-1zM16 10h1v1h-1zM17 10h1v1h-1zM20 10h1v1h-1zM27 10h1v1h-1zM30 10h1v1h-1zM31 10h1v1h-1zM32 10h1v1h-1zM0 11h1v1h-1zM1 11h1v1h-1zM3 11h1v1h-1zM4 11h1v1h-1zM5 11h1v1h-1zM8 11h1v1h-1zM9 11h1v1h-1zM10 11h1v1h-1zM15 11h1v1h-1zM16 11h1v1h-1zM21 11h1v1h-1zM22 11h1v1h-1zM23 11h1v1h-1zM24 11h1v1h-1zM26 11h1v1h-1zM28 11h1v1h-1zM32 11h1v1h-1zM0 12h1v1h-1zM4 12h1v1h-1zM6 12h1v1h-1zM7 12h1v1h-1zM8 12h1v1h-1zM10 12h1v1h-1zM11 12h1v1h-1zM12 12h1v1h-1zM15 12h1v1h-1zM21 12h1v1h-1zM25 12h1v1h-1zM26 12h1v1h-1zM29 12h1v1h-1zM31 12h1v1h-1zM1 13h1v1h-1zM2 13h1v1h-1zM4 13h1v1h-1zM10 13h1v1h-1zM11 13h1v1h-1zM12 13h1v1h-1zM13 13h1v1h-1zM15 13h1v1h-1zM17 13h1v1h-1zM19 13h1v1h-1zM25 13h1v1h-1zM26 13h1v1h-1zM29 13h1v1h-1zM32 13h1v1h-1zM0 14h1v1h-1zM3 14h1v1h-1zM4 14h1v1h-1zM6 14h1v1h-1zM7 14h1v1h-1zM8 14h1v1h-1zM11 14h1v1h-1zM12 14h1v1h-1zM17 14h1v1h-1zM21 14h1v1h-1zM24 14h1v1h-1zM25 14h1v1h-1zM28 14h1v1h-1zM30 14h1v1h-1zM31 14h1v1h-1zM32 14h1v1h-1zM4 15h1v1h-1zM8 15h1v1h-1zM11 15h1v1h-1zM12 15h1v1h-1zM14 15h1v1h-1zM15 15h1v1h-1zM17 15h1v1h-1zM19 15h1v1h-1zM21 15h1v1h-1zM26 15h1v1h-1zM29 15h1v1h-1zM31 15h1v1h-1zM1 16h1v1h-1zM2 16h1v1h-1zM6 16h1v1h-1zM7 16h1v1h-1zM11 16h1v1h-1zM12 16h1v1h-1zM16 16h1v1h-1zM17 16h1v1h-1zM21 16h1v1h-1zM25 16h1v1h-1zM26 16h1v1h-1zM29 16h1v1h-1zM1 17h1v1h-1zM2 17h1v1h-1zM3 17h1v1h-1zM4 17h1v1h-1zM5 17h1v1h-1zM9 17h1v1h-1zM11 17h1v1h-1zM13 17h1v1h-1zM14 17h1v1h-1zM15 17h1v1h-1zM16 17h1v1h-1zM17 17h1v1h-1zM20 17h1v1h-1zM24 17h1v1h-1zM25 17h1v1h-1zM26 17h1v1h-1zM27 17h1v1h-1zM31 17h1v1h-1zM32 17h1v1h-1zM1 18h1v1h-1zM4 18h1v1h-1zM6 18h1v1h-1zM8 18h1v1h-1zM9 18h1v1h-1zM10 18h1v1h-1zM11 18h1v1h-1zM14 18h1v1h-1zM18 18h1v1h-1zM22 18h1v1h-1zM25 18h1v1h-1zM26 18h1v1h-1zM30 18h1v1h-1zM31 18h1v1h-1zM32 18h1v1h-1zM0 19h1v1h-1zM1 19h1v1h-1zM3 19h1v1h-1zM7 19h1v1h-1zM10 19h1v1h-1zM11 19h1v1h-1zM13 19h1v1h-1zM16 19h1v1h-1zM17 19h1v1h-1zM18 19h1v1h-1zM19 19h1v1h-1zM21 19h1v1h-1zM23 19h1v1h-1zM25 19h1v1h-1zM27 19h1v1h-1zM28 19h1v1h-1zM32 19h1v1h-1zM0 20h1v1h-1zM1 20h1v1h-1zM3 20h1v1h-1zM4 20h1v1h-1zM6 20h1v1h-1zM8 20h1v1h-1zM11 20h1v1h-1zM12 20h1v1h-1zM13 20h1v1h-1zM14 20h1v1h-1zM15 20h1v1h-1zM16 20h1v1h-1zM18 20h1v1h-1zM20 20h1v1h-1zM24 20h1v1h-1zM25 20h1v1h-1zM26 20h1v1h-1zM27 20h1v1h-1zM28 20h1v1h-1zM29 20h1v1h-1zM31 20h1v1h-1zM32 20h1v1h-1zM2 21h1v1h-1zM3 21h1v1h-1zM4 21h1v1h-1zM5 21h1v1h-1zM9 21h1v1h-1zM11 21h1v1h-1zM12 21h1v1h-1zM15 21h1v1h-1zM16 21h1v1h-1zM17 21h1v1h-1zM18 21h1v1h-1zM19 21h1v1h-1zM20 21h1v1h-1zM21 21h1v1h-1zM22 21h1v1h-1zM24 21h1v1h-1zM31 21h1v1h-1zM32 21h1v1h-1zM0 22h1v1h-1zM2 22h1v1h-1zM3 22h1v1h-1zM4 22h1v1h-1zM6 22h1v1h-1zM7 22h1v1h-1zM8 22h1v1h-1zM10 22h1v1h-1zM13 22h1v1h-1zM14 22h1v1h-1zM15 22h1v1h-1zM16 22h1v1h-1zM18 22h1v1h-1zM19 22h1v1h-1zM20 22h1v1h-1zM22 22h1v1h-1zM26 22h1v1h-1zM27 22h1v1h-1zM28 22h1v1h-1zM30 22h1v1h-1zM31 22h1v1h-1zM32 22h1v1h-1zM1 23h1v1h-1zM3 23h1v1h-1zM4 23h1v1h-1zM8 23h1v1h-1zM9 23h1v1h-1zM12 23h1v1h-1zM16 23h1v1h-1zM17 23h1v1h-1zM18 23h1v1h-1zM20 23h1v1h-1zM21 23h1v1h-1zM22 23h1v1h-1zM23 23h1v1h-1zM26 23h1v1h-1zM27 23h1v1h-1zM28 23h1v1h-1zM0 24h1v1h-1zM2 24h1v1h-1zM3 24h1v1h-1zM6 24h1v1h-1zM8 24h1v1h-1zM11 24h1v1h-1zM12 24h1v1h-1zM13 24h1v1h-1zM15 24h1v1h-1zM16 24h1v1h-1zM17 24h1v1h-1zM19 24h1v1h-1zM20 24h1v1h-1zM21 24h1v1h-1zM23 24h1v1h-1zM24 24h1v1h-1zM25 24h1v1h-1zM26 24h1v1h-1zM27 24h1v1h-1zM28 24h1v1h-1zM29 24h1v1h-1zM30 24h1v1h-1zM32 24h1v1h-1zM8 25h1v1h-1zM9 25h1v1h-1zM10 25h1v1h-1zM11 25h1v1h-1zM13 25h1v1h-1zM20 25h1v1h-1zM23 25h1v1h-1zM24 25h1v1h-1zM28 25h1v1h-1zM29 25h1v1h-1zM31 25h1v1h-1zM32 25h1v1h-1zM0 26h1v1h-1zM1 26h1v1h-1zM2 26h1v1h-1zM3 26h1v1h-1zM4 26h1v1h-1zM5 26h1v1h-1zM6 26h1v1h-1zM12 26h1v1h-1zM14 26h1v1h-1zM16 26h1v1h-1zM17 26h1v1h-1zM22 26h1v1h-1zM23 26h1v1h-1zM24 26h1v1h-1zM26 26h1v1h-1zM28 26h1v1h-1zM30 26h1v1h-1zM31 26h1v1h-1zM32 26h1v1h-1zM0 27h1v1h-1zM6 27h1v1h-1zM9 27h1v1h-1zM10 27h1v1h-1zM15 27h1v1h-1zM16 27h1v1h-1zM20 27h1v1h-1zM21 27h1v1h-1zM24 27h1v1h-1zM28 27h1v1h-1zM32 27h1v1h-1zM0 28h1v1h-1zM2 28h1v1h-1zM3 28h1v1h-1zM4 28h1v1h-1zM6 28h1v1h-1zM8 28h1v1h-1zM10 28h1v1h-1zM13 28h1v1h-1zM14 28h1v1h-1zM19 28h1v1h-1zM20 28h1v1h-1zM21 28h1v1h-1zM24 28h1v1h-1zM25 28h1v1h-1zM26 28h1v1h-1zM27 28h1v1h-1zM28 28h1v1h-1zM29 28h1v1h-1zM32 28h1v1h-1zM0 29h1v1h-1zM2 29h1v1h-1zM3 29h1v1h-1zM4 29h1v1h-1zM6 29h1v1h-1zM9 29h1v1h-1zM10 29h1v1h-1zM13 29h1v1h-1zM14 29h1v1h-1zM15 29h1v1h-1zM17 29h1v1h-1zM19 29h1v1h-1zM23 29h1v1h-1zM28 29h1v1h-1zM29 29h1v1h-1zM32 29h1v1h-1zM0 30h1v1h-1zM2 30h1v1h-1zM3 30h1v1h-1zM4 30h1v1h-1zM6 30h1v1h-1zM8 30h1v1h-1zM10 30h1v1h-1zM11 30h1v1h-1zM12 30h1v1h-1zM14 30h1v1h-1zM17 30h1v1h-1zM18 30h1v1h-1zM20 30h1v1h-1zM22 30h1v1h-1zM23 30h1v1h-1zM28 30h1v1h-1zM29 30h1v1h-1zM30 30h1v1h-1zM32 30h1v1h-1zM0 31h1v1h-1zM6 31h1v1h-1zM9 31h1v1h-1zM11 31h1v1h-1zM12 31h1v1h-1zM15 31h1v1h-1zM17 31h1v1h-1zM18 31h1v1h-1zM20 31h1v1h-1zM21 31h1v1h-1zM22 31h1v1h-1zM24 31h1v1h-1zM28 31h1v1h-1zM31 31h1v1h-1zM0 32h1v1h-1zM1 32h1v1h-1zM2 32h1v1h-1zM3 32h1v1h-1zM4 32h1v1h-1zM5 32h1v1h-1zM6 32h1v1h-1zM8 32h1v1h-1zM11 32h1v1h-1zM13 32h1v1h-1zM17 32h1v1h-1zM20 32h1v1h-1zM21 32h1v1h-1zM22 32h1v1h-1zM24 32h1v1h-1zM25 32h1v1h-1zM28 32h1v1h-1zM29 32h1v1h-1zM31 32h1v1h-1zM32 32h1v1h-1z" fill="#1B2440"></path></svg></div>
+<div class="ft3-badges"><a class="sbadge" href="#app-store"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"></rect><path d="M10.5 18.5h3"></path></svg><span><small>Download on the</small><b>App Store</b></span></a><a class="sbadge" href="#google-play"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 3v18l14.5-9z"></path></svg><span><small>GET IT ON</small><b>Google Play</b></span></a></div>
+</div>
+</div>
+<div class="ft3-site">
+<h2 class="ft3-h">Hermit Guide</h2>
+<nav aria-label="Footer"><ul class="ft3-links"><li><a href="PM-Tours.dc.html">Our tours</a></li>[[hg:footer_tours]]<li><a href="PM-Cities.dc.html">Cities</a></li><li><a href="PM-How.dc.html">How it works</a></li><li><a href="PM-Home.dc.html#ask">Ask your guide</a></li><li><a href="PM-Stories.dc.html">Stories between the stops</a></li><li><a href="PM-FAQ.dc.html">FAQ</a></li><li><a href="PM-FAQ.dc.html#contact">Support</a></li><li><a href="PM-About.dc.html">About us</a></li><li><a href="PM-Press.dc.html">Press</a></li><li><a href="PM-Partner.dc.html">Partner with us</a></li><li><a href="PM-Contact.dc.html">Contact</a></li></ul></nav>
+<div class="ft3-follow"><h2 class="ft3-h ft3-h-sm">Follow us</h2><ul class="ft3-social"><li><a href="https://www.facebook.com/HermitGuide" class="ft3-soc" target="_blank" rel="noopener" aria-label="Hermit Guide on Facebook">Facebook</a></li><li><a href="https://www.instagram.com/hermitguidecom/" class="ft3-soc" target="_blank" rel="noopener" aria-label="Hermit Guide on Instagram">Instagram</a></li><li><a href="https://www.tiktok.com/@hermitguide" class="ft3-soc" target="_blank" rel="noopener" aria-label="Hermit Guide on TikTok">TikTok</a></li></ul></div>
+</div>
+</div>
+<div class="ft3-bot">
+<p>© 2026 Hermit Guide · Vienna, Austria</p>
+<ul class="ft3-legal"><li><a href="PM-Imprint.dc.html">Imprint</a></li><li><a href="PM-Privacy.dc.html">Privacy policy</a></li><li><a href="PM-Terms.dc.html">Terms and conditions</a></li><li><a href="PM-Privacy.dc.html#cookies">Cookies</a></li><li><div class="lang-sw lang-sw-ft" role="group" aria-label="Language" data-ls="ft"><a href="#lang-en" lang="en" hreflang="en" aria-current="true">English</a><a href="#lang-de" lang="de" hreflang="de">Deutsch</a></div></li></ul>
+</div>
+</div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"askPlanned": {"editor": "boolean", "default": false, "section": "Content"}, "showReviews": {"editor": "boolean", "default": false, "section": "Content"}, "oneFont": {"editor": "boolean", "default": false, "section": "Typography"}, "$preview": {"width": 1440, "height": 9800}}'>
+/* ---- Hermit Walk component (src/components/hermit-walk/hermit-walk.js) ---- */
+/* Hermit Walk — scroll-driven story walk. Self-contained, no dependencies.
+ *
+ * Markup (works without JS: a still illustration plus the steps as plain content):
+ *   <section data-hermit-walk>
+ *     <div class="walk-art" id="walk-art"><img src="/assets/img/hermit-walk.svg" alt="…" width="1100" height="900"></div>
+ *     <ol class="walk-steps"><li class="walk-step">…</li> ×4</ol>
+ *     <span class="walk-l" data-k="short" hidden>Short</span>   (optional: translated labels for texts inside the art)
+ *   </section>
+ *
+ * With JS the image is replaced (inside a shadow root, so page re-renders never touch it) by the same SVG,
+ * inline and animated: the Hermit (and a companion, if the art has one) follows #hw-route as the steps
+ * scroll past the reading line. Step n ends at checkpoint n+1 (the art's .hw-cp markers); the last step at the route's end.
+ * Native scrolling only: nothing listens to wheel/touch, nothing calls scrollTo.
+ */
+(function (root) {
+  'use strict';
+  if (typeof document === 'undefined') return;
+
+  var STRIDE = 30;               // art px per full walk cycle (two steps)
+  var cache = {};                // svg text by url
+
+  var SHADOW_CSS = [
+    ':host{display:block;position:relative;width:100%;height:100%;overflow:hidden;contain:layout paint}',
+    'svg{display:block;position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}',
+    // outline rules repeated here: some hosts strip <style> from uploaded SVG files
+    '.l{stroke:#1B2440;stroke-opacity:.62;stroke-width:1px;stroke-linejoin:round}.t{stroke-width:.6px}',
+    '.hw-cp ellipse:first-child{transition:fill .3s}',
+    '.hw-cp.is-done ellipse:first-child{fill:#C13F29}.hw-cp.is-done text{fill:#FBF6EC}',
+    'text[data-label]{font-family:"Courier Prime","Courier New",monospace}',
+    // the page's one-font version reaches into the art too
+    '.one-font text{font-family:"Plus Jakarta Sans",ui-sans-serif,system-ui,sans-serif!important}',
+    '.hw-poi .hw-pop{opacity:0;transform:translateY(6px) scale(.85);transform-box:fill-box;transform-origin:50% 100%;transition:opacity .35s ease,transform .45s cubic-bezier(.2,1.4,.4,1)}',
+    '.hw-poi.is-near .hw-pop{opacity:1;transform:none}',
+    '.hw-poi.is-past .hw-pop{opacity:.42;transform:none}',
+    // ground overlays fade rather than pop; the three walks clear away once chosen, the planned line stays as the road not taken
+    '.hw-poi-pace .hw-pop,.hw-poi-planned .hw-pop{transform:none;transition:opacity .5s ease}',
+    '.hw-poi-pace.is-past .hw-pop,.hw-poi-pace-tags.is-past .hw-pop{opacity:0}',
+    '.hw-poi-planned.is-past .hw-pop{opacity:.3}',
+    '.hw-poi-join.is-past .hw-pop{opacity:0}',
+    '.hw-waves path{opacity:0}',
+    '.is-listening .hw-waves path{animation:hw-wave 1.6s ease-out infinite}',
+    '.is-listening .hw-waves .w2{animation-delay:.25s}.is-listening .hw-waves .w3{animation-delay:.5s}',
+    '@keyframes hw-wave{0%{opacity:0}25%{opacity:.95}100%{opacity:0}}',
+    '.hw-passer{animation:hw-pass 11s linear infinite;animation-play-state:paused}',
+    '.hw-passer.p2{animation-delay:-5.5s}',
+    '.hw-pb{transform:scale(-1,1)}',
+    '.is-on .hw-passer,.is-on .hw-pl{animation-play-state:running}',
+    '@keyframes hw-pass{from{transform:translate(var(--pa-x),var(--pa-y))}to{transform:translate(var(--pb-x),var(--pb-y))}}',
+    '.hw-pl{animation:hw-step .7s ease-in-out infinite alternate;animation-play-state:paused;transform-origin:0 -12px}',
+    '.hw-pl.b{animation-direction:alternate-reverse}',
+    '@keyframes hw-step{from{transform:rotate(-16deg)}to{transform:rotate(16deg)}}',
+    '.hw-water{animation:hw-water 2.4s ease-in-out infinite;animation-play-state:paused}',
+    '.is-on .hw-water{animation-play-state:running}',
+    '@keyframes hw-water{50%{opacity:.55}}',
+    '@media (prefers-reduced-motion:reduce){.hw-passer,.hw-pl,.hw-water,.is-listening .hw-waves path{animation:none}.is-listening .hw-waves path{opacity:.8}.hw-poi .hw-pop{transition:none}.hw-passer.p1{transform:translate(calc((var(--pa-x) + var(--pb-x))/2),calc((var(--pa-y) + var(--pb-y))/2))}.hw-passer.p2{display:none}}'
+  ].join('\n');
+
+  function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
+  function ease(t) { return t * t * (3 - 2 * t); }
+  function lerp(a, b, t) { return a + (b - a) * t; }
+  function rot(a, x, y) { return 'rotate(' + a.toFixed(2) + ' ' + x + ' ' + y + ')'; }
+  function setAttr(el, name, val) { if (el && el.getAttribute(name) !== val) el.setAttribute(name, val); }
+  function toggle(el, cls, on) { if (el && el.classList.contains(cls) !== on) el.classList.toggle(cls, on); }
+
+  /* one walking figure: the Hermit or the companion. Same skeleton, joints rotated by attribute. */
+  function Actor(g, scale) {
+    var q = function (s) { return g.querySelectorAll(s); };
+    var legs = q('.hw-leg'), arms = q('.hw-arm');
+    this.g = g; this.scale = scale;
+    this.body = g.querySelector('.hw-h-body');
+    this.legB = legs[0]; this.legF = legs[1];
+    this.shinB = this.legB.querySelector('.hw-shin'); this.shinF = this.legF.querySelector('.hw-shin');
+    this.armB = arms[0]; this.armF = arms[1];
+    this.foreB = this.armB.querySelector('.hw-fore'); this.foreF = this.armF.querySelector('.hw-fore');
+    this.head = g.querySelector('.hw-head'); this.phones = g.querySelector('.hw-phones'); this.cup = g.querySelector('.hw-cup');
+    this.pos = 0; this.phase = 0; this.amp = 0; this.face = 1; this.faceShown = 1; this.slot = -1; this.y = 0;
+    g.removeAttribute('transform');
+  }
+
+  /* pose: a = walk amplitude, p = gestures {up, point, back, wave, put, phones, nod, t} */
+  Actor.prototype.draw = function (pt, p, a) {
+    var s = Math.sin(this.phase);
+    var fs = Math.abs(this.faceShown) < 0.12 ? 0.12 * (this.faceShown < 0 ? -1 : 1) : this.faceShown;
+    var bob = -Math.abs(Math.cos(this.phase)) * 1.4 * a + 0.7 * a;
+    setAttr(this.g, 'transform', 'translate(' + pt.x.toFixed(1) + ' ' + pt.y.toFixed(1) + ') scale(' + (this.scale * fs).toFixed(3) + ' ' + this.scale + ')');
+    setAttr(this.body, 'transform', 'translate(0 ' + bob.toFixed(2) + ') ' + rot(4 * a, 0, 0));
+    var kneeF = (s < 0 ? 34 * -s : 6 * s) * a, kneeB = (s > 0 ? 34 * s : 6 * -s) * a;
+    setAttr(this.legF, 'transform', rot(-26 * s * a, 0, -26));
+    setAttr(this.legB, 'transform', rot(26 * s * a, 0, -26));
+    setAttr(this.shinF, 'transform', rot(kneeF, 0, -13.6));
+    setAttr(this.shinB, 'transform', rot(kneeB, 0, -13.6));
+    var shF = 24 * s * a, shB = -22 * s * a, elF = -14 * a - 6, elB = -10 * a - 4;
+    var reach = Math.max(p.point || 0, p.put || 0);
+    if (reach > 0) { shF = lerp(shF, (p.put || 0) > (p.point || 0) ? -160 : -112, reach); elF = lerp(elF, (p.put || 0) > (p.point || 0) ? -40 : -12, reach); }
+    if (p.wave > 0) { shF = lerp(shF, -150 + 14 * Math.sin(p.t * 9), p.wave); elF = lerp(elF, -20, p.wave); }
+    setAttr(this.armF, 'transform', rot(shF, 0, -45));
+    setAttr(this.armB, 'transform', rot(shB, 0, -45));
+    setAttr(this.foreF, 'transform', rot(elF, 0, -35.5));
+    setAttr(this.foreB, 'transform', rot(elB, 0, -35.5));
+    var tilt = -13 * (p.up || 0) + 5 * Math.sin((p.t || 0) * 9) * (p.nod || 0);
+    var headT = rot(tilt, 0, -48.5);
+    if ((p.back || 0) > 0.5) headT = 'translate(1.6 0) scale(-1 1) ' + headT;
+    setAttr(this.head, 'transform', headT);
+    if (this.phones && p.phones !== undefined) {
+      var ph = 1 - p.phones;
+      setAttr(this.phones, 'transform', 'translate(' + (-1.2 * ph).toFixed(2) + ' ' + (11.5 * ph).toFixed(2) + ') ' + rot(-18 * ph, 1, -58));
+    }
+    toggle(this.g, 'is-listening', p.phones === undefined || p.phones > 0.95);
+  };
+
+  /* advance along the route; returns the ground point */
+  Actor.prototype.walk = function (w, target, dt, reduce, rate) {
+    var prev = this.pos;
+    if (reduce) this.pos = target;
+    else {
+      this.pos += (target - this.pos) * Math.min(1, dt * rate);
+      if (Math.abs(target - this.pos) < 0.0004) this.pos = target;
+    }
+    var dPos = this.pos - prev, dist = dPos * w.len;
+    var moving = !reduce && Math.abs(dist) > 0.05;
+    this.phase += Math.abs(dist) / STRIDE * Math.PI * 2;
+    this.amp = reduce ? 0 : lerp(this.amp, moving ? 1 : 0, Math.min(1, dt * (moving ? 8 : 6)));
+    var L = this.pos * w.len;
+    var pt = w.route.getPointAtLength(L);
+    var a = w.route.getPointAtLength(Math.min(w.len, L + 2)), b = w.route.getPointAtLength(Math.max(0, L - 2));
+    var dx = a.x - b.x;
+    if (moving && Math.abs(dx) > 0.2) this.face = (dx * (dPos > 0 ? 1 : -1)) > 0 ? 1 : -1;
+    this.moving = moving;
+    this.tx = a.x - b.x; this.ty = a.y - b.y;
+    return pt;
+  };
+
+  Actor.prototype.turn = function (dt, reduce) {
+    this.faceShown = reduce ? this.face : lerp(this.faceShown, this.face, Math.min(1, dt * 12));
+  };
+
+  function HermitWalk(section) {
+    this.section = section;
+    this.host = section.querySelector('.walk-art');
+    this.steps = Array.prototype.slice.call(section.querySelectorAll('.walk-step'));
+    this.mq = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
+    this.target = 0; this.prep = 0; this.prepShown = 0;
+    this.cam = null; this.idle = 0; this.idleNext = 2.5; this.idleKind = null; this.idleT = 0; this.clock = 0;
+    this.visible = false; this.raf = 0; this.last = 0; this.ready = false;
+    this.gest = { up: 0, point: 0, back: 0, nod: 0, put: 0, phones: 0 };
+    var self = this;
+    this.tick = function (t) { self.frame(t); };
+    this.onScroll = function () { self.wake(); };
+    this.build();
+  }
+
+  HermitWalk.prototype.build = function () {
+    var self = this, img = this.host && this.host.querySelector('img');
+    if (!img) return;
+    var url = img.getAttribute('src');
+    this.host.__hw = this;
+    var go = function (txt) {
+      if (!self.host.isConnected || self.host.__hw !== self) return;
+      var doc = new DOMParser().parseFromString(txt, 'image/svg+xml');
+      var svg = doc.documentElement;
+      if (!svg || svg.nodeName.toLowerCase() !== 'svg') return;
+      var sr = self.host.shadowRoot || self.host.attachShadow({ mode: 'open' });
+      sr.innerHTML = '';
+      var st = document.createElement('style'); st.textContent = SHADOW_CSS; sr.appendChild(st);
+      svg = document.importNode(svg, true);
+      var t = svg.querySelector('title'); if (t) t.remove();
+      svg.removeAttribute('aria-labelledby');
+      svg.setAttribute('aria-label', img.getAttribute('alt') || '');
+      sr.appendChild(svg);
+      self.wire(svg);
+    };
+    if (cache[url]) return go(cache[url]);
+    fetch(url).then(function (r) { return r.ok ? r.text() : Promise.reject(r.status); })
+      .then(function (txt) { cache[url] = txt; go(txt); })
+      .catch(function () { /* keep the still image */ });
+  };
+
+  HermitWalk.prototype.wire = function (svg) {
+    var q = function (s) { return svg.querySelector(s); };
+    this.svg = svg;
+    this.W = +svg.getAttribute('data-w'); this.H = +svg.getAttribute('data-h');
+    this.route = q('#hw-route');
+    this.len = this.route.getTotalLength();
+    this.prog = q('.hw-progress');
+    this.prog.style.strokeDasharray = this.len + ' ' + (this.len + 10);
+    this.objects = q('.hw-objects');
+    this.hermit = new Actor(q('.hw-hermit'), 1.12);
+    var cg = q('.hw-companion');
+    this.mate = cg ? new Actor(cg, 1.06) : null;
+    this.joinAt = cg ? +cg.getAttribute('data-join') || 0 : 0;
+    if (this.mate) { this.mate.pos = this.joinAt; this.mate.face = -1; this.mate.faceShown = -1; }
+    this.actors = this.mate ? [this.hermit, this.mate] : [this.hermit];
+    this.cps = Array.prototype.slice.call(svg.querySelectorAll('.hw-cp'));
+    this.stages = this.cps.map(function (c) { return +c.getAttribute('data-at'); }).sort(function (a, b) { return a - b; });
+    while (this.stages.length < this.steps.length) this.stages.push(this.stages.length / this.steps.length);
+    this.stages = this.stages.slice(0, this.steps.length).concat([1]);
+    this.pois = Array.prototype.slice.call(svg.querySelectorAll('.hw-poi')).map(function (el) {
+      return { el: el, at: +el.getAttribute('data-at'), span: +el.getAttribute('data-span'), act: (el.getAttribute('data-act') || '').split(' ') };
+    });
+    // texts inside the art, in the page's language
+    var labels = this.section.querySelectorAll('.walk-l[data-k]');
+    for (var i = 0; i < labels.length; i++) {
+      var tx = svg.querySelectorAll('[data-label="' + labels[i].getAttribute('data-k') + '"]');
+      for (var j = 0; j < tx.length; j++) tx[j].textContent = labels[i].textContent.trim().toUpperCase();
+    }
+    // depth list of everything the walkers can stand behind or in front of
+    var movers = this.actors.map(function (a) { return a.g; });
+    this.depthKids = Array.prototype.slice.call(this.objects.children).filter(function (n) { return movers.indexOf(n) < 0; });
+    this.depths = this.depthKids.map(function (n) { return +n.getAttribute('data-d') || 0; });
+    this.ready = true;
+    document.documentElement.classList.add('walk-js');
+    this.measure();
+    this.target = this.readScroll();
+    this.hermit.pos = this.target;
+    if (this.mate) this.mate.pos = this.mateTarget(this.target);
+    this.prepShown = this.prep;
+    this.observe();
+    this.wake();
+  };
+
+  HermitWalk.prototype.observe = function () {
+    var self = this;
+    if ('IntersectionObserver' in window) {
+      this.io = new IntersectionObserver(function (es) {
+        self.visible = es[0].isIntersecting;
+        toggle(self.svg, 'is-on', self.visible && !self.mq.matches);
+        if (self.visible) self.wake();
+      }, { rootMargin: '120px 0px' });
+      this.io.observe(this.section);
+    } else { this.visible = true; }
+    window.addEventListener('scroll', this.onScroll, { passive: true });
+    this.onResize = function () { self.measure(); self.wake(); };
+    window.addEventListener('resize', this.onResize, { passive: true });
+  };
+
+  HermitWalk.prototype.measure = function () {
+    var r = this.host.getBoundingClientRect();
+    this.cw = Math.max(1, r.width); this.ch = Math.max(1, r.height);
+    // zoom: keep the walkers readable; show the whole town only when it already fits that scale
+    var fit = Math.min(this.cw / this.W, this.ch / this.H);
+    var min = this.cw < 600 ? 0.78 : 0.86;
+    this.zoom = this.mq.matches ? fit : Math.max(fit, min);
+    this.vw = this.cw / this.zoom; this.vh = this.ch / this.zoom;
+    // the SVG keeps its full size; the camera is a composited transform (no re-raster of the whole town per frame)
+    if (this.svg) {
+      this.svg.setAttribute('viewBox', '0 0 ' + this.W + ' ' + this.H);
+      this.svg.setAttribute('preserveAspectRatio', 'none');
+      this.svg.style.width = (this.W * this.zoom).toFixed(1) + 'px';
+      this.svg.style.height = (this.H * this.zoom).toFixed(1) + 'px';
+    }
+    this.camKey = '';
+  };
+
+  /* scroll -> route progress. Knots: each step's centre (checkpoints 01..04), then the route's end. */
+  HermitWalk.prototype.readScroll = function () {
+    var vh = window.innerHeight || 800;
+    var stage = this.host.getBoundingClientRect();
+    var stageEl = this.host.parentNode;
+    var sticky = getComputedStyle(stageEl).position === 'sticky' && stage.width > (window.innerWidth * 0.8);
+    var line = sticky ? stage.bottom + (vh - stage.bottom) * 0.5 : vh * 0.5;
+    // desktop: a scene starts when its step is centred. Phones (little room under the art): it starts as the step comes
+    // into view below the art, so the text you can read always belongs to the scene that is playing
+    var knots = this.steps.map(function (s) { var b = s.getBoundingClientRect(); return sticky ? b.top + b.height * 0.15 : b.top + b.height / 2; });
+    if (!knots.length) return 0;
+    // the end is reached while the art is still pinned: before the list's end lifts the sticky stage
+    var pinBottom = (parseFloat(getComputedStyle(stageEl).top) || 0) + stageEl.offsetHeight;
+    var listBottom = this.steps[0].parentNode.getBoundingClientRect().bottom;
+    knots.push(Math.max(knots[knots.length - 1] + 40, listBottom - Math.max(0, pinBottom - line) - 24));
+    this.prep = clamp((line - (knots[0] - vh * 0.35)) / (vh * 0.35), 0, 1);
+    var k = -1;
+    for (var i = 0; i < knots.length; i++) if (line >= knots[i]) k = i;
+    this.activeStep = k < 0 ? (this.prep > 0.3 ? 0 : -1) : Math.min(k, this.steps.length - 1);
+    if (k < 0) return 0;
+    if (k >= knots.length - 1) return 1;
+    var t = clamp((line - knots[k]) / Math.max(1, knots[k + 1] - knots[k]), 0, 1);
+    if (this.mq.matches) t = 0;   // reduced motion: jump between checkpoints only
+    return lerp(this.stages[k], this.stages[k + 1], t);
+  };
+
+  /* the companion waits at her spot until the Hermit reaches her, then walks a little behind him */
+  HermitWalk.prototype.mateTarget = function (p) {
+    var lag = 30 / this.len;
+    return p < this.joinAt ? this.joinAt : Math.max(this.joinAt, p - lag);
+  };
+
+  HermitWalk.prototype.stop = function () {
+    if (this.io) this.io.disconnect();
+    window.removeEventListener('scroll', this.onScroll);
+    window.removeEventListener('resize', this.onResize);
+    var i = live.indexOf(this); if (i >= 0) live.splice(i, 1);
+  };
+
+  HermitWalk.prototype.wake = function () {
+    clearTimeout(this.poll);
+    if (!this.ready || this.raf) return;
+    this.last = 0;
+    this.raf = requestAnimationFrame(this.tick);
+  };
+
+  HermitWalk.prototype.frame = function (now) {
+    this.raf = 0;
+    if (this.host.__hw !== this) return this.stop();
+    if (!this.host.isConnected) return HermitWalk.remount(this);
+    if (!this.host.shadowRoot || !this.host.shadowRoot.contains(this.svg)) { this.ready = false; return this.build(); }
+    var dt = this.last ? Math.min(0.05, (now - this.last) / 1000) : 0.016;
+    this.last = now; this.clock += dt;
+    var reduce = this.mq.matches;
+    toggle(this.svg, 'one-font', !!this.host.closest('.one-font'));
+    this.target = this.readScroll();
+    this.prepShown = reduce ? this.prep : lerp(this.prepShown, this.prep, Math.min(1, dt * 6));
+
+    var H = this.hermit, M = this.mate;
+    var pt = H.walk(this, this.target, dt, reduce, 5.5);
+    if (H.pos === 0 && !H.moving) H.face = 1;
+    H.turn(dt, reduce);
+    var mp = null;
+    if (M) {
+      var waiting = H.pos < this.joinAt - 0.002;
+      mp = M.walk(this, this.mateTarget(H.pos), dt, reduce, 6.5);
+      if (waiting && !M.moving) M.face = pt.x >= mp.x ? 1 : -1;   // turn to face the Hermit while waiting
+      M.turn(dt, reduce);
+      // walk beside him, not in single file: half a step towards the viewer
+      if (!waiting) mp = { x: mp.x, y: mp.y + 7 };
+      this.mateWaiting = waiting;
+    }
+    if (H.moving || (M && M.moving)) { this.idle = 0; this.idleKind = null; } else this.idle += dt;
+
+    this.gestures(dt, reduce);
+    var g = this.gest;
+    H.draw(pt, { up: g.up, point: g.point, back: g.back, put: g.put, phones: g.phones, nod: g.nod, t: this.idleT }, H.amp);
+    if (M) {
+      var wave = this.mateWaiting ? clamp(1 - (this.joinAt - H.pos) / 0.12, 0, 1) : 0;
+      M.draw(mp, { up: g.up, back: g.back * 0, wave: reduce ? 0 : wave, nod: g.nod, t: this.clock }, M.amp);
+      M.y = mp.y;
+    }
+    H.y = pt.y;
+    this.depth();
+    this.story();
+    this.camera(pt, dt, reduce);
+
+    var settled = H.pos === this.target && H.amp < 0.002 && Math.abs(H.faceShown - H.face) < 0.002 && this.camSettled &&
+      Math.abs(this.prepShown - this.prep) < 0.002 && (!M || (M.amp < 0.002 && Math.abs(M.faceShown - M.face) < 0.002));
+    // keep ticking while visible (idle gestures, waving), at full rate only when something moves
+    if (this.visible && !document.hidden) {
+      if (settled && reduce) { var self = this; this.poll = setTimeout(function () { self.wake(); }, 250); return; }
+      this.raf = requestAnimationFrame(this.tick);
+    }
+  };
+
+  HermitWalk.prototype.gestures = function (dt, reduce) {
+    var near = { up: 0, point: 0, back: 0 };
+    var p = this.hermit.pos;
+    this.pois.forEach(function (o) {
+      var d = Math.abs(p - o.at), w = clamp(1 - d / o.span, 0, 1);
+      if (w <= 0) return;
+      w = ease(w);
+      o.act.forEach(function (a) {
+        if (a === 'look-up') near.up = Math.max(near.up, w);
+        if (a === 'point') near.point = Math.max(near.point, w);
+        if (a === 'look-back') near.back = Math.max(near.back, w);
+      });
+    });
+    // idle: an occasional look around or a nod to the story, only while standing still
+    var nod = 0;
+    if (!reduce && this.idle > this.idleNext && near.up < 0.5) {
+      if (!this.idleKind) { this.idleKind = Math.random() < 0.5 ? 'back' : 'nod'; this.idleT = 0; }
+      this.idleT += dt;
+      var w2 = clamp(Math.sin(Math.PI * clamp(this.idleT / 1.8, 0, 1)), 0, 1);
+      if (this.idleKind === 'back') near.back = Math.max(near.back, w2 > 0.35 ? 1 : 0);
+      else nod = w2;
+      if (this.idleT > 1.8) { this.idleKind = null; this.idle = 0; this.idleNext = 3 + Math.random() * 3; }
+    }
+    var k = reduce ? 1 : Math.min(1, dt * 7), g = this.gest;
+    g.up = lerp(g.up, near.up, k); g.point = lerp(g.point, near.point, k);
+    g.back = reduce ? near.back : lerp(g.back, near.back, Math.min(1, dt * 10));
+    g.nod = nod;
+    var put = this.prepShown;      // 0 = headphones round the neck, 1 = on the ears
+    g.put = (put > 0.02 && put < 0.98) ? Math.sin(Math.PI * put) : 0;
+    g.phones = put;
+  };
+
+  /* painter's order: each walker sits between the objects whose ground line is behind / in front of its feet */
+  HermitWalk.prototype.depth = function () {
+    var d = this.depths, kids = this.depthKids, objects = this.objects;
+    var order = this.actors.slice().sort(function (a, b) { return a.y - b.y; });   // back to front
+    var key = order.map(function (a) {
+      var lo = 0, hi = d.length;
+      while (lo < hi) { var m = (lo + hi) >> 1; if (d[m] <= a.y) lo = m + 1; else hi = m; }
+      a.slot = lo;
+      return lo + (a === this.hermit ? 'h' : 'm');
+    }, this).join(',');
+    if (key === this.depthKey) return;
+    this.depthKey = key;
+    // inserting back-to-front before the same neighbour keeps the walkers in the right order among themselves
+    order.forEach(function (a) { objects.insertBefore(a.g, kids[a.slot] || null); });
+  };
+
+  HermitWalk.prototype.story = function () {
+    var p = this.hermit.pos;
+    this.setProgress(p);
+    var prep = this.prepShown;
+    for (var i = 0; i < this.cps.length; i++) toggle(this.cps[i], 'is-done', p >= +this.cps[i].getAttribute('data-at') - 0.001 && prep > 0.5);
+    this.pois.forEach(function (o) {
+      toggle(o.el, 'is-near', Math.abs(p - o.at) < o.span);
+      toggle(o.el, 'is-past', p >= o.at + o.span);
+    });
+    for (var j = 0; j < this.steps.length; j++) {
+      toggle(this.steps[j], 'is-active', j === this.activeStep);
+      toggle(this.steps[j], 'is-done', j < this.activeStep);
+    }
+  };
+
+  HermitWalk.prototype.setProgress = function (p) {
+    var off = (this.len * (1 - p)).toFixed(1);
+    if (this._off !== off) { this._off = off; this.prog.style.strokeDashoffset = off; }
+  };
+
+  HermitWalk.prototype.camera = function (pt, dt, reduce) {
+    var vw = this.vw, vh = this.vh, W = this.W, H = this.H;
+    var tx, ty;
+    if (vw >= W && vh >= H) { tx = W / 2; ty = H / 2; }
+    else {
+      tx = pt.x + 40 * this.hermit.face; ty = pt.y - 40;
+      tx = vw >= W ? W / 2 : clamp(tx, vw / 2, W - vw / 2);
+      ty = vh >= H ? H / 2 : clamp(ty, vh / 2, H - vh / 2);
+    }
+    if (!this.cam || reduce) this.cam = { x: tx, y: ty };
+    else { var k = Math.min(1, dt * 4); this.cam.x += (tx - this.cam.x) * k; this.cam.y += (ty - this.cam.y) * k; }
+    this.camSettled = Math.abs(tx - this.cam.x) < 0.3 && Math.abs(ty - this.cam.y) < 0.3;
+    var z = this.zoom;
+    var key = 'translate3d(' + (this.cw / 2 - this.cam.x * z).toFixed(1) + 'px,' + (this.ch / 2 - this.cam.y * z).toFixed(1) + 'px,0)';
+    if (key !== this.camKey) { this.camKey = key; this.svg.style.transform = key; }
+  };
+
+  /* ------------------------------------------------------------ mounting */
+  var live = [];
+  HermitWalk.remount = function (old) {
+    old.stop();
+    HermitWalk.init();
+  };
+  HermitWalk.init = function () {
+    var els = document.querySelectorAll('[data-hermit-walk]');
+    for (var i = 0; i < els.length; i++) {
+      var el = els[i], has = false;
+      for (var j = 0; j < live.length; j++) if (live[j].section === el) has = true;
+      var host = el.querySelector('.walk-art');
+      if (!has && host && host.querySelector('img') && !(host.__hw && live.indexOf(host.__hw) >= 0)) live.push(new HermitWalk(el));
+    }
+    return live;
+  };
+  /* For runtimes that render the page after load (and may re-create the section): retry a few times. */
+  HermitWalk.autoInit = function () {
+    var n = 0;
+    (function again() {
+      if (!HermitWalk.init().length && n++ < 40) setTimeout(again, 150);
+    })();
+  };
+  root.HermitWalk = HermitWalk;
+  if (!root.__hwNoAuto) {
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', HermitWalk.autoInit);
+    else HermitWalk.autoInit();
+  }
+})(typeof window !== 'undefined' ? window : this);
+/* ---- end Hermit Walk ---- */
+[[hg:js:search_index]]
+[[hg:js:demo]]
+const STARTS = []; (function () { let n = 0; SENT.forEach((s) => { STARTS.push(n); n += s.length + 1; }); })();
+const TOTAL = SENT.join(' ').length;
+const DUR = 38;
+const fmt = (s) => Math.floor(s / 60) + ':' + String(Math.round(s % 60)).padStart(2, '0');
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.setMenu = (open, refocus) => {
+      this.setState({ menuOpen: open });
+      if (typeof document === 'undefined') return;
+      document.documentElement.classList.toggle('menu-open', open);
+      setTimeout(() => {
+        ['top', 'site-footer'].forEach((id) => { const el = document.getElementById(id); if (el) el.inert = open; });
+        const t = open ? document.querySelector('#mnav a') : (refocus ? document.querySelector('.menu-btn') : null);
+        if (t) t.focus();
+      }, 40);
+    };
+    this.state = { menuOpen: false, q: '', focus: false, playing: false, sent: -1, prog: 0 };
+  }
+  speakFrom(idx) {
+    const synth = (typeof window !== 'undefined') ? window.speechSynthesis : null;
+    this._u = null;
+    if (!synth || typeof SpeechSynthesisUtterance === 'undefined') { this.setState({ playing: true, sent: idx, prog: STARTS[idx] / TOTAL }); return; }
+    synth.cancel();
+    const text = SENT.slice(idx).join(' ');
+    const base = STARTS[idx];
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'en-GB'; u.rate = 0.96; u.pitch = 0.95;
+    const voices = synth.getVoices() || [];
+    const v = voices.find((x) => /en-GB/i.test(x.lang) && /natural|google|daniel|serena|arthur/i.test(x.name)) || voices.find((x) => /en-GB/i.test(x.lang)) || voices.find((x) => /^en/i.test(x.lang));
+    if (v) u.voice = v;
+    u.onboundary = (e) => {
+      if (this._u !== u) return;
+      const abs = base + (e.charIndex || 0);
+      let si = 0;
+      for (let k = 0; k < STARTS.length; k++) if (abs >= STARTS[k]) si = k;
+      this.setState({ sent: si, prog: abs / TOTAL });
+    };
+    u.onend = () => { if (this._u !== u) return; this._u = null; this.setState({ playing: false, sent: -1, prog: 1 }); };
+    this._u = u;
+    this.setState({ playing: true, sent: idx, prog: base / TOTAL });
+    synth.speak(u);
+  }
+  stopSpeech() {
+    this._u = null;
+    try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) {}
+  }
+  renderVals() {
+    const s = this.state;
+    const q = s.q || '';
+    const t = q.trim().toLowerCase();
+    const raw = t ? HG_INDEX.filter((it) => t.split(/\s+/).every((w) => (it.title + ' ' + it.sub + ' ' + it.keys).toLowerCase().indexOf(w) !== -1)) : HG_INDEX.slice(0, 3);
+    const results = raw.map((r) => ({ ...r, go: () => this.setState({ focus: false }) }));
+    const cur = s.sent < 0 ? 0 : s.sent;
+    const prog = Math.min(1, Math.max(0, s.prog || 0));
+    return {
+      menuOpen: s.menuOpen,
+      menuOpenStr: s.menuOpen ? 'true' : 'false',
+      menuLabel: s.menuOpen ? 'Close' : 'Menu',
+      toggleMenu: () => this.setMenu(!this.state.menuOpen),
+      menuKey: (e) => { if (e.key === 'Escape' && this.state.menuOpen) this.setMenu(false, true); },
+      q: q,
+      onQ: (e) => this.setState({ q: e.target.value, focus: true }),
+      onFocus: () => { clearTimeout(this._bt); this.setState({ focus: true }); },
+      onBlur: () => { this._bt = setTimeout(() => this.setState({ focus: false }), 180); },
+      showPop: s.focus,
+      showPopStr: s.focus ? 'true' : 'false',
+      popLabel: t ? (raw.length + (raw.length === 1 ? ' result' : ' results')) : 'Popular right now',
+      results: results,
+      noResults: !!t && raw.length === 0,
+      playing: s.playing,
+      paused: !s.playing,
+      playLabel: s.playing ? 'Pause the story' : [[hg:js:text:phone.play]],
+      togglePlay: () => { if (this.state.playing) { this.stopSpeech(); this.setState({ playing: false }); } else { const from = (this.state.sent < 0 || this.state.prog >= 1) ? 0 : this.state.sent; this.speakFrom(from); } },
+      back: () => { const i = Math.max(0, cur - 1); if (this.state.playing) this.speakFrom(i); else this.setState({ sent: i, prog: STARTS[i] / TOTAL }); },
+      fwd: () => { const i = Math.min(SENT.length - 1, cur + 1); if (this.state.playing) this.speakFrom(i); else this.setState({ sent: i, prog: STARTS[i] / TOTAL }); },
+      progPct: Math.round(prog * 100),
+      elapsed: fmt(prog * DUR),
+      total: fmt(DUR),
+      caption: s.sent >= 0 ? SENT[s.sent] : (prog >= 1 ? [[hg:js:text:phone.caption_end]] : 'Press play to hear stop 1. This preview is read by your device\'s voice; the app plays the recorded narration.'),
+      askPlanned: !!this.props.askPlanned, pmCls: this.props.oneFont ? 'pm one-font' : 'pm',
+      showReviews: !!this.props.showReviews
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -127,7 +127,7 @@ class InvalidRecords(Base):
 
     def test_purchasable_tour_without_price(self):
         t = self.rec('tours/elm-avenue.json')
-        t['commercial'] = {'price_status': 'unannounced', 'entitlement': {'devices': 1}}
+        t['commercial'] = {'status': 'provisional', 'price_status': 'unannounced', 'entitlement': {'devices': 1}}
         self.put('tours/elm-avenue.json', t)
         self.check('tour', 'elm-avenue', 'commercial.price_status', ['must not silently become a free tour'])
 
@@ -163,19 +163,19 @@ class InvalidRecords(Base):
 
     def test_route_starts_with_story(self):
         t = self.rec('tours/elm-avenue.json')
-        t['route']['entries'].insert(0, {'story': 'a-bridge-of-elms'})
+        t['route']['entries'].insert(0, {'id': 'w-first', 'story': 'a-bridge-of-elms'})
         self.put('tours/elm-avenue.json', t)
         self.check('tour', 'elm-avenue', 'route.entries', ['between two stops'])
 
     def test_route_stop_from_other_destination(self):
         t = self.rec('tours/elm-avenue.json')
-        t['route']['entries'][2] = {'stop': 'port-aster-harbour-gate'}
+        t['route']['entries'][2] = {'id': 'x02', 'stop': 'port-aster-harbour-gate'}
         self.put('tours/elm-avenue.json', t)
         self.check('tour', 'elm-avenue', 'route.entries[2].stop', ['belongs to'])
 
     def test_route_missing_story(self):
         t = self.rec('tours/elm-avenue.json')
-        t['route']['entries'].insert(1, {'story': 'no-such-story'})
+        t['route']['entries'].insert(1, {'id': 'w-missing', 'story': 'no-such-story'})
         self.put('tours/elm-avenue.json', t)
         self.check('tour', 'elm-avenue', 'route.entries[1].story', ['no-such-story'])
 
@@ -185,15 +185,100 @@ class InvalidRecords(Base):
         self.put('tours/merchants-and-mints.json', t)
         self.check('tour', 'merchants-and-mints', 'route.type', ['circular'])
 
-    def test_detour_entries_need_confirmed_detours(self):
+    def test_detour_branch_needs_established_detours(self):
         t = self.rec('tours/elm-avenue.json')
-        t['route']['entries'].insert(1, {'detour': {'title': {'en': 'x', 'de': 'x'}}})
+        t['route']['branches'] = [{'id': 'side', 'kind': 'detour', 'leaves': 's02', 'rejoins': 's02', 'title': {'en': 'x', 'de': 'x'},
+                                   'entries': [{'id': 'side-w', 'story': 'a-bridge-of-elms'}]}]
         self.put('tours/elm-avenue.json', t)
-        self.check('tour', 'elm-avenue', 'route.entries[1]', ['detours.status'])
+        self.check('tour', 'elm-avenue', 'detours.status', ['detour branches'])
+
+    def test_branch_unknown_departure(self):
+        t = self.rec('tours/harbour-lights.json')
+        t['route']['branches'][0]['leaves'] = 'nowhere'
+        self.put('tours/harbour-lights.json', t)
+        self.check('tour', 'harbour-lights', 'route.branches[0].leaves', ['stop entry on the core route'])
+
+    def test_branch_rejoins_before_departure(self):
+        t = self.rec('tours/harbour-lights.json')
+        t['route']['branches'][1]['rejoins'] = 's01'
+        self.put('tours/harbour-lights.json', t)
+        self.check('tour', 'harbour-lights', 'route.branches[1].rejoins', ['at or after'])
+
+    def test_branch_kind(self):
+        t = self.rec('tours/harbour-lights.json')
+        t['route']['branches'][2]['kind'] = 'shortcut'
+        self.put('tours/harbour-lights.json', t)
+        self.check('tour', 'harbour-lights', 'route.branches[2].kind')
+
+    def test_detour_extra_distance(self):
+        t = self.rec('tours/harbour-lights.json')
+        t['route']['branches'][0]['extra_metres'] = {'status': 'provisional', 'value': -50}
+        self.put('tours/harbour-lights.json', t)
+        self.check('tour', 'harbour-lights', 'route.branches[0].extra_metres')
+
+    def test_duplicate_entry_id(self):
+        t = self.rec('tours/harbour-lights.json')
+        t['route']['entries'][2]['id'] = 's01'
+        self.put('tours/harbour-lights.json', t)
+        self.check('tour', 'harbour-lights', 'route.entries[2].id', ['unique within the tour'])
+
+    def test_invalid_stop_role(self):
+        t = self.rec('tours/harbour-lights.json')
+        t['route']['entries'][0]['role'] = 'optional'
+        self.put('tours/harbour-lights.json', t)
+        self.check('tour', 'harbour-lights', 'route.entries[0].role', ['belongs to this tour'])
+
+    def test_audio_duration_value(self):
+        t = self.rec('tours/harbour-lights.json')
+        t['durations']['modes'][0]['audio'] = {'status': 'confirmed', 'minutes': 'forty'}
+        self.put('tours/harbour-lights.json', t)
+        self.check('tour', 'harbour-lights', 'durations.modes[0].audio.minutes')
+
+    def test_planned_languages_cannot_be_sold(self):
+        t = self.rec('tours/elm-avenue.json')
+        t['narration']['status'] = 'planned'
+        self.put('tours/elm-avenue.json', t)
+        self.check('tour', 'elm-avenue', 'narration.status', ['never shown as facts'])
+
+    def test_qa_needs_a_yes_or_no(self):
+        t = self.rec('tours/elm-avenue.json')
+        t['qa'] = {'status': 'provisional'}
+        self.put('tours/elm-avenue.json', t)
+        self.check('tour', 'elm-avenue', 'qa.available')
+
+    def test_app_id_needs_value(self):
+        t = self.rec('tours/elm-avenue.json')
+        t['app_product_id'] = {'status': 'proposed'}
+        self.put('tours/elm-avenue.json', t)
+        self.check('tour', 'elm-avenue', 'app_product_id.value', ['independent of the website id'])
+
+    def test_sample_must_reference_route(self):
+        t = self.rec('tours/harbour-lights.json')
+        t['samples'][0]['entry'] = 's99'
+        self.put('tours/harbour-lights.json', t)
+        self.check('tour', 'harbour-lights', 'samples[0].entry')
+
+    def test_typed_start_sentence_rejected(self):
+        t = self.rec('tours/elm-avenue.json')
+        t['practical']['start'] = {'en': 'Starts somewhere.', 'de': 'Start irgendwo.'}
+        self.put('tours/elm-avenue.json', t)
+        self.check('tour', 'elm-avenue', 'practical.start', ['derived from the route'])
+
+    def test_redirect_only_for_archived(self):
+        t = self.rec('tours/elm-avenue.json')
+        t['redirect_to'] = {'kind': 'tour', 'id': 'harbour-lights'}
+        self.put('tours/elm-avenue.json', t)
+        self.check('tour', 'elm-avenue', 'redirect_to', ['archived'])
+
+    def test_redirect_to_a_page(self):
+        t = self.rec('tours/elmbridge-retired-walk.json')
+        t['redirect_to'] = {'kind': 'tour', 'id': 'oldmere-cellars'}
+        self.put('tours/elmbridge-retired-walk.json', t)
+        self.check('tour', 'elmbridge-retired-walk', 'redirect_to', ['genuinely relevant'])
 
     def test_duration_values(self):
         t = self.rec('tours/elm-avenue.json')
-        t['durations']['modes'] = [{'id': 'short', 'minutes': -5}]
+        t['durations']['modes'] = [{'id': 'short', 'experience_minutes': -5, 'audio': {'status': 'unknown'}}]
         self.put('tours/elm-avenue.json', t)
         self.check('tour', 'elm-avenue', 'durations.modes', ['positive'])
 
@@ -235,18 +320,17 @@ class ProductionSafety(Base):
     def test_fixture_record_cannot_be_published(self):
         t = json.loads((FIX / 'tours/elm-avenue.json').read_text(encoding='utf-8'))
         t['destination'] = 'vienna'
-        t['route'] = {'type': 'point_to_point', 'entries': [{'stop': 'vienna-state-opera'}, {'stop': 'secession'}]}
+        t['route'] = {'type': 'point_to_point', 'status': 'provisional',
+                      'entries': [{'id': 'a', 'stop': 'vienna-state-opera'}, {'id': 'b', 'stop': 'secession'}]}
         t['art'] = 'stamps/imperial-vienna.svg'
         self.put('tours/elm-avenue.json', t)
         self.check('tour', 'elm-avenue', 'fixture', ['fixtures/content'])
 
-    def test_site_wide_claim_must_hold(self):
-        t = self.rec('tours/imperial-vienna.json')
-        t2 = copy.deepcopy(t)
-        t2.update({'id': 'second-tour', 'slug': 'second-tour', 'code': 'ST'})
-        t2['commercial']['entitlement']['devices'] = 3
-        self.put('tours/second-tour.json', t2)
-        self.check('site claim', 'devices', 'all-tours.devices', ['every available tour'])
+    def test_claim_text_needs_every_state(self):
+        ui = self.rec('ui.json')
+        del ui['home.bring']['de']['some']
+        self.put('ui.json', ui)
+        self.check('ui string', 'home.bring', 'home.bring.de', ['some', 'stay true for any catalogue'])
 
     def test_conflicting_generated_url(self):
         p = self.rec('pages.json')

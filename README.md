@@ -105,10 +105,11 @@ Add `?font=one` to any page URL to see the whole site in Plus Jakarta Sans only 
 ## Content
 
 Product facts (tours, destinations, prices, languages, routes, stories, FAQs) are JSON records rendered into the pages by
-`tools/content/`; see [CONTENT.md](CONTENT.md) for the model, the how-tos and the validation rules. During review (Task 03)
-they live in `next/content` and `next/templates` and feed only `/preview/` and the fictional catalogue at `/preview/fixtures/`.
+`tools/content/`; see [CONTENT.md](CONTENT.md) for the model, the how-tos and the validation rules. Sources: `src/content/`
+(records) and `src/templates/` (layout). `npm run build` regenerates `src/canvas/` (also the Claude Design canvas source) and
+builds the fictional test catalogue at `/preview/fixtures/` (noindex, never part of the real site).
 
-- `npm run content:validate` · `npm run content:report` (facts awaiting product verification) · `npm run test:content`
+- `npm run content:validate` · `npm run content:report` (facts awaiting product verification) · `npm run test:content` · `npm run i18n:report` · `npm run canvas:check -- --canvas DIR`
 
 ## Design system
 
@@ -116,4 +117,4 @@ Styles live in `src/css/site.css`, documented in `DESIGN.md` (tokens, type and l
 
 - **Component showcase:** `/design-system/` (on the GitHub Pages preview: `/HermitGuide-website/design-system/`). Built by `tools/build_showcase.py` from the real built pages on every `npm run build`; not linked, not in the sitemap, noindex. Review every component change there, including the stress-test section.
 - **Review previews:** to review a larger change before it becomes the default, put the changed files in `next/` (same layout as `src/`); `npm run build` then also publishes `/preview/` (noindex). Delete `next/` when the change is promoted.
-- **Rollback:** Task 03 review — commit `6834b00` (approved Task 02.1 state before the content architecture was added); Task 02 promotion — commit `8620dd6`; Task 01 — commit `9dae67a`.
+- **Rollback:** Task 03.1 promotion of the content architecture — commit `6834b00` is the approved Task 02.1 site before it; Task 02 promotion — commit `8620dd6`; Task 01 — commit `9dae67a`.

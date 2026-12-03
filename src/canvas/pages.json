@@ -1,0 +1,90 @@
+{
+ "dataset": "production",
+ "locales": [
+  "en",
+  "de"
+ ],
+ "redirects": [],
+ "pages": {
+  "PM-Home": {
+   "path": "/",
+   "script": "home",
+   "kind": "static"
+  },
+  "PM-Tours": {
+   "path": "/tours/",
+   "script": "tours",
+   "kind": "static"
+  },
+  "PM-Cities": {
+   "path": "/cities/",
+   "script": "cities",
+   "kind": "static"
+  },
+  "PM-How": {
+   "path": "/how-it-works/",
+   "script": "how-it-works",
+   "kind": "static"
+  },
+  "PM-Stories": {
+   "path": "/stories/",
+   "script": "stories",
+   "kind": "static"
+  },
+  "PM-FAQ": {
+   "path": "/help/",
+   "script": "help",
+   "kind": "static"
+  },
+  "PM-About": {
+   "path": "/about/",
+   "script": "about",
+   "kind": "static"
+  },
+  "PM-Press": {
+   "path": "/press/",
+   "script": "press",
+   "kind": "static"
+  },
+  "PM-Partner": {
+   "path": "/partners/",
+   "script": "partners",
+   "kind": "static"
+  },
+  "PM-Contact": {
+   "path": "/contact/",
+   "script": "contact",
+   "kind": "static"
+  },
+  "PM-Privacy": {
+   "path": "/privacy/",
+   "script": "privacy",
+   "kind": "static"
+  },
+  "PM-Terms": {
+   "path": "/terms/",
+   "script": "terms",
+   "kind": "static"
+  },
+  "PM-Imprint": {
+   "path": "/imprint/",
+   "script": "imprint",
+   "kind": "static"
+  },
+  "PM-GetApp": {
+   "path": "/get-app/",
+   "script": "get-app",
+   "kind": "static"
+  },
+  "PM-City-Vienna": {
+   "path": "/cities/vienna/",
+   "script": "city-vienna",
+   "kind": "destination"
+  },
+  "PM-Tour-Imperial-Vienna": {
+   "path": "/tours/imperial-vienna/",
+   "script": "tour-imperial-vienna",
+   "kind": "tour"
+  }
+ }
+}

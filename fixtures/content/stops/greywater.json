@@ -1,0 +1,126 @@
+[
+  {
+    "fixture": true,
+    "id": "greywater-greywater-stop-a",
+    "destination": "greywater",
+    "name": {
+      "en": "Greywater Stop A",
+      "de": "Greywater Stop A"
+    },
+    "coordinates": {
+      "status": "unknown"
+    },
+    "street": {
+      "en": "Greywater Stop A Square",
+      "de": "Greywater Stop A-Platz"
+    }
+  },
+  {
+    "fixture": true,
+    "id": "greywater-greywater-stop-b",
+    "destination": "greywater",
+    "name": {
+      "en": "Greywater Stop B",
+      "de": "Greywater Stop B"
+    },
+    "coordinates": {
+      "status": "unknown"
+    }
+  },
+  {
+    "fixture": true,
+    "id": "greywater-greywater-stop-c",
+    "destination": "greywater",
+    "name": {
+      "en": "Greywater Stop C",
+      "de": "Greywater Stop C"
+    },
+    "coordinates": {
+      "status": "unknown"
+    }
+  },
+  {
+    "fixture": true,
+    "id": "greywater-greywater-stop-d",
+    "destination": "greywater",
+    "name": {
+      "en": "Greywater Stop D",
+      "de": "Greywater Stop D"
+    },
+    "coordinates": {
+      "status": "unknown"
+    }
+  },
+  {
+    "fixture": true,
+    "id": "greywater-greywater-stop-e",
+    "destination": "greywater",
+    "name": {
+      "en": "Greywater Stop E",
+      "de": "Greywater Stop E"
+    },
+    "coordinates": {
+      "status": "unknown"
+    }
+  },
+  {
+    "fixture": true,
+    "id": "greywater-greywater-stop-f",
+    "destination": "greywater",
+    "name": {
+      "en": "Greywater Stop F",
+      "de": "Greywater Stop F"
+    },
+    "coordinates": {
+      "status": "unknown"
+    }
+  },
+  {
+    "fixture": true,
+    "id": "greywater-greywater-stop-g",
+    "destination": "greywater",
+    "name": {
+      "en": "Greywater Stop G",
+      "de": "Greywater Stop G"
+    },
+    "coordinates": {
+      "status": "unknown"
+    }
+  },
+  {
+    "fixture": true,
+    "id": "greywater-greywater-stop-h",
+    "destination": "greywater",
+    "name": {
+      "en": "Greywater Stop H",
+      "de": "Greywater Stop H"
+    },
+    "coordinates": {
+      "status": "unknown"
+    }
+  },
+  {
+    "fixture": true,
+    "id": "greywater-greywater-stop-i",
+    "destination": "greywater",
+    "name": {
+      "en": "Greywater Stop I",
+      "de": "Greywater Stop I"
+    },
+    "coordinates": {
+      "status": "unknown"
+    }
+  },
+  {
+    "fixture": true,
+    "id": "greywater-greywater-stop-j",
+    "destination": "greywater",
+    "name": {
+      "en": "Greywater Stop J",
+      "de": "Greywater Stop J"
+    },
+    "coordinates": {
+      "status": "unknown"
+    }
+  }
+]

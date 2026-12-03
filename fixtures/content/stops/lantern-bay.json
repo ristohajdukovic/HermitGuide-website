@@ -1,0 +1,126 @@
+[
+  {
+    "fixture": true,
+    "id": "lantern-bay-lantern-bay-stop-a",
+    "destination": "lantern-bay",
+    "name": {
+      "en": "Lantern Bay Stop A",
+      "de": "Lantern Bay Stop A"
+    },
+    "coordinates": {
+      "status": "unknown"
+    },
+    "street": {
+      "en": "Lantern Bay Stop A Square",
+      "de": "Lantern Bay Stop A-Platz"
+    }
+  },
+  {
+    "fixture": true,
+    "id": "lantern-bay-lantern-bay-stop-b",
+    "destination": "lantern-bay",
+    "name": {
+      "en": "Lantern Bay Stop B",
+      "de": "Lantern Bay Stop B"
+    },
+    "coordinates": {
+      "status": "unknown"
+    }
+  },
+  {
+    "fixture": true,
+    "id": "lantern-bay-lantern-bay-stop-c",
+    "destination": "lantern-bay",
+    "name": {
+      "en": "Lantern Bay Stop C",
+      "de": "Lantern Bay Stop C"
+    },
+    "coordinates": {
+      "status": "unknown"
+    }
+  },
+  {
+    "fixture": true,
+    "id": "lantern-bay-lantern-bay-stop-d",
+    "destination": "lantern-bay",
+    "name": {
+      "en": "Lantern Bay Stop D",
+      "de": "Lantern Bay Stop D"
+    },
+    "coordinates": {
+      "status": "unknown"
+    }
+  },
+  {
+    "fixture": true,
+    "id": "lantern-bay-lantern-bay-stop-e",
+    "destination": "lantern-bay",
+    "name": {
+      "en": "Lantern Bay Stop E",
+      "de": "Lantern Bay Stop E"
+    },
+    "coordinates": {
+      "status": "unknown"
+    }
+  },
+  {
+    "fixture": true,
+    "id": "lantern-bay-lantern-bay-stop-f",
+    "destination": "lantern-bay",
+    "name": {
+      "en": "Lantern Bay Stop F",
+      "de": "Lantern Bay Stop F"
+    },
+    "coordinates": {
+      "status": "unknown"
+    }
+  },
+  {
+    "fixture": true,
+    "id": "lantern-bay-lantern-bay-stop-g",
+    "destination": "lantern-bay",
+    "name": {
+      "en": "Lantern Bay Stop G",
+      "de": "Lantern Bay Stop G"
+    },
+    "coordinates": {
+      "status": "unknown"
+    }
+  },
+  {
+    "fixture": true,
+    "id": "lantern-bay-lantern-bay-stop-h",
+    "destination": "lantern-bay",
+    "name": {
+      "en": "Lantern Bay Stop H",
+      "de": "Lantern Bay Stop H"
+    },
+    "coordinates": {
+      "status": "unknown"
+    }
+  },
+  {
+    "fixture": true,
+    "id": "lantern-bay-lantern-bay-stop-i",
+    "destination": "lantern-bay",
+    "name": {
+      "en": "Lantern Bay Stop I",
+      "de": "Lantern Bay Stop I"
+    },
+    "coordinates": {
+      "status": "unknown"
+    }
+  },
+  {
+    "fixture": true,
+    "id": "lantern-bay-lantern-bay-stop-j",
+    "destination": "lantern-bay",
+    "name": {
+      "en": "Lantern Bay Stop J",
+      "de": "Lantern Bay Stop J"
+    },
+    "coordinates": {
+      "status": "unknown"
+    }
+  }
+]

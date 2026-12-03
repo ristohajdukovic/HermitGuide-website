@@ -318,10 +318,11 @@ WCAG 2.2 AA: body text ≥4.5:1, large text ≥3:1, focus visible, targets ≥24
 
 ## 10. New destinations and tours
 
-New destinations and tours are **content, not pages**: add records under `content/` as described in [CONTENT.md](CONTENT.md).
-Their pages are generated from the shared templates (`templates/destination.dc.html`, `templates/tour.dc.html`); do not copy
-an existing page, and do not add CSS, markup or scripts for an ordinary new destination or tour. (Until Task 03 is promoted
-the templates live in `next/templates`.)
+New destinations and tours are **content, not pages**: add records under `src/content/` as described in [CONTENT.md](CONTENT.md).
+Their pages are generated from the shared templates `src/templates/destination.dc.html` and `src/templates/tour.dc.html` by the
+renderers in `tools/content/render.py` (tour cards, catalogue stamps, city and story cards, facts, prices, route, FAQs, board,
+filters, search). Do not copy an existing page, and do not add CSS, markup or scripts for an ordinary new destination or tour.
+The canvas pages in `src/canvas/` are generated output: change a template, regenerate (`npm run build`), then sync the canvas.
 
 Change a template only for design work, and then for every destination or tour at once:
 

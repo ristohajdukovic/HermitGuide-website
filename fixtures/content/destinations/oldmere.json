@@ -14,5 +14,24 @@
   "search_keywords": {
     "en": "oldmere oldmere fixture",
     "de": "oldmere altmeer fixture"
+  },
+  "local_name": "Oldmere",
+  "stamp": {
+    "art": "cards/bratislava.svg",
+    "issued": 2027
+  },
+  "page": {
+    "hero_title": {
+      "en": "Oldmere, story by story.",
+      "de": "Altmeer, Geschichte für Geschichte."
+    },
+    "hero_lead": {
+      "en": "Fictional demonstration destination Oldmere. Every word on this page is test data.",
+      "de": "Fiktives Demonstrationsziel Altmeer. Jedes Wort auf dieser Seite ist Testinhalt."
+    },
+    "tours_heading": {
+      "en": "Pick your walk.",
+      "de": "Such dir deinen Spaziergang aus."
+    }
   }
 }

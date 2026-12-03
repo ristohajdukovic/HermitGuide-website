@@ -464,23 +464,8 @@ import { DCLogic, mount } from '../dc.js';
   }
 })(typeof window !== 'undefined' ? window : this);
 /* ---- end Hermit Walk ---- */
-const HG_INDEX = [
-  { badge: 'IV', title: 'Kaiserliches Wien', sub: 'Tour · Wien · 1 h 30 – 2 h 30 · €6,99', href: '/de/tours/imperial-vienna/', keys: 'kaiserlich kaiserliches imperial geschichte history habsburg hofburg oper opera tour spaziergang walk' },
-  { badge: 'VIE', title: 'Wien', sub: 'Stadt · Österreich · jetzt verfügbar', href: '/de/cities/vienna/', keys: 'wien vienna österreich austria stadt city' },
-    { badge: 'PRG', title: 'Prag', sub: 'Stadt · Tschechien · demnächst', href: '/de/cities/#prague', keys: 'prag prague praha tschechien czech' },
-  { badge: 'BUD', title: 'Budapest', sub: 'Stadt · Ungarn · demnächst', href: '/de/cities/#budapest', keys: 'budapest ungarn hungary' },
-  { badge: 'BTS', title: 'Bratislava', sub: 'Stadt · Slowakei · demnächst', href: '/de/cities/#bratislava', keys: 'bratislava pressburg slowakei slovakia' },
-  { badge: 'LJU', title: 'Ljubljana', sub: 'Stadt · Slowenien · demnächst', href: '/de/cities/#ljubljana', keys: 'ljubljana laibach slowenien slovenia' },
-  { badge: 'ZAG', title: 'Zagreb', sub: 'Stadt · Kroatien · demnächst', href: '/de/cities/#zagreb', keys: 'zagreb agram kroatien croatia' },
-  { badge: 'KRK', title: 'Krakau', sub: 'Stadt · Polen · demnächst', href: '/de/cities/#krakow', keys: 'krakau krakow kraków polen poland' }
-];
-const SENT = [
-  'Willkommen an der Wiener Staatsoper, der ersten Station von Kaiserliches Wien.',
-  'Sie war der erste große Bau an der neuen Ringstraße und wurde im Mai 1869 mit Mozarts Don Giovanni eröffnet.',
-  'Die Wiener waren nicht beeindruckt.',
-  'Die Straße davor wurde nach Baubeginn angehoben, sodass das Haus zu versinken schien, und man verspottete es als versunkene Kiste.',
-  'Jetzt dreh dich zum Ring. Auf dem Weg zur Secession hörst du, wie Mozart eigentlich seine Miete zahlte.'
-];
+const HG_INDEX = [{"badge": "IV", "title": "Kaiserliches Wien", "sub": "Tour · Wien · 1 h 30 – 2 h 30 · 6,99 €", "href": "/de/tours/imperial-vienna/", "keys": "kaiserlich kaiserliches imperial geschichte history habsburg hofburg oper opera tour spaziergang walk"}, {"badge": "VIE", "title": "Wien", "sub": "Stadt · Österreich · jetzt verfügbar", "href": "/de/cities/vienna/", "keys": "wien vienna österreich austria stadt city"}, {"badge": "PRG", "title": "Prag", "sub": "Stadt · Tschechien · demnächst", "href": "/de/cities/#prague", "keys": "prag prague praha tschechien czech"}, {"badge": "BTS", "title": "Bratislava", "sub": "Stadt · Slowakei · demnächst", "href": "/de/cities/#bratislava", "keys": "bratislava pressburg slowakei slovakia"}, {"badge": "BUD", "title": "Budapest", "sub": "Stadt · Ungarn · demnächst", "href": "/de/cities/#budapest", "keys": "budapest ungarn hungary"}, {"badge": "LJU", "title": "Ljubljana", "sub": "Stadt · Slowenien · demnächst", "href": "/de/cities/#ljubljana", "keys": "ljubljana laibach slowenien slovenia"}, {"badge": "ZAG", "title": "Zagreb", "sub": "Stadt · Kroatien · demnächst", "href": "/de/cities/#zagreb", "keys": "zagreb agram kroatien croatia"}, {"badge": "KRK", "title": "Krakau", "sub": "Stadt · Polen · demnächst", "href": "/de/cities/#krakow", "keys": "krakau krakow kraków polen poland"}];
+const SENT = ["Willkommen an der Wiener Staatsoper, der ersten Station von Kaiserliches Wien.", "Sie war der erste große Bau an der neuen Ringstraße und wurde im Mai 1869 mit Mozarts Don Giovanni eröffnet.", "Die Wiener waren nicht beeindruckt.", "Die Straße davor wurde nach Baubeginn angehoben, sodass das Haus zu versinken schien, und man verspottete es als versunkene Kiste.", "Jetzt dreh dich zum Ring. Auf dem Weg zur Secession hörst du, wie Mozart eigentlich seine Miete zahlte."];
 const STARTS = []; (function () { let n = 0; SENT.forEach((s) => { STARTS.push(n); n += s.length + 1; }); })();
 const TOTAL = SENT.join(' ').length;
 const DUR = 38;
@@ -553,14 +538,14 @@ class Component extends DCLogic {
       noResults: !!t && raw.length === 0,
       playing: s.playing,
       paused: !s.playing,
-      playLabel: s.playing ? 'Geschichte pausieren' : 'Geschichte von Station 1 abspielen, Wiener Staatsoper',
+      playLabel: s.playing ? 'Geschichte pausieren' : "Geschichte von Station 1 abspielen, Wiener Staatsoper",
       togglePlay: () => { if (this.state.playing) { this.stopSpeech(); this.setState({ playing: false }); } else { const from = (this.state.sent < 0 || this.state.prog >= 1) ? 0 : this.state.sent; this.speakFrom(from); } },
       back: () => { const i = Math.max(0, cur - 1); if (this.state.playing) this.speakFrom(i); else this.setState({ sent: i, prog: STARTS[i] / TOTAL }); },
       fwd: () => { const i = Math.min(SENT.length - 1, cur + 1); if (this.state.playing) this.speakFrom(i); else this.setState({ sent: i, prog: STARTS[i] / TOTAL }); },
       progPct: Math.round(prog * 100),
       elapsed: fmt(prog * DUR),
       total: fmt(DUR),
-      caption: s.sent >= 0 ? SENT[s.sent] : (prog >= 1 ? 'Das war Station 1. In der App startet die Geschichte von Station 2, sobald du die Secession erreichst.' : 'Drück auf Play, um Station 1 zu hören. Diese Vorschau liest die Stimme deines Geräts vor, die App spielt die aufgenommene Erzählung.'),
+      caption: s.sent >= 0 ? SENT[s.sent] : (prog >= 1 ? "Das war Station 1. In der App startet die Geschichte von Station 2, sobald du die Secession erreichst." : 'Drück auf Play, um Station 1 zu hören. Diese Vorschau liest die Stimme deines Geräts vor, die App spielt die aufgenommene Erzählung.'),
       askPlanned: !!this.props.askPlanned, pmCls: this.props.oneFont ? 'pm one-font' : 'pm',
       showReviews: !!this.props.showReviews
     };

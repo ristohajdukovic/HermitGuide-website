@@ -1,340 +1,550 @@
 # Hermit Guide website: content architecture
 
-This file explains where product facts live and how to change them. Visual design is in [DESIGN.md](DESIGN.md).
-
-> **Review status (Task 03).** The new architecture is in review. Until it is approved and promoted, its sources live in
-> `next/content` and `next/templates` and are built only into the review preview at `/preview/`. After promotion the same folders
-> move to `src/content` and `src/templates`. Paths below are written relative to that source folder (`content/…`).
+How product facts are stored and changed. Visual design is in [DESIGN.md](DESIGN.md). This architecture was introduced in
+Task 03, refined in Task 03.1 and promoted. Rollback reference for the site before it: commit `6834b00`.
 
 ## 1. The one rule
 
-**Every product fact is written once, in a record under `content/`.** That covers names, prices, durations, distances, stops,
-languages, availability, counts, routes, stories and FAQs. Pages, cards, search, filters, counts, metadata and the German
-pages are generated from those records. Never edit a generated page to change a fact.
+**Write every product fact once, in a record under `src/content/`.** That covers names, prices, durations, distances, stops,
+routes, languages, availability, counts, stories and FAQs. The following are all generated from those records:
 
-| You want to change… | Edit | Never edit |
+- pages, cards, search, filters and counts;
+- titles and metadata;
+- German pages;
+- the Claude Design canvas.
+
+Never edit a generated page to change a fact.
+
+| To change… | Edit | Never edit |
 |---|---|---|
-| a price, duration, language, stop, story, availability | `content/tours/<id>.json`, `content/stops/…`, `content/stories/…` | `src/canvas/*.dc.html`, `site/`, `canvas/de/` |
-| which tours or stories a page features | `content/placements.json` | the page |
-| a label produced by a component ("Duration", "First {n} stops free") | `content/ui.json` | `src/i18n/de.json` |
-| static page copy that is not a product fact (headlines, legal text) | `templates/pages/<Page>.dc.html` (+ its German line in `i18n/de.json`) | — |
-| layout or styling | `templates/…` and `src/css/site.css`, following DESIGN.md | — |
+| a price, duration, language, stop, story, route, availability | `src/content/tours/<id>.json`, `stops/…`, `stories/…` | `src/canvas/*.dc.html`, `src/canvas/de/`, `site/` |
+| which tours or stories a page features | `src/content/placements.json` | the page |
+| wording produced by a component ("Duration", "First {n} stops free") | `src/content/ui.json` | `src/i18n/de.json` |
+| static page copy that is not a product fact (headlines, legal text) | `src/templates/pages/<Page>.dc.html` and its German line in `src/i18n/de.json` | — |
+| layout or styling | `src/templates/…`, `src/css/site.css` (DESIGN.md) | — |
 
 ## 2. Directory structure
 
 ```
-content/                         ← AUTHORITATIVE, edit these
-  site.json                      routes, filter buckets, dataset marker
-  locales.json                   locale order + number, list, duration formats, number words
-  currencies.json                ISO 4217 code → symbol, minor digits, pattern
-  languages.json                 narration-language vocabulary (id → name per UI language)
+src/content/                      ← AUTHORITATIVE: edit these
+  site.json                       routes, filter buckets, editorial-claim rules, dataset marker
+  locales.json                    locale order, number/list/duration/plural formats, number words
+  currencies.json                 ISO 4217 code → symbol, minor digits, pattern (per locale if needed)
+  languages.json                  narration-language vocabulary (id → name in each UI language)
   countries.json  themes.json  features.json
-  destinations/<id>.json         one file per destination (incl. its page copy)
-  tours/<id>.json                one file per tour
-  stops/<destination>.json       landmarks of a destination (shared by its tours)
-  stories/<destination>.json     the one collection of stories
-  faqs/<file>.json               FAQ records (global, destination or tour scope)
-  placements.json                editorial selections by id (homepage feature, story picks, demo tour…)
-  pages.json                     the static pages (tour and destination pages are NOT listed: they are derived)
-  ui.json                        stable translation keys for everything the renderers write
-  media/stamps|cards|icons/      SVG art referenced by records
-templates/                       ← LAYOUT, edit only for design work
-  pages/PM-*.dc.html             one template per static page
-  destination.dc.html            every destination page
-  tour.dc.html                   every tour page
-fixtures/content/                ← fictional test catalogue (never real content)
-tools/content/                   ← build code: model.py (load, validate, derive), fmt.py (formats), render.py (components),
-                                    generate.py (CLI), tests/
-GENERATED (never edit): src/canvas/*.dc.html after promotion · canvas/<locale>/ · canvas/pages.json · site/ · site/preview/
+  destinations/<id>.json          one per destination, incl. its page copy
+  tours/<id>.json                 one per tour
+  stops/<destination>.json        landmarks of a destination, shared by its tours
+  stories/<destination>.json      the single collection of stories
+  faqs/<file>.json                FAQ records (global, destination or tour scope)
+  placements.json                 editorial selections by id
+  pages.json                      static pages only (tour and destination pages are derived)
+  ui.json                         stable translation keys for everything the renderers write
+  media/{stamps,cards,icons}/     SVG art referenced by records
+src/templates/                    ← LAYOUT: change only for design work
+  pages/PM-*.dc.html · destination.dc.html · tour.dc.html
+src/i18n/de.json                  German for static template text only (no product facts)
+src/i18n/same-in-german.json      static words spelled the same in German (for the untranslated-text report)
+fixtures/content/                 fictional test catalogue, never real content
+tools/content/                    model.py (load, validate, derive) · fmt.py (formats) · render.py (components)
+                                  generate.py (CLI) · i18n_report.py · tests/
+GENERATED, never edit: src/canvas/PM-*.dc.html · src/canvas/de/ · src/canvas/pages.json · site/ · reports/content-verification.md
 ```
-
-`src/i18n/de.json` remains the translation map for **static template text only**. It no longer holds any product fact:
-244 entries that duplicated record data or were unused were removed in `next/i18n/de.json`.
 
 ## 3. Entities and relationships
 
 ```
 country 1─* destination 1─* tour *─* theme
-                 │            │
-                 └─* stop ─*──┤ route entries (ordered): stop | story | detour | navigation
-                 └─* story ─*─┘
-faq ── scope: global | destination | tour          placements ── reference any record by id
+              ├─* stop ─────────┐
+              └─* story ────────┼── tour.route: core entries (stop | story | navigation)
+                                └──            + branches (detour | alternative) leaving and rejoining core stops
+faq ─ scope: global | destination | tour          placements ─ reference any record by id
 ```
 
-Inverse relations (a destination's tours, a story's tours and route positions, a country's destinations), counts, the
-theme and language filter options and the search index are **derived at build time**; nobody maintains them.
+The build derives the following. Nobody maintains them by hand:
 
-### 3.1 Identifiers and slugs
+- a destination's tours;
+- a story's tours, branches and anchors;
+- a country's destinations;
+- core and optional stop counts;
+- unique stories versus story occurrences;
+- filter options and counts;
+- the search index;
+- site-wide claim states.
 
-| Field | Rule | Changes when… |
+### 3.1 Identifiers
+
+| Field | Rule |
+|---|---|
+| `id` | lowercase `a-z0-9`, single hyphens, unique per kind, **never changes**; used by placements, routes, FAQs and redirects |
+| `slug` | same pattern, unique per URL namespace (`/tours/`, `/cities/`); changes only together with a redirect |
+| route entry `id`, branch `id` | unique within the tour and stable, e.g. `stop-01`, `story-01-02`, `lantern-cellars` |
+| `app_product_id` | optional `{"status": …, "value": "…"}`: the app catalogue's id, independent of the website `id`; never invented |
+| display names | localized; change freely, because the id and URL stay |
+
+### 3.2 Verification states
+
+Any fact that may not be final carries a `status`:
+
+| State | Meaning | Shown on the site? |
 |---|---|---|
-| `id` | lowercase `a-z0-9` with single hyphens, unique per kind, **never changes** | never; it is the key used by placements, routes, FAQs and (later) the app |
-| `slug` | same pattern, unique per URL namespace (`/tours/`, `/cities/`) | only with a deliberate URL change (then add a redirect, §7.10) |
-| display names | localized fields (`title`, `name`) | freely: the id and URL stay stable |
+| `confirmed` | approved product information | yes |
+| `provisional` | current website value awaiting product approval | yes, and listed in the verification report |
+| `proposed` | value from the app handoff, not approved | **no**; it appears only in the report |
+| `planned` | announced intention, e.g. planned narration languages | no; never matches a filter |
+| `unannounced` / `unknown` | not established | no |
 
-Current ids: tour `imperial-vienna`; destinations `vienna`, `prague`, `bratislava`, `budapest`, `ljubljana`, `zagreb`, `krakow`.
-Page file names are derived from the slug (`imperial-vienna` → `PM-Tour-Imperial-Vienna`), URLs from `site.json` routes.
+A field can hold a shown value and a proposed one at the same time, e.g.
+`"distance": {"status": "provisional", "metres": 6100, "proposed": {"metres": 5800}}`. The site keeps showing 6.1 km, while
+the report lists 5.8 km. Proposed handoff values never replace website facts automatically.
 
-### 3.2 Records and fields
+`verify_notes` (field → note) only explains a state. The values in the report are always formatted from the record itself
+(`npm run content:report` → `reports/content-verification.md`).
 
-`R` = required, `O` = optional, `D` = derived by the build (do not write), `V` = must be verified against the app or the
-commercial offer before launch (see `npm run content:report`). Localized = `{"en": "…", "de": "…"}`.
+### 3.3 Records and fields
 
-**Country** (`countries.json`): `id` R · `code` R (ISO 3166 alpha-2) · `name` R localized · destinations D.
+`R` = required, `O` = optional, `D` = derived (never write it).
 
-**Theme** (`themes.json`): `id` R · `name` R localized · tour counts D · order = file order.
+**Country** (`countries.json`): `id`, `code` (ISO 3166-1 alpha-2) and `name` are required.
+
+**Theme** (`themes.json`): `id` and `name` are required. Themes are ordered as in the file.
 
 **Destination** (`destinations/<id>.json`)
 
 | Field | | Notes |
 |---|---|---|
-| `id`, `slug`, `country`, `code` (2–4 letters, search badge), `publication`, `name`, `card_art`, `search_keywords` | R | |
-| `order` | O | sort position (default 1000, then id) |
-| `local_name` | O | stamp label (Vienna → "Wien") |
-| `stamp.art`, `stamp.issued` | R if `page` | hero stamp |
-| `page.hero_title`, `page.hero_lead`, `page.tours_heading` | R if `page` | localized |
-| `page.stories_heading` + `page.stories` (story ids) | O | stories section; omitted if absent |
-| `page.local` (`kicker`, `heading`, `lead`, `tips[]` with `icon`, `title`, `text`) | O | "know it like a local" |
-| `page.plan_tour` | O | tour whose start/end/time/tickets fill "Good to know" |
-| `page.faqs` (faq ids) | O | FAQ section; omitted if absent |
-| tours, counts, availability status, page existence | D | a page exists when the destination has `page` copy and at least one tour with a page |
+| `id`, `slug`, `country`, `code` (2–4 letters), `publication`, `name`, `card_art`, `search_keywords` | R | |
+| `order`, `local_name` | O | |
+| `page` (`hero_title`, `hero_lead`, `tours_heading`) + `stamp` (`art`, `issued`) | O | **Present → the destination has its own page, independent of its tours (§6)** |
+| `page.stories_heading` + `page.stories`, `page.local`, `page.plan_tour`, `page.faqs` | O | optional sections; each is left out when absent |
+| tours, counts, status, card variant | D | |
 
 **Tour** (`tours/<id>.json`)
 
 | Field | | Notes |
 |---|---|---|
-| `id`, `slug`, `code`, `publication`, `availability`, `destination`, `themes[]`, `title`, `summary` | R | `title` may be translated (Kaiserliches Wien) or kept identical in both languages |
-| `subtitle`, `description` | O | detail page / featured card show "title: subtitle"; cards fall back to `summary` |
-| `order`, `issued` (stamp year), `search_keywords` | O | keywords default to title, destination and themes |
-| `art` | O | stamp SVG; falls back to the destination's `card_art` |
-| `commercial` | R | see §4 · V |
-| `preview` | R | `{"status":"confirmed","stops":2}` · `{"status":"none"}` · `{"status":"unknown"}` · V |
-| `narration` | R | `{"status":"confirmed","languages":["en","de"]}` · `planned` (with languages) · `unannounced` · `unknown` · V |
-| `durations` | R | `{"status":"provisional|confirmed","modes":[{"id":"short","minutes":90},…]}` or `{"status":"unknown"}` · V |
-| `distance` | R | `{"status":"provisional|confirmed","metres":6100}` or `{"status":"unknown"}` · V |
-| `detours` | R | `{"status":"unknown"}` or `{"status":"confirmed","items":[…]}` (empty list = zero) · V |
-| `features[]` | O | ids from `features.json`: `stops-stories`, `pace`, `detours`, `offline` |
-| `route` | R when purchasable | `{"type":"point_to_point|circular","status":"provisional","entries":[…]}` · V |
-| `practical.start`, `practical.end`, `practical.tickets` | O | localized sentences (start/end mention stop names: keep them consistent with the route) |
-| `seo_description` | O | localized, may use tokens (§5) |
-| `demo.sentences` | O | localized narration transcript for the phone preview; no phone preview without it |
-| `verify[]` | O | `{field, value, note}` items listed by `npm run content:report` |
-| stop and story counts, duration range, filter rows, search entry, page, metadata | D | |
+| `id`, `slug`, `code`, `publication`, `availability`, `destination`, `themes[]`, `title`, `summary` | R | the title may be translated or identical in every language |
+| `subtitle`, `description`, `order`, `issued`, `search_keywords`, `art` | O | without `art`, the destination's `card_art` is used |
+| `commercial` | R | §4 |
+| `preview` | R | `{"status":"provisional","stops":2}` · `{"status":"none"}` · `{"status":"unknown"}` |
+| `narration` | R | `{"status":"provisional","languages":["en","de"]}`; `planned` with languages; `unannounced`/`unknown` without |
+| `qa` | R if purchasable | conversational questions to the guide: `{"status":"provisional","available":true}` |
+| `durations` | R | §5 |
+| `distance` | R | `{"status":…,"metres":6100}` or `{"status":"unknown"}` |
+| `detours` | R | `{"status":"unknown"}`, or `confirmed`/`provisional` when the route's detour branches are established |
+| `features[]` | O | `{"id":"pace","status":"provisional"}` with ids from `features.json` (`stops-stories`, `pace`, `detours`, `offline`). A feature whose requirement is unmet (e.g. `detours` while detours are unknown) is not shown |
+| `route` | R if purchasable | §5 |
+| `practical.end_note`, `practical.tickets` | O | short editorial additions. The start and end points are derived (§7) |
+| `seo_description`, `demo.sentences` (narration transcript), `samples[]` | O | samples reference route entry ids (§7) |
+| `redirect_to` | O | only on an archived tour: `{"kind":"tour"\|"destination","id":…}` pointing to a genuinely relevant page |
+| `verify_notes` | O | explanations shown in the report |
 
-**Stop** (`stops/<destination>.json`): `id` R · `destination` R · `name` R localized · `coordinates` R as `{"lat":…, "lng":…}` or
-`{"status":"unknown"}` (never invented) · `local_name`, `street`, `name_in_sentence`, `art` O. One stop can be used by several
-tours; its tour positions are derived from the routes.
+**Stop** (`stops/<destination>.json`)
 
-**Route entry**: exactly one of `{"stop": id}`, `{"story": id}` (must sit between two stops), `{"detour": {"title": localized}}`
-(only when detours are confirmed), `{"navigation": …}` (app execution data: kept, never rendered). A route starts and ends
-with a stop; a circular route repeats its first stop at the end.
+- Required: `id`, `destination`, `name`, `coordinates` (`{"lat","lng"}` or `{"status":"unknown"}`, never invented).
+- Optional:
+  - `local_name`;
+  - `street`;
+  - `name_in_sentence` ("the Secession" / "die Secession");
+  - `location` ("outside the Vienna State Opera" / "vor der Wiener Staatsoper", the grammatical phrase for start and end sentences);
+  - `access` (a transport hint);
+  - `art`.
+- A stop has **no role**. Its role belongs to each tour's route entry.
 
-**Story** (`stories/<destination>.json`): `id`, `destination`, `publication`, `title` R · `availability` (`available` |
-`coming_soon`) O · `excerpt` O. Its tours and route anchors (`#story-05-06`) are derived; a story without a tour has no link.
+**Story** (`stories/<destination>.json`): `id`, `destination`, `publication` and `title` are required; `availability`
+(`available`/`coming_soon`) and `excerpt` are optional. One story may appear in several tours and branches. Its link goes to the
+first core-route anchor (`#story-05-06`).
 
-**FAQ** (`faqs/*.json`): `id`, `scope` (`{"type":"global"}` | `{"type":"destination","id":…}` | `{"type":"tour","id":…}`), `q`, `a`
-R · `on_tour_page: false` O. Tour pages show their tour's FAQs; destination pages show `page.faqs`; Help and Home show the
-lists in `placements.json`. Answers may contain tokens (§5).
+**FAQ** (`faqs/*.json`): `id`, `scope` (global/destination/tour), `q` and `a` are required; `on_tour_page: false` is optional.
+Answers may contain tokens (§8). `{ui:<key>}` inserts a claim-aware UI text (§9).
 
-**Feature** (`features.json`): `id`, `icon`, optional `requires` (`durations` | `confirmed_detours`). The text comes from `ui.json`.
+**Placement** (`placements.json`): two forms.
 
-**Placement** (`placements.json`): `{"kind": "tour", "ids": […]}` (a list; unpublished records are skipped with a warning) or
-`{"kind": …, "id": …}` (a single required pick, e.g. `demo`; an unpublished target is an error).
+- A list, `{"kind","ids"}`: unpublished records are skipped with a warning.
+- A single required pick, `{"kind","id"}` (e.g. `demo`): pointing it at an unpublished record is an error.
 
-## 4. Prices, currencies, promotions, companions, previews
+## 4. Prices, currencies, entitlements, previews
 
 ```json
 "commercial": {
-  "price_status": "announced",
-  "currency": "EUR",
-  "purchase_unit": "tour",
+  "status": "provisional", "price_status": "announced", "currency": "EUR", "purchase_unit": "tour",
   "price": {"amount_minor": 699},
-  "reference_price": {"amount_minor": 999, "kind": "regular"},
-  "promotion": {"label": "launch", "start": null, "end": null},
+  "reference_price": {"amount_minor": 999, "kind": "regular", "display": false},
+  "promotion": {"label": "launch", "start": null, "end": null, "display": false},
   "entitlement": {"devices": 2}
 }
 ```
 
-* Amounts are **integers in minor units** of the currency (`699` = €6.99; JPY has 0 minor digits, so `1200` = ¥1,200).
-  `currencies.json` holds symbol, minor digits and pattern; supported: EUR, CZK, CHF, JPY.
-* `reference_price.kind`: `regular` = a reference/regular amount; `previous` **only** for an established earlier selling price.
-  Screen readers hear "Regular price" or "Previous price" accordingly.
-* `promotion.start/end`: ISO dates or `null`. No end date means none is shown. There are no countdowns or deadline claims.
-* `price_status: "unannounced"` is the only way to omit a price (coming-soon tours). A published, purchasable tour without a
-  price fails validation; `0` fails unless `"free": true`.
-* Formatting is locale-aware: €6.99 / €6,99, ¥1,200 / ¥1.200, 290.00 Kč / 290,00 Kč. The `€6,99` German form keeps the current
-  site style (Austrian standard would be `€ 6,99`; changing it is a product decision).
-* `entitlement.devices` = phones one purchase covers; `preview` = free stops before purchase. Both are per tour.
-  Site-wide copy such as "First 2 stops free on every tour" is rendered from them and **the build fails if not every
-  available tour shares the value** (reword the sentence in `ui.json` first).
+**Amounts and validation**
 
-## 5. Text, tokens and translations
+- Amounts are **integers in minor units**. `699` = 6.99; JPY has no minor digits, so `1200` = ¥1,200.
+- The validator rejects:
+  - decimal strings;
+  - floats;
+  - unsupported currencies;
+  - a reference price that is not above the price;
+  - `0` without `"free":true`.
 
-* **Locales**: `locales.json` → `order` (`en`, `de`). Every localized field of a published record needs every locale; a
-  missing translation is a build error (no page may mix languages). Proper names identical in both languages are written twice.
-* **UI language ≠ narration language.** The site language is the page locale; narration languages are ids in the tour record
-  (`languages.json` names them per UI language: "German" on English pages, "Deutsch" on German pages).
-* **`ui.json`** holds every string a renderer produces, under stable keys (`fact.duration`, `status.coming_soon`,
-  `preview.first_stops`, `count.stops`…). Counts use `{"one": …, "other": …}`.
-* **Tokens** in `ui.json` strings and in record text: `{tour.title}` (the bound or page tour), `{tour:imperial-vienna.price}`
-  (explicit record), `{destination.name}`, `{all.preview}` (site-wide claim), filters `|word`, `|Word`, `|upper`, `|pad`.
-  Tour fields: `title subtitle summary description full_title stops stories stops_label duration_range duration_modes distance
-  price reference_price preview preview_stops devices devices_included languages languages_and destination country themes
-  start end tickets start_stop end_stop url`. Use tokens wherever a sentence states a product fact.
-* **Templates** call renderers with `[[hg:NAME key=value]]`. A directive must fill a whole text node or attribute; the build
-  rejects a directive placed inside a sentence (that would mix languages).
-* **German static text**: the template stays English; `i18n/de.json` maps each static English string to German at build time.
+**Reference price and promotion**
 
-## 6. Publication and availability
+- `reference_price.kind` is `regular`, or `previous`. Use `previous` only for an established earlier selling price.
+- `"display": false` keeps the data but hides the struck-through reference and the promotion label. This is the current
+  decision for Imperial Vienna. The discount rendering still exists and returns with `display: true`.
+- Promotion dates are ISO dates or `null`. There are no countdowns and no invented deadlines.
 
-| `publication` | Meaning | Public output |
+**Missing prices:** `price_status: "unannounced"` is the only way to omit a price. A purchasable tour without a price fails
+validation; it never silently becomes free.
+
+**Currency formatting:** `currencies.json` defines the format per currency and locale. A non-breaking space is used wherever
+the symbol stands apart from the amount:
+
+| | English | German |
 |---|---|---|
-| `draft` | being prepared | nothing (pages, cards, search, counts, sitemap all exclude it; placements pointing at it warn or fail) |
-| `published` | announced on the site | according to availability |
-| `archived` | withdrawn | nothing; its URL is no longer built (404). No automatic redirect, see §7.10 |
+| EUR | €6.99 | 6,99 € |
+| JPY | ¥1,200 | 1.200 ¥ |
+| CZK | 290.00 Kč | 290,00 Kč |
+| CHF | CHF 14.90 | 14,90 CHF |
 
-| `availability` (published tours) | Catalogue card | Tour page | Search | Counts / filters | Sitemap |
-|---|---|---|---|---|---|
-| `available` | linked card with price | yes, with buy button | yes | "available now" | yes |
-| `coming_soon` | "Coming soon" card, not linked | no | no | "coming soon" | no |
-| `temporarily_unavailable` | linked card with "Temporarily unavailable" badge | yes, button disabled | yes | neither | yes |
+**Entitlement and preview:** `entitlement.devices` is the number of phones one purchase covers (1, 2, 3 …). `preview.stops` is
+the number of free stops, or `none`. Both are set per tour and are never assumed site-wide (§9).
 
-Destinations derive their status: available if at least one tour is available, otherwise coming soon (listed on Cities and
-the board, filter option disabled, search links to `/cities/#slug`).
-
-## 7. How to…
-
-All edits are JSON; run `npm run content:validate` after each, then `npm run build` and check `/preview/`.
-
-1. **Add a country**: append `{"id":"czechia","code":"CZ","name":{"en":"Czechia","de":"Tschechien"}}` to `countries.json`.
-2. **Add a destination**: create `destinations/<id>.json` (example in §8). Without `page` it is listed as coming soon; add
-   `page` copy and at least one tour with a page to generate `/cities/<slug>/`. Cities card, board, search, filter options and
-   counts update automatically.
-3. **Add a theme**: append to `themes.json`; it appears as a filter option once a tour uses it.
-4. **Add a tour**: create `tours/<id>.json` (example in §8). Its page, catalogue card, search entry, filter row, counts,
-   sitemap entry and German page are generated. No template, CSS, script or page list needs editing.
-5. **Add stops and stories**: append to `stops/<destination>.json` and `stories/<destination>.json`, then reference them in
-   the tour's `route.entries`. A story used by two tours links to the first tour in catalogue order.
-6. **Change a price**: edit `commercial.price.amount_minor` (and `reference_price` / `promotion` if needed).
-7. **Update availability**: edit `availability`. Coming soon → available also needs price, preview, narration, durations, route.
-8. **Add narration languages**: add the language to `languages.json` if new, then to `narration.languages` with `"status":"confirmed"`.
-   Use `planned` for announced-but-unrecorded languages and `unannounced` when nothing is known (never a placeholder).
-9. **Publish a completed tour**: `publication: "published"`, `availability: "available"`, all required facts confirmed or
-   provisional with `verify` notes; run `npm run content:report` and clear the verification list with the product owner.
-10. **Unpublish or archive**: `publication: "archived"` (or back to `draft`). The tour disappears from every list, search,
-    count, filter, featured selection and the sitemap; its URL returns 404. If a related page should receive visitors, add an
-    explicit redirect to `_redirects` (via `tools/build.py`) to *that* page only; never redirect to an unrelated product.
-11. **Change editorial placements**: edit ids in `placements.json` (homepage feature, story picks, footer link, demo tour).
-12. **Update a translation**: product text → the record's `de` value; component wording → `ui.json`; static page text → `i18n/de.json`.
-13. **Run validation**: `npm run content:validate` (errors name the file, record id, field, expected format and reason).
-14. **Build a review version**: `npm run build`; open `/preview/` (real data) and `/preview/fixtures/` (fictional data).
-15. **List facts awaiting verification**: `npm run content:report`.
-
-## 8. Complete example: a destination with its tour
+## 5. Routes and durations
 
 ```json
-// content/destinations/graz.json
-{
-  "id": "graz", "slug": "graz", "code": "GRZ", "country": "austria", "publication": "published", "order": 80,
-  "name": {"en": "Graz", "de": "Graz"}, "local_name": "Graz", "card_art": "cards/graz.svg",
-  "stamp": {"art": "cards/graz.svg", "issued": 2027},
-  "search_keywords": {"en": "graz austria city", "de": "graz österreich stadt"},
-  "page": {
-    "hero_title": {"en": "Graz, story by story.", "de": "Graz, Geschichte für Geschichte."},
-    "hero_lead": {"en": "…", "de": "…"},
-    "tours_heading": {"en": "Pick your walk.", "de": "Such dir deinen Spaziergang aus."},
-    "stories_heading": {"en": "…", "de": "…"}, "stories": ["the-clock-tower-bargain"],
-    "plan_tour": "graz-old-town", "faqs": []
-  }
+"route": {
+  "type": "point_to_point",            // or "circular": the last core entry repeats the first stop
+  "status": "provisional",
+  "entries": [                         // the core route in walking order
+    {"id": "stop-01", "stop": "graz-hauptplatz", "role": "core"},
+    {"id": "story-01-02", "story": "the-clock-tower-bargain"},   // a walking story on this segment
+    {"id": "stop-02", "stop": "graz-uhrturm", "role": "core"},
+    {"id": "micro-01", "stop": "graz-sporgasse-sign", "role": "micro"},
+    {"id": "stop-03", "stop": "graz-dom", "role": "flexible"}
+  ],
+  "branches": [
+    {"id": "schlossberg", "kind": "detour", "leaves": "stop-02", "rejoins": "stop-02",
+     "title": {"en": "Up the Schlossberg", "de": "Auf den Schlossberg"},
+     "entries": [{"id": "schlossberg-s1", "stop": "graz-schlossberg", "role": "flexible"},
+                 {"id": "schlossberg-w1", "story": "the-clock-tower-bargain"}],
+     "extra_metres": {"status": "provisional", "value": 600},
+     "extra_minutes": {"status": "unknown"}}
+  ]
 }
-// content/stops/graz.json
+```
+
+**Route entries**
+
+- Each tour assigns a role to every stop it uses:
+  - `core`: mandatory;
+  - `flexible`: may be left out of shorter modes;
+  - `micro`: a brief point, not numbered and not counted as a stop.
+- Every entry and branch has a stable `id`.
+- A core-route story must sit between two stops. It belongs to that segment.
+- `navigation` entries are app execution data: they are kept but never rendered.
+
+**Branches**
+
+- `detour` is an optional side trip; `alternative` is another way between two core stops.
+- `leaves` and `rejoins` must be core stop entries, with `rejoins` at or after `leaves`.
+- The same story may appear in several branches.
+- Extra distance and time carry verification states.
+
+**Derived counts:** numbered stops are core + flexible ("12 stops"). The build also derives separate counts for:
+
+- core, flexible, micro and optional (branch) stops;
+- unique stories (shown: "8 stories between") versus story occurrences;
+- detours and alternatives.
+
+**What the route list shows:** the core route. A confirmed detour appears at its departure point. Micro-stops, alternatives
+and navigation are not drawn, because the route interface was not redesigned.
+
+```json
+"durations": {"status": "provisional", "modes": [
+  {"id": "short",    "experience_minutes": 90,  "audio": {"status": "unknown"}},
+  {"id": "balanced", "experience_minutes": 120, "audio": {"status": "proposed", "minutes": 52}},
+  {"id": "full",     "experience_minutes": 150, "audio": {"status": "confirmed", "minutes": 61}}]}
+```
+
+**Durations**
+
+- `experience_minutes` is the estimated time on the walk, shown as "1 h 30".
+- `audio.minutes` is the measured narration length for that mode. It is never shown as walking time.
+- Modes are `short`, `balanced` and `full`: any subset, in increasing order.
+- The duration filter uses the balanced mode, or the middle mode if there is no balanced one.
+- A filter bucket is active when any mode falls into it. Matching on any mode is planned for Task 07.
+
+## 6. Publication, availability, destination pages
+
+| `publication` | Public output |
+|---|---|
+| `draft` | nothing |
+| `published` | according to availability |
+| `archived` | nothing. The URL returns 404, unless `redirect_to` names a genuinely relevant page; in that case the build writes that 301 for every language |
+
+| Tour `availability` | Catalogue card | Tour page | Search | Counts / filters | Sitemap |
+|---|---|---|---|---|---|
+| `available` | linked, with price | yes, with buy action | yes | "available now" | yes |
+| `coming_soon` | "Coming soon", not linked | no | no (until Task 07) | "coming soon" | no |
+| `temporarily_unavailable` | linked, "Temporarily unavailable" badge | yes, **no active purchase action** | yes | neither | yes |
+
+**Destination pages do not depend on tours.** A published destination with `page` copy has its own page:
+
+| Destination has | Its page shows | City card |
+|---|---|---|
+| available tours | tour cards (as before) | linked, "1 tour · 5 coming" |
+| only upcoming tours | the upcoming tours as catalogue stamp cards; lead "Two tours on the way." | linked, "2 coming" |
+| only temporarily unavailable tours | their tour cards, no purchase action | linked |
+| no tours (editorial destination) | no tours section; a link to all tours | linked, "0 tours" |
+| no `page` copy | — (directory entry only) | "Coming soon" card; search links to `/cities/#slug` |
+
+Archiving a destination's last tour does not remove the destination's page.
+
+## 7. Derived references (no second copy)
+
+| Text | Comes from |
+|---|---|
+| "Starts outside the Vienna State Opera, on Opernring, by U-Bahn Karlsplatz (U1, U2, U4). Ends at Heldenplatz." (tour page, Help, Vienna plan) | first and last core stops (`location`, `access`) + `ui.json` `route.start_end*` |
+| "Heldenplatz, a short walk back to the Opera." | last stop name + `practical.end_note` |
+| "…the State Opera and the Secession…" (Vienna FAQ) | the first `preview.stops` core stops (`name_in_sentence`) |
+| How it works samples (names and aria labels) | `samples[]` → route entry ids → stop and story records |
+| route anchors, story links, phone-preview stop | route entries |
+
+The deliberate editorial exceptions are listed in §11.
+
+## 8. Text, tokens, translations
+
+**Locales and strings**
+
+- `locales.json` sets the locale order (`en`, `de`).
+- Every localized field of a published record needs a text for every locale. A missing translation is a build error.
+- The site language is independent of the narration languages.
+- `ui.json` keys hold every string a component produces. Count texts have one form per plural category.
+
+**Tokens** work in `ui.json` and in record text:
+
+- Fields of the bound tour, a named tour or the destination: `{tour.title}`, `{tour:imperial-vienna.price}`, `{destination.name}`.
+- Claim-aware UI text inserted into a record: `{ui:faq.try_free}`.
+- Filters: `|word`, `|Word`, `|upper`, `|pad`.
+- Tour fields available as tokens: `title subtitle summary description full_title stops stories stops_label duration_range
+  duration_modes distance price reference_price preview preview_stops preview_stop_names devices devices_included languages
+  languages_and destination country themes start end tickets start_stop end_stop url`.
+
+**Directives:** in templates, `[[hg:NAME …]]` must fill a whole text node or attribute. The build rejects a directive inside a
+sentence, because that would mix languages on German pages.
+
+**Large counts and plural rules**
+
+- Number words (`|word`) exist for 0–20. Above that the digit is printed (21, 100, 500), so no count can fail.
+- `locales.json` → `plural_rule` names a rule in `tools/content/fmt.py` `PLURAL_RULES`. `one_other` covers English and
+  German. `one_few_other` is included as a worked example (Montenegrin/Croatian/Serbian type).
+- A future locale with other categories (`zero`, `two`, `few`, `many`) adds its rule function there and supplies those forms
+  in `ui.json`. Missing forms fall back to `other`.
+- Counts of 0, 1, 2, 20, 21, 100 and 500 are tested in `tests/test_counts.py`.
+
+**Untranslated static text:** `npm run i18n:report` lists static template strings that German pages would show in English,
+except words in `same-in-german.json`. It is a report, not a gate; the full localization pass is Task 11.
+
+**Approved German terms**
+
+- "Kostenlose Vorschau" (feature label).
+- "Kostenlos testen" (action, `tour.cta.try_free`; defined, not used by any current page).
+- "Erste Station kostenlos" (one free stop).
+- "App herunterladen".
+- "Vorübergehend nicht verfügbar".
+
+The approved plural "Erste 2 Stationen gratis" is unchanged.
+
+## 9. Site-wide claims in a mixed catalogue
+
+Marketing pages make statements about all tours: Home "2 phones included", How "First 2 stops free", and claims on About, Get
+the app, Terms, Help and Press. Each of these sentences is a `ui.json` entry marked with a claim: `preview`, `devices`, `qa` or
+`preview_qa`. The entry has one text per catalogue state:
+
+| State | When | Example (devices) |
+|---|---|---|
+| `uniform` | every available tour has it, with one value | "Every tour: 2 phones included." |
+| `all` | every available tour has it, with different values | "Every tour: at least 2 phones included." |
+| `some` | only some available tours | "Selected tours include a second phone for a companion." |
+| `none` | no available tour has it, or there are no available tours | "Each tour page shows what a purchase includes." |
+
+- The build picks the state from the records. Adding a tour with one phone, three free stops, no preview or no Q&A never
+  requires rewriting these pages, and no sentence claims more than is true.
+- Validation still requires every claim entry to define all four states in every locale.
+- `site.json` → `editorial_claims` lists free-form copy that describes Q&A as part of every walk (Home, How, Help, About,
+  Stories). When Q&A stops being universal, the build warns so that an editor can review that copy; it does not block
+  publication.
+
+## 10. How to…
+
+Edit the JSON, run `npm run content:validate`, then `npm run build`, and check the result locally.
+
+1. **Add a country:** append `{"id":"czechia","code":"CZ","name":{"en":"Czechia","de":"Tschechien"}}` to `countries.json`.
+2. **Add a destination:** create `destinations/<id>.json`. Without `page` it is only a directory entry; with `page` copy it
+   gets `/cities/<slug>/`, tours or not.
+3. **Add a theme:** append it to `themes.json`. It becomes a filter option once a tour uses it.
+4. **Add a tour:** create `tours/<id>.json` (example in §12). The build generates its page, card, search entry, filter row,
+   counts, sitemap entry and German page.
+5. **Add stops and stories:** append them to `stops/<destination>.json` and `stories/<destination>.json`. Then reference them
+   in `route.entries` or in a branch, with new entry ids.
+6. **Add a detour:** add a `branches[]` item of kind `detour` with `leaves` and `rejoins`, and set `detours.status`. Add
+   `{"id":"detours",…}` to `features` to list it under Included.
+7. **Change a price:** edit `commercial.price.amount_minor`. Use `reference_price.display` and `promotion.display` to show or
+   hide a discount.
+8. **Update availability:** edit `availability`. Going from coming soon to available also needs price, preview, narration,
+   Q&A, durations and route.
+9. **Add narration languages:** add the language to `languages.json` if it is new, then to `narration.languages`. Use
+   `planned` for announced languages and `unannounced` when nothing is known. Never use a placeholder language.
+10. **Record an app-handoff value:** put it under `proposed`, or give the state `proposed` (audio lengths, extra minutes, app
+    id). It appears in the report and never on the site.
+11. **Publish a completed tour:** set `published` and `available`, with every fact at least provisional. Then run
+    `npm run content:report` and settle the list with the product owner.
+12. **Unpublish or archive:** set `publication: "archived"`.
+    - The tour leaves every list, count, filter, featured selection and the sitemap.
+    - Its URL returns 404.
+    - Optionally add `redirect_to` pointing to a genuinely relevant page. Never redirect to an unrelated product.
+    - The destination page stays.
+13. **Change editorial placements:** edit the ids in `placements.json`.
+14. **Update a translation:**
+    - record text → its `de` value;
+    - component text → `ui.json`;
+    - static template text → `src/i18n/de.json`.
+    - Then run `npm run i18n:report`.
+15. **Run validation:** `npm run content:validate`. Each error names the record kind, id, file, field, expected format and
+    reason.
+16. **Build a review version:** put the changed `content/` and/or `templates/` under `next/`, with the same layout as `src/`.
+    `npm run build` then builds them into `/preview/` (noindex) next to the unchanged site. Delete `next/` afterwards.
+17. **Sync the canvas:** `npm run build` regenerates `src/canvas/PM-*.dc.html`. Publish those files to the Claude Design canvas,
+    then run `npm run canvas:check -- --canvas <folder with the canvas pages>`.
+
+## 11. Remaining editorial exceptions
+
+These texts mention products or places but stay editorial. Check them by hand when the catalogue changes:
+
+| Where | Text | Why not derived |
+|---|---|---|
+| tour `summary`, `description`, `seo_description` | "from the State Opera to Heldenplatz" | German case agreement ("von der Staatsoper zum Heldenplatz") |
+| Help and Vienna FAQ | "A walk from the (State) Opera to the Hofburg…" | names an area, not a stop |
+| `demo.sentences` | narration transcript | recorded audio |
+| `build.py` TITLES (Home and Help meta) | "Start in Vienna" | SEO copy |
+| Cities lead, Help group heading "Walking tours in Vienna" | Vienna as the first city | editorial |
+| Press | "from Vienna", company location | company fact |
+| Q&A marketing copy (Home, How, Help, About, Stories) | "ask your guide" | free-form; covered by the `editorial_claims` warning |
+
+## 12. Complete example: a tour with a core route, a detour, stories and durations
+
+Graz is an illustration, not a planned product. Each object goes into its own file, and the `//` comments are not valid JSON.
+
+```json
+// src/content/destinations/graz.json
+{"id": "graz", "slug": "graz", "code": "GRZ", "country": "austria", "publication": "published", "order": 80,
+ "name": {"en": "Graz", "de": "Graz"}, "local_name": "Graz", "card_art": "cards/graz.svg",
+ "stamp": {"art": "cards/graz.svg", "issued": 2027},
+ "search_keywords": {"en": "graz austria", "de": "graz österreich"},
+ "page": {"hero_title": {"en": "Graz, story by story.", "de": "Graz, Geschichte für Geschichte."},
+          "hero_lead": {"en": "…", "de": "…"},
+          "tours_heading": {"en": "Pick your walk.", "de": "Such dir deinen Spaziergang aus."}}}
+// src/content/stops/graz.json
 [
   {"id": "graz-hauptplatz", "destination": "graz", "name": {"en": "Hauptplatz", "de": "Hauptplatz"},
+   "location": {"en": "on Hauptplatz", "de": "am Hauptplatz"}, "access": {"en": "by the tram stop", "de": "bei der Straßenbahn"},
    "street": {"en": "Hauptplatz", "de": "Hauptplatz"}, "coordinates": {"status": "unknown"}},
-  {"id": "graz-uhrturm", "destination": "graz", "name": {"en": "Clock Tower", "de": "Uhrturm"}, "coordinates": {"status": "unknown"}}
+  {"id": "graz-uhrturm", "destination": "graz", "name": {"en": "Clock Tower", "de": "Uhrturm"}, "coordinates": {"status": "unknown"}},
+  {"id": "graz-schlossberg", "destination": "graz", "name": {"en": "Schlossberg", "de": "Schlossberg"}, "coordinates": {"status": "unknown"}},
+  {"id": "graz-dom", "destination": "graz", "name": {"en": "Cathedral", "de": "Dom"}, "coordinates": {"status": "unknown"}}
 ]
-// content/stories/graz.json
+// src/content/stories/graz.json
 [{"id": "the-clock-tower-bargain", "destination": "graz", "publication": "published", "availability": "available",
   "title": {"en": "The clock tower bargain", "de": "Der Handel um den Uhrturm"}}]
-// content/tours/graz-old-town.json
+// src/content/tours/graz-old-town.json
 {
-  "id": "graz-old-town", "slug": "graz-old-town", "code": "GO", "order": 80, "publication": "published",
-  "availability": "available", "destination": "graz", "themes": ["history"], "issued": 2027,
+  "id": "graz-old-town", "slug": "graz-old-town", "code": "GO", "order": 80,
+  "publication": "published", "availability": "available", "destination": "graz", "themes": ["history"], "issued": 2027,
   "title": {"en": "Graz Old Town", "de": "Grazer Altstadt"},
-  "summary": {"en": "…", "de": "…"}, "art": "stamps/graz-old-town.svg",
-  "commercial": {"price_status": "announced", "currency": "EUR", "purchase_unit": "tour",
-                 "price": {"amount_minor": 699}, "entitlement": {"devices": 2}},
-  "preview": {"status": "confirmed", "stops": 2},
-  "narration": {"status": "confirmed", "languages": ["en", "de"]},
-  "durations": {"status": "provisional", "modes": [{"id": "short", "minutes": 60}, {"id": "balanced", "minutes": 90}]},
-  "distance": {"status": "unknown"},
-  "detours": {"status": "unknown"},
-  "features": ["stops-stories", "pace", "offline"],
+  "summary": {"en": "Squares, steps and a tower that was never sold.", "de": "Plätze, Stiegen und ein Turm, der nie verkauft wurde."},
+  "commercial": {"status": "provisional", "price_status": "announced", "currency": "EUR", "purchase_unit": "tour",
+                 "price": {"amount_minor": 699}, "entitlement": {"devices": 1}},
+  "preview": {"status": "provisional", "stops": 1},
+  "narration": {"status": "provisional", "languages": ["en", "de"]},
+  "qa": {"status": "provisional", "available": false},
+  "app_product_id": {"status": "unknown"},
+  "durations": {"status": "provisional", "modes": [
+    {"id": "short", "experience_minutes": 50, "audio": {"status": "unknown"}},
+    {"id": "balanced", "experience_minutes": 75, "audio": {"status": "proposed", "minutes": 31}}]},
+  "distance": {"status": "provisional", "metres": 2400},
+  "detours": {"status": "provisional"},
+  "features": [{"id": "stops-stories", "status": "provisional"}, {"id": "pace", "status": "provisional"},
+               {"id": "detours", "status": "provisional"}, {"id": "offline", "status": "provisional"}],
   "route": {"type": "point_to_point", "status": "provisional",
-            "entries": [{"stop": "graz-hauptplatz"}, {"story": "the-clock-tower-bargain"}, {"stop": "graz-uhrturm"}]},
-  "practical": {"start": {"en": "Starts on Hauptplatz. Ends at the Clock Tower.", "de": "Start am Hauptplatz, Ende am Uhrturm."},
-                "end": {"en": "Clock Tower.", "de": "Uhrturm."}},
+    "entries": [{"id": "stop-01", "stop": "graz-hauptplatz", "role": "core"},
+                {"id": "story-01-02", "story": "the-clock-tower-bargain"},
+                {"id": "stop-02", "stop": "graz-uhrturm", "role": "core"},
+                {"id": "stop-03", "stop": "graz-dom", "role": "flexible"}],
+    "branches": [{"id": "schlossberg", "kind": "detour", "leaves": "stop-02", "rejoins": "stop-02",
+                  "title": {"en": "Up the Schlossberg", "de": "Auf den Schlossberg"},
+                  "entries": [{"id": "schlossberg-s1", "stop": "graz-schlossberg", "role": "flexible"},
+                              {"id": "schlossberg-w1", "story": "the-clock-tower-bargain"}],
+                  "extra_metres": {"status": "provisional", "value": 600}, "extra_minutes": {"status": "unknown"}}]},
+  "practical": {"tickets": {"en": "None needed.", "de": "Keine nötig."}},
   "seo_description": {"en": "Self-guided audio walking tour of Graz: {tour.stops} stops, {tour.duration_range}.",
                       "de": "Selbstgeführter Audio-Stadtspaziergang durch Graz: {tour.stops} Stationen, {tour.duration_range}."},
-  "verify": [{"field": "commercial.price", "value": "€6.99", "note": "not confirmed"}]
+  "verify_notes": {"commercial": "Illustration price.", "route": "Illustration route."}
 }
 ```
 
-(Graz is an illustration only, not a planned product. Comments are not valid JSON: write each record to its own file.)
+With the art file `cards/graz.svg` in place (the tour has no `art`, so it uses the destination card), these records produce the following. This was checked by
+rendering the example during Task 03.1 with existing art substituted:
 
-## 9. Validation
+- "3 stops, 1 story between" and "50 min – 1 h 15";
+- "First stop free" / "Erste Station kostenlos" and "1 phone included";
+- a "1 detour" item in the Included list;
+- "Starts on Hauptplatz, by the tram stop. Ends at Cathedral.";
+- all prices, counts and filter rows.
 
-`tools/content/model.py` checks, before anything is generated: unique ids; valid, unique slugs; existing references
-(country, destination, themes, stops, stories, features, FAQ scopes, placements); stops belonging to the tour's destination;
-route order (stop first and last, stories between stops, detours only when confirmed, circular vs point-to-point); positive
-whole minutes in increasing order; positive whole metres; supported currencies; integer minor-unit prices; reference above
-price; promotion dates; publication and availability states; price, narration, preview and entitlement present for
-purchasable tours; translations for every locale; media files present; no fixture records in the real catalogue (and only
-fixture records in the fixture set); no draft placed on a page; site-wide claims true for every available tour; and in
-`generate.py`: unique generated paths and scripts, and directives that never share a sentence with template text.
-Errors stop the build and write nothing. Each error names the record kind, id, file, field, expected format and reason, e.g.
+The proposed 31-minute audio length stays off the site.
 
-```
-[ERROR] tour "elm-avenue" (tours/elm-avenue.json) field `commercial.price.amount_minor`: expected a non-negative integer in
-minor units of EUR (e.g. 699 for 6.99); got '5.00'
-```
+## 13. Validation, build, fixtures
 
-Unknown is never the same as missing, empty, false or zero: `{"status":"unknown"}` is explicit and valid; an absent field is
-an error; `"items": []` means zero confirmed detours; `price_status: "unannounced"` is not free.
+`tools/content/model.py` validates before anything is written. Errors stop the build, and nothing is written. It checks:
 
-Provisional values (the current website figures) are valid for the review build and are listed by `npm run content:report`
-for final verification. They are not treated as confirmed product information.
-
-## 10. Build, preview, fixtures
+- ids, slugs and every reference, including branch `leaves`/`rejoins`, entry ids and stop destinations;
+- route order and roles;
+- durations and audio lengths, distances, and extra metres and minutes;
+- currencies and minor-unit prices; that the reference price is above the price; promotion dates;
+- publication, availability and verification states;
+- that a purchasable tour has a price, narration, preview, Q&A and route;
+- translations and media;
+- that the real catalogue contains no fixture records;
+- that no placement shows a draft;
+- that each claim text covers all four states;
+- that every redirect points to an existing page;
+- in `generate.py`: unique generated paths and scripts, and no directive inside a sentence.
 
 | Command | Does |
 |---|---|
 | `npm run content:validate` | validate the real catalogue |
-| `npm run content:report` | list fields that need product or app verification |
-| `npm run test:content` | validation, invalid-record, workflow, mutation, determinism and isolation tests |
-| `npm run build` | production site (unchanged until promotion) + `/preview/` (content-driven) + `/preview/fixtures/` |
-| `python3 tools/content/generate.py check --content … --templates … --canvas src/canvas` | canvas sync check |
+| `npm run content:report` | regenerate `reports/content-verification.md` |
+| `npm run i18n:report` | untranslated static template text |
+| `npm run test:content` | validation, invalid records, workflow, mutation, catalogue states, counts, determinism, isolation |
+| `npm run build` | generate pages → `tools/build.py` → prerender → showcase → optional `/preview/` (from `next/`) → `/preview/fixtures/` |
+| `npm run canvas:check -- --canvas DIR` | compare a canvas folder with the generated pages |
 
-Pipeline: `content/` + `templates/` → `tools/content/generate.py` → `canvas/<Page>.dc.html` (English, also the Claude Design
-canvas) + `canvas/de/<Page>.dc.html` + `canvas/pages.json` → `tools/build.py` (unchanged pipeline: German static text, links,
-scripts, metadata, sitemap) → `tools/prerender.py`.
+**Fixtures** (`fixtures/content/`): fictional records marked `"fixture": true`. They share the real UI strings and formats, but
+not the real records. They are built only into `/preview/fixtures/`, with:
 
-**Fixtures** (`fixtures/content/`): fictional countries, destinations, tours and stories marked `"fixture": true`. They share
-the real UI strings and formats (`--base`) but never the real records. They are built only into `/preview/fixtures/` with
-noindex, a "Demonstration data" banner, their own search index and a `fixture-sitemap.xml`, and the real build rejects any
-fixture record.
+- noindex;
+- a demonstration banner;
+- their own search index;
+- a `fixture-sitemap.xml`.
 
-**Canvas.** The Claude Design canvas shows the generated English pages. After a content change, regenerate and publish the
-generated `PM-*.dc.html` files to the canvas; never edit product facts in the canvas. `generate.py check` reports drift.
-The canvas-only wrappers (`PM-Home-Mobile`, `PM-Home-Tablet`) are views, not content.
+The real build rejects any fixture record.
 
-## 11. Future app integration (boundaries)
+## 14. Future app integration (boundaries)
 
-Not integrated. The app schema was not inspected, so no compatibility is claimed; ids are website ids pending app verification.
+The app is not integrated. The app repository is out of scope and was not inspected, so no compatibility is claimed.
 
-| Likely shared with an app catalogue or backend | Website-only (editorial) |
+| Likely shared with an app catalogue | Website-only |
 |---|---|
-| tour id, destination id, country id; tour title; availability; price, currency, reference price, promotion dates; narration languages; duration modes; distance; companion entitlement; free preview; features; route entries with stop and story ids; stop names and coordinates; story titles | summaries and descriptions, SEO text, page copy (hero, local tips, plan), homepage and story placements, FAQs, stamp art, search keywords, the phone-preview transcript |
+| tour, destination and country ids; `app_product_id`; title; availability; price, currency, reference price, promotion dates; narration languages; duration modes with experience and audio minutes; distance; device entitlement; preview; Q&A availability; features; route entries, roles and branches with ids; stop names and coordinates; story titles | summaries, descriptions, SEO text, page copy, placements, FAQs, stamp art, search keywords, phone-preview transcript, samples |
 
-Navigation entries and app playback data belong to the app and are never rendered. A later sync can write the shared fields
-into these JSON records (same ids) without changing templates.
+Navigation entries and playback data belong to the app and are never rendered. A future sync can write the shared fields
+into these records (same ids, `proposed` until approved) without changing any template.

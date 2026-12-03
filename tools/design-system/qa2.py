@@ -5,7 +5,10 @@ import json, sys
 from playwright.sync_api import sync_playwright
 port, out = sys.argv[1], sys.argv[2]
 VP = [tuple(map(int, v.split('x'))) for v in sys.argv[3].split(',')]
-PAGES = sys.argv[4].split(',') if len(sys.argv) > 4 and sys.argv[4] else ['/', '/tours/', '/tours/imperial-vienna/', '/cities/', '/cities/vienna/', '/how-it-works/', '/help/', '/privacy/', '/about/', '/stories/', '/contact/']
+# every page is checked in English and German (the /de prefix is added below), so a German path given here is
+# normalised to its English path instead of being requested as /de/de/… (Task 03.1 harness fix)
+_norm = lambda u: u[3:] if u.startswith('/de/') else ('/' if u == '/de' else u)
+PAGES = list(dict.fromkeys(_norm(u) for u in sys.argv[4].split(','))) if len(sys.argv) > 4 and sys.argv[4] else ['/', '/tours/', '/tours/imperial-vienna/', '/cities/', '/cities/vienna/', '/how-it-works/', '/help/', '/privacy/', '/about/', '/stories/', '/contact/']
 JS = r"""(scope) => { const vw = document.documentElement.clientWidth, vh = innerHeight;
  const out = {overflow: document.documentElement.scrollWidth - vw, out: [], clip: [], overlap: []};
  const root = document.querySelector(scope) || document.body;

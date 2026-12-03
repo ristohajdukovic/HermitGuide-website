@@ -13,6 +13,18 @@
     "street": {
       "en": "Harbour Gate Square",
       "de": "Harbour Gate-Platz"
+    },
+    "location": {
+      "en": "at the Harbour Gate",
+      "de": "am Hafentor"
+    },
+    "access": {
+      "en": "by the ferry pier",
+      "de": "beim Fähranleger"
+    },
+    "name_in_sentence": {
+      "en": "the Harbour Gate",
+      "de": "das Hafentor"
     }
   },
   {
@@ -25,6 +37,10 @@
     },
     "coordinates": {
       "status": "unknown"
+    },
+    "name_in_sentence": {
+      "en": "the Lighthouse Steps",
+      "de": "die Leuchtturmstufen"
     }
   },
   {
@@ -97,6 +113,10 @@
     },
     "coordinates": {
       "status": "unknown"
+    },
+    "location": {
+      "en": "in Lantern Lane",
+      "de": "in der Laternengasse"
     }
   },
   {
@@ -118,6 +138,30 @@
     "name": {
       "en": "North Pier",
       "de": "North Pier"
+    },
+    "coordinates": {
+      "status": "unknown"
+    }
+  },
+  {
+    "fixture": true,
+    "id": "port-aster-net-lofts",
+    "destination": "port-aster",
+    "name": {
+      "en": "Net Lofts",
+      "de": "Net Lofts"
+    },
+    "coordinates": {
+      "status": "unknown"
+    }
+  },
+  {
+    "fixture": true,
+    "id": "port-aster-signal-hill",
+    "destination": "port-aster",
+    "name": {
+      "en": "Signal Hill",
+      "de": "Signal Hill"
     },
     "coordinates": {
       "status": "unknown"

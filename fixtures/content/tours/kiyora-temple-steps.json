@@ -19,8 +19,12 @@
     "de": "Fiktive Demonstrationstour in Kiyora."
   },
   "art": "stamps/coffee-houses-of-vienna.svg",
+  "app_product_id": {
+    "status": "unknown"
+  },
   "issued": 2027,
   "commercial": {
+    "status": "provisional",
     "price_status": "announced",
     "currency": "JPY",
     "purchase_unit": "tour",
@@ -32,29 +36,42 @@
     }
   },
   "preview": {
-    "status": "confirmed",
+    "status": "provisional",
     "stops": 2
   },
   "narration": {
-    "status": "confirmed",
+    "status": "provisional",
     "languages": [
       "en"
     ]
+  },
+  "qa": {
+    "status": "provisional",
+    "available": true
   },
   "durations": {
     "status": "provisional",
     "modes": [
       {
         "id": "short",
-        "minutes": 75
+        "experience_minutes": 75,
+        "audio": {
+          "status": "unknown"
+        }
       },
       {
         "id": "balanced",
-        "minutes": 105
+        "experience_minutes": 105,
+        "audio": {
+          "status": "unknown"
+        }
       },
       {
         "id": "full",
-        "minutes": 140
+        "experience_minutes": 140,
+        "audio": {
+          "status": "unknown"
+        }
       }
     ]
   },
@@ -66,45 +83,68 @@
     "status": "unknown"
   },
   "features": [
-    "stops-stories",
-    "pace",
-    "detours",
-    "offline"
+    {
+      "id": "stops-stories",
+      "status": "provisional"
+    },
+    {
+      "id": "pace",
+      "status": "provisional"
+    },
+    {
+      "id": "detours",
+      "status": "provisional"
+    },
+    {
+      "id": "offline",
+      "status": "provisional"
+    }
   ],
   "route": {
     "type": "point_to_point",
+    "status": "provisional",
     "entries": [
       {
-        "stop": "kiyora-kiyora-stop-a"
+        "id": "s01",
+        "stop": "kiyora-kiyora-stop-a",
+        "role": "core"
       },
       {
-        "stop": "kiyora-kiyora-stop-b"
+        "id": "s02",
+        "stop": "kiyora-kiyora-stop-b",
+        "role": "core"
       },
       {
+        "id": "w01",
         "story": "tea-at-the-third-bell"
       },
       {
-        "stop": "kiyora-kiyora-stop-c"
+        "id": "s03",
+        "stop": "kiyora-kiyora-stop-c",
+        "role": "core"
       },
       {
-        "stop": "kiyora-kiyora-stop-d"
+        "id": "s04",
+        "stop": "kiyora-kiyora-stop-d",
+        "role": "core"
       },
       {
-        "stop": "kiyora-kiyora-stop-e"
+        "id": "s05",
+        "stop": "kiyora-kiyora-stop-e",
+        "role": "core"
       },
       {
-        "stop": "kiyora-kiyora-stop-f"
+        "id": "s06",
+        "stop": "kiyora-kiyora-stop-f",
+        "role": "core"
       }
-    ]
+    ],
+    "branches": []
   },
   "practical": {
-    "start": {
-      "en": "Starts at the first fictional stop.",
-      "de": "Start an der ersten fiktiven Station."
-    },
-    "end": {
-      "en": "Ends at the last fictional stop.",
-      "de": "Ende an der letzten fiktiven Station."
+    "end_note": {
+      "en": "the last fictional stop",
+      "de": "die letzte fiktive Station"
     }
   },
   "seo_description": {

@@ -1,0 +1,156 @@
+{
+  "fixture": true,
+  "id": "greywater-mills",
+  "slug": "greywater-mills",
+  "code": "GM",
+  "order": 250,
+  "publication": "published",
+  "availability": "temporarily_unavailable",
+  "destination": "greywater",
+  "themes": [
+    "history"
+  ],
+  "title": {
+    "en": "Greywater Mills",
+    "de": "Greywater Mills (DE)"
+  },
+  "summary": {
+    "en": "Fictional demonstration tour in Greywater.",
+    "de": "Fiktive Demonstrationstour in Grauwasser."
+  },
+  "art": "stamps/smells-of-vienna.svg",
+  "app_product_id": {
+    "status": "unknown"
+  },
+  "issued": 2027,
+  "commercial": {
+    "status": "provisional",
+    "price_status": "announced",
+    "currency": "EUR",
+    "purchase_unit": "tour",
+    "price": {
+      "amount_minor": 800
+    },
+    "entitlement": {
+      "devices": 2
+    }
+  },
+  "preview": {
+    "status": "provisional",
+    "stops": 2
+  },
+  "narration": {
+    "status": "provisional",
+    "languages": [
+      "en"
+    ]
+  },
+  "qa": {
+    "status": "unknown"
+  },
+  "durations": {
+    "status": "provisional",
+    "modes": [
+      {
+        "id": "short",
+        "experience_minutes": 75,
+        "audio": {
+          "status": "unknown"
+        }
+      },
+      {
+        "id": "balanced",
+        "experience_minutes": 105,
+        "audio": {
+          "status": "unknown"
+        }
+      },
+      {
+        "id": "full",
+        "experience_minutes": 140,
+        "audio": {
+          "status": "unknown"
+        }
+      }
+    ]
+  },
+  "distance": {
+    "status": "provisional",
+    "metres": 4200
+  },
+  "detours": {
+    "status": "unknown"
+  },
+  "features": [
+    {
+      "id": "stops-stories",
+      "status": "provisional"
+    },
+    {
+      "id": "pace",
+      "status": "provisional"
+    },
+    {
+      "id": "detours",
+      "status": "provisional"
+    },
+    {
+      "id": "offline",
+      "status": "provisional"
+    }
+  ],
+  "route": {
+    "type": "point_to_point",
+    "status": "provisional",
+    "entries": [
+      {
+        "id": "s01",
+        "stop": "greywater-greywater-stop-a",
+        "role": "core"
+      },
+      {
+        "id": "s02",
+        "stop": "greywater-greywater-stop-b",
+        "role": "core"
+      },
+      {
+        "id": "s03",
+        "stop": "greywater-greywater-stop-c",
+        "role": "core"
+      },
+      {
+        "id": "s04",
+        "stop": "greywater-greywater-stop-d",
+        "role": "core"
+      },
+      {
+        "id": "s05",
+        "stop": "greywater-greywater-stop-e",
+        "role": "core"
+      }
+    ],
+    "branches": []
+  },
+  "practical": {
+    "end_note": {
+      "en": "the last fictional stop",
+      "de": "die letzte fiktive Station"
+    }
+  },
+  "seo_description": {
+    "en": "Fictional demonstration tour: {tour.stops} stops.",
+    "de": "Fiktive Demonstrationstour: {tour.stops} Stationen."
+  },
+  "demo": {
+    "sentences": {
+      "en": [
+        "This is a fictional demonstration stop.",
+        "Nothing here describes a real place."
+      ],
+      "de": [
+        "Dies ist eine fiktive Demonstrationsstation.",
+        "Nichts hier beschreibt einen echten Ort."
+      ]
+    }
+  }
+}

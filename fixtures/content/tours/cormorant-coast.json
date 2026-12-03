@@ -19,8 +19,12 @@
     "de": "Fiktive Demonstrationstour in Saint-Aubrelle-sur-la-Grande-Rivière-des-Cormorans."
   },
   "art": "stamps/imperial-vienna.svg",
+  "app_product_id": {
+    "status": "unknown"
+  },
   "issued": 2027,
   "commercial": {
+    "status": "provisional",
     "price_status": "announced",
     "currency": "EUR",
     "purchase_unit": "tour",
@@ -32,30 +36,43 @@
     }
   },
   "preview": {
-    "status": "confirmed",
+    "status": "provisional",
     "stops": 2
   },
   "narration": {
-    "status": "confirmed",
+    "status": "provisional",
     "languages": [
       "en",
       "fr"
     ]
+  },
+  "qa": {
+    "status": "provisional",
+    "available": true
   },
   "durations": {
     "status": "provisional",
     "modes": [
       {
         "id": "short",
-        "minutes": 75
+        "experience_minutes": 75,
+        "audio": {
+          "status": "unknown"
+        }
       },
       {
         "id": "balanced",
-        "minutes": 105
+        "experience_minutes": 105,
+        "audio": {
+          "status": "unknown"
+        }
       },
       {
         "id": "full",
-        "minutes": 140
+        "experience_minutes": 140,
+        "audio": {
+          "status": "unknown"
+        }
       }
     ]
   },
@@ -67,45 +84,68 @@
     "status": "unknown"
   },
   "features": [
-    "stops-stories",
-    "pace",
-    "detours",
-    "offline"
+    {
+      "id": "stops-stories",
+      "status": "provisional"
+    },
+    {
+      "id": "pace",
+      "status": "provisional"
+    },
+    {
+      "id": "detours",
+      "status": "provisional"
+    },
+    {
+      "id": "offline",
+      "status": "provisional"
+    }
   ],
   "route": {
     "type": "point_to_point",
+    "status": "provisional",
     "entries": [
       {
-        "stop": "saint-aubrelle-saint-aubrelle-stop-a"
+        "id": "s01",
+        "stop": "saint-aubrelle-saint-aubrelle-stop-a",
+        "role": "core"
       },
       {
+        "id": "w01",
         "story": "the-cormorant-census"
       },
       {
-        "stop": "saint-aubrelle-saint-aubrelle-stop-b"
+        "id": "s02",
+        "stop": "saint-aubrelle-saint-aubrelle-stop-b",
+        "role": "core"
       },
       {
-        "stop": "saint-aubrelle-saint-aubrelle-stop-c"
+        "id": "s03",
+        "stop": "saint-aubrelle-saint-aubrelle-stop-c",
+        "role": "core"
       },
       {
-        "stop": "saint-aubrelle-saint-aubrelle-stop-d"
+        "id": "s04",
+        "stop": "saint-aubrelle-saint-aubrelle-stop-d",
+        "role": "core"
       },
       {
-        "stop": "saint-aubrelle-saint-aubrelle-stop-e"
+        "id": "s05",
+        "stop": "saint-aubrelle-saint-aubrelle-stop-e",
+        "role": "core"
       },
       {
-        "stop": "saint-aubrelle-saint-aubrelle-stop-f"
+        "id": "s06",
+        "stop": "saint-aubrelle-saint-aubrelle-stop-f",
+        "role": "core"
       }
-    ]
+    ],
+    "branches": []
   },
   "practical": {
-    "start": {
-      "en": "Starts at the first fictional stop.",
-      "de": "Start an der ersten fiktiven Station."
-    },
-    "end": {
-      "en": "Ends at the last fictional stop.",
-      "de": "Ende an der letzten fiktiven Station."
+    "end_note": {
+      "en": "the last fictional stop",
+      "de": "die letzte fiktive Station"
     }
   },
   "seo_description": {

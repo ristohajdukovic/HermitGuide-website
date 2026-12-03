@@ -19,8 +19,12 @@
     "de": "Fiktive Demonstrationstour in Ulmenbrück."
   },
   "art": "stamps/smells-of-vienna.svg",
+  "app_product_id": {
+    "status": "unknown"
+  },
   "issued": 2027,
   "commercial": {
+    "status": "provisional",
     "price_status": "announced",
     "currency": "EUR",
     "purchase_unit": "tour",
@@ -32,21 +36,28 @@
     }
   },
   "preview": {
-    "status": "confirmed",
+    "status": "provisional",
     "stops": 1
   },
   "narration": {
-    "status": "confirmed",
+    "status": "provisional",
     "languages": [
       "de"
     ]
+  },
+  "qa": {
+    "status": "planned",
+    "available": true
   },
   "durations": {
     "status": "provisional",
     "modes": [
       {
         "id": "balanced",
-        "minutes": 50
+        "experience_minutes": 50,
+        "audio": {
+          "status": "unknown"
+        }
       }
     ]
   },
@@ -58,42 +69,63 @@
     "status": "unknown"
   },
   "features": [
-    "stops-stories",
-    "pace",
-    "detours",
-    "offline"
+    {
+      "id": "stops-stories",
+      "status": "provisional"
+    },
+    {
+      "id": "pace",
+      "status": "provisional"
+    },
+    {
+      "id": "detours",
+      "status": "provisional"
+    },
+    {
+      "id": "offline",
+      "status": "provisional"
+    }
   ],
   "route": {
     "type": "point_to_point",
+    "status": "provisional",
     "entries": [
       {
-        "stop": "elmbridge-elmbridge-stop-a"
+        "id": "s01",
+        "stop": "elmbridge-elmbridge-stop-a",
+        "role": "core"
       },
       {
-        "stop": "elmbridge-elmbridge-stop-b"
+        "id": "s02",
+        "stop": "elmbridge-elmbridge-stop-b",
+        "role": "core"
       },
       {
+        "id": "w01",
         "story": "a-bridge-of-elms"
       },
       {
-        "stop": "elmbridge-elmbridge-stop-c"
+        "id": "s03",
+        "stop": "elmbridge-elmbridge-stop-c",
+        "role": "core"
       },
       {
-        "stop": "elmbridge-elmbridge-stop-d"
+        "id": "s04",
+        "stop": "elmbridge-elmbridge-stop-d",
+        "role": "core"
       },
       {
-        "stop": "elmbridge-elmbridge-stop-e"
+        "id": "s05",
+        "stop": "elmbridge-elmbridge-stop-e",
+        "role": "core"
       }
-    ]
+    ],
+    "branches": []
   },
   "practical": {
-    "start": {
-      "en": "Starts at the first fictional stop.",
-      "de": "Start an der ersten fiktiven Station."
-    },
-    "end": {
-      "en": "Ends at the last fictional stop.",
-      "de": "Ende an der letzten fiktiven Station."
+    "end_note": {
+      "en": "the last fictional stop",
+      "de": "die letzte fiktive Station"
     }
   },
   "seo_description": {

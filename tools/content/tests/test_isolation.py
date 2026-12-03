@@ -42,10 +42,10 @@ check('no fixture sitemap at a crawler location', not (fx / 'sitemap.xml').exist
 fjs = (fx / 'assets/js/pages/home.js').read_text()
 rjs = (SITE / 'assets/js/pages/home.js').read_text()
 check('fixture search data lives only in fixture scripts', 'Harbour Lights' in fjs and 'Harbour Lights' not in rjs)
-check('real catalogue counts unchanged by fixtures', '<span class="mono lc-len">1 tour · 5 coming</span>' in (SITE / 'preview/cities/index.html').read_text())
+check('real catalogue counts unchanged by fixtures', '<span class="mono lc-len">1 tour · 5 coming</span>' in (SITE / 'cities/index.html').read_text())
 allfx = ''.join(p.read_text() for p in fx.rglob('*.html')) + ''.join(p.read_text() for p in fx.rglob('*.js'))
 check('fixture drafts and archived tours never rendered', 'Unreleased Draft Tour' not in allfx and 'Retired Walk' not in allfx and 'A story still in draft' not in allfx)
-check('fixture destination without available tours has no page', not (fx / 'cities/oldmere').exists())
+check('upcoming-only fixture destination keeps its own page (Task 03.1)', (fx / 'cities/oldmere/index.html').exists())
 check('real site has no fixture banner', not any('data-fixture-banner' in p.read_text() for p in SITE.rglob('*.html') if 'fixtures' not in p.parts))
 w = max(len(n) for n, _, _ in res)
 for n, ok, d in res:

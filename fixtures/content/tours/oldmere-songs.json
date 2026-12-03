@@ -19,13 +19,20 @@
     "de": "Fiktive Demonstrationstour in Altmeer."
   },
   "art": "stamps/smells-of-vienna.svg",
+  "app_product_id": {
+    "status": "unknown"
+  },
   "commercial": {
+    "status": "unknown",
     "price_status": "unannounced"
   },
   "preview": {
     "status": "unknown"
   },
   "narration": {
+    "status": "unknown"
+  },
+  "qa": {
     "status": "unknown"
   },
   "durations": {

@@ -27,7 +27,8 @@ def build_variant(base, tmp_src, tmp_out, content=None):
     for d in (tmp_src, tmp_out):
         shutil.rmtree(d, ignore_errors=True)
     shutil.copytree(ROOT / 'src', tmp_src)
-    shutil.copytree(ROOT / 'next', tmp_src, dirs_exist_ok=True)
+    if (ROOT / 'next').exists():
+        shutil.copytree(ROOT / 'next', tmp_src, dirs_exist_ok=True)
     if (tmp_src / 'content').exists():   # Task 03: canvas pages are rendered from the content records and templates
         cmd = [sys.executable, str(ROOT / 'tools/content/generate.py'), 'generate', '--templates', str(tmp_src / 'templates'), '--out', str(tmp_src)]
         if content:
@@ -65,14 +66,16 @@ def build_variant(base, tmp_src, tmp_out, content=None):
 
 
 def main():
-    if not (ROOT / 'next').exists():
-        print('no review preview: next/ does not exist (nothing to build)'); return
-    build_variant(BASE, TMP_SRC, TMP_OUT)
     dest = ROOT / 'site' / BASE.strip('/')
     shutil.rmtree(dest, ignore_errors=True)
-    shutil.copytree(TMP_OUT, dest)
-    print('preview built:', dest)
-    if FIXTURES.exists() and (ROOT / 'next' / 'content').exists():   # Task 03 fixture catalogue, below the preview
+    if (ROOT / 'next').exists():   # a review of changed sources (same layout as src/) at /preview/
+        build_variant(BASE, TMP_SRC, TMP_OUT)
+        shutil.copytree(TMP_OUT, dest)
+        print('preview built:', dest)
+    else:
+        print('no review preview: next/ does not exist')
+    content = ROOT / ('next' if (ROOT / 'next' / 'content').exists() else 'src') / 'content'
+    if FIXTURES.exists() and content.exists():   # the fictional catalogue, always built separately below /preview/
         build_variant(BASE + '/fixtures', Path('/tmp/hg-fixture-src'), Path('/tmp/hg-fixture-site'), FIXTURES)
         shutil.copytree(Path('/tmp/hg-fixture-site'), dest / 'fixtures')
         print('fixture catalogue built:', dest / 'fixtures')

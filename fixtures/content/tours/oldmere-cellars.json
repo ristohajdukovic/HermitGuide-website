@@ -19,7 +19,11 @@
     "de": "Fiktive Demonstrationstour in Altmeer."
   },
   "art": "stamps/music-of-vienna.svg",
+  "app_product_id": {
+    "status": "unknown"
+  },
   "commercial": {
+    "status": "unknown",
     "price_status": "unannounced"
   },
   "preview": {
@@ -27,6 +31,9 @@
   },
   "narration": {
     "status": "unannounced"
+  },
+  "qa": {
+    "status": "unknown"
   },
   "durations": {
     "status": "unknown"

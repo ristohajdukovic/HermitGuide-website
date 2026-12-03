@@ -314,7 +314,11 @@ def build():
     (OUT / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n'
                                      '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls + '</urlset>\n')
     # /app is the QR-code target: point it at the app stores once the store links exist
-    (OUT / '_redirects').write_text(f"/app {CFG.get('app_redirect') or '/get-app/'} 302\n")
+    redirects = f"/app {CFG.get('app_redirect') or '/get-app/'} 302\n"
+    if REGISTRY.exists():   # explicit redirects of archived tours (content records), for every language
+        for r in json.loads(REGISTRY.read_text(encoding='utf-8')).get('redirects', []):
+            redirects += ''.join(f"{LANGS[l]}{r['from']} {LANGS[l]}{r['to']} 301\n" for l in LANGS)
+    (OUT / '_redirects').write_text(redirects)
     (OUT / '_headers').write_text(
         '/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n'
         '  Permissions-Policy: camera=(), microphone=(), geolocation=()\n  X-Frame-Options: SAMEORIGIN\n'

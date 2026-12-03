@@ -2,9 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://hermitguide.com/</loc></url>
   <url><loc>https://hermitguide.com/tours/</loc></url>
-  <url><loc>https://hermitguide.com/tours/imperial-vienna/</loc></url>
   <url><loc>https://hermitguide.com/cities/</loc></url>
-  <url><loc>https://hermitguide.com/cities/vienna/</loc></url>
   <url><loc>https://hermitguide.com/how-it-works/</loc></url>
   <url><loc>https://hermitguide.com/stories/</loc></url>
   <url><loc>https://hermitguide.com/help/</loc></url>
@@ -16,11 +14,11 @@
   <url><loc>https://hermitguide.com/terms/</loc></url>
   <url><loc>https://hermitguide.com/imprint/</loc></url>
   <url><loc>https://hermitguide.com/get-app/</loc></url>
+  <url><loc>https://hermitguide.com/cities/vienna/</loc></url>
+  <url><loc>https://hermitguide.com/tours/imperial-vienna/</loc></url>
   <url><loc>https://hermitguide.com/de/</loc></url>
   <url><loc>https://hermitguide.com/de/tours/</loc></url>
-  <url><loc>https://hermitguide.com/de/tours/imperial-vienna/</loc></url>
   <url><loc>https://hermitguide.com/de/cities/</loc></url>
-  <url><loc>https://hermitguide.com/de/cities/vienna/</loc></url>
   <url><loc>https://hermitguide.com/de/how-it-works/</loc></url>
   <url><loc>https://hermitguide.com/de/stories/</loc></url>
   <url><loc>https://hermitguide.com/de/help/</loc></url>
@@ -32,4 +30,6 @@
   <url><loc>https://hermitguide.com/de/terms/</loc></url>
   <url><loc>https://hermitguide.com/de/imprint/</loc></url>
   <url><loc>https://hermitguide.com/de/get-app/</loc></url>
+  <url><loc>https://hermitguide.com/de/cities/vienna/</loc></url>
+  <url><loc>https://hermitguide.com/de/tours/imperial-vienna/</loc></url>
 </urlset>

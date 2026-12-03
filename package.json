@@ -3,13 +3,15 @@
   "version": "1.0.0",
   "description": "Hermit Guide website (hermitguide.com)",
   "scripts": {
-    "build": "python3 tools/build.py && python3 tools/prerender.py && python3 tools/build_showcase.py site && python3 tools/build_preview.py",
+    "build": "python3 tools/content/generate.py generate --content src/content --templates src/templates --out src && python3 tools/build.py && python3 tools/prerender.py && python3 tools/build_showcase.py site && python3 tools/build_preview.py",
     "test": "python3 tools/test_site.py",
     "dev": "npx wrangler dev",
     "deploy": "npx wrangler deploy",
-    "content:validate": "python3 tools/content/generate.py validate --content next/content",
-    "content:report": "python3 tools/content/generate.py report --content next/content > reports/content-verification.md && cat reports/content-verification.md",
-    "test:content": "python3 tools/content/tests/run_all.py"
+    "content:validate": "python3 tools/content/generate.py validate --content src/content",
+    "content:report": "python3 tools/content/generate.py report --content src/content > reports/content-verification.md && cat reports/content-verification.md",
+    "test:content": "python3 tools/content/tests/run_all.py",
+    "i18n:report": "python3 tools/content/i18n_report.py",
+    "canvas:check": "python3 tools/content/generate.py check --content src/content --templates src/templates"
   },
   "private": true,
   "devDependencies": {

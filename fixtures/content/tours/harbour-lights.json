@@ -25,11 +25,16 @@
     "de": "Ships, Salt and Signal Fires (DE)"
   },
   "description": {
-    "en": "A fictional walk from the Harbour Gate to the North Pier.",
-    "de": "A fictional walk from the Harbour Gate to the North Pier. (DE)"
+    "en": "A fictional walk from the Harbour Gate to Lantern Lane.",
+    "de": "A fictional walk from the Harbour Gate to Lantern Lane. (DE)"
+  },
+  "app_product_id": {
+    "status": "proposed",
+    "value": "fx.app.harbour-lights"
   },
   "issued": 2027,
   "commercial": {
+    "status": "provisional",
     "price_status": "announced",
     "currency": "EUR",
     "purchase_unit": "tour",
@@ -50,113 +55,211 @@
     }
   },
   "preview": {
-    "status": "confirmed",
+    "status": "provisional",
     "stops": 2
   },
   "narration": {
-    "status": "confirmed",
+    "status": "provisional",
     "languages": [
       "en",
       "de"
     ]
+  },
+  "qa": {
+    "status": "provisional",
+    "available": true
   },
   "durations": {
     "status": "provisional",
     "modes": [
       {
         "id": "short",
-        "minutes": 75
+        "experience_minutes": 75,
+        "audio": {
+          "status": "proposed",
+          "minutes": 38
+        }
       },
       {
         "id": "balanced",
-        "minutes": 105
+        "experience_minutes": 105,
+        "audio": {
+          "status": "confirmed",
+          "minutes": 52
+        }
       },
       {
         "id": "full",
-        "minutes": 140
+        "experience_minutes": 140,
+        "audio": {
+          "status": "unknown"
+        }
       }
     ]
   },
   "distance": {
     "status": "provisional",
-    "metres": 4200
+    "metres": 4200,
+    "proposed": {
+      "metres": 4600
+    }
   },
   "detours": {
-    "status": "confirmed",
-    "items": [
-      {
-        "title": "Lantern Lane cellars"
-      },
-      {
-        "title": "Sailmakers loft"
-      }
-    ]
+    "status": "provisional"
   },
   "features": [
-    "stops-stories",
-    "pace",
-    "detours",
-    "offline"
+    {
+      "id": "stops-stories",
+      "status": "provisional"
+    },
+    {
+      "id": "pace",
+      "status": "provisional"
+    },
+    {
+      "id": "detours",
+      "status": "provisional"
+    },
+    {
+      "id": "offline",
+      "status": "provisional"
+    }
   ],
   "route": {
     "type": "point_to_point",
+    "status": "provisional",
     "entries": [
       {
-        "stop": "port-aster-harbour-gate"
+        "id": "s01",
+        "stop": "port-aster-harbour-gate",
+        "role": "core"
       },
       {
+        "id": "w01",
         "story": "the-lighthouse-keepers-ledger"
       },
       {
-        "stop": "port-aster-lighthouse-steps"
+        "id": "s02",
+        "stop": "port-aster-lighthouse-steps",
+        "role": "core"
       },
       {
-        "detour": {
-          "title": {
-            "en": "Lantern Lane cellars",
-            "de": "Lantern Lane cellars (DE)"
-          }
-        }
+        "id": "s03",
+        "stop": "port-aster-rope-walk",
+        "role": "core"
       },
       {
-        "stop": "port-aster-rope-walk"
-      },
-      {
+        "id": "w02",
         "story": "salt-and-silver"
       },
       {
-        "stop": "port-aster-customs-house"
+        "id": "s04",
+        "stop": "port-aster-customs-house",
+        "role": "flexible"
       },
       {
-        "stop": "port-aster-fish-market"
+        "id": "s05",
+        "stop": "port-aster-fish-market",
+        "role": "core"
       },
       {
-        "detour": {
-          "title": {
-            "en": "Sailmakers loft",
-            "de": "Sailmakers loft (DE)"
+        "id": "s06",
+        "stop": "port-aster-old-mint",
+        "role": "micro"
+      },
+      {
+        "id": "s07",
+        "stop": "port-aster-clock-tower",
+        "role": "core"
+      },
+      {
+        "id": "s08",
+        "stop": "port-aster-lantern-lane",
+        "role": "core"
+      }
+    ],
+    "branches": [
+      {
+        "id": "lantern-cellars",
+        "kind": "detour",
+        "leaves": "s02",
+        "rejoins": "s02",
+        "entries": [
+          {
+            "id": "lantern-cellars-s1",
+            "stop": "port-aster-net-lofts",
+            "role": "flexible"
+          },
+          {
+            "id": "lantern-cellars-w1",
+            "story": "the-lighthouse-keepers-ledger"
           }
+        ],
+        "title": {
+          "en": "Lantern Lane cellars",
+          "de": "Lantern Lane cellars (DE)"
+        },
+        "extra_metres": {
+          "status": "provisional",
+          "value": 350
+        },
+        "extra_minutes": {
+          "status": "proposed",
+          "value": 12
         }
       },
       {
-        "stop": "port-aster-old-mint"
+        "id": "sail-loft",
+        "kind": "detour",
+        "leaves": "s05",
+        "rejoins": "s07",
+        "entries": [
+          {
+            "id": "sail-loft-w1",
+            "story": "salt-and-silver"
+          }
+        ],
+        "title": {
+          "en": "Sailmakers loft",
+          "de": "Sailmakers loft (DE)"
+        },
+        "extra_metres": {
+          "status": "provisional",
+          "value": 500
+        },
+        "extra_minutes": {
+          "status": "unknown"
+        }
       },
       {
-        "stop": "port-aster-clock-tower"
-      },
-      {
-        "stop": "port-aster-lantern-lane"
+        "id": "signal-hill",
+        "kind": "alternative",
+        "leaves": "s03",
+        "rejoins": "s05",
+        "entries": [
+          {
+            "id": "signal-hill-s1",
+            "stop": "port-aster-signal-hill",
+            "role": "flexible"
+          },
+          {
+            "id": "signal-hill-w1",
+            "story": "the-lighthouse-keepers-ledger"
+          }
+        ],
+        "extra_metres": {
+          "status": "unknown"
+        },
+        "extra_minutes": {
+          "status": "unknown"
+        }
       }
     ]
   },
   "practical": {
-    "start": {
-      "en": "Starts at the first fictional stop.",
-      "de": "Start an der ersten fiktiven Station."
-    },
-    "end": {
-      "en": "Ends at the last fictional stop.",
-      "de": "Ende an der letzten fiktiven Station."
+    "end_note": {
+      "en": "the last fictional stop",
+      "de": "die letzte fiktive Station"
     }
   },
   "seo_description": {
@@ -174,5 +277,22 @@
         "Nichts hier beschreibt einen echten Ort."
       ]
     }
-  }
+  },
+  "samples": [
+    {
+      "kind": "stop",
+      "entry": "s01"
+    },
+    {
+      "kind": "story",
+      "entry": "w01"
+    },
+    {
+      "kind": "question",
+      "text": {
+        "en": "Who kept the lighthouse?",
+        "de": "Wer hütete den Leuchtturm?"
+      }
+    }
+  ]
 }

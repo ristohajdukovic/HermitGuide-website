@@ -59,10 +59,11 @@ def edit(path, fn):
 
 
 results = [
-    mutate('price', edit(TOUR, lambda t: t['commercial']['price'].update(amount_minor=749)), [('€6.99', '€7.49'), ('€6,99', '€7,49')]),
-    mutate('reference price', edit(TOUR, lambda t: t['commercial']['reference_price'].update(amount_minor=1099)), [('€9.99', '€10.99'), ('€9,99', '€10,99')]),
+    mutate('price', edit(TOUR, lambda t: t['commercial']['price'].update(amount_minor=749)), [('€6.99', '€7.49'), ('6,99 €', '7,49 €')]),
+    mutate('reference price shown again (display: true)', edit(TOUR, lambda t: t['commercial']['reference_price'].update(display=True)),
+           [('<b>€6.99</b><span class="tiny">', '<b>€6.99</b><s><span class="sr">Regular price: </span>€9.99</s><span class="tiny">')]),
     mutate('distance', edit(TOUR, lambda t: t['distance'].update(metres=5800)), [('6.1 km', '5.8 km'), ('6,1 km', '5,8 km')]),
-    mutate('duration (full mode)', edit(TOUR, lambda t: t['durations']['modes'][2].update(minutes=165)), [('Full 2 h 30', 'Full 2 h 45'), ('Voll 2 h 30', 'Voll 2 h 45'), ('1 h 30 – 2 h 30', '1 h 30 – 2 h 45')]),
+    mutate('duration (full mode)', edit(TOUR, lambda t: t['durations']['modes'][2].update(experience_minutes=165)), [('Full 2 h 30', 'Full 2 h 45'), ('Voll 2 h 30', 'Voll 2 h 45'), ('1 h 30 – 2 h 30', '1 h 30 – 2 h 45')]),
     mutate('free preview', edit(TOUR, lambda t: t['preview'].update(stops=3)), [('First 2 stops free', 'First 3 stops free'), ('Erste 2 Stationen gratis', 'Erste 3 Stationen gratis')]),
     mutate('companion entitlement', edit(TOUR, lambda t: t['commercial']['entitlement'].update(devices=3)), [('2 phones included', '3 phones included'), ('2 Handys inklusive', '3 Handys inklusive')]),
     mutate('English title', edit(TOUR, lambda t: t['title'].update(en='Imperial Vienna Walk')), [('>Imperial Vienna<', '>Imperial Vienna Walk<')]),

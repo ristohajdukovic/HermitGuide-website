@@ -1,0 +1,37 @@
+{
+  "fixture": true,
+  "id": "greywater",
+  "slug": "greywater",
+  "code": "GRY",
+  "country": "vellen",
+  "publication": "published",
+  "order": 80,
+  "name": {
+    "en": "Greywater",
+    "de": "Grauwasser"
+  },
+  "card_art": "cards/vienna.svg",
+  "search_keywords": {
+    "en": "greywater greywater fixture",
+    "de": "greywater grauwasser fixture"
+  },
+  "local_name": "Greywater",
+  "stamp": {
+    "art": "cards/vienna.svg",
+    "issued": 2027
+  },
+  "page": {
+    "hero_title": {
+      "en": "Greywater, story by story.",
+      "de": "Grauwasser, Geschichte für Geschichte."
+    },
+    "hero_lead": {
+      "en": "Fictional demonstration destination Greywater. Every word on this page is test data.",
+      "de": "Fiktives Demonstrationsziel Grauwasser. Jedes Wort auf dieser Seite ist Testinhalt."
+    },
+    "tours_heading": {
+      "en": "Pick your walk.",
+      "de": "Such dir deinen Spaziergang aus."
+    }
+  }
+}

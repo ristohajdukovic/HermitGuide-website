@@ -19,8 +19,12 @@
     "de": "Fiktive Demonstrationstour in Port Aster."
   },
   "art": "stamps/dark-history-of-vienna.svg",
+  "app_product_id": {
+    "status": "unknown"
+  },
   "issued": 2027,
   "commercial": {
+    "status": "provisional",
     "price_status": "announced",
     "currency": "EUR",
     "purchase_unit": "tour",
@@ -32,29 +36,42 @@
     }
   },
   "preview": {
-    "status": "confirmed",
+    "status": "provisional",
     "stops": 2
   },
   "narration": {
-    "status": "confirmed",
+    "status": "provisional",
     "languages": [
       "en"
     ]
+  },
+  "qa": {
+    "status": "provisional",
+    "available": false
   },
   "durations": {
     "status": "provisional",
     "modes": [
       {
         "id": "short",
-        "minutes": 75
+        "experience_minutes": 75,
+        "audio": {
+          "status": "unknown"
+        }
       },
       {
         "id": "balanced",
-        "minutes": 105
+        "experience_minutes": 105,
+        "audio": {
+          "status": "unknown"
+        }
       },
       {
         "id": "full",
-        "minutes": 140
+        "experience_minutes": 140,
+        "audio": {
+          "status": "unknown"
+        }
       }
     ]
   },
@@ -63,55 +80,80 @@
     "metres": 4200
   },
   "detours": {
-    "status": "confirmed",
-    "items": []
+    "status": "provisional"
   },
   "features": [
-    "stops-stories",
-    "pace",
-    "detours",
-    "offline"
+    {
+      "id": "stops-stories",
+      "status": "provisional"
+    },
+    {
+      "id": "pace",
+      "status": "provisional"
+    },
+    {
+      "id": "detours",
+      "status": "provisional"
+    },
+    {
+      "id": "offline",
+      "status": "provisional"
+    }
   ],
   "route": {
     "type": "circular",
+    "status": "provisional",
     "entries": [
       {
-        "stop": "port-aster-harbour-gate"
+        "id": "s01",
+        "stop": "port-aster-harbour-gate",
+        "role": "core"
       },
       {
+        "id": "w01",
         "story": "the-lighthouse-keepers-ledger"
       },
       {
-        "stop": "port-aster-lighthouse-steps"
+        "id": "s02",
+        "stop": "port-aster-lighthouse-steps",
+        "role": "core"
       },
       {
-        "stop": "port-aster-rope-walk"
+        "id": "s03",
+        "stop": "port-aster-rope-walk",
+        "role": "core"
       },
       {
-        "stop": "port-aster-customs-house"
+        "id": "s04",
+        "stop": "port-aster-customs-house",
+        "role": "core"
       },
       {
+        "id": "w02",
         "story": "the-mint-that-melted"
       },
       {
-        "stop": "port-aster-fish-market"
+        "id": "s05",
+        "stop": "port-aster-fish-market",
+        "role": "core"
       },
       {
-        "stop": "port-aster-old-mint"
+        "id": "s06",
+        "stop": "port-aster-old-mint",
+        "role": "core"
       },
       {
-        "stop": "port-aster-harbour-gate"
+        "id": "end",
+        "stop": "port-aster-harbour-gate",
+        "role": "core"
       }
-    ]
+    ],
+    "branches": []
   },
   "practical": {
-    "start": {
-      "en": "Starts at the first fictional stop.",
-      "de": "Start an der ersten fiktiven Station."
-    },
-    "end": {
-      "en": "Ends at the last fictional stop.",
-      "de": "Ende an der letzten fiktiven Station."
+    "end_note": {
+      "en": "the last fictional stop",
+      "de": "die letzte fiktive Station"
     }
   },
   "seo_description": {

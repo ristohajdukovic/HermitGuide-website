@@ -1,0 +1,68 @@
+{
+  "order": [
+    "en",
+    "de"
+  ],
+  "locales": {
+    "en": {
+      "decimal": ".",
+      "group": ",",
+      "list_and": " and ",
+      "minutes_pattern": "{m} min",
+      "number_words": [
+        "zero",
+        "one",
+        "two",
+        "three",
+        "four",
+        "five",
+        "six",
+        "seven",
+        "eight",
+        "nine",
+        "ten",
+        "eleven",
+        "twelve",
+        "thirteen",
+        "fourteen",
+        "fifteen",
+        "sixteen",
+        "seventeen",
+        "eighteen",
+        "nineteen",
+        "twenty"
+      ],
+      "plural_rule": "one_other"
+    },
+    "de": {
+      "decimal": ",",
+      "group": ".",
+      "list_and": " und ",
+      "minutes_pattern": "{m} Min.",
+      "number_words": [
+        "null",
+        "eins",
+        "zwei",
+        "drei",
+        "vier",
+        "fünf",
+        "sechs",
+        "sieben",
+        "acht",
+        "neun",
+        "zehn",
+        "elf",
+        "zwölf",
+        "dreizehn",
+        "vierzehn",
+        "fünfzehn",
+        "sechzehn",
+        "siebzehn",
+        "achtzehn",
+        "neunzehn",
+        "zwanzig"
+      ],
+      "plural_rule": "one_other"
+    }
+  }
+}

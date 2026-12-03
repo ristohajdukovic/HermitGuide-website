@@ -6,6 +6,7 @@
       "harbour-lights"
     ]
   },
+  "_note": "lantern-bay (no tours) and oldmere (upcoming tours only) have their own pages; greywater has only a paused tour.",
   "tours.featured": {
     "kind": "tour",
     "ids": [

@@ -25,8 +25,8 @@
       "de": "Kann ich eine Tour gratis testen?"
     },
     "a": {
-      "en": "Yes. {all.preview} on every tour.",
-      "de": "Ja. {all.preview} bei jeder Tour."
+      "en": "{ui:faq.try_free}",
+      "de": "{ui:faq.try_free}"
     }
   },
   {

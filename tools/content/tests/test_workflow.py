@@ -99,10 +99,13 @@ def main():
                   'themes': themes, 'title': L(title, de_title), 'summary': L(f'A fictional walk: {title}.', f'Ein fiktiver Spaziergang: {de_title}.'),
                   'narration': {'status': 'confirmed', 'languages': langs}})
         t['commercial']['price']['amount_minor'] = price
-        t['route'] = {'type': 'point_to_point', 'entries': [{'stop': 'hoshimura-station'}, {'story': 'a-well-with-two-names'}, {'stop': 'hoshimura-well'},
-                                                            {'stop': 'hoshimura-roofs'}, {'story': 'the-roof-of-ten-thousand-tiles'}, {'stop': 'hoshimura-gate'},
-                                                            {'stop': 'hoshimura-hall'}]}
+        t['route'] = {'type': 'point_to_point', 'status': 'provisional', 'branches': [],
+                      'entries': [{'id': 's01', 'stop': 'hoshimura-station'}, {'id': 'w01', 'story': 'a-well-with-two-names'},
+                                  {'id': 's02', 'stop': 'hoshimura-well'}, {'id': 's03', 'stop': 'hoshimura-roofs'},
+                                  {'id': 'w02', 'story': 'the-roof-of-ten-thousand-tiles'}, {'id': 's04', 'stop': 'hoshimura-gate'},
+                                  {'id': 's05', 'stop': 'hoshimura-hall'}]}
         t.pop('art', None)
+        t.pop('samples', None)
         added[f'tours/{tid}.json'] = t
     themes = json.loads((content / 'themes.json').read_text(encoding='utf-8'))
     themes.append({**FX, 'id': 'architecture', 'name': L('Architecture', 'Architektur')})
@@ -157,7 +160,7 @@ def main():
     check('old title gone everywhere (EN, DE, scripts)', 'Kiyora Night Market' not in a2 and 'Kiyora Night Market (DE)' not in a2)
     check('new title in catalogue, search, tour page, filters', a2.count('Kiyora Lantern Market') >= 4 and any(r['name'] == 'Kiyora Lantern Market' for r in index(src2, 'PM-Tours', 'TOUR_F')))
     check('old price gone, new price everywhere', '¥980' not in a2 and '¥1,100' in page(src2, 'PM-Tour-Kiyora-Night-Market') and '¥1,100' in page(src2, 'PM-Tours'))
-    check('German price format', '¥1.100' in page(src2, 'PM-Tour-Kiyora-Night-Market', 'de'))
+    check('German price format (amount before symbol)', '1.100\u00a0¥' in page(src2, 'PM-Tour-Kiyora-Night-Market', 'de'))
     check('availability shown on the tour page', 'aria-disabled="true">Temporarily unavailable</span>' in page(src2, 'PM-Tour-Kiyora-Night-Market'))
     check('availability counts updated', opt(src1, 'Available now')[0] - 1 == opt(src2, 'Available now')[0])
     de_rows = lambda src: sum('de' in r['la'] for r in index(src, 'PM-Tours', 'TOUR_F'))
@@ -182,8 +185,12 @@ def main():
     check('archived: story no longer links to it', 'PM-Tour-Kiyora-Temple-Steps' not in page(src3, 'PM-Home'))
     sm3 = (site3 / 'sitemap.xml').read_text()
     check('archived: removed from the sitemap', '/tours/kiyora-temple-steps/' not in sm3 and '/tours/kiyora-temple-steps/' in (site2 / 'sitemap.xml').read_text())
-    check('archived: old URL is not redirected anywhere', not (site3 / 'tours/kiyora-temple-steps').exists()
+    check('archived: old URL is not redirected anywhere (404 by default)', not (site3 / 'tours/kiyora-temple-steps').exists()
           and 'kiyora-temple-steps' not in (site3 / '_redirects').read_text())
+    check('archived with redirect_to: explicit redirect to its replacement (EN, DE)',
+          '/tours/elmbridge-retired-walk/ /tours/elm-avenue/ 301' in (site3 / '_redirects').read_text()
+          and '/de/tours/elmbridge-retired-walk/ /de/tours/elm-avenue/ 301' in (site3 / '_redirects').read_text())
+    check('destination page kept after its only available tour is archived', page(src3, 'PM-City-Kiyora') is not None)
     check('related content: no related-tours component exists yet (nothing to update)', 'related' not in TEMPLATES.joinpath('tour.dc.html').read_text())
 
     if keep:

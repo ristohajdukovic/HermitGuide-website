@@ -43,5 +43,18 @@
       "currency": "EUR",
       "below_minor": 1000
     }
+  ],
+  "editorial_claims": [
+    {
+      "claim": "qa",
+      "pages": [
+        "PM-Home",
+        "PM-How",
+        "PM-FAQ",
+        "PM-About",
+        "PM-Stories"
+      ],
+      "note": "their copy describes asking your guide questions as part of every walk"
+    }
   ]
 }
