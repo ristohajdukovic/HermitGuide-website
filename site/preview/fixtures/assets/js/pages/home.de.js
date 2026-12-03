@@ -546,12 +546,30 @@ class Component extends DCLogic {
       q: q,
       onQ: (e) => this.setState({ q: e.target.value, focus: true }),
       onFocus: () => { clearTimeout(this._bt); this.setState({ focus: true }); },
-      onBlur: () => { this._bt = setTimeout(() => this.setState({ focus: false }), 180); },
+      // the results stay open while focus moves within the search (field, button, results); a pointer press no longer
+      // closes them before the click lands (Task 05: results now open on click and on Enter)
+      onBlur: (e) => { const n = e && e.relatedTarget; if (n && n.closest && n.closest('.tsearch')) return; clearTimeout(this._bt); this._bt = setTimeout(() => this.setState({ focus: false }), 180); },
+      onKey: (e) => { if (e.key === 'Escape' && this.state.focus) { e.preventDefault(); this.setState({ focus: false }); } },
       showPop: s.focus,
       showPopStr: s.focus ? 'true' : 'false',
       popLabel: t ? (raw.length + (raw.length === 1 ? ' Ergebnis' : ' Ergebnisse')) : 'Gerade beliebt',
       results: results,
       noResults: !!t && raw.length === 0,
+      closePop: () => this.setState({ focus: false }),
+      // "Hear a story": start the phone demo (stop 1, read by the device voice and labelled as such) and bring the phone
+      // into view on narrow screens, where it sits below the hero text
+      hearStory: () => {
+        if (!this.state.playing) this.speakFrom((this.state.sent < 0 || this.state.prog >= 1) ? 0 : this.state.sent);
+        if (typeof document === 'undefined') return;
+        const ph = document.querySelector('.hero-ph'), pl = ph && ph.querySelector('.pl');
+        if (!ph) return;
+        const r = ph.getBoundingClientRect();
+        if (r.top < 0 || r.bottom > window.innerHeight) {
+          const still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          ph.scrollIntoView({ block: 'center', behavior: still ? 'auto' : 'smooth' });
+        }
+        if (pl) setTimeout(() => pl.focus({ preventScroll: true }), 60);
+      },
       playing: s.playing,
       paused: !s.playing,
       playLabel: s.playing ? 'Geschichte pausieren' : "Geschichte von Station 1 abspielen, Harbour Gate",

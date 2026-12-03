@@ -579,3 +579,18 @@ default, `/de` …), `og_locale`, `speech` (voice of the phone preview), then th
 unique prefixes. A new language = this file + a text for it in every localized field and `ui.json` key (+ optionally
 `i18n/<id>.json` for static template text). `tools/content/tests/test_locales.py` proves it with a hypothetical locale.
 
+## 16. Homepage (Task 05)
+
+The homepage has no product facts of its own. What it shows comes from:
+
+| Part | Source |
+|---|---|
+| Featured tours | `placements.json` → `home.featured` (order = order shown; only tours on sale with a page; at most `site.json` → `homepage.featured_max`, default 6) |
+| Stories | `home.stories` (any destination) |
+| FAQ | `home.faq` → records in `faqs/help.json` (the same records appear on the Help page) |
+| Explore by interest | theme records + tours on sale; shown only when `homepage.interest.min_themes` themes qualify; `tours_per_theme` links each |
+| Phone demo, “Hear a story” | `demo` placement (required) |
+| Conditional sentences | `ui.json` claim keys (`home.bring`, `faq.try_free`, `faq.companion`): every form is conditional, because provisional product data is not verified product data |
+
+**Adding a tour** needs no homepage change: add it to `home.featured` to feature it; its themes count toward Explore by interest automatically.
+

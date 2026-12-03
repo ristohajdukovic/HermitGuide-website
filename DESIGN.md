@@ -606,3 +606,49 @@ Layout: brand column + 4 groups (≥1181px); groups below the brand column (≤1
 ### 16.9 Accessibility checks (not a compliance claim)
 
 Checked by `tools/content/tests/test_navigation.py` (content level) and the Task 04 browser QA (report): one `aria-current="page"` per link set, keyboard order, Escape and focus return, inert background, scroll lock, focus never hidden under the sticky header, targets ≥24px (navigation links ≥44px), contrast of navigation text, reduced motion, 200% zoom (CSS 720 and 640px wide).
+
+## 17. Homepage (Task 05)
+
+**Status: review preview** (`/preview/`, sources in `next/`) until approved. The homepage explains the product before it sells it, and stays destination-independent: tours, destinations and stories come from records and placements, never from homepage copy.
+
+### 17.1 Section order
+
+| # | Section | Purpose | Source |
+|---|---|---|---|
+| 1 | Hero | what it is, how it feels, find a tour, two actions | template + `de.json`; search index; phone demo (`demo` placement) |
+| 2 | Departure board | destinations at a glance (secondary discovery) | `[[hg:board]]`, destination records + `board.live` |
+| 3 | Featured tours | a curated selection, not a catalogue | `home.featured` (tours on sale only, max `homepage.featured_max`) |
+| 4 | Stories between the stops | the editorial core: why the walk between sights matters | `home.stories` |
+| 5 | Walk with the Hermit | what a walker can shape; conditional on the tour | template; animation unchanged (Task 06) |
+| 6 | Comparison | qualified differences from group and audio tours | template (`cmpt cmpt-text`) |
+| 7 | Explore by interest | only with ≥ `homepage.interest.min_themes` themes on sale | `[[hg:if:themes]]`, theme records |
+| 8 | FAQ | seven first-visit questions | `home.faq` |
+| 9 | Final section | next steps: Explore tours · Get the app | template |
+
+### 17.2 Hero
+
+| Element | EN | DE | Style |
+|---|---|---|---|
+| Category label | Self-guided GPS audio tours | Selbstgeführte GPS-Audiotouren | `.mono` |
+| Brand headline (h1) | Follow your curiosity. | Folge deiner Neugier. | `.d1` |
+| Supporting headline | Discover cities through stories, at your own pace. | Entdecke Städte durch ihre Geschichten, in deinem eigenen Tempo. | `.hero-sub` 22–30px bold navy (21px ≤720px) |
+| Lead | Put on your headphones, follow the stories and explore on your own terms, from famous landmarks to the little things most visitors walk past. | Kopfhörer auf, den Geschichten folgen und die Stadt auf deine Art erkunden: … | `.lead` |
+| Search | placeholder “Where would you like to explore?” | „Wo möchtest du losgehen?“ | approved `.tsearch` + `.hero-search` (max 540px) |
+| Actions | Explore tours (primary) · Hear a story (secondary) | Touren entdecken · Geschichte anhören | `.btn-red`, `.btn-line`; full width ≤560px |
+| Benefits | GPS-triggered stories · Your own pace · Stories between the stops | Geschichten per GPS · Dein eigenes Tempo · Geschichten zwischen den Stationen | `.hero-bens` mono labels with a red dot |
+
+Rules: no fixed viewport height; headline, search and the primary action fit the first screen from 360×640 (EN) / 360×740 (DE) up; the phone follows the text on narrow screens. **Hear a story** starts the existing phone demo (stop 1 of the demo tour, read by the device voice and labelled as such), brings the phone into view and moves focus to its control; with no demo it would be **How it works** (defensive: validation requires a demo tour). Get the app stays in the header only.
+
+Search behaviour (approved component, three fixes): results open on click (a press no longer closes them first), Tab moves through the open results without losing focus, Escape closes them; an empty search shows the existing message plus “Browse all tours”.
+
+### 17.3 Claims
+
+Copy that applies to every tour describes the experience (self-guided, GPS-started stories, stories between the stops, own pace). Anything a tour may or may not offer is conditional: companion phones, several lengths, detours, questions, free preview, offline (“on tours that …”, “where a tour offers …”, “each tour page shows …”). No tour-specific numbers (durations, phones, stops) outside tour cards.
+
+### 17.4 Featured tours and interests
+
+One tour on sale → the editorial card (`.feat-tour`); two or more → the standard tour cards in `.tour-grid`; none → `.feat-empty` note and the catalogue link. Coming-soon and paused tours never appear here. Explore by interest lists, per theme, the number of tours on sale and up to `tours_per_theme` tour links; links to a filtered catalogue wait for Task 07 (the catalogue has no URL filters yet).
+
+### 17.5 Comparison
+
+Text in every cell (`.cmpt-text .cv`; Hermit Guide column navy bold, others muted), no yes/no marks: When you start · Your pace · The route · Questions · Between the landmarks · How the stories start, with qualified values (“Usually …”, “Typically fixed”, “Depends on the provider/guide”, “On supported tours”). ≤560px: one stacked row per criterion, column name before each value. Note below: formats vary.

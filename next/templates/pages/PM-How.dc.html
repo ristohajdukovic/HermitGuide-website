@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>How it works — Hermit Guide</title>
+<meta name="description" content="How Hermit Guide self-guided audio walking tours work: download, walk to the first stop, and GPS plays the stories. Ask questions, take detours, works offline.">
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/ef09752903fa46b562f58fae516545c6">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&amp;family=Caveat:wght@500..700&amp;family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&amp;display=swap">
+<style>
+body{margin:0}
+:where(a){color:inherit}
+</style>
+</helmet>
+<div class="{{pmCls}}">
+[[hg:header]]
+<main id="top" tabindex="-1" inert="{{menuOpen}}">
+<section class="hero" aria-labelledby="how-h">
+<div class="wrap hero-grid">
+<div class="hero-copy">
+[[hg:crumbs]]
+<h1 id="how-h" class="serif d1">How it works</h1>
+<p class="lead">Download a tour, walk to the first stop and let the city talk. Your phone does the rest.</p>
+<div class="hero-ctas"><a class="btn btn-red" href="PM-Tours.dc.html">See all tours</a></div>
+</div>
+[[hg:if:demo_page]]
+<div class="hero-media"><div class="phone hero-ph">
+<div class="screen light" style="height: 748px;"><span class="notch" aria-hidden="true"></span>
+<div class="sbar"><span>9:41</span><svg width="44" height="14" viewBox="0 0 44 14" aria-hidden="true"><rect x="0" y="9" width="3" height="5" rx="1" fill="currentColor"></rect><rect x="5" y="6" width="3" height="8" rx="1" fill="currentColor"></rect><rect x="10" y="3" width="3" height="11" rx="1" fill="currentColor"></rect><rect x="15" y="0" width="3" height="14" rx="1" fill="currentColor"></rect><rect x="23" y="2" width="20" height="10" rx="3" fill="none" stroke="currentColor" stroke-width="1.5"></rect><rect x="25" y="4" width="14" height="6" rx="1.5" fill="currentColor"></rect></svg></div>
+<div class="np">
+<div style="display: flex; justify-content: space-between; align-items: center;"><span class="mono" style="font-size: 11px;">[[hg:phone part=tour]]</span><span class="pill" style="font-size: 11px; padding: 3px 9px;">[[hg:phone part=stop_of]]</span></div>
+<div class="np-art"><div class="stamp"><div class="stamp-in"><div class="stamp-art">[[hg:phone part=art]]</div><div class="stamp-row"><span class="stamp-name">[[hg:phone part=stamp_name]]</span><span class="stamp-val">N°01</span></div><span class="stamp-iss">[[hg:phone part=stamp_iss]]</span></div></div></div>
+<div style="display: flex; flex-direction: column; gap: 2px;">
+<div style="display: flex; align-items: center; gap: 10px;"><p class="serif" style="font-size: 28px; line-height: 1;">[[hg:phone part=stop_name]]</p><sc-if value="{{playing}}" hint-placeholder-val="{{ false }}"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span></sc-if></div>
+<span class="mono" style="font-size: 10px;">[[hg:phone part=here]]</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px;">
+<div class="np-bar" role="progressbar" aria-label="Story progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{progPct}}" aria-valuetext="{{elapsed}} / {{total}}"><i style="width: {{progPct}}%;"></i></div>
+<div style="display: flex; justify-content: space-between;"><span class="mono" style="font-size: 10px;">{{elapsed}}</span><span class="mono" style="font-size: 10px;">{{total}}</span></div>
+</div>
+<div class="np-ctrl">
+<button type="button" class="sk" aria-label="Previous sentence" onClick="{{back}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 18l-6-6 6-6M19 18l-6-6 6-6"></path></svg></button>
+<button type="button" class="pl" aria-label="{{playLabel}}" onClick="{{togglePlay}}"><sc-if value="{{playing}}" hint-placeholder-val="{{ false }}"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"></rect><rect x="14" y="5" width="4" height="14" rx="1"></rect></svg></sc-if><sc-if value="{{paused}}" hint-placeholder-val="{{ true }}"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"></path></svg></sc-if></button>
+<button type="button" class="sk" aria-label="Next sentence" onClick="{{fwd}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 6l6 6-6 6M5 6l6 6-6 6"></path></svg></button>
+</div>
+<p class="np-cap" aria-live="polite">{{caption}}</p>
+[[hg:if:demo_qa]]
+<p class="np-ask-cap">In the app, you can ask about this stop.</p>
+[[hg:endif]]
+</div>
+</div></div></div>
+[[hg:endif]]
+</div>
+</section>
+
+<section id="steps" class="sec band" aria-labelledby="steps-h">
+<div class="wrap">
+<div class="sbs-head"><span class="mono">Four steps</span><h2 id="steps-h" class="serif d2">From your sofa to the first story.</h2></div>
+<ol class="hw-steps"><li><span class="mono hw-n">Step 01</span><svg class="stico" viewBox="0 0 100 100" aria-hidden="true" style="--tilt:-6deg"><circle cx="50" cy="50" r="45" fill="none" stroke="#B0331E" stroke-width="3.2"></circle><circle cx="50" cy="50" r="37" fill="none" stroke="#B0331E" stroke-width="1.4"></circle><g fill="none" stroke="#B0331E" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"><path d="M50 28v30"></path><path d="M38 47l12 12 12-12"></path><path d="M32 70h36"></path></g></svg><h3>Get the app and your tour</h3><p>[[hg:t:how.step1]]</p></li><li><span class="mono hw-n">Step 02</span><svg class="stico" viewBox="0 0 100 100" aria-hidden="true" style="--tilt:5deg"><path d="M31 6h38l25 25v38L69 94H31L6 69V31z" fill="none" stroke="#2C6E60" stroke-width="3.2"></path><path d="M34 14h32l20 20v32L66 86H34L14 66V34z" fill="none" stroke="#2C6E60" stroke-width="1.4"></path><g fill="none" stroke="#2C6E60" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="54" cy="28" r="5"></circle><path d="M52 38l-6 16 8 8 2 12"></path><path d="M46 54l-6 18"></path><path d="M50 42l10 6"></path></g></svg><h3>Walk to the first stop</h3><p>Start at the first stop, or join anywhere on the route. No meeting point, no start time.</p></li><li><span class="mono hw-n">Step 03</span><svg class="stico" viewBox="0 0 100 100" aria-hidden="true" style="--tilt:-3deg"><rect x="5" y="13" width="90" height="74" rx="10" fill="none" stroke="#8A5D0C" stroke-width="3.2"></rect><rect x="13" y="21" width="74" height="58" rx="5" fill="none" stroke="#8A5D0C" stroke-width="1.4" stroke-dasharray="4 3"></rect><g fill="none" stroke="#8A5D0C" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"><rect x="38" y="28" width="24" height="40" rx="4"></rect><path d="M30 52c0 14 8 20 20 20s20-6 20-20"></path></g></svg><h3>Put your phone away</h3><p>GPS plays each story as you arrive, and the stories between the stops as you walk.</p></li><li><span class="mono hw-n">Step 04</span><svg class="stico" viewBox="0 0 100 100" aria-hidden="true" style="--tilt:6deg"><ellipse cx="50" cy="50" rx="46" ry="38" fill="none" stroke="#33458A" stroke-width="3.2"></ellipse><ellipse cx="50" cy="50" rx="38" ry="30" fill="none" stroke="#33458A" stroke-width="1.4"></ellipse><g fill="none" stroke="#33458A" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"><path d="M34 40h32M34 50h22M34 60h28"></path><circle cx="66" cy="60" r="4"></circle></g></svg><h3>Make it yours</h3><p>Ask a question, take a detour, change the length. Pause any time and finish another day.</p></li></ol>
+</div>
+</section>
+
+<section id="why-it-works" class="sec" aria-labelledby="feat-h">
+<div class="wrap">
+<div class="sbs-head"><span class="mono">On the walk</span><h2 id="feat-h" class="serif d2">More than an audio tour.</h2><p class="lead">A personal guide and storyteller in your pocket, built for walking.</p></div>
+<ul class="hw-grid"><li class="hw-card"><svg class="stico" viewBox="0 0 100 100" aria-hidden="true" style="--tilt:4deg"><circle cx="50" cy="50" r="45" fill="none" stroke="#B0331E" stroke-width="3.2"></circle><circle cx="50" cy="50" r="37" fill="none" stroke="#B0331E" stroke-width="1.4"></circle><g fill="none" stroke="#B0331E" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"><path d="M50 74s-16-16-16-28a16 16 0 0 1 32 0c0 12-16 28-16 28z"></path><circle cx="50" cy="46" r="5"></circle></g></svg><h3>Stories play where they happened</h3><p>GPS knows where you are and starts the right story at the right spot. Once downloaded, it works offline.</p></li><li class="hw-card"><svg class="stico" viewBox="0 0 100 100" aria-hidden="true" style="--tilt:-5deg"><path d="M31 6h38l25 25v38L69 94H31L6 69V31z" fill="none" stroke="#2C6E60" stroke-width="3.2"></path><path d="M34 14h32l20 20v32L66 86H34L14 66V34z" fill="none" stroke="#2C6E60" stroke-width="1.4"></path><g fill="none" stroke="#2C6E60" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="64" r="5"></circle><circle cx="68" cy="36" r="5"></circle><path d="M36 60c10-4 6-14 14-16s8-6 14-6" stroke-dasharray="3 5"></path></g></svg><h3>Stories between the stops</h3><p>The walk between landmarks is where we tell the city’s forgotten characters, legends and anecdotes.</p></li><li class="hw-card"><svg class="stico" viewBox="0 0 100 100" aria-hidden="true" style="--tilt:3deg"><rect x="5" y="13" width="90" height="74" rx="10" fill="none" stroke="#8A5D0C" stroke-width="3.2"></rect><rect x="13" y="21" width="74" height="58" rx="5" fill="none" stroke="#8A5D0C" stroke-width="1.4" stroke-dasharray="4 3"></rect><g fill="none" stroke="#8A5D0C" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"><path d="M40 40a10 10 0 1 1 14 9c-3 1.6-4 3.4-4 6.5"></path><circle cx="50" cy="64" r="1.2"></circle></g></svg><h3>A guide you can ask</h3><p>Curious about something? Ask by voice or text and get an answer about the place in front of you.</p></li><li class="hw-card"><svg class="stico" viewBox="0 0 100 100" aria-hidden="true" style="--tilt:-4deg"><ellipse cx="50" cy="50" rx="46" ry="38" fill="none" stroke="#33458A" stroke-width="3.2"></ellipse><ellipse cx="50" cy="50" rx="38" ry="30" fill="none" stroke="#33458A" stroke-width="1.4"></ellipse><g fill="none" stroke="#33458A" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="50" cy="52" r="20"></circle><path d="M50 40v12l8 6"></path><path d="M45 26h10"></path></g></svg><h3>Your route, your pace</h3><p>Short, Balanced or Full stories, and detours when something catches your eye.</p></li><li class="hw-card"><svg class="stico" viewBox="0 0 100 100" aria-hidden="true" style="--tilt:6deg"><circle cx="50" cy="50" r="45" fill="none" stroke="#33458A" stroke-width="3.2"></circle><circle cx="50" cy="50" r="37" fill="none" stroke="#33458A" stroke-width="1.4"></circle><g fill="none" stroke="#33458A" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="40" cy="40" r="7"></circle><circle cx="62" cy="42" r="6"></circle><path d="M27 66c1-9 6-14 13-14s12 5 13 14"></path><path d="M55 66c1-7 4-11 8-11 5 0 8 4 9 11"></path></g></svg><h3>Bring someone along</h3><p>[[hg:t:how.bring]]</p></li><li class="hw-card"><svg class="stico" viewBox="0 0 100 100" aria-hidden="true" style="--tilt:-6deg"><rect x="5" y="13" width="90" height="74" rx="10" fill="none" stroke="#2C6E60" stroke-width="3.2"></rect><rect x="13" y="21" width="74" height="58" rx="5" fill="none" stroke="#2C6E60" stroke-width="1.4" stroke-dasharray="4 3"></rect><g fill="none" stroke="#2C6E60" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"><path d="M33 60a12 12 0 0 1 3-23 15 15 0 0 1 28 2 10 10 0 0 1 3 20z"></path><path d="M30 30l40 40"></path></g></svg><h3>Works offline</h3><p>Stories, photos and the map are on your phone. Only live questions need a connection.</p></li></ul>
+</div>
+</section>
+
+<section id="listen" class="sec band" aria-labelledby="listen-h">
+<div class="wrap">
+<div class="sbs-head"><span class="mono">Hear it</span><h2 id="listen-h" class="serif d2">Listen before you go.</h2><p class="lead">[[hg:samples_lead tour=@demo]]</p></div>
+<ul class="hw-samples">[[hg:samples tour=@demo]]</ul>
+</div>
+</section>
+
+<section id="tips" class="sec" aria-labelledby="tips-h">
+<div class="wrap">
+<div class="sbs-head"><span class="mono">Before you go</span><h2 id="tips-h" class="serif d2">Four things to check.</h2></div>
+<ul class="hw-tips"><li><svg class="stico" viewBox="0 0 100 100" aria-hidden="true" style="--tilt:-4deg"><circle cx="50" cy="50" r="45" fill="none" stroke="#B0331E" stroke-width="3.2"></circle><circle cx="50" cy="50" r="37" fill="none" stroke="#B0331E" stroke-width="1.4"></circle><g fill="none" stroke="#B0331E" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"><path d="M28 44a32 32 0 0 1 44 0M35 52a22 22 0 0 1 30 0M42 60a12 12 0 0 1 16 0"></path><circle cx="50" cy="67" r="1.5"></circle></g></svg><h3>Download on wifi</h3><p>Get the tour on hotel or home wifi, then you need no data on the walk.</p></li><li><svg class="stico" viewBox="0 0 100 100" aria-hidden="true" style="--tilt:4deg"><rect x="5" y="13" width="90" height="74" rx="10" fill="none" stroke="#8A5D0C" stroke-width="3.2"></rect><rect x="13" y="21" width="74" height="58" rx="5" fill="none" stroke="#8A5D0C" stroke-width="1.4" stroke-dasharray="4 3"></rect><g fill="none" stroke="#8A5D0C" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"><rect x="28" y="38" width="40" height="24" rx="4"></rect><path d="M72 46v8"></path><path d="M34 44v12M42 44v12M50 44v12"></path></g></svg><h3>Charge your phone</h3><p>GPS and audio for a long walk use battery. Start full, or bring a power bank.</p></li><li><svg class="stico" viewBox="0 0 100 100" aria-hidden="true" style="--tilt:-6deg"><path d="M31 6h38l25 25v38L69 94H31L6 69V31z" fill="none" stroke="#2C6E60" stroke-width="3.2"></path><path d="M34 14h32l20 20v32L66 86H34L14 66V34z" fill="none" stroke="#2C6E60" stroke-width="1.4"></path><g fill="none" stroke="#2C6E60" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"><path d="M40 60V48a10 10 0 0 1 20 0v4a8 8 0 0 1-8 8h-2v8"></path></g></svg><h3>Bring headphones</h3><p>One earbud is enough. You hear the story and the street.</p></li><li><svg class="stico" viewBox="0 0 100 100" aria-hidden="true" style="--tilt:5deg"><ellipse cx="50" cy="50" rx="46" ry="38" fill="none" stroke="#33458A" stroke-width="3.2"></ellipse><ellipse cx="50" cy="50" rx="38" ry="30" fill="none" stroke="#33458A" stroke-width="1.4"></ellipse><g fill="none" stroke="#33458A" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"><path d="M50 74s-16-16-16-28a16 16 0 0 1 32 0c0 12-16 28-16 28z"></path><path d="M44 46h12"></path></g></svg><h3>Keep location on</h3><p>Mobile data can be off. Location must stay on so stories start where they should.</p></li></ul>
+</div>
+</section>
+
+<section id="faq" class="sec band" aria-labelledby="hfaq-h">
+<div class="wrap two faq-two">
+<div class="faq-side"><span class="mono">FAQ</span><h2 id="hfaq-h" class="serif d2">Using the app</h2><p class="lead">Short answers to the questions we hear most.</p><a class="btn btn-line faq-all" href="PM-FAQ.dc.html">See all questions</a></div>
+<div class="faq"><details open><summary><span class="qn">Q.01</span><span class="qt">Do I need mobile data?</span><span class="pm-i" aria-hidden="true"></span></summary><p>No, once the tour is downloaded. Only live questions to the guide need a connection.</p></details><details><summary><span class="qn">Q.02</span><span class="qt">How does the app know where I am?</span><span class="pm-i" aria-hidden="true"></span></summary><p>It uses your phone’s GPS. When you come within range of a stop or a story, it starts playing.</p></details><details><summary><span class="qn">Q.03</span><span class="qt">What if I leave the route?</span><span class="pm-i" aria-hidden="true"></span></summary><p>Wander off as you like. The tour waits, and picks up again when you are back near a stop.</p></details><details><summary><span class="qn">Q.04</span><span class="qt">How do I restore a tour I bought?</span><span class="pm-i" aria-hidden="true"></span></summary><p>[Placeholder: restore steps for App Store and Google Play purchases.]</p></details></div>
+</div>
+</section>
+
+<section class="hw-help" aria-labelledby="help-h">
+<div class="wrap"><div class="hw-help-in">
+<h2 id="help-h" class="hw-help-h">Trouble with the app?</h2>
+<p>Chat with us on WhatsApp, Monday to Friday 9:00 – 17:00, or send us an email.</p>
+<a class="btn btn-line" href="PM-FAQ.dc.html#contact">Contact support</a>
+</div></div>
+</section>
+
+<section id="get-app" class="getapp" aria-labelledby="dl-h">
+<div class="wrap getapp-in">
+<span class="getapp-icon"><img src="/_blob/772d5becbd8ed4de3e480e780a5aaabc" alt=""></span>
+<h2 id="dl-h" class="serif getapp-h">Download the Hermit Guide app</h2>
+<div class="getapp-btns"><a class="sbadge" href="#app-store"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"></rect><path d="M10.5 18.5h3"></path></svg><span><small>Download on the</small><b>App Store</b></span></a><a class="sbadge" href="#google-play"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 3v18l14.5-9z"></path></svg><span><small>GET IT ON</small><b>Google Play</b></span></a></div>
+</div>
+</section>
+</main>
+[[hg:footer]]
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"askPlanned": {"editor": "boolean", "default": false, "section": "Content"}, "showReviews": {"editor": "boolean", "default": false, "section": "Content"}, "oneFont": {"editor": "boolean", "default": false, "section": "Typography"}, "$preview": {"width": 1440, "height": 5200}}'>
+[[hg:js:search_index]]
+[[hg:js:demo]]
+const STARTS = []; (function () { let n = 0; SENT.forEach((s) => { STARTS.push(n); n += s.length + 1; }); })();
+const TOTAL = SENT.join(' ').length;
+const DUR = 38;
+const fmt = (s) => Math.floor(s / 60) + ':' + String(Math.round(s % 60)).padStart(2, '0');
+[[hg:js:nav]]
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    HG_NAV.init(this);
+    this.state = { menuOpen: false, q: '', focus: false, playing: false, sent: -1, prog: 0 };
+  }
+  speakFrom(idx) {
+    const synth = (typeof window !== 'undefined') ? window.speechSynthesis : null;
+    this._u = null;
+    if (!synth || typeof SpeechSynthesisUtterance === 'undefined') { this.setState({ playing: true, sent: idx, prog: STARTS[idx] / TOTAL }); return; }
+    synth.cancel();
+    const text = SENT.slice(idx).join(' ');
+    const base = STARTS[idx];
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'en-GB'; u.rate = 0.96; u.pitch = 0.95;
+    const voices = synth.getVoices() || [];
+    const v = voices.find((x) => /en-GB/i.test(x.lang) && /natural|google|daniel|serena|arthur/i.test(x.name)) || voices.find((x) => /en-GB/i.test(x.lang)) || voices.find((x) => /^en/i.test(x.lang));
+    if (v) u.voice = v;
+    u.onboundary = (e) => {
+      if (this._u !== u) return;
+      const abs = base + (e.charIndex || 0);
+      let si = 0;
+      for (let k = 0; k < STARTS.length; k++) if (abs >= STARTS[k]) si = k;
+      this.setState({ sent: si, prog: abs / TOTAL });
+    };
+    u.onend = () => { if (this._u !== u) return; this._u = null; this.setState({ playing: false, sent: -1, prog: 1 }); };
+    this._u = u;
+    this.setState({ playing: true, sent: idx, prog: base / TOTAL });
+    synth.speak(u);
+  }
+  stopSpeech() {
+    this._u = null;
+    try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) {}
+  }
+  renderVals() {
+    const s = this.state;
+    const q = s.q || '';
+    const t = q.trim().toLowerCase();
+    const raw = t ? HG_INDEX.filter((it) => t.split(/\s+/).every((w) => (it.title + ' ' + it.sub + ' ' + it.keys).toLowerCase().indexOf(w) !== -1)) : HG_INDEX.slice(0, 3);
+    const results = raw.map((r) => ({ ...r, go: () => this.setState({ focus: false }) }));
+    const cur = s.sent < 0 ? 0 : s.sent;
+    const prog = Math.min(1, Math.max(0, s.prog || 0));
+    return {
+      ...HG_NAV.vals(this),
+      q: q,
+      onQ: (e) => this.setState({ q: e.target.value, focus: true }),
+      onFocus: () => { clearTimeout(this._bt); this.setState({ focus: true }); },
+      onBlur: () => { this._bt = setTimeout(() => this.setState({ focus: false }), 180); },
+      showPop: s.focus,
+      showPopStr: s.focus ? 'true' : 'false',
+      popLabel: t ? (raw.length + (raw.length === 1 ? ' result' : ' results')) : 'Popular right now',
+      results: results,
+      noResults: !!t && raw.length === 0,
+      playing: s.playing,
+      paused: !s.playing,
+      playLabel: s.playing ? 'Pause the story' : [[hg:js:text:phone.play]],
+      togglePlay: () => { if (this.state.playing) { this.stopSpeech(); this.setState({ playing: false }); } else { const from = (this.state.sent < 0 || this.state.prog >= 1) ? 0 : this.state.sent; this.speakFrom(from); } },
+      back: () => { const i = Math.max(0, cur - 1); if (this.state.playing) this.speakFrom(i); else this.setState({ sent: i, prog: STARTS[i] / TOTAL }); },
+      fwd: () => { const i = Math.min(SENT.length - 1, cur + 1); if (this.state.playing) this.speakFrom(i); else this.setState({ sent: i, prog: STARTS[i] / TOTAL }); },
+      progPct: Math.round(prog * 100),
+      elapsed: fmt(prog * DUR),
+      total: fmt(DUR),
+      caption: s.sent >= 0 ? SENT[s.sent] : (prog >= 1 ? [[hg:js:text:phone.caption_end]] : 'Press play to hear stop 1. This preview is read by your device\'s voice; the app plays the recorded narration.'),
+      askPlanned: !!this.props.askPlanned, pmCls: this.props.oneFont ? 'pm one-font' : 'pm',
+      showReviews: !!this.props.showReviews
+    };
+  }
+}
+</script>
+</body>
+</html>

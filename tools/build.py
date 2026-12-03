@@ -212,7 +212,7 @@ def build_page(name, lang, qr):
     title = html.unescape(re.search(r'<title>(.*?)</title>', raw, re.S).group(1))
     m = re.search(r'<meta name="description" content="([^"]*)">', raw)
     desc = html.unescape(m.group(1)) if m else ''
-    if name in TITLES:
+    if name in TITLES and not m:        # a page that carries its own title and description (Task 05: Home) wins
         title, desc = TITLES[name]
     title, desc = tr(title, lang), tr(desc, lang)
     body = re.search(r'<x-dc>(.*)</x-dc>', raw, re.S).group(1)

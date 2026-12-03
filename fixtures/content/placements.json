@@ -3,10 +3,14 @@
   "home.featured": {
     "kind": "tour",
     "ids": [
-      "harbour-lights"
+      "harbour-lights",
+      "kiyora-temple-steps",
+      "river-snow",
+      "vellen-music-halls",
+      "oldmere-songs"
     ]
   },
-  "_note": "lantern-bay (no tours) and oldmere (upcoming tours only) have their own pages; greywater has only a paused tour.",
+  "_note": "lantern-bay (no tours) and oldmere (upcoming tours only) have their own pages; greywater has only a paused tour. home.featured mixes destinations, currencies (EUR, JPY, CHF, CZK) and one coming-soon tour, which the homepage leaves out.",
   "tours.featured": {
     "kind": "tour",
     "ids": [

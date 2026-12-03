@@ -237,6 +237,36 @@ class Renderer:
         recs = [self.cat.get(spec['kind'], i) for i in ids]
         return [r for r in recs if r is not None and r.get('publication', 'published') == 'published']
 
+    def home_cfg(self, key, default):
+        return (self.cat.site.get('homepage') or {}).get(key, default)
+
+    def featured_tours(self, key):
+        """Featured tours on the homepage: the placement's order, only tours on sale with a page (never coming soon or
+        paused), at most homepage.featured_max (site.json)."""
+        tours = [t for t in self.placement(key) if t.get('_page') and t['availability'] == 'available']
+        return tours[:self.home_cfg('featured_max', 6)]
+
+    def interest_themes(self):
+        """Themes with tours on sale (with a page), in themes.json order. Empty unless at least homepage.interest.min_themes
+        themes qualify, so the section only appears with a real choice."""
+        cfg = self.home_cfg('interest', {})
+        sell = [t for t in self.cat.listed_tours if t.get('_page') and t['availability'] == 'available']
+        out = [(th, [t for t in sell if th['id'] in t['themes']]) for th in self.cat.themes]
+        out = [(th, ts) for th, ts in out if ts]
+        return out if len(out) >= cfg.get('min_themes', 3) else []
+
+    def interest_cards(self):
+        cfg = self.home_cfg('interest', {})
+        per = cfg.get('tours_per_theme', 3)
+        items = []
+        for th, ts in self.interest_themes():
+            links = ''.join(f'<li><a href="{self.href("tour", t["id"])}">{esc(self.tour_view(t, "title"))}</a>'
+                            f'<span class="mono">{esc(self.tour_view(t, "destination"))}</span></li>' for t in ts[:per])
+            items.append(f'<li class="int-card"><h3 class="serif int-t">{esc(self.L(th["name"]))}</h3>'
+                         f'<p class="mono int-n">{esc(self.ui("count.tours", n=len(ts)))}</p>'
+                         f'<ul class="int-tours">{links}</ul></li>')
+        return '<ul class="int-grid">' + ''.join(items) + '</ul>'
+
     def demo_tour(self):
         if self.page.get('kind') == 'tour':
             return self.page['rec']
@@ -857,8 +887,13 @@ class Renderer:
             return self.faq(items, start, args.get('open', 'first') == 'first')
         if name == 'featured':
             variant = args.get('variant', 'plain')
+            if variant == 'home':          # Task 05: a curated selection, never a catalogue (DESIGN.md §17.4)
+                tours = self.featured_tours(args['list'])
+                return self.tour_cards(tours, 'home' if len(tours) == 1 else 'plain')
             tours = self.placement(args['list']) if 'list' in args else p['_tours']
             return self.tour_cards(tours, variant)
+        if name == 'themes':
+            return self.interest_cards()
         if name == 'stories':
             if 'list' in args:
                 return self.story_cards(self.placement(args['list']))
@@ -975,6 +1010,8 @@ class Renderer:
         raise KeyError(f'unknown directive {name!r}')
 
     def condition(self, name):
+        if name.startswith('not-'):                          # [[hg:if:not-NAME]] … the opposite of [[hg:if:NAME]]
+            return not self.condition(name[4:])
         p = self.page.get('rec')
         page = (p or {}).get('page') or {}
         if name == 'demo':
@@ -988,6 +1025,10 @@ class Renderer:
             return self.shown(t.get('qa')) and t['qa'].get('available') is True
         if name == 'tours':
             return bool(p['_tours'])
+        if name == 'featured':         # Home: at least one featured tour that is on sale and has a page
+            return bool(self.featured_tours('home.featured'))
+        if name == 'themes':           # Home "Explore by interest": only with enough published inventory
+            return bool(self.interest_themes())
         if name in ('stories', 'local'):
             return bool(page.get(name))
         if name == 'plan':
