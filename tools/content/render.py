@@ -688,11 +688,11 @@ class Renderer:
     def lang_sw(self, kind):
         """Placeholder switcher: tools/build.py fills in the links for each page and language (one implementation)."""
         cls = {'hdr': 'lang-sw hdr-cta', 'menu': 'lang-sw lang-sw-menu', 'ft': 'lang-sw lang-sw-ft'}[kind]
-        names = {'en': 'English', 'de': 'Deutsch'}          # each language named in itself (no flags)
         links = ''
-        for loc in self.cat.locs:
-            name = names.get(loc, loc.upper())
-            text, label = (loc.upper(), f' aria-label="{name}"') if kind == 'hdr' else (name, '')
+        for loc in self.cat.locs:                          # order, names and codes: content/locales.json (one place)
+            cfg = self.cat.locales['locales'][loc]
+            name = cfg.get('native_name', loc)
+            text, label = (cfg.get('code', loc.upper()), f' aria-label="{esc_attr(name)}"') if kind == 'hdr' else (esc(name), '')
             on = ' aria-current="true"' if loc == self.loc else ''
             links += f'<a href="#lang-{loc}" lang="{loc}" hreflang="{loc}"{label}{on}>{text}</a>'
         return f'<div class="{cls}" role="group" aria-label="{esc_attr(self.ui("nav.language"))}" data-ls="{kind}">{links}</div>'
@@ -710,7 +710,7 @@ class Renderer:
         cta = nav['cta']
         soc = ''.join(f'<a href="{esc_attr(x["href"])}" target="_blank" rel="noopener">{esc(x["name"])}</a>' for x in nav['social'])
         return (
-            f'<a class="skip" href="#top">{esc(ui("nav.skip"))}</a>\n'
+            f'<a class="skip" href="#top" inert="{{{{menuOpen}}}}">{esc(ui("nav.skip"))}</a>\n'
             f'<header class="hdr" data-hg-nav onKeyDown="{{{{menuKey}}}}">\n<div class="wrap">\n<div class="hdr-row">\n'
             f'<a class="brand" href="{link(nav["home"]["page"])}" aria-label="{esc_attr(ui("nav.home_label"))}"'
             + (' aria-current="page"' if self.page.get('name') == nav['home']['page'] else '') + f'>{media(self.cat, "nav/logo.html")}</a>\n'
@@ -770,7 +770,7 @@ class Renderer:
                       f'aria-label="{esc_attr(ui("nav.social_label", name=x["name"]))}">{esc(x["name"])}</a></li>' for x in nav['social'])
         legal = ''.join(f'<li>{a(e)}</li>' for e in ft['legal'])
         return (
-            f'<footer id="site-footer" class="ft ft3 ft4" data-hg-nav>\n<div class="wrap">\n<div class="ft4-top">\n'
+            f'<footer id="site-footer" class="ft ft3 ft4" data-hg-nav inert="{{{{menuOpen}}}}">\n<div class="wrap">\n<div class="ft4-top">\n'
             f'<div class="ft4-brand">\n<a class="ft4-logo" href="{link(nav["home"]["page"])}" aria-label="{esc_attr(ui("nav.home_label"))}">'
             f'{media(self.cat, "nav/logo.html")}<span class="ft4-name" aria-hidden="true">Hermit Guide</span></a>\n'
             f'<p class="ft4-tag serif">{esc(ui("footer.tagline"))}</p>\n<p class="ft4-desc">{esc(ui("footer.description"))}</p>\n'
@@ -783,8 +783,10 @@ class Renderer:
     def js_nav(self):
         """Menu behaviour shared by every page (DCLogic, so Idiomorph keeps the state): HG_NAV.init(this) in the
         constructor and ...HG_NAV.vals(this) in renderVals. Escape closes and returns focus to the menu button; a link
-        choice, a desktop-width viewport or a page restored from the back/forward cache closes it; page content and
-        footer are inert and the page does not scroll while it is open."""
+        choice, a desktop-width viewport or a page restored from the back/forward cache closes it. While it is open the
+        skip link, <main> and the footer are inert (no focus, no pointer, hidden from assistive technology): a template
+        binding, inert="{{menuOpen}}", so the morphing renderer keeps it; the page does not scroll (html.menu-open).
+        Disclosure semantics: the header (logo, Close) stays available."""
         labels = {'menu': self.ui('nav.menu'), 'close': self.ui('nav.close')}
         return ('const HG_NAV = {\n'
                 f'  labels: {js(labels)},\n'
@@ -794,9 +796,8 @@ class Renderer:
                 "      if (typeof document === 'undefined') return;\n"
                 "      document.documentElement.classList.toggle('menu-open', open);\n"
                 '      setTimeout(() => {\n'
-                "        ['top', 'site-footer'].forEach((id) => { const el = document.getElementById(id); if (el) el.inert = open; });\n"
                 "        const t = open ? document.querySelector('#mnav a') : (refocus ? document.querySelector('.menu-btn') : null);\n"
-                '        if (t) t.focus();\n'
+                '        if (t) t.focus({ preventScroll: true });   // the header is sticky: focus must not scroll the page to its static position\n'
                 '      }, 40);\n'
                 '    };\n'
                 "    if (typeof window === 'undefined') return;\n"

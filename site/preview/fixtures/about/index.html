@@ -51,7 +51,7 @@
 
 </div>
 </header>
-<main id="top">
+<main id="top" tabindex="-1">
 <section class="sec tours-top pg-hero" aria-labelledby="ab-h">
 <div class="wrap">
 <nav class="crumbs mono" aria-label="Breadcrumb" data-hg-crumbs=""><ol><li><a href="/preview/fixtures/">Home</a></li><li><span aria-current="page">About us</span></li></ol></nav>
@@ -114,7 +114,7 @@
 </div>
 <template id="dc-tpl">
 <div class="{{pmCls}}">
-<a class="skip" href="#top">Skip to content</a>
+<a class="skip" href="#top" inert="{{menuOpen}}">Skip to content</a>
 <header class="hdr" data-hg-nav onKeyDown="{{menuKey}}">
 <div class="wrap">
 <div class="hdr-row">
@@ -136,7 +136,7 @@
 </sc-if>
 </div>
 </header>
-<main id="top">
+<main id="top" tabindex="-1" inert="{{menuOpen}}">
 <section class="sec tours-top pg-hero" aria-labelledby="ab-h">
 <div class="wrap">
 <nav class="crumbs mono" aria-label="Breadcrumb" data-hg-crumbs><ol><li><a href="/preview/fixtures/">Home</a></li><li><span aria-current="page">About us</span></li></ol></nav>
@@ -178,7 +178,7 @@
 </div>
 </section>
 </main>
-<footer id="site-footer" class="ft ft3 ft4" data-hg-nav>
+<footer id="site-footer" class="ft ft3 ft4" data-hg-nav inert="{{menuOpen}}">
 <div class="wrap">
 <div class="ft4-top">
 <div class="ft4-brand">

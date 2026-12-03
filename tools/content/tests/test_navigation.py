@@ -9,7 +9,7 @@ B. Fixture catalogue (8 destinations, archived and draft tours): new records get
    automatically; the menu does not grow with the number of destinations; archived tours have no page and no link.
 C. Catalogues with no available tour and with upcoming tours only: navigation is unchanged (no empty links).
 D. Featured footer items from configuration: 0, 1 and many.
-E. Templates that do not use the navigation directives render as before (backward compatible).
+E. Templates that do not use the navigation directives, with no navigation.json, still render (navigation is optional).
 """
 import json, re, shutil, sys, tempfile
 from pathlib import Path
@@ -39,14 +39,14 @@ def build(content, base=None, templates=TEMPLATES):
     return cat[0], pages, reg
 
 
-def scenario(mutate, content=CONTENT, base=None, nav=None):
+def scenario(mutate, content=CONTENT, base=None, nav=None, templates=TEMPLATES):
     tmp = Path(tempfile.mkdtemp())
     shutil.copytree(content, tmp / 'c')
     mutate(tmp / 'c')
     if nav is not None:
         (tmp / 'c/navigation.json').write_text(json.dumps(nav, ensure_ascii=False), encoding='utf-8')
     try:
-        return build(tmp / 'c', base)
+        return build(tmp / 'c', base, templates)
     finally:
         shutil.rmtree(tmp)
 
@@ -163,8 +163,18 @@ for ids in ([], ['harbour-lights'], ['harbour-lights', 'kiyora-gardens', 'river-
           explore.count('<li>') == 3 + len(with_page), explore[:200])
 
 # ------------------------------------------------------------------------- E. backward compatible (no directives used)
-cat, P, reg = build(CONTENT, templates=ROOT / 'src/templates')
-check('E: src templates render without the shared navigation markers', not any('data-hg-nav' in h or 'data-hg-crumbs' in h for h in P.values()))
+legacy = Path(tempfile.mkdtemp())
+shutil.copytree(TEMPLATES, legacy / 't')
+for f in (legacy / 't').rglob('*.dc.html'):                 # a template set written before the shared navigation
+    t = f.read_text(encoding='utf-8')
+    t = (t.replace('[[hg:header]]', '<header class="hdr"><a href="PM-Home.dc.html">Home</a></header>').replace('[[hg:crumbs]]', '')
+          .replace('[[hg:footer]]', '<footer id="site-footer"></footer>').replace('[[hg:js:nav]]\n', '')
+          .replace('    HG_NAV.init(this);\n', '').replace('      ...HG_NAV.vals(this),\n', ''))
+    f.write_text(t, encoding='utf-8')
+cat, P, reg = scenario(lambda c: (c / 'navigation.json').unlink(), templates=legacy / 't')
+shutil.rmtree(legacy)
+check('E: templates without the navigation directives, content without navigation.json: renders, no shared markers',
+      P and not any('data-hg-nav' in h or 'data-hg-crumbs' in h or '[[hg:' in h for h in P.values()))
 
 ok = sum(1 for _, o, _ in res if o)
 for name, o, d in res:

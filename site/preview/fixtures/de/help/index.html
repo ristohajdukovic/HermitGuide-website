@@ -50,7 +50,7 @@
 
 </div>
 </header>
-<main id="top">
+<main id="top" tabindex="-1">
 <section id="contact" class="sec faqp help-top" aria-labelledby="help-h">
 <div class="wrap faqp-in">
 <div class="faqp-head"><span class="mono">Hilfe</span><h1 id="help-h" class="serif d1">Wie können wir helfen?</h1><p class="lead">Schreib uns auf WhatsApp oder per E-Mail. Es antwortet ein echter Mensch.</p></div>
@@ -98,7 +98,7 @@
 </div>
 <template id="dc-tpl">
 <div class="{{pmCls}}">
-<a class="skip" href="#top">Zum Inhalt springen</a>
+<a class="skip" href="#top" inert="{{menuOpen}}">Zum Inhalt springen</a>
 <header class="hdr" data-hg-nav onKeyDown="{{menuKey}}">
 <div class="wrap">
 <div class="hdr-row">
@@ -120,7 +120,7 @@
 </sc-if>
 </div>
 </header>
-<main id="top">
+<main id="top" tabindex="-1" inert="{{menuOpen}}">
 <section id="contact" class="sec faqp help-top" aria-labelledby="help-h">
 <div class="wrap faqp-in">
 <div class="faqp-head"><span class="mono">Hilfe</span><h1 id="help-h" class="serif d1">Wie können wir helfen?</h1><p class="lead">Schreib uns auf WhatsApp oder per E-Mail. Es antwortet ein echter Mensch.</p></div>
@@ -147,7 +147,7 @@
 </div>
 </section>
 </main>
-<footer id="site-footer" class="ft ft3 ft4" data-hg-nav>
+<footer id="site-footer" class="ft ft3 ft4" data-hg-nav inert="{{menuOpen}}">
 <div class="wrap">
 <div class="ft4-top">
 <div class="ft4-brand">

@@ -51,7 +51,7 @@
 
 </div>
 </header>
-<main id="top">
+<main id="top" tabindex="-1">
 <section class="hero" aria-labelledby="tour-h">
 <div class="wrap hero-grid">
 <div class="hero-copy">
@@ -136,7 +136,7 @@
 </div>
 <template id="dc-tpl">
 <div class="{{pmCls}}">
-<a class="skip" href="#top">Zum Inhalt springen</a>
+<a class="skip" href="#top" inert="{{menuOpen}}">Zum Inhalt springen</a>
 <header class="hdr" data-hg-nav onKeyDown="{{menuKey}}">
 <div class="wrap">
 <div class="hdr-row">
@@ -158,7 +158,7 @@
 </sc-if>
 </div>
 </header>
-<main id="top">
+<main id="top" tabindex="-1" inert="{{menuOpen}}">
 <section class="hero" aria-labelledby="tour-h">
 <div class="wrap hero-grid">
 <div class="hero-copy">
@@ -222,7 +222,7 @@
 </div>
 </section>
 </main>
-<footer id="site-footer" class="ft ft3 ft4" data-hg-nav>
+<footer id="site-footer" class="ft ft3 ft4" data-hg-nav inert="{{menuOpen}}">
 <div class="wrap">
 <div class="ft4-top">
 <div class="ft4-brand">

@@ -8,13 +8,16 @@ Task 03: when next/content exists, the canvas pages are rendered from the conten
 (fixtures/content, fictional) is built the same way into site/preview/fixtures/ with a demonstration banner.
 
 Usage (after tools/build.py and tools/prerender.py):  python3 tools/build_preview.py"""
-import os, re, shutil, subprocess, sys
+import json, os, re, shutil, subprocess, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 BASE = '/preview'
 TMP_SRC, TMP_OUT = Path('/tmp/hg-preview-src'), Path('/tmp/hg-preview-site')
-ROOTS = r'(?:tours|cities|de|help|stories|assets|how-it-works|about|press|partners|contact|privacy|terms|imprint|get-app|design-system)\b'
+_LOC = json.loads(((ROOT / 'next' / 'content' / 'locales.json') if (ROOT / 'next' / 'content' / 'locales.json').exists()
+                   else (ROOT / 'src' / 'content' / 'locales.json')).read_text(encoding='utf-8'))
+PREFIXES = {c['prefix'].strip('/'): l for l, c in _LOC['locales'].items() if c.get('prefix')}   # 'de' -> 'de'
+ROOTS = r'(?:tours|cities' + ''.join('|' + re.escape(x) for x in PREFIXES) + r'|help|stories|assets|how-it-works|about|press|partners|contact|privacy|terms|imprint|get-app|design-system)\b'
 
 FIXTURES = ROOT / 'fixtures' / 'content'
 BANNER = {'en': 'Demonstration data · fictional catalogue for structural tests · not part of the Hermit Guide website',
@@ -54,8 +57,9 @@ def build_variant(base, tmp_src, tmp_out, content=None):
             if 'name="robots"' not in s:
                 s = s.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<meta name="robots" content="noindex">', 1)
             if content:
-                lang = 'de' if f.relative_to(tmp_out).parts[:1] == ('de',) else 'en'
-                s = s.replace('<body>', f'<body>\n<div class="wrap" data-fixture-banner style="padding-top:10px"><span class="ph">{BANNER[lang]}</span></div>', 1)
+                first = f.relative_to(tmp_out).parts[0]
+                lang = PREFIXES.get(first, _LOC.get('default', 'en'))
+                s = s.replace('<body>', f'<body>\n<div class="wrap" data-fixture-banner style="padding-top:10px"><span class="ph">{BANNER.get(lang, BANNER["en"])}</span></div>', 1)
             f.write_text(s, encoding='utf-8')
         elif f.suffix == '.css':
             s = f.read_text(encoding='utf-8')

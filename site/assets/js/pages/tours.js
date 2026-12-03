@@ -8,19 +8,39 @@ const fmt = (s) => Math.floor(s / 60) + ':' + String(Math.round(s % 60)).padStar
 const TOUR_F = [{"name": "Imperial Vienna", "live": true, "ct": ["austria"], "ci": ["vienna"], "th": ["history"], "av": ["now"], "du": ["d2"], "pr": ["free", "u10"], "la": ["en", "de"]}, {"name": "Smells of Vienna", "live": false, "ct": ["austria"], "ci": ["vienna"], "th": ["food"], "av": ["soon"], "du": [], "pr": [], "la": []}, {"name": "Dark History of Vienna", "live": false, "ct": ["austria"], "ci": ["vienna"], "th": ["history"], "av": ["soon"], "du": [], "pr": [], "la": []}, {"name": "Coffee Houses of Vienna", "live": false, "ct": ["austria"], "ci": ["vienna"], "th": ["food"], "av": ["soon"], "du": [], "pr": [], "la": []}, {"name": "Gardens & Parks of Vienna", "live": false, "ct": ["austria"], "ci": ["vienna"], "th": ["nature"], "av": ["soon"], "du": [], "pr": [], "la": []}, {"name": "Music of Vienna", "live": false, "ct": ["austria"], "ci": ["vienna"], "th": ["music"], "av": ["soon"], "du": [], "pr": [], "la": []}];
 const F_GROUPS = {"ct": ["austria"], "ci": ["vienna"], "th": ["history", "food", "nature", "music"], "av": ["now", "soon"], "du": ["d2", "d3"], "pr": ["free", "u10"], "la": ["en", "de"]};
 const F_KEYS = {"ct": {"austria": "ct_austria"}, "ci": {"vienna": "ci_vienna"}, "th": {"history": "th_history", "food": "th_food", "nature": "th_nature", "music": "th_music"}, "av": {"now": "av_now", "soon": "av_soon"}, "du": {"d2": "du_d2", "d3": "du_d3"}, "pr": {"free": "pr_free", "u10": "pr_u10"}, "la": {"en": "la_en", "de": "la_de"}};
-class Component extends DCLogic {
-  constructor(props) {
-    super(props);
-    this.setMenu = (open, refocus) => {
-      this.setState({ menuOpen: open });
+const HG_NAV = {
+  labels: {"menu": "Menu", "close": "Close"},
+  init(c) {
+    c.setMenu = (open, refocus) => {
+      c.setState({ menuOpen: open });
       if (typeof document === 'undefined') return;
       document.documentElement.classList.toggle('menu-open', open);
       setTimeout(() => {
-        ['top', 'site-footer'].forEach((id) => { const el = document.getElementById(id); if (el) el.inert = open; });
         const t = open ? document.querySelector('#mnav a') : (refocus ? document.querySelector('.menu-btn') : null);
-        if (t) t.focus();
+        if (t) t.focus({ preventScroll: true });   // the header is sticky: focus must not scroll the page to its static position
       }, 40);
     };
+    if (typeof window === 'undefined') return;
+    const shut = () => { if (c.state.menuOpen) c.setMenu(false); };
+    window.addEventListener('pageshow', shut);
+    try { window.matchMedia('(min-width: 981px)').addEventListener('change', (e) => { if (e.matches) shut(); }); } catch (e) {}
+  },
+  vals(c) {
+    const open = !!c.state.menuOpen;
+    return {
+      menuOpen: open,
+      menuOpenStr: open ? 'true' : 'false',
+      menuLabel: open ? HG_NAV.labels.close : HG_NAV.labels.menu,
+      toggleMenu: () => c.setMenu(!c.state.menuOpen),
+      menuKey: (e) => { if (e.key === 'Escape' && c.state.menuOpen) c.setMenu(false, true); },
+      menuPick: (e) => { if (c.state.menuOpen && e.target.closest && e.target.closest('a')) c.setMenu(false); },
+    };
+  },
+};
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    HG_NAV.init(this);
     this.state = { menuOpen: false, q: '', focus: false, playing: false, sent: -1, prog: 0, fth: 0, fav: 0, sel: {}, sort: 'rec', fOpen: false };
   }
   speakFrom(idx) {
@@ -70,11 +90,7 @@ class Component extends DCLogic {
     const cur = s.sent < 0 ? 0 : s.sent;
     const prog = Math.min(1, Math.max(0, s.prog || 0));
     const v = {
-      menuOpen: s.menuOpen,
-      menuOpenStr: s.menuOpen ? 'true' : 'false',
-      menuLabel: s.menuOpen ? 'Close' : 'Menu',
-      toggleMenu: () => this.setMenu(!this.state.menuOpen),
-      menuKey: (e) => { if (e.key === 'Escape' && this.state.menuOpen) this.setMenu(false, true); },
+      ...HG_NAV.vals(this),
       q: q,
       onQ: (e) => this.setState({ q: e.target.value, focus: true }),
       onFocus: () => { clearTimeout(this._bt); this.setState({ focus: true }); },

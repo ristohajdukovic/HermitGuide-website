@@ -501,7 +501,7 @@ Use the standard component unless the content type is genuinely different (a sta
 
 ## 16. Global navigation, header and footer (Task 04)
 
-**Status: review preview** (`/preview/`, sources in `next/`) until approved; the default site still uses the hand-written header and footer of Task 03.1. One implementation per component: never edit navigation markup in a template or a generated file.
+One implementation per component (Task 04, promoted in Task 04.1): never edit navigation markup in a template or a generated file.
 
 ### 16.1 Where things live
 
@@ -513,6 +513,7 @@ Use the standard component unless the content type is genuinely different (a sta
 | Page context (current page, section) | page registry (`kind`, `name`) — computed, never listed by hand |
 | Markup | `tools/content/render.py` → `header()`, `crumbs()`, `footer()`, `lang_sw()` (directives `[[hg:header]]`, `[[hg:crumbs]]`, `[[hg:footer]]`) |
 | Menu behaviour | `render.py` → `js_nav()` (directive `[[hg:js:nav]]`; templates call `HG_NAV.init(this)` and `...HG_NAV.vals(this)`) |
+| Website languages (order, default, names, codes, URL prefixes) | `content/locales.json` — read by the renderer, the build, the preview and the Pages tools |
 | Language links (per page) | `tools/build.py` → `lang_switch()`; query and anchor kept by `js/nav.js` |
 | Breadcrumb metadata | `tools/build.py` → `BreadcrumbList` JSON-LD from the rendered trail |
 | Style | `css/site.css`, block “Task 04 · Global navigation” (header and menu rules stay with their components above it) |
@@ -543,8 +544,8 @@ No per-destination items, no mega-menu, no destination as a top-level item: dest
 | Section (tour, destination pages) | navy text and a 2px navy rule, **no** `aria-current` (class `is-section`) |
 | Hover | navy text and tint (no rule) — distinct from current |
 | Focus | 3px focus outline (`--color-focus`) with 2px offset, on every header control |
-| Anchors and focus | `html{scroll-padding-top: var(--hdr-h) + 16px}`: anchor targets and focused elements stop below the header; per-section `scroll-margin` values were removed |
-| Skip link | first focus stop, “Skip to content” → `#top` |
+| Anchors and focus | `html{scroll-padding-top: var(--hdr-h) + 16px}`: anchor targets and focused elements stop below the header; per-section `scroll-margin` values were removed. Header controls carry the opposite `scroll-margin-top`, so focusing them (always visible) never scrolls the page |
+| Skip link | first focus stop, “Skip to content” → `#top`; `main` has `tabindex="-1"`, so focus moves into the content (no ring on `main`) |
 
 ### 16.4 Mobile and tablet menu (≤980px)
 
@@ -554,8 +555,9 @@ Disclosure pattern: a `button` with `aria-expanded` and `aria-controls="mnav"` o
 |---|---|
 | Content | 5 numbered items, Get the app, language switch (full names), social links; logo (home) and the Close button stay visible |
 | Current page | red title and a “You are here” postmark tag in place of the arrow, `aria-current="page"`; section of a tour/destination page: red underline |
-| Open | focus to the first item; `main` and footer `inert`; page scroll locked (`html.menu-open`) |
-| Close | Close button, Escape (focus back to the menu button), choosing any link, widening to ≥981px, returning via back/forward cache |
+| Open | focus to the first item (`preventScroll`: the sticky header must not scroll the page); skip link, `main` and footer `inert` through the template binding `inert="{{menuOpen}}"` (vanilla attributes would be reverted by the morphing renderer); page scroll locked on the root only (`html.menu-open{overflow:hidden}` — a hidden `body` would become the scroller and unstick the header) |
+| Close | Close button, Escape (focus back to the menu button, scroll position kept), choosing any link (incl. the current page and a language), widening to ≥981px, `pageshow` from the back/forward cache |
+| Semantics | disclosure, not a dialog: the header (logo, Close) stays operable and visible above the panel; everything else is inert, so Tab and Shift+Tab move only through the header and the menu |
 | Scrolling | the panel scrolls on its own (`overflow-y:auto`, `overscroll-behavior:contain`); safe-area padding at the bottom |
 | Short landscape (≤520px tall) | tighter rows (52px), postmark hidden — brand exception: the only height query besides the homepage hero |
 | Alignment | menu content starts at the page gutter, like the logo (32px tablet, 16px phone) |
@@ -573,7 +575,7 @@ Derived, never listed by hand: a static page is current on the item whose `page`
 | Current | filled navy pill, `aria-current="true"` | same | filled paper pill |
 | Group name | “Language” / “Sprache” | same | same |
 
-No flags. Each link goes to the corresponding localized page (`lang`, `hreflang`); `js/nav.js` adds the current query (e.g. `?font=one`) and anchor when the link is used. **Fallback:** without JavaScript the plain localized page; on the 404 page, each language’s home. **Adding a language:** a locale in `locales.json` with its UI strings, `LANGS` and `LANG_NAMES` in `tools/build.py`, and its self-name in `render.py` → `lang_sw()`; the three switchers update together.
+No flags. Each link goes to the corresponding localized page (`lang`, `hreflang`); `js/nav.js` adds the current query (e.g. `?font=one`) and anchor when the link is used; if the localized page has no element for that anchor, the anchor is dropped on arrival (top of the page, clean address). **Fallback:** without JavaScript the plain localized page; on the 404 page, each language’s home. Hit areas are at least 44px tall (`::after`, centred, never wider than the link) while the pills keep their visual size (38–42px). **Adding a language:** `content/locales.json` only (id in `order`, name, native name, code, prefix) plus its texts (CONTENT.md §15); no change to the renderer or the build — tested with a hypothetical third locale (`test_locales.py`).
 
 ### 16.7 Breadcrumbs
 

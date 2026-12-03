@@ -1,89 +1,103 @@
 {
-  "_doc": "Static pages (one template each). Tour and destination pages are not listed: they come from the records.",
+  "_doc": "Static pages (one template each). Tour and destination pages are not listed: they come from the records. \"label\" is the ui.json key used for the page in breadcrumbs (and as its name in navigation).",
   "static": [
     {
       "name": "PM-Home",
       "template": "pages/PM-Home.dc.html",
       "path": "/",
-      "script": "home"
+      "script": "home",
+      "label": "nav.home"
     },
     {
       "name": "PM-Tours",
       "template": "pages/PM-Tours.dc.html",
       "path": "/tours/",
-      "script": "tours"
+      "script": "tours",
+      "label": "nav.tours"
     },
     {
       "name": "PM-Cities",
       "template": "pages/PM-Cities.dc.html",
       "path": "/cities/",
-      "script": "cities"
+      "script": "cities",
+      "label": "nav.destinations"
     },
     {
       "name": "PM-How",
       "template": "pages/PM-How.dc.html",
       "path": "/how-it-works/",
-      "script": "how-it-works"
+      "script": "how-it-works",
+      "label": "nav.how"
     },
     {
       "name": "PM-Stories",
       "template": "pages/PM-Stories.dc.html",
       "path": "/stories/",
-      "script": "stories"
+      "script": "stories",
+      "label": "nav.stories"
     },
     {
       "name": "PM-FAQ",
       "template": "pages/PM-FAQ.dc.html",
       "path": "/help/",
-      "script": "help"
+      "script": "help",
+      "label": "nav.help"
     },
     {
       "name": "PM-About",
       "template": "pages/PM-About.dc.html",
       "path": "/about/",
-      "script": "about"
+      "script": "about",
+      "label": "footer.about"
     },
     {
       "name": "PM-Press",
       "template": "pages/PM-Press.dc.html",
       "path": "/press/",
-      "script": "press"
+      "script": "press",
+      "label": "footer.press"
     },
     {
       "name": "PM-Partner",
       "template": "pages/PM-Partner.dc.html",
       "path": "/partners/",
-      "script": "partners"
+      "script": "partners",
+      "label": "page.partner"
     },
     {
       "name": "PM-Contact",
       "template": "pages/PM-Contact.dc.html",
       "path": "/contact/",
-      "script": "contact"
+      "script": "contact",
+      "label": "footer.contact"
     },
     {
       "name": "PM-Privacy",
       "template": "pages/PM-Privacy.dc.html",
       "path": "/privacy/",
-      "script": "privacy"
+      "script": "privacy",
+      "label": "page.privacy"
     },
     {
       "name": "PM-Terms",
       "template": "pages/PM-Terms.dc.html",
       "path": "/terms/",
-      "script": "terms"
+      "script": "terms",
+      "label": "page.terms"
     },
     {
       "name": "PM-Imprint",
       "template": "pages/PM-Imprint.dc.html",
       "path": "/imprint/",
-      "script": "imprint"
+      "script": "imprint",
+      "label": "footer.imprint"
     },
     {
       "name": "PM-GetApp",
       "template": "pages/PM-GetApp.dc.html",
       "path": "/get-app/",
-      "script": "get-app"
+      "script": "get-app",
+      "label": "nav.get_app"
     }
   ]
 }

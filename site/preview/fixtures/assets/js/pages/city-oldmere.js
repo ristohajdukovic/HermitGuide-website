@@ -13,9 +13,8 @@ const HG_NAV = {
       if (typeof document === 'undefined') return;
       document.documentElement.classList.toggle('menu-open', open);
       setTimeout(() => {
-        ['top', 'site-footer'].forEach((id) => { const el = document.getElementById(id); if (el) el.inert = open; });
         const t = open ? document.querySelector('#mnav a') : (refocus ? document.querySelector('.menu-btn') : null);
-        if (t) t.focus();
+        if (t) t.focus({ preventScroll: true });   // the header is sticky: focus must not scroll the page to its static position
       }, 40);
     };
     if (typeof window === 'undefined') return;

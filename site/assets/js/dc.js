@@ -7,6 +7,7 @@
  */
 import { Idiomorph } from './idiomorph.esm.js';
 import './states.js';   // aria-disabled / aria-busy controls cannot be activated (DESIGN.md §14.2)
+import './nav.js';      // language links keep the query and anchor (DESIGN.md §16.6)
 
 export class DCLogic {
   constructor(props) { this.props = props || {}; this.state = {}; }

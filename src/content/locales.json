@@ -1,10 +1,18 @@
 {
+  "_doc": "Website languages. \"order\" is the order of the language switchers, \"default\" the language at the site root. Per locale: name (English name), native_name (shown in the switchers: each language named in itself), code (short switcher label), prefix (URL prefix, \"\" for the default), og_locale, speech (browser-voice language of the phone preview), then number, list, duration and plural formats. Adding a language: add it here and to \"order\", give every localized field and ui.json key a text in it, and (optionally) i18n/<id>.json for static template text. Navigation, language switchers, alternates and sitemap follow from this file.",
+  "default": "en",
   "order": [
     "en",
     "de"
   ],
   "locales": {
     "en": {
+      "name": "English",
+      "native_name": "English",
+      "code": "EN",
+      "prefix": "",
+      "og_locale": "en_GB",
+      "speech": "en-GB",
       "decimal": ".",
       "group": ",",
       "list_and": " and ",
@@ -35,6 +43,12 @@
       "plural_rule": "one_other"
     },
     "de": {
+      "name": "German",
+      "native_name": "Deutsch",
+      "code": "DE",
+      "prefix": "/de",
+      "og_locale": "de_AT",
+      "speech": "de-AT",
       "decimal": ",",
       "group": ".",
       "list_and": " und ",

@@ -51,7 +51,7 @@
 
 </div>
 </header>
-<main id="top">
+<main id="top" tabindex="-1">
 <section class="sec tours-top pg-hero" aria-labelledby="pr-h">
 <div class="wrap">
 <nav class="crumbs mono" aria-label="Brotkrümelnavigation" data-hg-crumbs=""><ol><li><a href="/preview/fixtures/de/">Start</a></li><li><span aria-current="page">Presse</span></li></ol></nav>
@@ -115,7 +115,7 @@
 </div>
 <template id="dc-tpl">
 <div class="{{pmCls}}">
-<a class="skip" href="#top">Zum Inhalt springen</a>
+<a class="skip" href="#top" inert="{{menuOpen}}">Zum Inhalt springen</a>
 <header class="hdr" data-hg-nav onKeyDown="{{menuKey}}">
 <div class="wrap">
 <div class="hdr-row">
@@ -137,7 +137,7 @@
 </sc-if>
 </div>
 </header>
-<main id="top">
+<main id="top" tabindex="-1" inert="{{menuOpen}}">
 <section class="sec tours-top pg-hero" aria-labelledby="pr-h">
 <div class="wrap">
 <nav class="crumbs mono" aria-label="Brotkrümelnavigation" data-hg-crumbs><ol><li><a href="/preview/fixtures/de/">Start</a></li><li><span aria-current="page">Presse</span></li></ol></nav>
@@ -179,7 +179,7 @@
 <div class="wrap"><div class="hw-help-in"><p class="hw-help-h">Pressekontakt</p><p><span class="ph">[Name, Rolle]</span> · <span class="ph">[Presse-E-Mail]</span> · <span class="ph">[Telefon]</span></p><a class="btn btn-red" href="#press-contact">E-Mail ans Presseteam</a></div></div>
 </section>
 </main>
-<footer id="site-footer" class="ft ft3 ft4" data-hg-nav>
+<footer id="site-footer" class="ft ft3 ft4" data-hg-nav inert="{{menuOpen}}">
 <div class="wrap">
 <div class="ft4-top">
 <div class="ft4-brand">

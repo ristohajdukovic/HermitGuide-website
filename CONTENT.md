@@ -572,3 +572,10 @@ belongs to one section only, and a featured placement exists.
 (EN and DE), and the page to `pages.json`. Active states, breadcrumbs and BreadcrumbList metadata follow automatically.
 **New tours and destinations** need nothing here: their breadcrumbs and active state come from their kind.
 
+**Website languages** (`locales.json`, Task 04.1): `order` (switcher order), `default` (the language at `/`) and, per
+locale, `name` (English name), `native_name` (shown in the switchers), `code` (short header label), `prefix` (`""` for the
+default, `/de` …), `og_locale`, `speech` (voice of the phone preview), then the number and plural formats. The renderer,
+`tools/build.py`, `tools/build_preview.py` and `tools/pages_variant.py` read this file; validation checks the fields and
+unique prefixes. A new language = this file + a text for it in every localized field and `ui.json` key (+ optionally
+`i18n/<id>.json` for static template text). `tools/content/tests/test_locales.py` proves it with a hypothetical locale.
+

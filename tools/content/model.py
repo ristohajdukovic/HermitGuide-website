@@ -93,6 +93,7 @@ class Catalog:
         self.stories = _records(r, 'stories', 'story', True)
         self.faqs = _records(r, 'faqs', 'faq', True)
         self.locs = self.locales['order']
+        self.default_loc = self.locales.get('default', self.locs[0])   # the language at the site root (no URL prefix)
         self.dataset = self.site.get('dataset', 'production')
         self.by = {}
         for coll in (self.countries, self.themes, self.features, self.destinations, self.tours, self.stops, self.stories, self.faqs):
@@ -588,6 +589,7 @@ class Catalog:
             c['_destinations'] = [d for d in self.destinations if d['country'] == c['id'] and d['publication'] == 'published']
         self._claims()
         self._placement_targets()
+        self._locales()
         self._navigation()
 
     def _claims(self):
@@ -629,6 +631,30 @@ class Catalog:
                 self.issues.append(Issue('warning', 'site claim', rule['claim'], 'site.json',
                                          'editorial_claims', f'"{rule["claim"]}" available on every available tour',
                                          f'catalogue state is {st}; review the editorial copy on {", ".join(rule["pages"])}: {rule["note"]}'))
+
+    def _locales(self):
+        """Website languages (locales.json): one place for ids, names, switcher codes, URL prefixes, order and default."""
+        L, where = self.locales, 'locales.json'
+        if self.default_loc not in self.locs:
+            self.issues.append(Issue('error', 'locale', self.default_loc, where, 'default', 'a locale listed in "order"', f'order is {self.locs}'))
+        site = [k for k in ('name', 'native_name', 'code', 'prefix') if any(k in L['locales'].get(l, {}) for l in self.locs)]
+        if not site:
+            return                                          # an older locale file without website-language settings
+        prefixes = {}
+        for loc in self.locs:
+            cfg = L['locales'].get(loc, {})
+            for k in ('name', 'native_name', 'code', 'prefix'):
+                if not isinstance(cfg.get(k), str):
+                    self.issues.append(Issue('error', 'locale', loc, where, f'locales.{loc}.{k}', 'a string', f'got {cfg.get(k)!r}'))
+            pre = cfg.get('prefix')
+            if isinstance(pre, str):
+                want = '' if loc == self.default_loc else None
+                if (want is not None and pre != want) or (want is None and not re.fullmatch(r'/[a-z][a-z0-9-]*', pre)):
+                    self.issues.append(Issue('error', 'locale', loc, where, f'locales.{loc}.prefix',
+                                             '"" for the default locale, "/<segment>" for the others', f'got {pre!r}'))
+                if pre in prefixes:
+                    self.issues.append(Issue('error', 'locale', loc, where, f'locales.{loc}.prefix', 'a unique URL prefix', f'also used by {prefixes[pre]}'))
+                prefixes[pre] = loc
 
     def _navigation(self):
         """Navigation entries must name pages that exist and labels that exist in every locale."""

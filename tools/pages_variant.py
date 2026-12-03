@@ -4,10 +4,12 @@ e.g. https://ristohajdukovic.github.io/HermitGuide-website/ . Used by .github/wo
 
 Usage: python3 tools/pages_variant.py /HermitGuide-website _gh
 The copy is a review preview: every page gets noindex, so it never competes with hermitguide.com."""
-import re, shutil, sys
+import json, re, shutil, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+_LOC = json.loads((ROOT / 'src/content/locales.json').read_text(encoding='utf-8'))
+LOCALE_ROOTS = ''.join('|' + re.escape(c['prefix'].strip('/')) for c in _LOC['locales'].values() if c.get('prefix'))   # e.g. de
 base = '/' + sys.argv[1].strip('/') if len(sys.argv) > 1 and sys.argv[1].strip('/') else ''
 out = ROOT / (sys.argv[2] if len(sys.argv) > 2 else '_gh')
 if out.exists():
@@ -25,7 +27,7 @@ for f in out.rglob('*'):
         f.write_text(re.sub(r'url\(/(?!/)', f'url({base}/', s), encoding='utf-8')
     elif f.suffix == '.js' and 'pages' in f.parts:   # links written by page scripts (search results, city board)
         s = f.read_text(encoding='utf-8')
-        f.write_text(re.sub(r"""(['"])/(?=(?:preview/)?(?:tours|cities|de|help|stories|assets|how-it-works|about|press|partners|contact|privacy|terms|imprint|get-app|design-system|preview)\b)""", rf'\1{base}/', s), encoding='utf-8')
+        f.write_text(re.sub(r"""(['"])/(?=(?:preview/)?(?:tours|cities""" + LOCALE_ROOTS + r"""|help|stories|assets|how-it-works|about|press|partners|contact|privacy|terms|imprint|get-app|design-system|preview)\b)""", rf'\1{base}/', s), encoding='utf-8')
     elif f.suffix == '.js' and f.parent.name == 'pages':
         s = f.read_text(encoding='utf-8')
         f.write_text(re.sub(r"'(/(?:[a-z][^'\s]*)?)'", lambda m: f"'{base}{m.group(1)}'", s), encoding='utf-8')

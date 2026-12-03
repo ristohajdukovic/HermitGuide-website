@@ -480,8 +480,8 @@ button.fo:focus-visible{outline:3px solid var(--color-focus);outline-offset:1px}
 .hdr .mnav a.ml:hover .ml-go,.hdr .mnav a.ml:focus-visible .ml-go{transform:translateX(4px)}
 .hdr .mnav a.ml:focus-visible{outline:3px solid var(--color-focus);outline-offset:2px;border-radius:6px}
 .pm .mn-soc{display:flex;flex-wrap:wrap;align-items:center;gap:0 18px;margin-top:20px;font-size:15px;font-weight:var(--fw-bold)}
-html.menu-open,html.menu-open body{overflow:hidden}
-@media (min-width:981px){.hdr .mnav{display:none}html.menu-open,html.menu-open body{overflow:auto}}
+html.menu-open{overflow:hidden}   /* scroll lock on the root scroller only: a hidden body would become the scroller and unstick the header */
+@media (min-width:981px){.hdr .mnav{display:none}html.menu-open{overflow:auto}}
 @media (prefers-reduced-motion:reduce){.hdr .mnav{animation:none}}
 @supports (overflow:clip){.pm{overflow-x:clip;overflow-y:visible}}
 .night .pill{color:var(--red-on-dark);border-color:var(--red-on-dark)}
@@ -975,6 +975,7 @@ a.depb-e.next{justify-content:flex-start}
 /* Sticky header: anchors and focused elements stop below it, not under it (one rule instead of per-section margins). */
 :root{--hdr-h:69px}
 html{scroll-padding-top:calc(var(--hdr-h) + 16px)}
+.hdr a,.hdr button{scroll-margin-top:calc(-1 * (var(--hdr-h) + 16px))}   /* header controls are always visible: focusing them never scrolls the page */
 #contact,.faqp-g,.rt-stop,.rt-story{scroll-margin-top:0}
 .lg-sec{scroll-margin-top:8px}
 /* Skip link: first focus stop on every page */
@@ -1024,6 +1025,11 @@ html{scroll-padding-top:calc(var(--hdr-h) + 16px)}
 .ft4 .lang-sw-ft a[aria-current="true"]{background:var(--card);color:var(--navy)}
 .ft4 .lang-sw-ft a:not([aria-current="true"]):hover{background:rgba(251,246,236,.12)}
 .ft4 .ft3-bot nav{min-width:0}
+/* Language links: the visible pill keeps its size; the hit area is at least 44px tall (centred, never wider than the
+   link, so neighbouring links never share a point). Footer 38px → 44px, menu 42px → 44px, header 40px → 44px. */
+.lang-sw a{position:relative}
+.lang-sw a::after{content:"";position:absolute;left:0;right:0;top:50%;height:max(100%,44px);transform:translateY(-50%)}
+main[tabindex="-1"]:focus{outline:none}   /* skip-link target: focus moves here, no ring around the whole page */
 @media (max-width:1180px){.ft4-top{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:720px){.ft4-nav{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 16px}.ft4 .ft3-qr{display:none}}
 @media (max-width:560px){.ft4-g:last-child{grid-column:1/-1}}   /* Support holds the language switcher: full width on small phones */

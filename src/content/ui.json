@@ -75,7 +75,7 @@
     },
     "de": {
       "one": "Erste Station kostenlos",
-      "other": "Erste {n} Stationen gratis"
+      "other": "Die ersten {n} Stationen kostenlos"
     }
   },
   "entitlement.devices_included": {
@@ -190,7 +190,7 @@
   },
   "route.free": {
     "en": "Free",
-    "de": "Gratis"
+    "de": "Kostenlos"
   },
   "route.story_sr": {
     "en": "Story on the way: ",
@@ -316,7 +316,7 @@
   },
   "phone.stop_of_free": {
     "en": "Stop {i} of {n} · free",
-    "de": "Station {i} von {n} · gratis"
+    "de": "Station {i} von {n} · kostenlos"
   },
   "phone.here": {
     "en": "{street} · you are here",
@@ -490,10 +490,10 @@
       "none": "Free to download."
     },
     "de": {
-      "uniform": "Gratis herunterladen. {all.preview} bei jeder Tour.",
-      "all": "Gratis herunterladen. Kostenlose Vorschau bei jeder Tour.",
-      "some": "Gratis herunterladen. Kostenlose Vorschau bei ausgewählten Touren.",
-      "none": "Gratis herunterladen."
+      "uniform": "Kostenlos herunterladen. {all.preview} bei jeder Tour.",
+      "all": "Kostenlos herunterladen. Kostenlose Vorschau bei jeder Tour.",
+      "some": "Kostenlos herunterladen. Kostenlose Vorschau bei ausgewählten Touren.",
+      "none": "Kostenlos herunterladen."
     }
   },
   "terms.preview": {
@@ -664,7 +664,7 @@
   },
   "sample.play_soon": {
     "en": "Play sample: {name} (coming soon)",
-    "de": "Hörprobe abspielen: {name} (demnächst)"
+    "de": "Hörprobe anhören: {name} (demnächst)"
   },
   "sample.soon": {
     "en": "Sample coming soon",
@@ -747,5 +747,177 @@
       "some": "Bei ausgewählten Touren ist ein zweites Handy inklusive: Deine Begleitung folgt auf dem eigenen Handy, ohne Aufpreis. Auf jeder Tourseite steht, was enthalten ist.",
       "none": "Auf jeder Tourseite steht, für wie viele Handys ein Kauf gilt."
     }
+  },
+  "nav.home": {
+    "en": "Home",
+    "de": "Start"
+  },
+  "nav.tours": {
+    "en": "Tours",
+    "de": "Touren"
+  },
+  "nav.destinations": {
+    "en": "Destinations",
+    "de": "Reiseziele"
+  },
+  "nav.how": {
+    "en": "How it works",
+    "de": "So funktioniert’s"
+  },
+  "nav.stories": {
+    "en": "Stories",
+    "de": "Geschichten"
+  },
+  "nav.help": {
+    "en": "Help",
+    "de": "Hilfe"
+  },
+  "nav.get_app": {
+    "en": "Get the app",
+    "de": "App herunterladen"
+  },
+  "nav.home_label": {
+    "en": "Hermit Guide, home",
+    "de": "Hermit Guide, Startseite"
+  },
+  "nav.main": {
+    "en": "Main",
+    "de": "Hauptmenü"
+  },
+  "nav.menu_nav": {
+    "en": "Menu",
+    "de": "Menü"
+  },
+  "nav.menu": {
+    "en": "Menu",
+    "de": "Menü"
+  },
+  "nav.close": {
+    "en": "Close",
+    "de": "Schließen"
+  },
+  "nav.current": {
+    "en": "You are here",
+    "de": "Du bist hier"
+  },
+  "nav.skip": {
+    "en": "Skip to content",
+    "de": "Zum Inhalt springen"
+  },
+  "nav.follow": {
+    "en": "Follow us",
+    "de": "Folge uns"
+  },
+  "nav.social_label": {
+    "en": "Hermit Guide on {name}",
+    "de": "Hermit Guide auf {name}"
+  },
+  "nav.language": {
+    "en": "Language",
+    "de": "Sprache"
+  },
+  "nav.breadcrumb": {
+    "en": "Breadcrumb",
+    "de": "Brotkrümelnavigation"
+  },
+  "nav.tour_destination": {
+    "en": "Explore {name}",
+    "de": "{name} entdecken"
+  },
+  "footer.label": {
+    "en": "Footer",
+    "de": "Fußzeile"
+  },
+  "footer.tagline": {
+    "en": "Follow your curiosity.",
+    "de": "Folge deiner Neugier."
+  },
+  "footer.description": {
+    "en": "We connect curious travellers with places, through stories. Self-guided GPS audio walking tours, with stories where they happened and between the stops.",
+    "de": "Wir verbinden neugierige Reisende mit Orten, durch Geschichten. Selbstgeführte GPS-Audio-Stadtspaziergänge, mit Geschichten dort, wo sie passiert sind, und zwischen den Stationen."
+  },
+  "footer.download": {
+    "en": "Download the app",
+    "de": "App herunterladen"
+  },
+  "footer.explore": {
+    "en": "Explore",
+    "de": "Entdecken"
+  },
+  "footer.experience": {
+    "en": "The experience",
+    "de": "Das Erlebnis"
+  },
+  "footer.company": {
+    "en": "Hermit Guide",
+    "de": "Hermit Guide"
+  },
+  "footer.support": {
+    "en": "Support",
+    "de": "Support"
+  },
+  "footer.all_tours": {
+    "en": "All tours",
+    "de": "Alle Touren"
+  },
+  "footer.about": {
+    "en": "About us",
+    "de": "Über uns"
+  },
+  "footer.partners": {
+    "en": "Partners",
+    "de": "Partner"
+  },
+  "footer.press": {
+    "en": "Press",
+    "de": "Presse"
+  },
+  "footer.help_centre": {
+    "en": "Help centre",
+    "de": "Hilfe-Center"
+  },
+  "footer.contact": {
+    "en": "Contact",
+    "de": "Kontakt"
+  },
+  "footer.featured": {
+    "en": "Featured walks",
+    "de": "Ausgewählte Spaziergänge"
+  },
+  "footer.imprint": {
+    "en": "Imprint",
+    "de": "Impressum"
+  },
+  "footer.privacy": {
+    "en": "Privacy",
+    "de": "Datenschutz"
+  },
+  "footer.terms": {
+    "en": "Terms",
+    "de": "AGB"
+  },
+  "footer.cookies": {
+    "en": "Cookies",
+    "de": "Cookies"
+  },
+  "footer.legal": {
+    "en": "Legal",
+    "de": "Rechtliches"
+  },
+  "footer.copyright": {
+    "en": "© 2026 Hermit Guide · Vienna, Austria",
+    "de": "© 2026 Hermit Guide · Wien, Österreich"
+  },
+  "page.partner": {
+    "en": "Partner with us",
+    "de": "Partner werden"
+  },
+  "page.privacy": {
+    "en": "Privacy policy",
+    "de": "Datenschutzerklärung"
+  },
+  "page.terms": {
+    "en": "Terms and conditions",
+    "de": "AGB"
   }
 }

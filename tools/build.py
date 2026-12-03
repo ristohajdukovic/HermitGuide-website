@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Export the Hermit Guide design-canvas pages (*.dc.html) into a static website in ./site,
-in English (/) and German (/de/).
+in every website language of content/locales.json (default at /, the others below their URL prefix, e.g. /de/).
 
 Usage:  python3 tools/build.py            (then: python3 tools/prerender.py)
 Config: site.config.json
@@ -16,8 +16,13 @@ CFG = json.loads((ROOT / 'site.config.json').read_text())
 # colours of link components such as .btn-red are not overridden). Older stylesheets get the previous inline reset.
 LINK_RESET = '' if ':where(a){color:inherit}' in (SRC / 'css/site.css').read_text() else 'a{color:inherit}a:hover{color:inherit}'
 SITE = CFG['site_url'].rstrip('/')
-DE = json.loads((SRC / 'i18n/de.json').read_text(encoding='utf-8'))
-LANGS = {'en': '', 'de': '/de'}  # language -> URL prefix
+# website languages: one authoritative file (content/locales.json) for order, default, names, codes and URL prefixes
+LOCALES = json.loads((SRC / 'content/locales.json').read_text(encoding='utf-8'))
+DEFAULT = LOCALES.get('default', LOCALES['order'][0])
+LCFG = {l: LOCALES['locales'][l] for l in LOCALES['order']}
+LANGS = {l: c['prefix'] for l, c in LCFG.items()}       # language -> URL prefix ('' for the default)
+# static template text per language (exact-string maps; a language without a file keeps the template text)
+I18N = {l: json.loads((SRC / f'i18n/{l}.json').read_text(encoding='utf-8')) for l in LCFG if l != DEFAULT and (SRC / f'i18n/{l}.json').exists()}
 
 # canvas page  ->  (url path, page script name)
 PAGES = {
@@ -58,26 +63,27 @@ OFFLINE_MSG = 'This form is not connected yet. Please write to us by email for n
 
 def tr(text, lang):
     """Translate one string (exact match); unknown strings stay as they are."""
-    if lang == 'en':
+    if lang not in I18N:
         return text
-    return DE['html'].get(text, text)
+    return I18N[lang]['html'].get(text, text)
 
 
 def translate_markup(body, lang):
-    if lang == 'en':
+    if lang not in I18N:
         return body
+    MAP = I18N[lang]['html']
     def text_node(m):
         raw = m.group(1)
         s = html.unescape(raw)
         core = s.strip()
-        t = DE['html'].get(core)
+        t = MAP.get(core)
         if t is None:
             return m.group(0)
         lead = s[:len(s) - len(s.lstrip())]
         trail = s[len(s.rstrip()):]
         return '>' + lead + html.escape(t, quote=False) + trail + '<'
     def attr(m):
-        t = DE['html'].get(html.unescape(m.group(2)))
+        t = MAP.get(html.unescape(m.group(2)))
         return m.group(0) if t is None else f' {m.group(1)}="{html.escape(t)}"'
     parts = re.split(r'(<style.*?</style>|<script.*?</script>)', body, flags=re.S)
     for i in range(0, len(parts), 2):
@@ -87,15 +93,16 @@ def translate_markup(body, lang):
 
 
 def translate_js(js, lang):
-    if lang == 'en':
+    if lang == DEFAULT:
         return js
-    for en, de in sorted(DE['js'].items(), key=lambda kv: -len(kv[0])):
+    for en, de in sorted(I18N.get(lang, {}).get('js', {}).items(), key=lambda kv: -len(kv[0])):
         de_lit = de.replace('\\', '\\\\')
         js = js.replace("'" + en + "'", "'" + de_lit.replace("'", "\\'") + "'")
         js = js.replace('"' + en + '"', '"' + de_lit.replace('"', '\\"') + '"')
-    # the browser-voice demo reads German on German pages
-    js = js.replace("u.lang = 'en-GB'", "u.lang = 'de-AT'")
-    js = js.replace('/en-GB/i.test(x.lang)', '/^de/i.test(x.lang)').replace('/^en/i.test(x.lang)', '/^de/i.test(x.lang)')
+    # the browser-voice demo reads the page language (locales.json → speech)
+    speech, base = LCFG[lang].get('speech', lang), lang.split('-')[0]
+    js = js.replace("u.lang = 'en-GB'", f"u.lang = '{speech}'")
+    js = js.replace('/en-GB/i.test(x.lang)', f'/^{base}/i.test(x.lang)').replace('/^en/i.test(x.lang)', f'/^{base}/i.test(x.lang)')
     return js
 
 
@@ -134,7 +141,7 @@ def qr_svg(url):
 def head(lang, title, desc, path, extra=''):
     url = SITE + LANGS[lang] + path
     alts = ''.join(f'<link rel="alternate" hreflang="{l}" href="{SITE}{p}{path}">\n' for l, p in LANGS.items())
-    alts += f'<link rel="alternate" hreflang="x-default" href="{SITE}{path}">\n'
+    alts += f'<link rel="alternate" hreflang="x-default" href="{SITE}{LANGS[DEFAULT]}{path}">\n'
     return f'''<!doctype html>
 <html lang="{lang}">
 <head>
@@ -146,7 +153,7 @@ def head(lang, title, desc, path, extra=''):
 <link rel="canonical" href="{url}">
 {alts}<meta property="og:type" content="website">
 <meta property="og:site_name" content="Hermit Guide">
-<meta property="og:locale" content="{'de_AT' if lang == 'de' else 'en_GB'}">
+<meta property="og:locale" content="{LCFG[lang].get('og_locale', lang)}">
 <meta property="og:title" content="{html.escape(title)}">
 <meta property="og:description" content="{html.escape(desc)}">
 <meta property="og:url" content="{url}">
@@ -167,22 +174,20 @@ def head(lang, title, desc, path, extra=''):
 '''
 
 
-LANG_NAMES = {'en': ('EN', 'English'), 'de': ('DE', 'Deutsch')}
-
-
 def lang_switch(body, lang, path):
-    """Rebuild every language switcher (header, menu, footer) for this page and language:
-    both languages always visible, the current one marked, each linking to the same page."""
+    """Rebuild every language switcher (header, menu, footer) for this page and language: every language of
+    locales.json in its order, the current one marked, each linking to the same page in that language. The group
+    name is the (already translated) one of the placeholder."""
     def rep(m):
-        cls, kind = m.group(1), m.group(2)
+        cls, group, kind = m.group(1), m.group(2), m.group(3)
         links = ''
-        for l, (code, name) in LANG_NAMES.items():
+        for l, c in LCFG.items():
             cur = ' aria-current="true"' if l == lang else ''
-            text, label = (code, f' aria-label="{name}"') if kind == 'hdr' else (name, '')
+            name = html.escape(c['native_name'])
+            text, label = (html.escape(c['code']), f' aria-label="{name}"') if kind == 'hdr' else (name, '')
             links += f'<a href="{LANGS[l]}{path}" lang="{l}" hreflang="{l}"{label}{cur}>{text}</a>'
-        group = 'Sprache' if lang == 'de' else 'Language'
         return f'<div class="{cls}" role="group" aria-label="{group}" data-ls="{kind}">{links}</div>'
-    return re.sub(r'<div class="(lang-sw[^"]*)" role="group" aria-label="[^"]*" data-ls="(\w+)">.*?</div>', rep, body)
+    return re.sub(r'<div class="(lang-sw[^"]*)" role="group" aria-label="([^"]*)" data-ls="(\w+)">.*?</div>', rep, body)
 
 
 def store_links(body, lang):
@@ -192,34 +197,12 @@ def store_links(body, lang):
     return body.replace('href="#google-play"', f'href="{CFG.get("play_store_url") or fallback}"')
 
 
-BOARD_DE = {'city': 'WIEN', 'cta': ['JETZT', 'ENTDECKEN']}
-
-
-def board_de(body):
-    """German split-flap departure board (the canvas board is English)."""
-    import random
-    rnd = random.Random(7)
-    abc = 'ABCDEFGHIKLMNOPRSTUVWZ'
-    tiles = ''
-    for i, ch in enumerate(BOARD_DE['city']):
-        a, b, c = rnd.sample([x for x in abc if x != ch], 3)
-        seq_t, seq_b = [ch, a, b, c], [a, b, c, ch]
-        tiles += (f'<span class="sf sf-xl fx" style="--i:{i}"><span class="h t"><b>{ch}</b></span><span class="h u"><b>{ch}</b></span>'
-                  + ''.join(f'<span class="h t ft ft{k}"><b>{x}</b></span>' for k, x in enumerate(seq_t))
-                  + ''.join(f'<span class="h u fb fb{k}"><b>{x}</b></span>' for k, x in enumerate(seq_b)) + '</span>')
-    word = lambda w: '<span class="sfw">' + ''.join(f'<span class="sf sf-m"><b>{ch}</b></span>' for ch in w) + '</span>'
-    live = (f'<span class="depb-row" aria-hidden="true"><span class="sfl"><span class="sfw">{tiles}</span></span>'
-            f'<span class="sfl">{"".join(word(w) for w in BOARD_DE["cta"])}</span></span>')
-    body = re.sub(r'(<a class="depb-e live"[^>]*>\n)<span class="depb-row".*?(\n</a>)', lambda m: m.group(1) + live + m.group(2), body, flags=re.S)
-    return body
-
-
 def build_page(name, lang, qr):
     path, slug = PAGES[name]
     prefix = LANGS[lang]
     # a content-driven build renders each locale separately (canvas/<lang>/); static UI text is still translated below
     localized = SRC / 'canvas' / lang / f'{name}.dc.html'
-    localized = localized if lang != 'en' and localized.exists() else None
+    localized = localized if lang != DEFAULT and localized.exists() else None
     raw = (localized or SRC / 'canvas' / f'{name}.dc.html').read_text(encoding='utf-8')
     raw = link_map(raw, prefix)
     for blob in LOGO_BLOBS:
@@ -240,12 +223,10 @@ def build_page(name, lang, qr):
     if name in ('PM-Contact', 'PM-Partner'):
         body = real_forms(body, 'contact' if name == 'PM-Contact' else 'partner')
     body = translate_markup(body, lang)
-    if lang == 'de' and not localized:
-        body = board_de(body)
     body = store_links(lang_switch(body, lang, path), lang)
     script = re.search(r'<script type="text/x-dc" data-dc-script data-props=\'([^\']*)\'>(.*?)</script>', raw, re.S)
     props = {k: v.get('default') for k, v in json.loads(script.group(1)).items() if not k.startswith('$')}
-    js_name = slug + ('.de' if lang == 'de' else '')
+    js_name = slug + ('' if lang == DEFAULT else '.' + lang)
     js = ("import { DCLogic, mount } from '../dc.js';\n" + translate_js(script.group(2).strip(), lang) +
           f"\n\nmount(Component, {json.dumps(props)});\n")
     (OUT / f'assets/js/pages/{js_name}.js').write_text(js, encoding='utf-8')
@@ -262,7 +243,7 @@ def build_page(name, lang, qr):
             {"@type": "Organization", "name": "Hermit Guide", "url": SITE + '/',
              "logo": SITE + '/assets/img/icon-512.png',
              "address": {"@type": "PostalAddress", "addressLocality": "Vienna", "addressCountry": "AT"}},
-            {"@type": "WebSite", "name": "Hermit Guide", "url": SITE + '/', "inLanguage": ["en", "de"]}]}
+            {"@type": "WebSite", "name": "Hermit Guide", "url": SITE + '/', "inLanguage": list(LANGS)}]}
         extra += f'\n<script type="application/ld+json">{json.dumps(ld)}</script>'
     page = (head(lang, title, desc, path, extra) +
             f'<body>\n<div id="dc-root">\n{body}\n</div>\n'
@@ -289,6 +270,9 @@ def build_404(lang):
     if 'data-hg-nav' in nf:   # Task 04: shared navigation — the 404 is no page of its own: language links go to each
         nf = lang_switch(nf, lang, '/')                       # language's home, and no link claims to be the current page
         nf = nf.replace(' aria-current="page"', '')
+        root, tpl = nf.split('<template id="dc-tpl">', 1)                          # skip-link target, like every page;
+        nf = (root.replace('<main id="top">', '<main id="top" tabindex="-1">') + '<template id="dc-tpl">'   # inert only
+              + tpl.replace('<main id="top">', '<main id="top" tabindex="-1" inert="{{menuOpen}}">'))       # as a binding
     nf = re.sub(r'<title>.*?</title>', f'<title>{t("Page not found — Hermit Guide")}</title>', nf)
     nf = re.sub(r'<link rel="(canonical|alternate)"[^>]*>\n', '', nf)
     nf = nf.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<meta name="robots" content="noindex">')

@@ -94,7 +94,7 @@ def generate(content, templates, out, quiet=False, base=None):
         for loc in cat.locs:
             r = Renderer(cat, fmt, loc, {'kind': p['kind'], 'rec': rec, 'name': name})
             html = r.render(tpl, f'{p["template"]} → {name} ({loc})')
-            dest = canvas / f'{name}.dc.html' if loc == cat.locs[0] else canvas / loc / f'{name}.dc.html'
+            dest = canvas / f'{name}.dc.html' if loc == cat.default_loc else canvas / loc / f'{name}.dc.html'
             dest.parent.mkdir(exist_ok=True)
             dest.write_text(html, encoding='utf-8')
     # archived tours: 404 by default; an explicit redirect_to sends the old URL to a relevant replacement
@@ -105,7 +105,7 @@ def generate(content, templates, out, quiet=False, base=None):
             old = cat.site['routes']['tour']['path'].format(slug=t['slug'])
             new = paths[(t['redirect_to']['kind'], t['redirect_to']['id'])]
             redirects.append({'from': old, 'to': new})
-    reg = {'dataset': cat.dataset, 'locales': cat.locs, 'redirects': redirects,
+    reg = {'dataset': cat.dataset, 'locales': cat.locs, 'default_locale': cat.default_loc, 'redirects': redirects,
            'pages': {n: {'path': p['path'], 'script': p['script'], 'kind': p['kind']} for n, p in pages.items()}}
     (canvas / 'pages.json').write_text(json.dumps(reg, indent=1, ensure_ascii=False) + '\n', encoding='utf-8')
     if not quiet:

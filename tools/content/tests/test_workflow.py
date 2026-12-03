@@ -32,9 +32,8 @@ def build(content, work):
     src = work / 'src'
     shutil.rmtree(work, ignore_errors=True)
     shutil.copytree(ROOT / 'src', src)
-    for d in ('templates', 'i18n'):
-        if (ROOT / 'next' / d).exists():
-            shutil.copytree(ROOT / 'next' / d, src / d, dirs_exist_ok=True)
+    if (ROOT / 'next').exists():                     # the review overlay, exactly as tools/build_preview.py applies it
+        shutil.copytree(ROOT / 'next', src, dirs_exist_ok=True)
     ok = generate.generate(content, TEMPLATES, src, quiet=True, base=PROD)
     assert ok, 'generation failed'
     site = work / 'site'
