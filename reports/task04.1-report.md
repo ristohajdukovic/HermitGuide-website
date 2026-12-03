@@ -63,6 +63,8 @@ Visual pills unchanged (38px footer, 42px menu, 40px header); hit areas now 44px
 | hermitguide.com / Cloudflare | could not be reached from this environment |
 | Only remaining “9.99” | showcase stress card labelled demo data (`/design-system/`, not indexed) |
 
+| Cache evidence | Four minutes after this deployment, a plain fetch of `/de/tours/imperial-vienna/` still returned the pre-promotion page (“Städte”, “App holen”); the same URL with `?v=b3871f1` returned the new one (“Reiseziele”, “App herunterladen”, “Wien entdecken”). Retrievals can therefore see an older copy for a while |
+
 **Conclusion:** no discrepancy in the repository or on GitHub Pages; the old price was a cached copy or a Cloudflare deployment older than Task 03.1. Please check the Cloudflare dashboard: the latest deployment should show commit `76eb451` or later.
 
 ## 8. Regression tests (final preview, then the promoted site)
@@ -93,7 +95,7 @@ No WebKit/Safari or Firefox runs (Chromium only); iOS scroll lock deferred to Ta
 
 ## 11. Promotion
 
-Default site: https://ristohajdukovic.github.io/HermitGuide-website/ (German `/de/`, fixtures `/preview/fixtures/`, showcase `/design-system/#navigation`).
+Default site: https://ristohajdukovic.github.io/HermitGuide-website/ (German `/de/`, fixtures `/preview/fixtures/`, showcase `/design-system/#navigation`). Verified after deployment (cache-busted fetch): EN header Tours · Destinations · How it works · Stories · Help + Get the app, €6.99 with no struck price; DE Touren · Reiseziele · So funktioniert’s · Geschichten · Hilfe + App herunterladen, breadcrumb Start / Touren / Kaiserliches Wien + “Wien entdecken”, 6,99 €; footer Explore · The experience · Hermit Guide · Support.
 
 ## 12. Canvas
 
