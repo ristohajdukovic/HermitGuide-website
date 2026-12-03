@@ -1,0 +1,50 @@
+{
+  "fixture": true,
+  "id": "port-aster",
+  "slug": "port-aster",
+  "code": "PAS",
+  "country": "northmark",
+  "publication": "published",
+  "order": 10,
+  "name": {
+    "en": "Port Aster",
+    "de": "Port Aster"
+  },
+  "card_art": "cards/vienna.svg",
+  "search_keywords": {
+    "en": "port aster port aster fixture",
+    "de": "port aster port aster fixture"
+  },
+  "local_name": "Port Aster",
+  "stamp": {
+    "art": "cards/vienna.svg",
+    "issued": 2027
+  },
+  "page": {
+    "hero_title": {
+      "en": "Port Aster, story by story.",
+      "de": "Port Aster, Geschichte für Geschichte."
+    },
+    "hero_lead": {
+      "en": "Fictional demonstration destination Port Aster. Every word on this page is test data.",
+      "de": "Fiktives Demonstrationsziel Port Aster. Jedes Wort auf dieser Seite ist Testinhalt."
+    },
+    "tours_heading": {
+      "en": "Pick your walk.",
+      "de": "Such dir deinen Spaziergang aus."
+    },
+    "stories_heading": {
+      "en": "The Port Aster nobody tells you about.",
+      "de": "Das Port Aster, von dem niemand erzählt."
+    },
+    "stories": [
+      "the-lighthouse-keepers-ledger",
+      "salt-and-silver",
+      "the-mint-that-melted"
+    ],
+    "plan_tour": "harbour-lights",
+    "faqs": [
+      "fixture-port-aster-start"
+    ]
+  }
+}

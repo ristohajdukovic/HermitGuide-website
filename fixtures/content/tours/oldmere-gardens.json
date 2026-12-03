@@ -1,0 +1,40 @@
+{
+  "fixture": true,
+  "id": "oldmere-gardens",
+  "slug": "oldmere-gardens",
+  "code": "OG",
+  "order": 120,
+  "publication": "published",
+  "availability": "coming_soon",
+  "destination": "oldmere",
+  "themes": [
+    "nature"
+  ],
+  "title": {
+    "en": "Oldmere Gardens",
+    "de": "Oldmere Gardens (DE)"
+  },
+  "summary": {
+    "en": "Fictional demonstration tour in Oldmere.",
+    "de": "Fiktive Demonstrationstour in Altmeer."
+  },
+  "art": "stamps/imperial-vienna.svg",
+  "commercial": {
+    "price_status": "unannounced"
+  },
+  "preview": {
+    "status": "unknown"
+  },
+  "narration": {
+    "status": "unannounced"
+  },
+  "durations": {
+    "status": "unknown"
+  },
+  "distance": {
+    "status": "unknown"
+  },
+  "detours": {
+    "status": "unknown"
+  }
+}

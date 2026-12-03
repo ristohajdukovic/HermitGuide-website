@@ -1,0 +1,121 @@
+{
+  "fixture": true,
+  "id": "kiyora-night-market",
+  "slug": "kiyora-night-market",
+  "code": "KNM",
+  "order": 220,
+  "publication": "published",
+  "availability": "available",
+  "destination": "kiyora",
+  "themes": [
+    "food",
+    "nightlife"
+  ],
+  "title": {
+    "en": "Kiyora Night Market",
+    "de": "Kiyora Night Market (DE)"
+  },
+  "summary": {
+    "en": "Fictional demonstration tour in Kiyora.",
+    "de": "Fiktive Demonstrationstour in Kiyora."
+  },
+  "art": "stamps/gardens-and-parks-of-vienna.svg",
+  "issued": 2027,
+  "commercial": {
+    "price_status": "announced",
+    "currency": "JPY",
+    "purchase_unit": "tour",
+    "price": {
+      "amount_minor": 980
+    },
+    "entitlement": {
+      "devices": 2
+    }
+  },
+  "preview": {
+    "status": "confirmed",
+    "stops": 2
+  },
+  "narration": {
+    "status": "confirmed",
+    "languages": [
+      "en"
+    ]
+  },
+  "durations": {
+    "status": "provisional",
+    "modes": [
+      {
+        "id": "short",
+        "minutes": 75
+      },
+      {
+        "id": "balanced",
+        "minutes": 105
+      },
+      {
+        "id": "full",
+        "minutes": 140
+      }
+    ]
+  },
+  "distance": {
+    "status": "provisional",
+    "metres": 4200
+  },
+  "detours": {
+    "status": "unknown"
+  },
+  "features": [
+    "stops-stories",
+    "pace",
+    "detours",
+    "offline"
+  ],
+  "route": {
+    "type": "point_to_point",
+    "entries": [
+      {
+        "stop": "kiyora-kiyora-stop-a"
+      },
+      {
+        "stop": "kiyora-kiyora-stop-b"
+      },
+      {
+        "stop": "kiyora-kiyora-stop-c"
+      },
+      {
+        "stop": "kiyora-kiyora-stop-d"
+      },
+      {
+        "stop": "kiyora-kiyora-stop-e"
+      }
+    ]
+  },
+  "practical": {
+    "start": {
+      "en": "Starts at the first fictional stop.",
+      "de": "Start an der ersten fiktiven Station."
+    },
+    "end": {
+      "en": "Ends at the last fictional stop.",
+      "de": "Ende an der letzten fiktiven Station."
+    }
+  },
+  "seo_description": {
+    "en": "Fictional demonstration tour: {tour.stops} stops.",
+    "de": "Fiktive Demonstrationstour: {tour.stops} Stationen."
+  },
+  "demo": {
+    "sentences": {
+      "en": [
+        "This is a fictional demonstration stop.",
+        "Nothing here describes a real place."
+      ],
+      "de": [
+        "Dies ist eine fiktive Demonstrationsstation.",
+        "Nichts hier beschreibt einen echten Ort."
+      ]
+    }
+  }
+}

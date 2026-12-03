@@ -6,7 +6,10 @@
     "build": "python3 tools/build.py && python3 tools/prerender.py && python3 tools/build_showcase.py site && python3 tools/build_preview.py",
     "test": "python3 tools/test_site.py",
     "dev": "npx wrangler dev",
-    "deploy": "npx wrangler deploy"
+    "deploy": "npx wrangler deploy",
+    "content:validate": "python3 tools/content/generate.py validate --content next/content",
+    "content:report": "python3 tools/content/generate.py report --content next/content > reports/content-verification.md && cat reports/content-verification.md",
+    "test:content": "python3 tools/content/tests/run_all.py"
   },
   "private": true,
   "devDependencies": {

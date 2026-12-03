@@ -1,0 +1,37 @@
+{
+  "fixture": true,
+  "id": "saint-aubrelle",
+  "slug": "saint-aubrelle",
+  "code": "SAB",
+  "country": "vellen",
+  "publication": "published",
+  "order": 50,
+  "name": {
+    "en": "Saint-Aubrelle-sur-la-Grande-Rivière-des-Cormorans",
+    "de": "Saint-Aubrelle-sur-la-Grande-Rivière-des-Cormorans"
+  },
+  "card_art": "cards/ljubljana.svg",
+  "search_keywords": {
+    "en": "saint aubrelle saint-aubrelle-sur-la-grande-rivière-des-cormorans fixture",
+    "de": "saint aubrelle saint-aubrelle-sur-la-grande-rivière-des-cormorans fixture"
+  },
+  "local_name": "Saint-Aubrelle-sur-la-Grande-Rivière-des-Cormorans",
+  "stamp": {
+    "art": "cards/ljubljana.svg",
+    "issued": 2027
+  },
+  "page": {
+    "hero_title": {
+      "en": "Saint-Aubrelle-sur-la-Grande-Rivière-des-Cormorans, story by story.",
+      "de": "Saint-Aubrelle-sur-la-Grande-Rivière-des-Cormorans, Geschichte für Geschichte."
+    },
+    "hero_lead": {
+      "en": "Fictional demonstration destination Saint-Aubrelle-sur-la-Grande-Rivière-des-Cormorans. Every word on this page is test data.",
+      "de": "Fiktives Demonstrationsziel Saint-Aubrelle-sur-la-Grande-Rivière-des-Cormorans. Jedes Wort auf dieser Seite ist Testinhalt."
+    },
+    "tours_heading": {
+      "en": "Pick your walk.",
+      "de": "Such dir deinen Spaziergang aus."
+    }
+  }
+}

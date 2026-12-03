@@ -1,0 +1,37 @@
+{
+  "fixture": true,
+  "id": "vellenstadt",
+  "slug": "vellenstadt",
+  "code": "VEL",
+  "country": "vellen",
+  "publication": "published",
+  "order": 40,
+  "name": {
+    "en": "Vellenstadt",
+    "de": "Vellenstadt"
+  },
+  "card_art": "cards/budapest.svg",
+  "search_keywords": {
+    "en": "vellenstadt vellenstadt fixture",
+    "de": "vellenstadt vellenstadt fixture"
+  },
+  "local_name": "Vellenstadt",
+  "stamp": {
+    "art": "cards/budapest.svg",
+    "issued": 2027
+  },
+  "page": {
+    "hero_title": {
+      "en": "Vellenstadt, story by story.",
+      "de": "Vellenstadt, Geschichte für Geschichte."
+    },
+    "hero_lead": {
+      "en": "Fictional demonstration destination Vellenstadt. Every word on this page is test data.",
+      "de": "Fiktives Demonstrationsziel Vellenstadt. Jedes Wort auf dieser Seite ist Testinhalt."
+    },
+    "tours_heading": {
+      "en": "Pick your walk.",
+      "de": "Such dir deinen Spaziergang aus."
+    }
+  }
+}

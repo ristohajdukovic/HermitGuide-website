@@ -1,0 +1,126 @@
+[
+  {
+    "fixture": true,
+    "id": "kiyora-kiyora-stop-a",
+    "destination": "kiyora",
+    "name": {
+      "en": "Kiyora Stop A",
+      "de": "Kiyora Stop A"
+    },
+    "coordinates": {
+      "status": "unknown"
+    },
+    "street": {
+      "en": "Kiyora Stop A Square",
+      "de": "Kiyora Stop A-Platz"
+    }
+  },
+  {
+    "fixture": true,
+    "id": "kiyora-kiyora-stop-b",
+    "destination": "kiyora",
+    "name": {
+      "en": "Kiyora Stop B",
+      "de": "Kiyora Stop B"
+    },
+    "coordinates": {
+      "status": "unknown"
+    }
+  },
+  {
+    "fixture": true,
+    "id": "kiyora-kiyora-stop-c",
+    "destination": "kiyora",
+    "name": {
+      "en": "Kiyora Stop C",
+      "de": "Kiyora Stop C"
+    },
+    "coordinates": {
+      "status": "unknown"
+    }
+  },
+  {
+    "fixture": true,
+    "id": "kiyora-kiyora-stop-d",
+    "destination": "kiyora",
+    "name": {
+      "en": "Kiyora Stop D",
+      "de": "Kiyora Stop D"
+    },
+    "coordinates": {
+      "status": "unknown"
+    }
+  },
+  {
+    "fixture": true,
+    "id": "kiyora-kiyora-stop-e",
+    "destination": "kiyora",
+    "name": {
+      "en": "Kiyora Stop E",
+      "de": "Kiyora Stop E"
+    },
+    "coordinates": {
+      "status": "unknown"
+    }
+  },
+  {
+    "fixture": true,
+    "id": "kiyora-kiyora-stop-f",
+    "destination": "kiyora",
+    "name": {
+      "en": "Kiyora Stop F",
+      "de": "Kiyora Stop F"
+    },
+    "coordinates": {
+      "status": "unknown"
+    }
+  },
+  {
+    "fixture": true,
+    "id": "kiyora-kiyora-stop-g",
+    "destination": "kiyora",
+    "name": {
+      "en": "Kiyora Stop G",
+      "de": "Kiyora Stop G"
+    },
+    "coordinates": {
+      "status": "unknown"
+    }
+  },
+  {
+    "fixture": true,
+    "id": "kiyora-kiyora-stop-h",
+    "destination": "kiyora",
+    "name": {
+      "en": "Kiyora Stop H",
+      "de": "Kiyora Stop H"
+    },
+    "coordinates": {
+      "status": "unknown"
+    }
+  },
+  {
+    "fixture": true,
+    "id": "kiyora-kiyora-stop-i",
+    "destination": "kiyora",
+    "name": {
+      "en": "Kiyora Stop I",
+      "de": "Kiyora Stop I"
+    },
+    "coordinates": {
+      "status": "unknown"
+    }
+  },
+  {
+    "fixture": true,
+    "id": "kiyora-kiyora-stop-j",
+    "destination": "kiyora",
+    "name": {
+      "en": "Kiyora Stop J",
+      "de": "Kiyora Stop J"
+    },
+    "coordinates": {
+      "status": "unknown"
+    }
+  }
+]

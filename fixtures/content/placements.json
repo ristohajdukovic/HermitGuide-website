@@ -1,0 +1,104 @@
+{
+  "_doc": "FIXTURE placements.",
+  "home.featured": {
+    "kind": "tour",
+    "ids": [
+      "harbour-lights"
+    ]
+  },
+  "tours.featured": {
+    "kind": "tour",
+    "ids": [
+      "harbour-lights",
+      "kiyora-temple-steps"
+    ]
+  },
+  "demo": {
+    "kind": "tour",
+    "id": "harbour-lights"
+  },
+  "board.live": {
+    "kind": "destination",
+    "ids": [
+      "port-aster"
+    ]
+  },
+  "home.stories": {
+    "kind": "story",
+    "ids": [
+      "the-lighthouse-keepers-ledger",
+      "snow-on-the-river",
+      "tea-at-the-third-bell"
+    ]
+  },
+  "stories.index": {
+    "kind": "story",
+    "ids": [
+      "the-lighthouse-keepers-ledger",
+      "a-bridge-of-elms",
+      "the-cormorant-census",
+      "the-flooded-cellar"
+    ]
+  },
+  "stories.hero": {
+    "kind": "story",
+    "id": "the-lighthouse-keepers-ledger"
+  },
+  "stories.from": {
+    "kind": "tour",
+    "id": "harbour-lights"
+  },
+  "press.first_tour": {
+    "kind": "tour",
+    "id": "harbour-lights"
+  },
+  "footer.tours": {
+    "kind": "tour",
+    "ids": [
+      "harbour-lights"
+    ]
+  },
+  "home.faq": {
+    "kind": "faq",
+    "ids": [
+      "fixture-what-is-this",
+      "fixture-free-preview"
+    ]
+  },
+  "help.vienna": {
+    "kind": "faq",
+    "ids": [
+      "fixture-what-is-this"
+    ]
+  },
+  "help.audio": {
+    "kind": "faq",
+    "ids": [
+      "fixture-what-is-this"
+    ]
+  },
+  "help.tours": {
+    "kind": "faq",
+    "ids": [
+      "fixture-what-is-this"
+    ]
+  },
+  "help.price": {
+    "kind": "faq",
+    "ids": [
+      "fixture-free-preview"
+    ]
+  },
+  "help.app": {
+    "kind": "faq",
+    "ids": [
+      "fixture-what-is-this"
+    ]
+  },
+  "help.walk": {
+    "kind": "faq",
+    "ids": [
+      "fixture-what-is-this"
+    ]
+  }
+}

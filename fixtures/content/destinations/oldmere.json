@@ -1,0 +1,18 @@
+{
+  "fixture": true,
+  "id": "oldmere",
+  "slug": "oldmere",
+  "code": "OLD",
+  "country": "northmark",
+  "publication": "published",
+  "order": 30,
+  "name": {
+    "en": "Oldmere",
+    "de": "Altmeer"
+  },
+  "card_art": "cards/bratislava.svg",
+  "search_keywords": {
+    "en": "oldmere oldmere fixture",
+    "de": "oldmere altmeer fixture"
+  }
+}

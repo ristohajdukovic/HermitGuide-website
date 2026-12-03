@@ -1,0 +1,117 @@
+{
+  "fixture": true,
+  "id": "aubrelle-markets",
+  "slug": "aubrelle-markets",
+  "code": "AM",
+  "order": 190,
+  "publication": "published",
+  "availability": "available",
+  "destination": "saint-aubrelle",
+  "themes": [
+    "food"
+  ],
+  "title": {
+    "en": "Aubrelle Markets",
+    "de": "Aubrelle Markets (DE)"
+  },
+  "summary": {
+    "en": "Fictional demonstration tour in Saint-Aubrelle-sur-la-Grande-Rivière-des-Cormorans.",
+    "de": "Fiktive Demonstrationstour in Saint-Aubrelle-sur-la-Grande-Rivière-des-Cormorans."
+  },
+  "art": "stamps/smells-of-vienna.svg",
+  "issued": 2027,
+  "commercial": {
+    "price_status": "announced",
+    "currency": "EUR",
+    "purchase_unit": "tour",
+    "price": {
+      "amount_minor": 450
+    },
+    "entitlement": {
+      "devices": 2
+    }
+  },
+  "preview": {
+    "status": "confirmed",
+    "stops": 2
+  },
+  "narration": {
+    "status": "confirmed",
+    "languages": [
+      "en"
+    ]
+  },
+  "durations": {
+    "status": "provisional",
+    "modes": [
+      {
+        "id": "short",
+        "minutes": 75
+      },
+      {
+        "id": "balanced",
+        "minutes": 105
+      },
+      {
+        "id": "full",
+        "minutes": 140
+      }
+    ]
+  },
+  "distance": {
+    "status": "provisional",
+    "metres": 4200
+  },
+  "detours": {
+    "status": "unknown"
+  },
+  "features": [
+    "stops-stories",
+    "pace",
+    "detours",
+    "offline"
+  ],
+  "route": {
+    "type": "point_to_point",
+    "entries": [
+      {
+        "stop": "saint-aubrelle-saint-aubrelle-stop-a"
+      },
+      {
+        "stop": "saint-aubrelle-saint-aubrelle-stop-b"
+      },
+      {
+        "stop": "saint-aubrelle-saint-aubrelle-stop-c"
+      },
+      {
+        "stop": "saint-aubrelle-saint-aubrelle-stop-d"
+      }
+    ]
+  },
+  "practical": {
+    "start": {
+      "en": "Starts at the first fictional stop.",
+      "de": "Start an der ersten fiktiven Station."
+    },
+    "end": {
+      "en": "Ends at the last fictional stop.",
+      "de": "Ende an der letzten fiktiven Station."
+    }
+  },
+  "seo_description": {
+    "en": "Fictional demonstration tour: {tour.stops} stops.",
+    "de": "Fiktive Demonstrationstour: {tour.stops} Stationen."
+  },
+  "demo": {
+    "sentences": {
+      "en": [
+        "This is a fictional demonstration stop.",
+        "Nothing here describes a real place."
+      ],
+      "de": [
+        "Dies ist eine fiktive Demonstrationsstation.",
+        "Nichts hier beschreibt einen echten Ort."
+      ]
+    }
+  }
+}

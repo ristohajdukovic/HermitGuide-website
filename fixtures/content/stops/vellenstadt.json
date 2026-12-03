@@ -1,0 +1,126 @@
+[
+  {
+    "fixture": true,
+    "id": "vellenstadt-vellenstadt-stop-a",
+    "destination": "vellenstadt",
+    "name": {
+      "en": "Vellenstadt Stop A",
+      "de": "Vellenstadt Stop A"
+    },
+    "coordinates": {
+      "status": "unknown"
+    },
+    "street": {
+      "en": "Vellenstadt Stop A Square",
+      "de": "Vellenstadt Stop A-Platz"
+    }
+  },
+  {
+    "fixture": true,
+    "id": "vellenstadt-vellenstadt-stop-b",
+    "destination": "vellenstadt",
+    "name": {
+      "en": "Vellenstadt Stop B",
+      "de": "Vellenstadt Stop B"
+    },
+    "coordinates": {
+      "status": "unknown"
+    }
+  },
+  {
+    "fixture": true,
+    "id": "vellenstadt-vellenstadt-stop-c",
+    "destination": "vellenstadt",
+    "name": {
+      "en": "Vellenstadt Stop C",
+      "de": "Vellenstadt Stop C"
+    },
+    "coordinates": {
+      "status": "unknown"
+    }
+  },
+  {
+    "fixture": true,
+    "id": "vellenstadt-vellenstadt-stop-d",
+    "destination": "vellenstadt",
+    "name": {
+      "en": "Vellenstadt Stop D",
+      "de": "Vellenstadt Stop D"
+    },
+    "coordinates": {
+      "status": "unknown"
+    }
+  },
+  {
+    "fixture": true,
+    "id": "vellenstadt-vellenstadt-stop-e",
+    "destination": "vellenstadt",
+    "name": {
+      "en": "Vellenstadt Stop E",
+      "de": "Vellenstadt Stop E"
+    },
+    "coordinates": {
+      "status": "unknown"
+    }
+  },
+  {
+    "fixture": true,
+    "id": "vellenstadt-vellenstadt-stop-f",
+    "destination": "vellenstadt",
+    "name": {
+      "en": "Vellenstadt Stop F",
+      "de": "Vellenstadt Stop F"
+    },
+    "coordinates": {
+      "status": "unknown"
+    }
+  },
+  {
+    "fixture": true,
+    "id": "vellenstadt-vellenstadt-stop-g",
+    "destination": "vellenstadt",
+    "name": {
+      "en": "Vellenstadt Stop G",
+      "de": "Vellenstadt Stop G"
+    },
+    "coordinates": {
+      "status": "unknown"
+    }
+  },
+  {
+    "fixture": true,
+    "id": "vellenstadt-vellenstadt-stop-h",
+    "destination": "vellenstadt",
+    "name": {
+      "en": "Vellenstadt Stop H",
+      "de": "Vellenstadt Stop H"
+    },
+    "coordinates": {
+      "status": "unknown"
+    }
+  },
+  {
+    "fixture": true,
+    "id": "vellenstadt-vellenstadt-stop-i",
+    "destination": "vellenstadt",
+    "name": {
+      "en": "Vellenstadt Stop I",
+      "de": "Vellenstadt Stop I"
+    },
+    "coordinates": {
+      "status": "unknown"
+    }
+  },
+  {
+    "fixture": true,
+    "id": "vellenstadt-vellenstadt-stop-j",
+    "destination": "vellenstadt",
+    "name": {
+      "en": "Vellenstadt Stop J",
+      "de": "Vellenstadt Stop J"
+    },
+    "coordinates": {
+      "status": "unknown"
+    }
+  }
+]

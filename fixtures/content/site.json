@@ -1,0 +1,47 @@
+{
+  "_doc": "FIXTURE DATASET: fictional, for structural tests only. Never copy records from here into the real catalogue.",
+  "dataset": "fixture",
+  "routes": {
+    "tour": {
+      "path": "/tours/{slug}/",
+      "script": "tour-{slug}",
+      "canvas_prefix": "PM-Tour-",
+      "template": "tour.dc.html"
+    },
+    "destination": {
+      "path": "/cities/{slug}/",
+      "script": "city-{slug}",
+      "canvas_prefix": "PM-City-",
+      "template": "destination.dc.html"
+    }
+  },
+  "duration_buckets": [
+    {
+      "id": "d1",
+      "label": "filter.duration.under_1h",
+      "max": 59
+    },
+    {
+      "id": "d2",
+      "label": "filter.duration.1_2h",
+      "min": 60,
+      "max": 120
+    },
+    {
+      "id": "d3",
+      "label": "filter.duration.over_2h",
+      "min": 121
+    }
+  ],
+  "price_filters": [
+    {
+      "id": "free"
+    },
+    {
+      "id": "u10",
+      "label": "filter.price.under",
+      "currency": "EUR",
+      "below_minor": 1000
+    }
+  ]
+}

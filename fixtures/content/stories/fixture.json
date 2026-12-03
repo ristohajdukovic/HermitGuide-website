@@ -1,0 +1,105 @@
+[
+  {
+    "fixture": true,
+    "id": "the-lighthouse-keepers-ledger",
+    "destination": "port-aster",
+    "publication": "published",
+    "availability": "available",
+    "title": {
+      "en": "The lighthouse keeper’s ledger",
+      "de": "Das Logbuch des Leuchtturmwärters"
+    },
+    "excerpt": {
+      "en": "A fictional keeper wrote down every ship for forty years. This is test text for the fixture catalogue.",
+      "de": "Ein erfundener Wärter notierte vierzig Jahre lang jedes Schiff. Dies ist Testtext für den Fixture-Katalog."
+    }
+  },
+  {
+    "fixture": true,
+    "id": "salt-and-silver",
+    "destination": "port-aster",
+    "publication": "published",
+    "availability": "available",
+    "title": {
+      "en": "Salt and silver",
+      "de": "Salz und Silber"
+    }
+  },
+  {
+    "fixture": true,
+    "id": "the-mint-that-melted",
+    "destination": "port-aster",
+    "publication": "published",
+    "availability": "available",
+    "title": {
+      "en": "The mint that melted",
+      "de": "Die Münze, die schmolz"
+    }
+  },
+  {
+    "fixture": true,
+    "id": "a-bridge-of-elms",
+    "destination": "elmbridge",
+    "publication": "published",
+    "availability": "available",
+    "title": {
+      "en": "A bridge of elms",
+      "de": "Eine Brücke aus Ulmen"
+    }
+  },
+  {
+    "fixture": true,
+    "id": "snow-on-the-river",
+    "destination": "vellenstadt",
+    "publication": "published",
+    "availability": "available",
+    "title": {
+      "en": "Snow on the river",
+      "de": "Schnee auf dem Fluss"
+    }
+  },
+  {
+    "fixture": true,
+    "id": "the-cormorant-census",
+    "destination": "saint-aubrelle",
+    "publication": "published",
+    "availability": "available",
+    "title": {
+      "en": "The cormorant census",
+      "de": "Die Kormoranzählung"
+    }
+  },
+  {
+    "fixture": true,
+    "id": "tea-at-the-third-bell",
+    "destination": "kiyora",
+    "publication": "published",
+    "availability": "available",
+    "title": {
+      "en": "Tea at the third bell",
+      "de": "Tee zur dritten Glocke"
+    }
+  },
+  {
+    "fixture": true,
+    "id": "a-story-still-in-draft",
+    "destination": "kiyora",
+    "publication": "draft",
+    "availability": "available",
+    "title": {
+      "en": "A story still in draft",
+      "de": "Eine Geschichte im Entwurf"
+    }
+  },
+  {
+    "fixture": true,
+    "id": "the-flooded-cellar",
+    "destination": "oldmere",
+    "publication": "published",
+    "availability": "coming_soon",
+    "title": {
+      "en": "The flooded cellar",
+      "de": "Der geflutete Keller"
+    }
+  }
+]

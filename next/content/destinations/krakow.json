@@ -1,0 +1,17 @@
+{
+  "id": "krakow",
+  "slug": "krakow",
+  "code": "KRK",
+  "country": "poland",
+  "publication": "published",
+  "order": 70,
+  "name": {
+    "en": "Kraków",
+    "de": "Krakau"
+  },
+  "card_art": "cards/krakow.svg",
+  "search_keywords": {
+    "en": "krakow kraków poland",
+    "de": "krakau krakow kraków polen poland"
+  }
+}

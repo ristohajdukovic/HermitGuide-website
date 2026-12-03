@@ -2,7 +2,7 @@
 
 **Status: default since Task 02.1** (December 2026). `src/css/site.css` is this design system and the canvas uses the same file. Component reference: the showcase at `/design-system/` (§15). Rollback reference: commit `8620dd6` (the Task 01.1 default before Task 02 was promoted).
 
-The site is a template for hundreds of tours, dozens of destinations and more languages. Every new page or component is built from the tokens and rules below; a value that is not a token needs a reason written next to it.
+The site is a template for hundreds of tours, dozens of destinations and more languages. Product facts and the content model are documented in [CONTENT.md](CONTENT.md); this file is the visual reference. Every new page or component is built from the tokens and rules below; a value that is not a token needs a reason written next to it.
 
 ## 1. Files and structure
 
@@ -316,15 +316,21 @@ Use semantic tokens in new work (`--color-text`, `--color-text-muted`, `--color-
 
 WCAG 2.2 AA: body text ≥4.5:1, large text ≥3:1, focus visible, targets ≥24px (aim 44px for primary phone controls), no status by colour alone, readable text in inactive animation states, reduced motion respected. `npm`-free checks: `audit_render.py` (contrast), `targets.py` (targets).
 
-## 10. Building a new destination or tour page
+## 10. New destinations and tours
 
-1. Start from an existing template (`PM-City-Vienna`, `PM-Tour-Imperial-Vienna`); keep the section order and classes.
-2. Sections: `section.sec` (+ `.band` or `.night`), content in `.wrap`, heading block `.sec-head` with `.mono` kicker, `h2.serif.d2`, `p.lead`.
+New destinations and tours are **content, not pages**: add records under `content/` as described in [CONTENT.md](CONTENT.md).
+Their pages are generated from the shared templates (`templates/destination.dc.html`, `templates/tour.dc.html`); do not copy
+an existing page, and do not add CSS, markup or scripts for an ordinary new destination or tour. (Until Task 03 is promoted
+the templates live in `next/templates`.)
+
+Change a template only for design work, and then for every destination or tour at once:
+
+1. Keep the section order and classes. Sections: `section.sec` (+ `.band` or `.night`), content in `.wrap`, heading block `.sec-head` with `.mono` kicker, `h2.serif.d2`, `p.lead`.
+2. Product facts and component text come from renderer directives (`[[hg:…]]`, see CONTENT.md §5); never type a price, duration, count or tour name into a template.
 3. Cards: `.tourcard`, `.lc` stamps, `.pmc` story cards — reuse, don't restyle. A new card type uses `--radius-card`, `--pad-card`, 1px `--color-border`, `--shadow`.
 4. Labels: `.mono` (12px) for metadata, `.pill` for status. Copy rules (one phrase per fact) are in the content brief.
-5. Breakpoints: only the tiers in §5.
-6. No new colour values: pick a semantic token; if none fits, add a token here first.
-7. Before merging: run `diff.py` (no unexpected differences), `qa.py` (no findings at 10 widths, both languages), `tools/test_site.py`.
+5. Breakpoints: only the tiers in §5. No new colour values: pick a semantic token; if none fits, add a token here first.
+6. Before merging: `npm run test:content`, `diff.py` (no unexpected differences), `qa.py` (no findings at 10 widths, both languages), `tools/test_site.py`, and check the fictional catalogue at `/preview/fixtures/` (long names, other currencies, missing optional data).
 
 ## 11. What v2 changed (from the generator log)
 

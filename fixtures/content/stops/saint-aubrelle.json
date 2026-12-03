@@ -1,0 +1,126 @@
+[
+  {
+    "fixture": true,
+    "id": "saint-aubrelle-saint-aubrelle-stop-a",
+    "destination": "saint-aubrelle",
+    "name": {
+      "en": "Saint-Aubrelle Stop A",
+      "de": "Saint-Aubrelle Stop A"
+    },
+    "coordinates": {
+      "status": "unknown"
+    },
+    "street": {
+      "en": "Saint-Aubrelle Stop A Square",
+      "de": "Saint-Aubrelle Stop A-Platz"
+    }
+  },
+  {
+    "fixture": true,
+    "id": "saint-aubrelle-saint-aubrelle-stop-b",
+    "destination": "saint-aubrelle",
+    "name": {
+      "en": "Saint-Aubrelle Stop B",
+      "de": "Saint-Aubrelle Stop B"
+    },
+    "coordinates": {
+      "status": "unknown"
+    }
+  },
+  {
+    "fixture": true,
+    "id": "saint-aubrelle-saint-aubrelle-stop-c",
+    "destination": "saint-aubrelle",
+    "name": {
+      "en": "Saint-Aubrelle Stop C",
+      "de": "Saint-Aubrelle Stop C"
+    },
+    "coordinates": {
+      "status": "unknown"
+    }
+  },
+  {
+    "fixture": true,
+    "id": "saint-aubrelle-saint-aubrelle-stop-d",
+    "destination": "saint-aubrelle",
+    "name": {
+      "en": "Saint-Aubrelle Stop D",
+      "de": "Saint-Aubrelle Stop D"
+    },
+    "coordinates": {
+      "status": "unknown"
+    }
+  },
+  {
+    "fixture": true,
+    "id": "saint-aubrelle-saint-aubrelle-stop-e",
+    "destination": "saint-aubrelle",
+    "name": {
+      "en": "Saint-Aubrelle Stop E",
+      "de": "Saint-Aubrelle Stop E"
+    },
+    "coordinates": {
+      "status": "unknown"
+    }
+  },
+  {
+    "fixture": true,
+    "id": "saint-aubrelle-saint-aubrelle-stop-f",
+    "destination": "saint-aubrelle",
+    "name": {
+      "en": "Saint-Aubrelle Stop F",
+      "de": "Saint-Aubrelle Stop F"
+    },
+    "coordinates": {
+      "status": "unknown"
+    }
+  },
+  {
+    "fixture": true,
+    "id": "saint-aubrelle-saint-aubrelle-stop-g",
+    "destination": "saint-aubrelle",
+    "name": {
+      "en": "Saint-Aubrelle Stop G",
+      "de": "Saint-Aubrelle Stop G"
+    },
+    "coordinates": {
+      "status": "unknown"
+    }
+  },
+  {
+    "fixture": true,
+    "id": "saint-aubrelle-saint-aubrelle-stop-h",
+    "destination": "saint-aubrelle",
+    "name": {
+      "en": "Saint-Aubrelle Stop H",
+      "de": "Saint-Aubrelle Stop H"
+    },
+    "coordinates": {
+      "status": "unknown"
+    }
+  },
+  {
+    "fixture": true,
+    "id": "saint-aubrelle-saint-aubrelle-stop-i",
+    "destination": "saint-aubrelle",
+    "name": {
+      "en": "Saint-Aubrelle Stop I",
+      "de": "Saint-Aubrelle Stop I"
+    },
+    "coordinates": {
+      "status": "unknown"
+    }
+  },
+  {
+    "fixture": true,
+    "id": "saint-aubrelle-saint-aubrelle-stop-j",
+    "destination": "saint-aubrelle",
+    "name": {
+      "en": "Saint-Aubrelle Stop J",
+      "de": "Saint-Aubrelle Stop J"
+    },
+    "coordinates": {
+      "status": "unknown"
+    }
+  }
+]

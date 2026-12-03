@@ -1,0 +1,126 @@
+[
+  {
+    "fixture": true,
+    "id": "elmbridge-elmbridge-stop-a",
+    "destination": "elmbridge",
+    "name": {
+      "en": "Elmbridge Stop A",
+      "de": "Elmbridge Stop A"
+    },
+    "coordinates": {
+      "status": "unknown"
+    },
+    "street": {
+      "en": "Elmbridge Stop A Square",
+      "de": "Elmbridge Stop A-Platz"
+    }
+  },
+  {
+    "fixture": true,
+    "id": "elmbridge-elmbridge-stop-b",
+    "destination": "elmbridge",
+    "name": {
+      "en": "Elmbridge Stop B",
+      "de": "Elmbridge Stop B"
+    },
+    "coordinates": {
+      "status": "unknown"
+    }
+  },
+  {
+    "fixture": true,
+    "id": "elmbridge-elmbridge-stop-c",
+    "destination": "elmbridge",
+    "name": {
+      "en": "Elmbridge Stop C",
+      "de": "Elmbridge Stop C"
+    },
+    "coordinates": {
+      "status": "unknown"
+    }
+  },
+  {
+    "fixture": true,
+    "id": "elmbridge-elmbridge-stop-d",
+    "destination": "elmbridge",
+    "name": {
+      "en": "Elmbridge Stop D",
+      "de": "Elmbridge Stop D"
+    },
+    "coordinates": {
+      "status": "unknown"
+    }
+  },
+  {
+    "fixture": true,
+    "id": "elmbridge-elmbridge-stop-e",
+    "destination": "elmbridge",
+    "name": {
+      "en": "Elmbridge Stop E",
+      "de": "Elmbridge Stop E"
+    },
+    "coordinates": {
+      "status": "unknown"
+    }
+  },
+  {
+    "fixture": true,
+    "id": "elmbridge-elmbridge-stop-f",
+    "destination": "elmbridge",
+    "name": {
+      "en": "Elmbridge Stop F",
+      "de": "Elmbridge Stop F"
+    },
+    "coordinates": {
+      "status": "unknown"
+    }
+  },
+  {
+    "fixture": true,
+    "id": "elmbridge-elmbridge-stop-g",
+    "destination": "elmbridge",
+    "name": {
+      "en": "Elmbridge Stop G",
+      "de": "Elmbridge Stop G"
+    },
+    "coordinates": {
+      "status": "unknown"
+    }
+  },
+  {
+    "fixture": true,
+    "id": "elmbridge-elmbridge-stop-h",
+    "destination": "elmbridge",
+    "name": {
+      "en": "Elmbridge Stop H",
+      "de": "Elmbridge Stop H"
+    },
+    "coordinates": {
+      "status": "unknown"
+    }
+  },
+  {
+    "fixture": true,
+    "id": "elmbridge-elmbridge-stop-i",
+    "destination": "elmbridge",
+    "name": {
+      "en": "Elmbridge Stop I",
+      "de": "Elmbridge Stop I"
+    },
+    "coordinates": {
+      "status": "unknown"
+    }
+  },
+  {
+    "fixture": true,
+    "id": "elmbridge-elmbridge-stop-j",
+    "destination": "elmbridge",
+    "name": {
+      "en": "Elmbridge Stop J",
+      "de": "Elmbridge Stop J"
+    },
+    "coordinates": {
+      "status": "unknown"
+    }
+  }
+]

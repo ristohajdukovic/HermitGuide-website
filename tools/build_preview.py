@@ -4,6 +4,8 @@
 Sources: src/ overlaid with next/ (only the files that change: canvas pages, stylesheet, translations, components).
 The default site in site/ is built from src/ alone and is never touched by this script, apart from adding site/preview/.
 The component showcase (next/showcase/index.html) is published at /preview/design-system/.
+Task 03: when next/content exists, the canvas pages are rendered from the content records first; the fixture dataset
+(fixtures/content, fictional) is built the same way into site/preview/fixtures/ with a demonstration banner.
 
 Usage (after tools/build.py and tools/prerender.py):  python3 tools/build_preview.py"""
 import os, re, shutil, subprocess, sys
@@ -14,36 +16,67 @@ BASE = '/preview'
 TMP_SRC, TMP_OUT = Path('/tmp/hg-preview-src'), Path('/tmp/hg-preview-site')
 ROOTS = r'(?:tours|cities|de|help|stories|assets|how-it-works|about|press|partners|contact|privacy|terms|imprint|get-app|design-system)\b'
 
-def main():
-    if not (ROOT / 'next').exists():
-        print('no review preview: next/ does not exist (nothing to build)'); return
-    for d in (TMP_SRC, TMP_OUT):
+FIXTURES = ROOT / 'fixtures' / 'content'
+BANNER = {'en': 'Demonstration data · fictional catalogue for structural tests · not part of the Hermit Guide website',
+          'de': 'Demonstrationsdaten · fiktiver Katalog für Strukturtests · nicht Teil der Hermit-Guide-Website'}
+
+
+def build_variant(base, tmp_src, tmp_out, content=None):
+    """Build src/ overlaid with next/ into tmp_out, with every path below `base`. content: another content directory
+    (the fixture dataset) used instead of next/content, which then only supplies the shared configuration."""
+    for d in (tmp_src, tmp_out):
         shutil.rmtree(d, ignore_errors=True)
-    shutil.copytree(ROOT / 'src', TMP_SRC)
-    shutil.copytree(ROOT / 'next', TMP_SRC, dirs_exist_ok=True)
-    env = dict(os.environ, HG_SRC=str(TMP_SRC), HG_OUT=str(TMP_OUT))
+    shutil.copytree(ROOT / 'src', tmp_src)
+    shutil.copytree(ROOT / 'next', tmp_src, dirs_exist_ok=True)
+    if (tmp_src / 'content').exists():   # Task 03: canvas pages are rendered from the content records and templates
+        cmd = [sys.executable, str(ROOT / 'tools/content/generate.py'), 'generate', '--templates', str(tmp_src / 'templates'), '--out', str(tmp_src)]
+        if content:
+            cmd += ['--content', str(content), '--base', str(tmp_src / 'content')]
+        else:
+            cmd += ['--content', str(tmp_src / 'content')]
+        subprocess.run(cmd, check=True)
+    env = dict(os.environ, HG_SRC=str(tmp_src), HG_OUT=str(tmp_out))
     subprocess.run([sys.executable, str(ROOT / 'tools/build.py')], env=env, check=True)
     subprocess.run([sys.executable, str(ROOT / 'tools/prerender.py')], env=env, check=True)
-    subprocess.run([sys.executable, str(ROOT / 'tools/build_showcase.py'), str(TMP_OUT)], check=True)
+    if not content:
+        subprocess.run([sys.executable, str(ROOT / 'tools/build_showcase.py'), str(tmp_out)], check=True)
+    if content:   # keep the fixture sitemap as evidence, with the review paths, under a name no crawler looks for
+        sm = (tmp_out / 'sitemap.xml').read_text(encoding='utf-8')
+        sm = re.sub(r'<loc>https?://[^/<]+', f'<loc>{base}', sm)
+        (tmp_out / 'fixture-sitemap.xml').write_text(sm, encoding='utf-8')
     for f in ('sitemap.xml', 'robots.txt', '_headers', '_redirects'):
-        (TMP_OUT / f).unlink(missing_ok=True)
-    for f in TMP_OUT.rglob('*'):
+        (tmp_out / f).unlink(missing_ok=True)
+    for f in tmp_out.rglob('*'):
         if f.suffix == '.html':
             s = f.read_text(encoding='utf-8')
-            s = re.sub(r'\b(href|src|action)="/(?!/)', rf'\1="{BASE}/', s)
+            s = re.sub(r'\b(href|src|action)="/(?!/)', rf'\1="{base}/', s)
             if 'name="robots"' not in s:
                 s = s.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<meta name="robots" content="noindex">', 1)
+            if content:
+                lang = 'de' if f.relative_to(tmp_out).parts[:1] == ('de',) else 'en'
+                s = s.replace('<body>', f'<body>\n<div class="wrap" data-fixture-banner style="padding-top:10px"><span class="ph">{BANNER[lang]}</span></div>', 1)
             f.write_text(s, encoding='utf-8')
         elif f.suffix == '.css':
             s = f.read_text(encoding='utf-8')
-            f.write_text(re.sub(r'url\(/(?!/)', f'url({BASE}/', s), encoding='utf-8')
+            f.write_text(re.sub(r'url\(/(?!/)', f'url({base}/', s), encoding='utf-8')
         elif f.suffix == '.js' and 'pages' in f.parts:
             s = f.read_text(encoding='utf-8')
-            f.write_text(re.sub(r"""(['"])/(?=""" + ROOTS + ')', rf'\1{BASE}/', s), encoding='utf-8')
+            f.write_text(re.sub(r"""(['"])/(?=""" + ROOTS + ')', rf'\1{base}/', s), encoding='utf-8')
+
+
+def main():
+    if not (ROOT / 'next').exists():
+        print('no review preview: next/ does not exist (nothing to build)'); return
+    build_variant(BASE, TMP_SRC, TMP_OUT)
     dest = ROOT / 'site' / BASE.strip('/')
     shutil.rmtree(dest, ignore_errors=True)
     shutil.copytree(TMP_OUT, dest)
     print('preview built:', dest)
+    if FIXTURES.exists() and (ROOT / 'next' / 'content').exists():   # Task 03 fixture catalogue, below the preview
+        build_variant(BASE + '/fixtures', Path('/tmp/hg-fixture-src'), Path('/tmp/hg-fixture-site'), FIXTURES)
+        shutil.copytree(Path('/tmp/hg-fixture-site'), dest / 'fixtures')
+        print('fixture catalogue built:', dest / 'fixtures')
+
 
 if __name__ == '__main__':
     main()

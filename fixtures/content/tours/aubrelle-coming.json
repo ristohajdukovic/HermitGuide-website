@@ -1,0 +1,40 @@
+{
+  "fixture": true,
+  "id": "aubrelle-coming",
+  "slug": "aubrelle-coming",
+  "code": "AC",
+  "order": 200,
+  "publication": "published",
+  "availability": "coming_soon",
+  "destination": "saint-aubrelle",
+  "themes": [
+    "history"
+  ],
+  "title": {
+    "en": "Aubrelle Bell Towers",
+    "de": "Aubrelle Bell Towers (DE)"
+  },
+  "summary": {
+    "en": "Fictional demonstration tour in Saint-Aubrelle-sur-la-Grande-Rivière-des-Cormorans.",
+    "de": "Fiktive Demonstrationstour in Saint-Aubrelle-sur-la-Grande-Rivière-des-Cormorans."
+  },
+  "art": "stamps/dark-history-of-vienna.svg",
+  "commercial": {
+    "price_status": "unannounced"
+  },
+  "preview": {
+    "status": "unknown"
+  },
+  "narration": {
+    "status": "unannounced"
+  },
+  "durations": {
+    "status": "unknown"
+  },
+  "distance": {
+    "status": "unknown"
+  },
+  "detours": {
+    "status": "unknown"
+  }
+}

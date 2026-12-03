@@ -1,0 +1,37 @@
+{
+  "fixture": true,
+  "id": "kiyora",
+  "slug": "kiyora",
+  "code": "KIY",
+  "country": "asterra",
+  "publication": "published",
+  "order": 60,
+  "name": {
+    "en": "Kiyora",
+    "de": "Kiyora"
+  },
+  "card_art": "cards/zagreb.svg",
+  "search_keywords": {
+    "en": "kiyora kiyora fixture",
+    "de": "kiyora kiyora fixture"
+  },
+  "local_name": "Kiyora",
+  "stamp": {
+    "art": "cards/zagreb.svg",
+    "issued": 2027
+  },
+  "page": {
+    "hero_title": {
+      "en": "Kiyora, story by story.",
+      "de": "Kiyora, Geschichte für Geschichte."
+    },
+    "hero_lead": {
+      "en": "Fictional demonstration destination Kiyora. Every word on this page is test data.",
+      "de": "Fiktives Demonstrationsziel Kiyora. Jedes Wort auf dieser Seite ist Testinhalt."
+    },
+    "tours_heading": {
+      "en": "Pick your walk.",
+      "de": "Such dir deinen Spaziergang aus."
+    }
+  }
+}

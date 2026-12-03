@@ -1,0 +1,126 @@
+[
+  {
+    "fixture": true,
+    "id": "oldmere-oldmere-stop-a",
+    "destination": "oldmere",
+    "name": {
+      "en": "Oldmere Stop A",
+      "de": "Oldmere Stop A"
+    },
+    "coordinates": {
+      "status": "unknown"
+    },
+    "street": {
+      "en": "Oldmere Stop A Square",
+      "de": "Oldmere Stop A-Platz"
+    }
+  },
+  {
+    "fixture": true,
+    "id": "oldmere-oldmere-stop-b",
+    "destination": "oldmere",
+    "name": {
+      "en": "Oldmere Stop B",
+      "de": "Oldmere Stop B"
+    },
+    "coordinates": {
+      "status": "unknown"
+    }
+  },
+  {
+    "fixture": true,
+    "id": "oldmere-oldmere-stop-c",
+    "destination": "oldmere",
+    "name": {
+      "en": "Oldmere Stop C",
+      "de": "Oldmere Stop C"
+    },
+    "coordinates": {
+      "status": "unknown"
+    }
+  },
+  {
+    "fixture": true,
+    "id": "oldmere-oldmere-stop-d",
+    "destination": "oldmere",
+    "name": {
+      "en": "Oldmere Stop D",
+      "de": "Oldmere Stop D"
+    },
+    "coordinates": {
+      "status": "unknown"
+    }
+  },
+  {
+    "fixture": true,
+    "id": "oldmere-oldmere-stop-e",
+    "destination": "oldmere",
+    "name": {
+      "en": "Oldmere Stop E",
+      "de": "Oldmere Stop E"
+    },
+    "coordinates": {
+      "status": "unknown"
+    }
+  },
+  {
+    "fixture": true,
+    "id": "oldmere-oldmere-stop-f",
+    "destination": "oldmere",
+    "name": {
+      "en": "Oldmere Stop F",
+      "de": "Oldmere Stop F"
+    },
+    "coordinates": {
+      "status": "unknown"
+    }
+  },
+  {
+    "fixture": true,
+    "id": "oldmere-oldmere-stop-g",
+    "destination": "oldmere",
+    "name": {
+      "en": "Oldmere Stop G",
+      "de": "Oldmere Stop G"
+    },
+    "coordinates": {
+      "status": "unknown"
+    }
+  },
+  {
+    "fixture": true,
+    "id": "oldmere-oldmere-stop-h",
+    "destination": "oldmere",
+    "name": {
+      "en": "Oldmere Stop H",
+      "de": "Oldmere Stop H"
+    },
+    "coordinates": {
+      "status": "unknown"
+    }
+  },
+  {
+    "fixture": true,
+    "id": "oldmere-oldmere-stop-i",
+    "destination": "oldmere",
+    "name": {
+      "en": "Oldmere Stop I",
+      "de": "Oldmere Stop I"
+    },
+    "coordinates": {
+      "status": "unknown"
+    }
+  },
+  {
+    "fixture": true,
+    "id": "oldmere-oldmere-stop-j",
+    "destination": "oldmere",
+    "name": {
+      "en": "Oldmere Stop J",
+      "de": "Oldmere Stop J"
+    },
+    "coordinates": {
+      "status": "unknown"
+    }
+  }
+]

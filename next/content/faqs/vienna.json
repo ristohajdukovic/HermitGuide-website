@@ -1,0 +1,62 @@
+[
+  {
+    "id": "is-there-a-free-audio-guide-for-vienna",
+    "scope": {
+      "type": "destination",
+      "id": "vienna"
+    },
+    "q": {
+      "en": "Is there a free audio guide for Vienna?",
+      "de": "Gibt es einen kostenlosen Audioguide für Wien?"
+    },
+    "a": {
+      "en": "Yes. {tour:imperial-vienna.title}: {tour:imperial-vienna.preview}, the State Opera and the Secession, with a few questions to the guide.",
+      "de": "Ja. {tour:imperial-vienna.title}: {tour:imperial-vienna.preview}, die Staatsoper und die Secession, mit ein paar Fragen an den Guide."
+    }
+  },
+  {
+    "id": "whats-the-best-self-guided-walk-for-a-first-visit",
+    "scope": {
+      "type": "destination",
+      "id": "vienna"
+    },
+    "q": {
+      "en": "What's the best self-guided walk for a first visit?",
+      "de": "Welcher selbstgeführte Spaziergang ist der beste für den ersten Besuch?"
+    },
+    "a": {
+      "en": "A walk from the Opera to the Hofburg covers the cathedral, the court and the coffee houses in one afternoon. {tour:imperial-vienna.title} does it in {tour:imperial-vienna.stops} stops.",
+      "de": "Ein Spaziergang von der Oper zur Hofburg verbindet Dom, Hof und Kaffeehäuser an einem Nachmittag. {tour:imperial-vienna.title} schafft das in {tour:imperial-vienna.stops} Stationen."
+    }
+  },
+  {
+    "id": "do-i-need-mobile-data-in-vienna",
+    "scope": {
+      "type": "destination",
+      "id": "vienna"
+    },
+    "q": {
+      "en": "Do I need mobile data in Vienna?",
+      "de": "Brauche ich mobile Daten in Wien?"
+    },
+    "a": {
+      "en": "Not for the stories and the map: download on hotel wifi. Live questions need a connection.",
+      "de": "Nicht für die Geschichten und die Karte: Lade sie im Hotel-WLAN herunter. Live-Fragen brauchen eine Verbindung."
+    }
+  },
+  {
+    "id": "audio-guide-or-guided-tour-in-vienna",
+    "scope": {
+      "type": "destination",
+      "id": "vienna"
+    },
+    "q": {
+      "en": "Audio guide or guided tour in Vienna?",
+      "de": "Audioguide oder Führung in Wien?"
+    },
+    "a": {
+      "en": "A guided tour sets the time and pace; an audio guide lets you start and stop when you like. Hermit Guide also answers your questions.",
+      "de": "Eine Führung gibt Zeit und Tempo vor, ein Audioguide lässt dich starten und stoppen, wann du willst. Hermit Guide beantwortet außerdem deine Fragen."
+    }
+  }
+]

@@ -1,0 +1,126 @@
+[
+  {
+    "fixture": true,
+    "id": "port-aster-harbour-gate",
+    "destination": "port-aster",
+    "name": {
+      "en": "Harbour Gate",
+      "de": "Harbour Gate"
+    },
+    "coordinates": {
+      "status": "unknown"
+    },
+    "street": {
+      "en": "Harbour Gate Square",
+      "de": "Harbour Gate-Platz"
+    }
+  },
+  {
+    "fixture": true,
+    "id": "port-aster-lighthouse-steps",
+    "destination": "port-aster",
+    "name": {
+      "en": "Lighthouse Steps",
+      "de": "Lighthouse Steps"
+    },
+    "coordinates": {
+      "status": "unknown"
+    }
+  },
+  {
+    "fixture": true,
+    "id": "port-aster-rope-walk",
+    "destination": "port-aster",
+    "name": {
+      "en": "Rope Walk",
+      "de": "Rope Walk"
+    },
+    "coordinates": {
+      "status": "unknown"
+    }
+  },
+  {
+    "fixture": true,
+    "id": "port-aster-customs-house",
+    "destination": "port-aster",
+    "name": {
+      "en": "Customs House",
+      "de": "Customs House"
+    },
+    "coordinates": {
+      "status": "unknown"
+    }
+  },
+  {
+    "fixture": true,
+    "id": "port-aster-fish-market",
+    "destination": "port-aster",
+    "name": {
+      "en": "Fish Market",
+      "de": "Fish Market"
+    },
+    "coordinates": {
+      "status": "unknown"
+    }
+  },
+  {
+    "fixture": true,
+    "id": "port-aster-old-mint",
+    "destination": "port-aster",
+    "name": {
+      "en": "Old Mint",
+      "de": "Old Mint"
+    },
+    "coordinates": {
+      "status": "unknown"
+    }
+  },
+  {
+    "fixture": true,
+    "id": "port-aster-clock-tower",
+    "destination": "port-aster",
+    "name": {
+      "en": "Clock Tower",
+      "de": "Clock Tower"
+    },
+    "coordinates": {
+      "status": "unknown"
+    }
+  },
+  {
+    "fixture": true,
+    "id": "port-aster-lantern-lane",
+    "destination": "port-aster",
+    "name": {
+      "en": "Lantern Lane",
+      "de": "Lantern Lane"
+    },
+    "coordinates": {
+      "status": "unknown"
+    }
+  },
+  {
+    "fixture": true,
+    "id": "port-aster-sailmakers-yard",
+    "destination": "port-aster",
+    "name": {
+      "en": "Sailmakers Yard",
+      "de": "Sailmakers Yard"
+    },
+    "coordinates": {
+      "status": "unknown"
+    }
+  },
+  {
+    "fixture": true,
+    "id": "port-aster-north-pier",
+    "destination": "port-aster",
+    "name": {
+      "en": "North Pier",
+      "de": "North Pier"
+    },
+    "coordinates": {
+      "status": "unknown"
+    }
+  }
+]

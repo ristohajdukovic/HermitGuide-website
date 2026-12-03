@@ -1,0 +1,40 @@
+{
+  "fixture": true,
+  "id": "oldmere-songs",
+  "slug": "oldmere-songs",
+  "code": "OS",
+  "order": 130,
+  "publication": "published",
+  "availability": "coming_soon",
+  "destination": "oldmere",
+  "themes": [
+    "music"
+  ],
+  "title": {
+    "en": "Oldmere Songs",
+    "de": "Oldmere Songs (DE)"
+  },
+  "summary": {
+    "en": "Fictional demonstration tour in Oldmere.",
+    "de": "Fiktive Demonstrationstour in Altmeer."
+  },
+  "art": "stamps/smells-of-vienna.svg",
+  "commercial": {
+    "price_status": "unannounced"
+  },
+  "preview": {
+    "status": "unknown"
+  },
+  "narration": {
+    "status": "unknown"
+  },
+  "durations": {
+    "status": "unknown"
+  },
+  "distance": {
+    "status": "unknown"
+  },
+  "detours": {
+    "status": "unknown"
+  }
+}

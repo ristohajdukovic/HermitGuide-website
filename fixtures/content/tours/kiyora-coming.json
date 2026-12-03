@@ -1,0 +1,40 @@
+{
+  "fixture": true,
+  "id": "kiyora-coming",
+  "slug": "kiyora-coming",
+  "code": "KC",
+  "order": 240,
+  "publication": "published",
+  "availability": "coming_soon",
+  "destination": "kiyora",
+  "themes": [
+    "history"
+  ],
+  "title": {
+    "en": "Kiyora Harbour Lights",
+    "de": "Kiyora Harbour Lights (DE)"
+  },
+  "summary": {
+    "en": "Fictional demonstration tour in Kiyora.",
+    "de": "Fiktive Demonstrationstour in Kiyora."
+  },
+  "art": "stamps/imperial-vienna.svg",
+  "commercial": {
+    "price_status": "unannounced"
+  },
+  "preview": {
+    "status": "unknown"
+  },
+  "narration": {
+    "status": "unannounced"
+  },
+  "durations": {
+    "status": "unknown"
+  },
+  "distance": {
+    "status": "unknown"
+  },
+  "detours": {
+    "status": "unknown"
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "_doc": "Static pages (one template each). Tour and destination pages are not listed: they come from the records.",
+  "static": [
+    {
+      "name": "PM-Home",
+      "template": "pages/PM-Home.dc.html",
+      "path": "/",
+      "script": "home"
+    },
+    {
+      "name": "PM-Tours",
+      "template": "pages/PM-Tours.dc.html",
+      "path": "/tours/",
+      "script": "tours"
+    },
+    {
+      "name": "PM-Cities",
+      "template": "pages/PM-Cities.dc.html",
+      "path": "/cities/",
+      "script": "cities"
+    },
+    {
+      "name": "PM-How",
+      "template": "pages/PM-How.dc.html",
+      "path": "/how-it-works/",
+      "script": "how-it-works"
+    },
+    {
+      "name": "PM-Stories",
+      "template": "pages/PM-Stories.dc.html",
+      "path": "/stories/",
+      "script": "stories"
+    },
+    {
+      "name": "PM-FAQ",
+      "template": "pages/PM-FAQ.dc.html",
+      "path": "/help/",
+      "script": "help"
+    },
+    {
+      "name": "PM-About",
+      "template": "pages/PM-About.dc.html",
+      "path": "/about/",
+      "script": "about"
+    },
+    {
+      "name": "PM-Press",
+      "template": "pages/PM-Press.dc.html",
+      "path": "/press/",
+      "script": "press"
+    },
+    {
+      "name": "PM-Partner",
+      "template": "pages/PM-Partner.dc.html",
+      "path": "/partners/",
+      "script": "partners"
+    },
+    {
+      "name": "PM-Contact",
+      "template": "pages/PM-Contact.dc.html",
+      "path": "/contact/",
+      "script": "contact"
+    },
+    {
+      "name": "PM-Privacy",
+      "template": "pages/PM-Privacy.dc.html",
+      "path": "/privacy/",
+      "script": "privacy"
+    },
+    {
+      "name": "PM-Terms",
+      "template": "pages/PM-Terms.dc.html",
+      "path": "/terms/",
+      "script": "terms"
+    },
+    {
+      "name": "PM-Imprint",
+      "template": "pages/PM-Imprint.dc.html",
+      "path": "/imprint/",
+      "script": "imprint"
+    },
+    {
+      "name": "PM-GetApp",
+      "template": "pages/PM-GetApp.dc.html",
+      "path": "/get-app/",
+      "script": "get-app"
+    }
+  ]
+}

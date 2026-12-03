@@ -1,0 +1,50 @@
+[
+  {
+    "fixture": true,
+    "id": "history",
+    "name": {
+      "en": "History",
+      "de": "Geschichte"
+    }
+  },
+  {
+    "fixture": true,
+    "id": "food",
+    "name": {
+      "en": "Food & drink",
+      "de": "Essen & Trinken"
+    }
+  },
+  {
+    "fixture": true,
+    "id": "nature",
+    "name": {
+      "en": "Nature",
+      "de": "Natur"
+    }
+  },
+  {
+    "fixture": true,
+    "id": "music",
+    "name": {
+      "en": "Music",
+      "de": "Musik"
+    }
+  },
+  {
+    "fixture": true,
+    "id": "art",
+    "name": {
+      "en": "Art",
+      "de": "Kunst"
+    }
+  },
+  {
+    "fixture": true,
+    "id": "nightlife",
+    "name": {
+      "en": "Nightlife",
+      "de": "Nachtleben"
+    }
+  }
+]

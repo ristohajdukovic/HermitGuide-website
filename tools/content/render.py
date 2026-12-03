@@ -1,0 +1,783 @@
+"""Shared renderers: one implementation per component, fed by content records.
+
+Templates call renderers with directives:  [[hg:NAME key=value ...]]
+A directive must be the whole text node (or attribute value, or script expression) it sits in, so a German page never
+mixes German data with an English sentence around it. Renderers return escaped HTML, or JavaScript for js:* directives.
+"""
+import html, json, random, re
+
+DIRECTIVE = re.compile(r'\[\[hg:([\w.:-]+)((?:\s+[\w-]+=[^\s\]]+)*)\s*\]\]')
+TOKEN = re.compile(r'(?<!\{)\{([a-z][\w.:|-]*)\}(?!\})')
+
+
+def esc(s):
+    """Escape text the way the canvas writes it: < and > always, & only where it would start an entity."""
+    s = re.sub(r'&(?=#?\w+;)', '&amp;', str(s))
+    return s.replace('<', '&lt;').replace('>', '&gt;')
+
+
+def esc_attr(s):
+    return esc(s).replace('"', '&quot;')
+
+
+def js(value):
+    return json.dumps(value, ensure_ascii=False).replace('</', '<\\/')
+
+
+def media(cat, ref):
+    return cat.media_path(ref).read_text(encoding='utf-8').strip()
+
+
+CANCEL = ('<svg class="cancel" width="96" height="96" viewBox="0 0 100 100" aria-hidden="true" '
+          'style="right:-14px;bottom:-14px;transform:rotate(-14deg)"><circle cx="50" cy="50" r="40" fill="none" stroke="#33458A" '
+          'stroke-width="2.4"></circle><circle cx="50" cy="50" r="34" fill="none" stroke="#33458A" stroke-width="1.2"></circle>'
+          '<text x="50" y="47" text-anchor="middle" font-family="Courier Prime, monospace" font-weight="700" font-size="12" '
+          'fill="#33458A" letter-spacing="1.5">{top}</text><text x="50" y="62" text-anchor="middle" font-family="Courier Prime, '
+          'monospace" font-weight="700" font-size="10" fill="#33458A" letter-spacing="1">{bottom}</text><path d="M-40 38 q8 -6 16 0 '
+          't16 0 t16 0 M-40 50 q8 -6 16 0 t16 0 t16 0 M-40 62 q8 -6 16 0 t16 0 t16 0" fill="none" stroke="#33458A" stroke-width="2" '
+          'transform="translate(30 0)" opacity=".85"></path></svg>')
+
+
+class Renderer:
+    def __init__(self, cat, fmt, loc, page=None):
+        self.cat, self.f, self.loc = cat, fmt, loc
+        self.page = page or {}          # {'kind': 'tour'|'destination'|'static', 'rec': record, 'name': canvas name}
+        self.links = cat.links           # record id -> canvas file name (for link_map)
+
+    # ------------------------------------------------------------------------------------------------ text
+    def L(self, value):
+        """Pick the current locale from a localized field."""
+        return value[self.loc] if isinstance(value, dict) else value
+
+    def ui(self, key, n=None, **bind):
+        if key not in self.cat.ui:
+            raise KeyError(f'missing UI string {key!r} in content/ui.json')
+        val = self.cat.ui[key]
+        if self.loc not in val:
+            raise KeyError(f'UI string {key!r} has no {self.loc} text')
+        val = val[self.loc]
+        if isinstance(val, dict):
+            val = self.f.plural(n, val, self.loc)
+        return self.fill(val, n=n, **bind)
+
+    def fill(self, text, **bind):
+        def rep(m):
+            name, *filters = m.group(1).split('|')
+            v = self.resolve(name, bind)
+            for flt in filters:
+                if flt in ('word', 'Word'):
+                    v = self.f.word(int(v), self.loc, cap=flt == 'Word')
+                elif flt == 'upper':
+                    v = str(v).upper()
+                elif flt == 'pad':
+                    v = f'{int(v):02d}'
+            return str(v)
+        return TOKEN.sub(rep, text)
+
+    def resolve(self, name, bind):
+        if name in bind and not isinstance(bind[name], dict):
+            return bind[name]
+        if ':' in name:                                   # tour:imperial-vienna.title
+            kind_id, field = name.split('.', 1)
+            kind, rid = kind_id.split(':')
+            rec = self.cat.get(kind, rid)
+            if rec is None:
+                raise KeyError(f'token {{{name}}} refers to a missing {kind} {rid!r}')
+            return self.view(rec, field)
+        head, _, field = name.partition('.')
+        if head == 'all':
+            return self.all_view(field)
+        rec = bind.get(head) if isinstance(bind.get(head), dict) else (self.page.get('rec') if self.page.get('kind') == head else None)
+        if rec is None:
+            raise KeyError(f'token {{{name}}} has no {head} in this context')
+        return self.view(rec, field)
+
+    def all_view(self, field):
+        cat = self.cat
+        if field in ('preview_stops', 'devices'):
+            v = cat.claims.get(field)
+            return v if v is not None else self.ui('claim.varies')
+        if field == 'preview':      # a claim that does not hold for every tour is never given a made-up value
+            v = cat.claims.get('preview_stops')
+            return self.ui('preview.first_stops', n=v) if v is not None else self.ui('claim.varies')
+        if field == 'devices_included':
+            v = cat.claims.get('devices')
+            return self.ui('entitlement.devices_included', n=v) if v is not None else self.ui('claim.varies')
+        live = [d for d in cat.destinations if d['publication'] == 'published' and d['_status'] == 'available']
+        soon = [d for d in cat.destinations if d['publication'] == 'published' and d['_status'] == 'coming_soon']
+        if field == 'available_destinations':
+            return self.f.join([self.L(d['name']) for d in live], self.loc)
+        if field == 'n_available_destinations':
+            return len(live)
+        if field == 'soon_destinations':
+            return self.f.join([self.L(d['name']) for d in soon], self.loc)
+        if field == 'n_soon_destinations':
+            return len(soon)
+        raise KeyError(f'unknown site-wide token all.{field}')
+
+    # ----------------------------------------------------------------------------------------------- views
+    def view(self, rec, field):
+        if rec.kind == 'tour':
+            return self.tour_view(rec, field)
+        if rec.kind == 'destination':
+            return self.dest_view(rec, field)
+        if rec.kind == 'stop':
+            return self.L(rec['name']) if field == 'name' else self.L(rec.get(field))
+        raise KeyError(f'no view for {rec.kind}.{field}')
+
+    def tour_view(self, t, field):
+        f, loc = self.f, self.loc
+        if field in ('title', 'subtitle', 'summary'):
+            return self.L(t[field])
+        if field == 'description':      # optional: cards fall back to the summary
+            return self.fill(self.L(t['description']), tour=t) if t.get('description') else self.L(t['summary'])
+        if field == 'full_title':
+            return self.ui('tour.full_title', title=self.L(t['title']), subtitle=self.L(t['subtitle'])) if t.get('subtitle') else self.L(t['title'])
+        if field == 'stops':
+            return len(t['_stops'])
+        if field == 'stories':
+            return len(t['_stories'])
+        if field == 'stops_label':
+            return self.ui('count.stops', n=len(t['_stops']))
+        if field == 'duration_range':
+            m = [x['minutes'] for x in t['durations']['modes']]
+            return f.minutes_range(min(m), max(m), loc)
+        if field == 'duration_modes':
+            return ' · '.join(f'{self.ui("mode." + x["id"])} {f.minutes(x["minutes"], loc)}' for x in t['durations']['modes'])
+        if field == 'distance':
+            return f.distance(t['distance']['metres'], loc)
+        com = t['commercial']
+        if field == 'price':
+            return f.money(com['price']['amount_minor'], com['currency'], loc)
+        if field == 'reference_price':
+            return f.money(com['reference_price']['amount_minor'], com['currency'], loc)
+        if field == 'preview_stops':
+            return t['preview']['stops']
+        if field == 'preview':
+            return self.ui('preview.first_stops', n=t['preview']['stops'])
+        if field == 'devices':
+            return com['entitlement']['devices']
+        if field == 'devices_included':
+            return self.ui('entitlement.devices_included', n=com['entitlement']['devices'])
+        if field == 'languages':
+            return f.join([f.language(x, loc) for x in t['narration']['languages']], loc, 'comma')
+        if field == 'languages_and':
+            return f.join([f.language(x, loc) for x in t['narration']['languages']], loc)
+        if field == 'destination':
+            return self.L(t['_dest']['name'])
+        if field == 'country':
+            return self.L(self.cat.get('country', t['_dest']['country'])['name'])
+        if field == 'themes':
+            return ' · '.join(self.L(self.cat.get('theme', x)['name']) for x in t['themes'])
+        if field in ('start', 'end', 'tickets'):
+            return self.L(t['practical'][field])
+        if field in ('start_stop', 'end_stop'):
+            sid = t['_stops'][0] if field == 'start_stop' else (t['route']['entries'][-1]['stop'])
+            return self.L(self.cat.get('stop', sid)['name'])
+        if field == 'url':
+            return self.links[('tour', t['id'])]
+        raise KeyError(f'unknown tour field {field!r}')
+
+    def dest_view(self, d, field):
+        if field == 'name':
+            return self.L(d['name'])
+        if field == 'country':
+            return self.L(self.cat.get('country', d['country'])['name'])
+        if field == 'local_name':
+            return d.get('local_name') or self.L(d['name'])
+        if field == 'n_available':
+            return len(d['_available'])
+        if field == 'n_soon':
+            return len(d['_soon'])
+        raise KeyError(f'unknown destination field {field!r}')
+
+    # ------------------------------------------------------------------------------------------- utilities
+    def known(self, t, key):
+        v = t.get(key) or {}
+        return v.get('status') in ('confirmed', 'provisional')
+
+    def href(self, kind, rid, anchor=''):
+        return self.links[(kind, rid)] + anchor
+
+    def placement(self, key):
+        spec = self.cat.placements[key]
+        ids = spec['ids'] if 'ids' in spec else [spec['id']]
+        recs = [self.cat.get(spec['kind'], i) for i in ids]
+        return [r for r in recs if r is not None and r.get('publication', 'published') == 'published']
+
+    def demo_tour(self):
+        if self.page.get('kind') == 'tour':
+            return self.page['rec']
+        return self.placement('demo')[0]
+
+    def art(self, t):
+        """Media fallback: a tour without its own stamp art uses its destination's card art."""
+        return t.get('art') or t['_dest']['card_art']
+
+    def stamp_art(self, ref):
+        return media(self.cat, ref)
+
+    # ============================================================================================ COMPONENTS
+    def price(self, t, foot=False):
+        com = t['commercial']
+        if com.get('price_status') != 'announced':
+            return ''
+        out = f'<span class="price"><b>{esc(self.tour_view(t, "price"))}</b>'
+        ref = com.get('reference_price')
+        if ref:
+            out += (f'<s><span class="sr">{esc(self.ui("price.reference." + ref["kind"]))}</span>'
+                    f'{esc(self.tour_view(t, "reference_price"))}</s>')
+        if foot:
+            tiny = []
+            promo = com.get('promotion') or {}
+            if promo.get('label'):
+                tiny.append(self.cat.ui['price.promotion'][promo['label']][self.loc])
+            if com.get('entitlement'):
+                tiny.append(self.tour_view(t, 'devices_included'))
+            if tiny:
+                out += f'<span class="tiny">{esc(" · ".join(tiny))}</span>'
+        return out + '</span>'
+
+    def facts(self, t, hero=False):
+        rows = []
+        if self.known(t, 'durations'):
+            rows.append(('fact.duration', self.tour_view(t, 'duration_range')))
+        if self.known(t, 'distance'):
+            rows.append(('fact.distance', self.tour_view(t, 'distance')))
+        if t['_stops']:
+            rows.append(('fact.stops', str(len(t['_stops']))))
+        if t['narration']['status'] == 'confirmed':
+            rows.append(('fact.audio', self.tour_view(t, 'languages')))
+        if not hero:
+            if t['preview']['status'] == 'confirmed':
+                rows.append(('fact.preview', self.tour_view(t, 'preview')))
+            if t['commercial'].get('entitlement'):
+                rows.append(('fact.companion', self.tour_view(t, 'devices_included')))
+        cls = 'tc-facts hero-facts' if hero else 'tc-facts'
+        return (f'<dl class="{cls}">\n' + ''.join(f'<div><dt>{esc(self.ui(k))}</dt><dd>{esc(v)}</dd></div>\n' for k, v in rows) + '</dl>')
+
+    def tour_stamp(self, t, cancel=True):
+        d = t['_dest']
+        art = self.stamp_art(self.art(t))
+        if cancel and t['availability'] == 'available':
+            art += CANCEL.format(top=esc((d.get('local_name') or d['name']['en']).upper()), bottom='LIVE')
+        return (f'<div class="tc-stamp"><div class="stamp"><div class="stamp-in"><div class="stamp-art">{art}</div>'
+                f'<div class="stamp-row"><span class="stamp-name">{esc(self.L(t["title"]))}</span></div>'
+                f'<span class="stamp-iss">{esc(self.ui("stamp.issued", year=t["issued"]))}</span></div></div></div>')
+
+    def tour_card(self, t, i, variant='plain'):
+        kicker = self.ui('card.kicker', destination=self.tour_view(t, 'destination'), country=self.tour_view(t, 'country'),
+                         themes=self.tour_view(t, 'themes'))
+        link = self.href('tour', t['id'])
+        cls = 'tourcard feat-tour' if variant == 'home' else 'tourcard'
+        kick = (f'<div class="tc-kick"><span class="pill pill-solid">{esc(self.ui("card.featured"))}</span><span class="mono">{esc(kicker)}</span></div>'
+                if variant == 'home' else f'<span class="mono">{esc(kicker)}</span>')
+        return (f'<article class="{cls}" aria-labelledby="t{i}-h">\n{self.tour_stamp(t)}\n<div class="tc-info">\n{kick}\n'
+                f'<h3 id="t{i}-h" class="serif d3"><a class="tc-link" href="{link}">{esc(self.tour_view(t, "full_title"))}</a></h3>\n'
+                f'<p>{esc(self.tour_view(t, "description"))}</p>\n{self.facts(t)}\n'
+                f'<div class="tc-foot">{self.price(t, foot=True)}<a class="btn btn-red" href="{link}">{esc(self.ui("card.explore"))}</a></div>\n'
+                f'</div>\n</article>')
+
+    def tour_cards(self, tours, variant='plain'):
+        tours = [t for t in tours if t['_page']]
+        if not tours:
+            return ''
+        grid = 'tour-grid one' if variant == 'home' and len(tours) == 1 else 'tour-grid'
+        style = ' style="margin-top: 40px;"' if variant == 'destination' else ''
+        return f'<div class="{grid}"{style}>\n' + '\n'.join(self.tour_card(t, i + 1, variant) for i, t in enumerate(tours)) + '\n</div>'
+
+    def lc_card(self, t, i):
+        """Catalogue stamp card (one per listed tour); class/order bindings come from the generic catalogue script."""
+        tags = esc(self.ui('card.tags', destination=self.tour_view(t, 'destination'), themes=self.tour_view(t, 'themes')))
+        art = self.stamp_art(self.art(t))
+        title, summ = esc(self.L(t['title'])), esc(self.L(t['summary']))
+        li = f'<li class="{{{{tc{i}}}}}" style="{{{{to{i}}}}}">'
+        if t['availability'] == 'coming_soon' or not t['_page']:
+            soon = esc(self.ui('status.coming_soon'))
+            return (f'{li}<div class="stamp lc lc-soon-card" aria-label="{esc_attr(self.ui("card.soon_label", name=self.L(t["title"])))}">'
+                    f'<div class="stamp-in"><div class="stamp-art">{art}<span class="stamp-badge soonb">{soon}</span></div>'
+                    f'<span class="mono lc-tags">{tags}</span><h3 class="lc-t">{title}</h3><p class="lc-p">{summ}</p>'
+                    f'<div class="lc-foot"><span class="mono lc-soon">{soon}</span></div></div></div></li>')
+        badge = (f'<span class="stamp-badge soonb">{esc(self.ui("status.temporarily_unavailable"))}</span>'
+                 if t['availability'] == 'temporarily_unavailable' else '')
+        length = [self.tour_view(t, 'duration_range')] if self.known(t, 'durations') else []
+        length.append(self.ui('count.stops', n=len(t['_stops'])))
+        return (f'{li}<a class="stamp lc" href="{self.href("tour", t["id"])}"><div class="stamp-in"><div class="stamp-art">{art}{badge}</div>'
+                f'<span class="mono lc-tags">{tags}</span><h3 class="lc-t">{title}</h3><p class="lc-p">{summ}</p>'
+                f'<div class="lc-foot"><span class="mono lc-len">{esc(" · ".join(length))}</span>{self.price(t)}</div></div></a></li>')
+
+    def catalogue(self):
+        return ''.join(self.lc_card(t, i) for i, t in enumerate(self.cat.listed_tours))
+
+    def city_card(self, d):
+        art = self.stamp_art(d['card_art'])
+        name, country = esc(self.L(d['name'])), esc(self.dest_view(d, 'country'))
+        if d['_page']:
+            parts = [self.ui('count.tours', n=len(d['_available']))]
+            if d['_soon']:
+                parts.append(self.ui('count.coming', n=len(d['_soon'])))
+            return (f'<li class="lc-li"><a class="stamp lc" href="{self.href("destination", d["id"])}"><div class="stamp-in"><div class="stamp-art">{art}</div>'
+                    f'<span class="mono lc-tags">{country}</span><h3 class="lc-t">{name}</h3><div class="lc-foot">'
+                    f'<span class="mono lc-len">{esc(" · ".join(parts))}</span><span class="cc-go">{esc(self.ui("city.explore", name=self.L(d["name"])))} '
+                    f'<span aria-hidden="true">→</span></span></div></div></a></li>')
+        soon = esc(self.ui('status.coming_soon'))
+        return (f'<li class="lc-li" id="{d["slug"]}"><div class="stamp lc lc-soon-card" aria-label="{esc_attr(self.ui("card.soon_label", name=self.L(d["name"])))}">'
+                f'<div class="stamp-in"><div class="stamp-art">{art}<span class="stamp-badge soonb">{soon}</span></div>'
+                f'<span class="mono lc-tags">{country}</span><h3 class="lc-t">{name}</h3><div class="lc-foot"><span class="mono lc-soon">{soon}</span></div></div></div></li>')
+
+    def city_cards(self):
+        return ''.join(self.city_card(d) for d in self.cat.destinations if d['publication'] == 'published')
+
+    def story_link(self, s):
+        """A story links to the route anchor of the first tour that tells it (none: no link)."""
+        if not s['_tours']:
+            return None
+        t, a, b = s['_tours'][0]
+        return self.href('tour', t['id'], f'#story-{a:02d}-{b:02d}')
+
+    def story_card(self, s):
+        icon = media(self.cat, 'icons/story.svg')
+        title = esc(self.L(s['title']))
+        tag = esc(self.L(self.cat.get('destination', s['destination'])['name']))
+        if s.get('availability') == 'coming_soon':
+            return (f'<li><div class="stamp pmc pmc-later"><div class="stamp-in">{icon}<span class="pmc-txt"><span class="hand pmc-t">{title}</span>'
+                    f'<span class="pmc-tags"><span class="pmc-tag">{tag}</span><span class="pmc-soon">{esc(self.ui("status.coming_soon"))}</span></span></span></div></div></li>')
+        link = self.story_link(s)
+        inner = f'<div class="stamp-in">{icon}<span class="pmc-txt"><span class="hand pmc-t">{title}</span><span class="pmc-tag">{tag}</span></span></div>'
+        if link:
+            return f'<li><a class="stamp pmc" href="{link}">{inner}</a></li>'
+        return f'<li><div class="stamp pmc pmc-later">{inner}</div></li>'
+
+    def story_cards(self, stories):
+        return ''.join(self.story_card(s) for s in stories)
+
+    def faq(self, items, start=1, open_first=True):
+        out = []
+        for i, q in enumerate(items):
+            o = ' open' if open_first and i == 0 else ''
+            out.append(f'<details{o}><summary><span class="qn">Q.{start + i:02d}</span><span class="qt">{esc(self.fill(self.L(q["q"])))}</span>'
+                       f'<span class="pm-i" aria-hidden="true"></span></summary><p>{esc(self.fill(self.L(q["a"])))}</p></details>')
+        return ''.join(out)
+
+    def faqs_for(self, kind, rid):
+        return [q for q in self.cat.faqs if q['scope'].get('type') == kind and q['scope'].get('id') == rid
+                and q.get('publication', 'published') == 'published' and q.get('on_tour_page', True)]
+
+    # ---------------------------------------------------------------------------------------------- route
+    def route(self, t):
+        stops = t['_stops']
+        n = len(stops)
+        free = t['preview'].get('stops', 0) if t['preview']['status'] == 'confirmed' else 0
+        split = (n + 1) // 2
+        cols, cur, pos = [[], []], 0, 0
+        entries = t['route']['entries']
+        if t['route']['type'] == 'circular' and len(entries) > 1 and entries[-1].get('stop') == entries[0].get('stop'):
+            entries = entries[:-1]
+        prev_stop = False
+        for e in entries:
+            if 'stop' in e:
+                if prev_stop and pos != split:
+                    cols[cur].append('<li class="rt-gap" aria-hidden="true"></li>')
+                pos += 1
+                if pos == split + 1:
+                    cur = 1
+                s = self.cat.get('stop', e['stop'])
+                tag = f'<span class="rt-free">{esc(self.ui("route.free"))}</span>' if pos <= free else ''
+                cols[cur].append(f'<li class="rt-stop" id="stop-{pos:02d}"><span class="rt-n">{pos:02d}</span>'
+                                 f'<span class="rt-name">{esc(self.L(s["name"]))}</span>{tag}</li>')
+                prev_stop = True
+            elif 'story' in e:
+                s = self.cat.get('story', e['story'])
+                cols[cur].append(f'<li class="rt-story" id="story-{pos:02d}-{pos + 1:02d}"><span class="sr">{esc(self.ui("route.story_sr"))}</span>'
+                                 f'<span class="hand">{esc(self.L(s["title"]))}</span></li>')
+                prev_stop = False
+            elif 'detour' in e:
+                cols[cur].append(f'<li class="rt-story"><span class="sr">{esc(self.ui("route.detour_sr"))}</span>'
+                                 f'<span class="hand">{esc(self.L(e["detour"]["title"]))}</span></li>')
+                prev_stop = False
+        out = f'<ol class="rt-col" start="1">{"".join(cols[0])}</ol>'
+        if cols[1]:
+            out += f'<ol class="rt-col" start="{split + 1}">{"".join(cols[1])}</ol>'
+        return f'<div class="rt">{out}</div>'
+
+    def route_heading(self, t):
+        n, k = len(t['_stops']), len(t['_stories'])
+        key = 'route.heading.none' if k == 0 else ('route.heading.all' if k >= n - 1 else 'route.heading.most')
+        return self.ui(key, n=n)
+
+    def included(self, t):
+        items = []
+        for fid in t.get('features', []):
+            feat = self.cat.get('feature', fid)
+            need = feat.get('requires')
+            if need == 'confirmed_detours' and not ((t.get('detours') or {}).get('status') == 'confirmed' and t['detours'].get('items')):
+                continue
+            if need == 'durations' and not self.known(t, 'durations'):
+                continue
+            icon = media(self.cat, feat['icon'])
+            if fid == 'stops-stories':
+                title = self.ui('feature.stops_stories.title', stops=self.ui('count.stops', n=len(t['_stops'])),
+                                stories=self.ui('count.stories', n=len(t['_stories'])))
+            elif fid == 'detours':
+                title = self.ui('count.detours', n=len(t['detours']['items']))
+            else:
+                title = self.ui(f'feature.{fid}.title')
+            text = self.tour_view(t, 'duration_modes') if fid == 'pace' else self.ui(f'feature.{fid}.text')
+            items.append(f'<li>{icon}<h3>{esc(title)}</h3><p>{esc(text)}</p></li>')
+        return '<ul class="inc">' + ''.join(items) + '</ul>'
+
+    # -------------------------------------------------------------------------------------------- filters
+    def filter_model(self):
+        """Filter options, counts and the per-tour TOUR_F rows, all from the listed tour records."""
+        cat, f = self.cat, self.f
+        tours = cat.listed_tours
+        buckets, prices = cat.site['duration_buckets'], cat.site['price_filters']
+
+        def balanced(t):
+            if not self.known(t, 'durations'):
+                return None
+            modes = {m['id']: m['minutes'] for m in t['durations']['modes']}
+            return modes.get('balanced', list(modes.values())[len(modes) // 2])
+
+        def in_bucket(m, b):
+            return m is not None and b.get('min', 0) <= m <= b.get('max', 10 ** 6)
+
+        rows = []
+        for t in tours:
+            com = t['commercial']
+            pr = []
+            if t['preview']['status'] == 'confirmed':
+                pr.append('free')
+            for p in prices:
+                if p['id'] != 'free' and com.get('price_status') == 'announced' and com['currency'] == p['currency'] \
+                        and com['price']['amount_minor'] < p['below_minor']:
+                    pr.append(p['id'])
+            rows.append({'name': self.L(t['title']), 'live': t['availability'] == 'available',
+                         'ct': [t['_dest']['country']], 'ci': [t['destination']], 'th': list(t['themes']),
+                         'av': ['now' if t['availability'] == 'available' else 'soon' if t['availability'] == 'coming_soon' else 'paused'],
+                         'du': [b['id'] for b in buckets if in_bucket(balanced(t), b)], 'pr': pr,
+                         'la': list(t['narration']['languages']) if t['narration']['status'] == 'confirmed' else []})
+        groups = {}
+
+        def count(g, v):
+            a = sum(1 for r in rows if v in r[g] and r['live'])
+            s = sum(1 for r in rows if v in r[g] and not r['live'] and 'soon' in r['av'])
+            return a, s
+
+        opts = {}
+        countries = [c for c in cat.countries if c['_destinations']]
+        opts['ct'] = [(c['id'], self.L(c['name']), any(r['ct'] == [c['id']] for r in rows)) for c in countries]
+        opts['ci'] = [(d['id'], self.L(d['name']), any(r['ci'] == [d['id']] for r in rows)) for d in cat.destinations if d['publication'] == 'published']
+        used = {th for r in rows for th in r['th']}
+        opts['th'] = [(th['id'], self.L(th['name']), True) for th in cat.themes if th['id'] in used]
+        opts['av'] = [('now', self.ui('filter.available_now'), True), ('soon', self.ui('status.coming_soon'), True)]
+        any_mode = lambda b: any(in_bucket(m['minutes'], b) for t in tours if self.known(t, 'durations') for m in t['durations']['modes'])
+        opts['du'] = [(b['id'], self.ui(b['label']), any_mode(b)) for b in buckets]
+        pr_opts = []
+        for p in prices:
+            if p['id'] == 'free':
+                ns = {t['preview']['stops'] for t in tours if t['preview']['status'] == 'confirmed'}
+                label = self.ui('preview.first_stops', n=ns.pop()) if len(ns) == 1 else self.ui('filter.free_preview')
+            else:
+                label = self.ui(p['label'], amount=f.money(p['below_minor'], p['currency'], self.loc, trim=True))
+            pr_opts.append((p['id'], label, None))
+        opts['pr'] = pr_opts
+        langs = [l for l in cat.languages if any(l in r['la'] for r in rows)]
+        opts['la'] = [(l, f.language(l, self.loc), True) for l in langs]
+        for g, lst in opts.items():
+            out = []
+            for v, label, enabled in lst:
+                a, s = count(g, v)
+                if enabled is None:
+                    enabled = a + s > 0
+                out.append({'v': v, 'label': label, 'enabled': enabled, 'a': a, 's': s})
+            groups[g] = out
+        return rows, groups
+
+    @staticmethod
+    def key(g, v):
+        return g + '_' + re.sub(r'[^a-z0-9]', '_', v)
+
+    def filter_options(self, group):
+        _, groups = self.filter_model()
+        out = []
+        for o in groups[group]:
+            k = self.key(group, o['v'])
+            label = esc(o['label'])
+            if o['enabled'] and group == 'av':   # availability options count every tour they match
+                out.append(f'<li><button type="button" role="checkbox" class="fo" aria-checked="{{{{c_{k}}}}}" onClick="{{{{t_{k}}}}}">'
+                           f'<span class="fo-box" aria-hidden="true"></span><span class="fo-l">{label}</span><span class="fo-n">{o["a"] + o["s"]}</span></button></li>')
+            elif o['enabled']:
+                soon = f'<span class="fo-s"><b>{o["s"]}</b><span>{esc(self.ui("status.coming_soon"))}</span></span>' if o['s'] and group not in ('av',) else ''
+                out.append(f'<li><button type="button" role="checkbox" class="fo" aria-checked="{{{{c_{k}}}}}" onClick="{{{{t_{k}}}}}">'
+                           f'<span class="fo-box" aria-hidden="true"></span><span class="fo-l">{label}</span><span class="fo-n">{o["a"]}</span>{soon}</button></li>')
+            elif group in ('ct', 'ci'):
+                out.append(f'<li><span class="fo is-soon" aria-disabled="true"><span class="fo-box" aria-hidden="true"></span><span class="fo-l">{label}</span>'
+                           f'<span class="pmc-soon">{esc(self.ui("status.coming_soon"))}</span></span></li>')
+            else:
+                out.append(f'<li><span class="fo is-zero" aria-disabled="true"><span class="fo-box" aria-hidden="true"></span><span class="fo-l">{label}</span>'
+                           f'<span class="fo-n">{o["a"]}</span></span></li>')
+        return ''.join(out)
+
+    def js_filters(self):
+        rows, groups = self.filter_model()
+        fg = {g: [o['v'] for o in lst if o['enabled']] for g, lst in groups.items()}
+        for r in rows:
+            for g in fg:
+                r[g] = [v for v in r[g] if v in fg[g]]
+        keys = {g: {v: self.key(g, v) for v in vs} for g, vs in fg.items()}
+        return f'const TOUR_F = {js(rows)};\nconst F_GROUPS = {js(fg)};\nconst F_KEYS = {js(keys)};'
+
+    # --------------------------------------------------------------------------------------------- search
+    def search_index(self):
+        f, items = self.f, []
+        for t in self.cat.listed_tours:
+            if not t['_page']:
+                continue
+            parts = [self.ui('search.kind.tour'), self.tour_view(t, 'destination')]
+            if self.known(t, 'durations'):
+                parts.append(self.tour_view(t, 'duration_range'))
+            if t['commercial'].get('price_status') == 'announced':
+                parts.append(self.tour_view(t, 'price'))
+            kw = self.L(t.get('search_keywords')) if t.get('search_keywords') else ' '.join(
+                [self.L(t['title']).lower(), self.tour_view(t, 'destination').lower()] + [self.L(self.cat.get('theme', x)['name']).lower() for x in t['themes']])
+            items.append({'badge': t['code'], 'title': self.L(t['title']), 'sub': ' · '.join(parts), 'href': self.href('tour', t['id']), 'keys': kw})
+        for d in self.cat.destinations:
+            if d['publication'] != 'published':
+                continue
+            status = self.ui('search.status.available' if d['_status'] == 'available' else 'search.status.coming_soon')
+            href = self.href('destination', d['id']) if d['_page'] else self.cat.static_link('PM-Cities') + '#' + d['slug']
+            items.append({'badge': d['code'], 'title': self.L(d['name']),
+                          'sub': ' · '.join([self.ui('search.kind.city'), self.dest_view(d, 'country'), status]),
+                          'href': href, 'keys': self.L(d['search_keywords'])})
+        return f'const HG_INDEX = {js(items)};'
+
+    # ---------------------------------------------------------------------------------------------- board
+    def board(self):
+        live = self.placement('board.live')
+        soon = [d for d in self.cat.destinations if d['publication'] == 'published' and d['_status'] == 'coming_soon']
+        out = ''
+        for d in live:
+            name = self.L(d['name'])
+            city = name.upper()
+            rnd = random.Random(7)
+            abc = 'ABCDEFGHIKLMNOPRSTUVWZ'
+            tiles = ''
+            for i, ch in enumerate(city):
+                a, b, c = rnd.sample([x for x in abc if x != ch], 3)
+                tiles += (f'<span class="sf sf-xl fx" style="--i:{i}"><span class="h t"><b>{esc(ch)}</b></span><span class="h u"><b>{esc(ch)}</b></span>'
+                          + ''.join(f'<span class="h t ft ft{k}"><b>{x}</b></span>' for k, x in enumerate([ch, a, b, c]))
+                          + ''.join(f'<span class="h u fb fb{k}"><b>{x}</b></span>' for k, x in enumerate([a, b, c, ch])) + '</span>')
+            word = lambda w: '<span class="sfw">' + ''.join(f'<span class="sf sf-m"><b>{c}</b></span>' for c in w) + '</span>'
+            cta = self.ui('board.cta').split(' ')
+            out += (f'<a class="depb-e live" href="{self.href("destination", d["id"])}" aria-label="{esc_attr(self.ui("board.live_label", name=name))}">\n'
+                    f'<span class="depb-row" aria-hidden="true"><span class="sfl"><span class="sfw">{tiles}</span></span>'
+                    f'<span class="sfl">{"".join(word(w) for w in cta)}</span></span>\n</a>\n')
+        if soon:
+            names = [self.L(d['name']) for d in soon]
+            out += (f'<a class="depb-e next" href="{self.cat.static_link("PM-Cities")}" aria-label="{esc_attr(self.ui("board.soon_label", list=self.f.join(names, self.loc)))}">'
+                    f'<span class="depb-soon"><span class="mono depb-k">{esc(self.ui("status.coming_soon"))}</span>'
+                    f'<span class="depb-c">{esc(" · ".join(names))}</span></span></a>')
+        return out.rstrip('\n')
+
+    # ---------------------------------------------------------------------------------------------- phone
+    def phone(self, part):
+        t = self.demo_tour()
+        first = self.cat.get('stop', t['_stops'][0])
+        n = len(t['_stops'])
+        free = t['preview']['status'] == 'confirmed'
+        if part == 'tour':
+            return esc(self.L(t['title']))
+        if part == 'stop_of':
+            return esc(self.ui('phone.stop_of', i='01', n=n))
+        if part == 'stamp_iss':
+            return esc(self.ui('phone.stop_of_free' if free else 'phone.stop_of', i='01', n=n))
+        if part == 'stamp_name':
+            return esc(first.get('local_name') or self.L(first['name']))
+        if part == 'stop_name':
+            return esc(self.L(first['name']))
+        if part == 'here':
+            return esc(self.ui('phone.here', street=self.L(first['street'])))
+        if part == 'art':
+            d = t['_dest']
+            return self.stamp_art(first.get('art') or self.art(t)) + CANCEL.format(top=esc((d.get('local_name') or d['name']['en']).upper()), bottom='STOP 01')
+        raise KeyError(part)
+
+    def js_demo(self):
+        t = self.demo_tour()
+        demo = (t.get('demo') or {}).get('sentences')     # a tour without a narration sample shows no phone preview
+        return f'const SENT = {js(self.L(demo) if demo else [])};'
+
+    def js_text(self, key):
+        t = self.demo_tour()
+        stops = [self.cat.get('stop', s) for s in t['_stops'][:2]]
+        if key == 'phone.play':
+            return js(self.ui('phone.play', stop=self.L(stops[0]['name'])))
+        if key == 'phone.caption_end':
+            nxt = stops[1] if len(stops) > 1 else stops[0]
+            return js(self.ui('phone.caption_end', next=self.L(nxt.get('name_in_sentence') or nxt['name'])))
+        raise KeyError(key)
+
+    # ---------------------------------------------------------------------------------------- dispatcher
+    def directive(self, name, args):
+        p = self.page.get('rec')
+        tour = lambda: self.cat.get('tour', args['tour']) if 'tour' in args else p
+        if name.startswith('t:'):
+            # [[hg:t:KEY tour=ID destination=ID tour=@placement n=4|tour.stops other=literal]]
+            bind = {p.kind: p} if p is not None else {}
+            for k, v in args.items():
+                if k in ('tour', 'destination', 'story'):
+                    bind[k] = self.placement(v[1:])[0] if v.startswith('@') else self.cat.get(k, v)
+                    if bind[k] is None:
+                        raise KeyError(f'{k} {v!r} does not exist')
+                elif k != 'n':
+                    bind[k] = v
+            n = None
+            if 'n' in args:
+                n = int(args['n']) if args['n'].isdigit() else int(self.fill('{' + args['n'] + '}', **bind))
+            return esc(self.ui(name[2:], n=n, **bind))
+        if name == 'v':                       # one formatted field of the page record (or of tour=ID)
+            rec = self.cat.get('tour', args['tour']) if 'tour' in args else p
+            return esc(self.view(rec, args['field']))
+        if name == 'issued':
+            return esc(self.ui('stamp.issued', year=p['stamp']['issued']))
+        if name == 'text':                    # a localized editorial field of the page record, with tokens
+            val = p
+            for part in args['field'].split('.'):
+                val = val[part]
+            return esc(self.fill(self.L(val), **{p.kind: p}))
+        if name == 'faq':
+            if 'list' in args:
+                items = [self.cat.get('faq', i) for i in self.cat.placements[args['list']]['ids']]
+            elif p.kind == 'destination':
+                items = [self.cat.get('faq', i) for i in p['page'].get('faqs', [])]
+            else:
+                items = self.faqs_for(p.kind, p['id'])
+            start = getattr(self, '_faq_next', 1) if args.get('start', '1') == 'next' else int(args.get('start', 1))
+            self._faq_next = start + len(items)
+            return self.faq(items, start, args.get('open', 'first') == 'first')
+        if name == 'featured':
+            variant = args.get('variant', 'plain')
+            tours = self.placement(args['list']) if 'list' in args else p['_tours']
+            return self.tour_cards(tours, variant)
+        if name == 'stories':
+            if 'list' in args:
+                return self.story_cards(self.placement(args['list']))
+            return self.story_cards([self.cat.get('story', s) for s in p['page']['stories']])
+        if name == 'stories_lead':
+            return esc(self.ui('dest.stories_lead', n=len(p['page']['stories'])))
+        if name == 'tours_lead':
+            parts = []
+            if p['_available']:
+                parts.append(self.ui('dest.lead.available', n=len(p['_available'])))
+            if p['_soon']:
+                parts.append(self.ui('dest.lead.soon', n=len(p['_soon'])))
+            return esc(self.ui('dest.lead.join', a=parts[0], b=parts[1]) if len(parts) == 2 else self.ui('dest.lead.one', a=parts[0]))
+        if name == 'catalogue':
+            return self.catalogue()
+        if name == 'filter':
+            return self.filter_options(args['group'])
+        if name == 'city_cards':
+            return self.city_cards()
+        if name == 'board':
+            return self.board()
+        if name == 'phone':
+            return self.phone(args['part'])
+        if name == 'facts':
+            return self.facts(p, hero=True)
+        if name == 'price':
+            return self.price(p, foot=True)
+        if name == 'tour_cta':
+            if p['availability'] == 'temporarily_unavailable':
+                return f'<span class="btn btn-line" aria-disabled="true">{esc(self.ui("status.temporarily_unavailable"))}</span>'
+            label = self.tour_view(p, 'preview') if p['preview']['status'] == 'confirmed' else self.ui('tour.cta.get_app')
+            return f'<a class="btn btn-red" href="{self.cat.static_link("PM-GetApp")}">{esc(label)}</a>'
+        if name == 'route':
+            return self.route(p)
+        if name == 'route_heading':
+            return esc(self.route_heading(p))
+        if name == 'route_lead':
+            parts = [self.L(p['practical']['start'])]
+            if p['preview']['status'] == 'confirmed':
+                parts.append(self.tour_view(p, 'preview') + '.')
+            return esc(' '.join(parts))
+        if name == 'included':
+            return self.included(p)
+        if name == 'stamp_art':
+            return self.stamp_art(p['stamp']['art'])
+        if name == 'local_tips':
+            tips = p['page']['local']['tips']
+            return '<ul class="hw-grid">' + ''.join(f'<li class="hw-card">{media(self.cat, x["icon"])}<h3>{esc(self.L(x["title"]))}</h3><p>{esc(self.L(x["text"]))}</p></li>' for x in tips) + '</ul>'
+        if name == 'plan':
+            t = self.cat.get('tour', p['page']['plan_tour'])
+            rows = [('plan.start', self.L(t['practical']['start'])), ('plan.end', self.L(t['practical']['end']))]
+            if self.known(t, 'durations'):
+                rows.append(('plan.time', self.tour_view(t, 'duration_modes')))
+            if t['practical'].get('tickets'):
+                rows.append(('plan.tickets', self.L(t['practical']['tickets'])))
+            return '<dl class="know">\n' + ''.join(f'<div><dt class="mono">{esc(self.ui(k))}</dt><dd>{esc(v)}</dd></div>\n' for k, v in rows) + '</dl>'
+        if name == 'story_hero':
+            s = self.placement('stories.hero')[0]
+            t, a, b = s['_tours'][0]
+            if args['part'] == 'title':
+                return esc(self.L(s['title']))
+            if args['part'] == 'excerpt':
+                return esc(self.L(s['excerpt']))
+            return esc(self.ui('story.position', tour=self.L(t['title']), a=f'{a:02d}', b=f'{b:02d}'))
+        if name == 'js:search_index':
+            return self.search_index()
+        if name == 'js:filters':
+            return self.js_filters()
+        if name == 'js:demo':
+            return self.js_demo()
+        if name.startswith('js:text:'):
+            return self.js_text(name[8:])
+        if name == 'footer_tours':
+            return ''.join(f'<li><a href="{self.href("tour", t["id"])}">{esc(self.L(t["title"]))}</a></li>' for t in self.placement('footer.tours') if t['_page'])
+        if name == 'link':
+            return self.cat.static_link(args['page'])
+        if name == 'href':
+            return self.href(args['kind'], args['id'])
+        raise KeyError(f'unknown directive {name!r}')
+
+    def condition(self, name):
+        p = self.page.get('rec')
+        page = (p or {}).get('page') or {}
+        if name == 'demo':
+            return bool((p.get('demo') or {}).get('sentences'))
+        if name in ('stories', 'local'):
+            return bool(page.get(name))
+        if name == 'plan':
+            return bool(page.get('plan_tour'))
+        if name == 'faqs':
+            return bool(page.get('faqs')) if p.kind == 'destination' else bool(self.faqs_for(p.kind, p['id']))
+        raise KeyError(f'unknown condition {name!r}')
+
+    def render(self, template, where='template'):
+        template = re.sub(r'\[\[hg:if:([\w-]+)\]\]\n?(.*?)\[\[hg:endif\]\]\n?',
+                          lambda m: m.group(2) if self.condition(m.group(1)) else '', template, flags=re.S)
+
+        def rep(m):
+            args = dict(a.split('=', 1) for a in m.group(2).split())
+            try:
+                return self.directive(m.group(1), args)
+            except KeyError as e:
+                raise SystemExit(f'[ERROR] {where}: directive [[hg:{m.group(1)}]] failed: {e}')
+        return DIRECTIVE.sub(rep, template)
+
+
+def check_template(text, where):
+    """A directive must fill a whole text node, a whole attribute value or a script expression (no mixed-language text)."""
+    problems = []
+    for m in DIRECTIVE.finditer(text):
+        before, after = text[:m.start()], text[m.end():]
+        if m.group(1).startswith('if:') or m.group(1) == 'endif':
+            continue
+        b = before.rstrip(' \t')[-1:] if before.rstrip(' \t') else ''
+        a = after.lstrip(' \t')[:1]
+        in_script = before.rfind('<script') > before.rfind('</script>')
+        ok = in_script or (b in ('>', '"', '\n', '', ']') and a in ('<', '"', '\n', '', '['))
+        if not ok:
+            line = before.count('\n') + 1
+            problems.append(f'{where}:{line}: [[hg:{m.group(1)}]] shares a text node with template text; render the whole sentence from ui.json')
+    return problems

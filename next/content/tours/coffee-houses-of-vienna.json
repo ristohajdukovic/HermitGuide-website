@@ -1,0 +1,46 @@
+{
+  "id": "coffee-houses-of-vienna",
+  "slug": "coffee-houses-of-vienna",
+  "code": "CH",
+  "order": 40,
+  "publication": "published",
+  "destination": "vienna",
+  "themes": [
+    "food"
+  ],
+  "title": {
+    "en": "Coffee Houses of Vienna",
+    "de": "Wiener Kaffeehäuser"
+  },
+  "summary": {
+    "en": "The tables where writers, spies and revolutionaries sat.",
+    "de": "Die Tische, an denen Schriftsteller, Spione und Revolutionäre saßen."
+  },
+  "art": "stamps/coffee-houses-of-vienna.svg",
+  "availability": "coming_soon",
+  "commercial": {
+    "price_status": "unannounced"
+  },
+  "preview": {
+    "status": "unknown"
+  },
+  "narration": {
+    "status": "unannounced"
+  },
+  "durations": {
+    "status": "unknown"
+  },
+  "distance": {
+    "status": "unknown"
+  },
+  "detours": {
+    "status": "unknown"
+  },
+  "verify": [
+    {
+      "field": "all",
+      "value": "name, theme, summary",
+      "note": "Announced as coming soon; no product details established."
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "fixture": true,
+  "id": "fish-market-flavours",
+  "slug": "fish-market-flavours",
+  "code": "FMF",
+  "order": 50,
+  "publication": "published",
+  "availability": "coming_soon",
+  "destination": "port-aster",
+  "themes": [
+    "food"
+  ],
+  "title": {
+    "en": "Fish Market Flavours",
+    "de": "Fish Market Flavours (DE)"
+  },
+  "summary": {
+    "en": "Fictional demonstration tour in Port Aster.",
+    "de": "Fiktive Demonstrationstour in Port Aster."
+  },
+  "art": "stamps/music-of-vienna.svg",
+  "commercial": {
+    "price_status": "unannounced"
+  },
+  "preview": {
+    "status": "unknown"
+  },
+  "narration": {
+    "status": "unannounced"
+  },
+  "durations": {
+    "status": "unknown"
+  },
+  "distance": {
+    "status": "unknown"
+  },
+  "detours": {
+    "status": "unknown"
+  }
+}

@@ -1,0 +1,134 @@
+{
+  "fixture": true,
+  "id": "river-snow",
+  "slug": "river-snow",
+  "code": "RS",
+  "order": 140,
+  "publication": "published",
+  "availability": "available",
+  "destination": "vellenstadt",
+  "themes": [
+    "nature"
+  ],
+  "title": {
+    "en": "River Snow",
+    "de": "River Snow (DE)"
+  },
+  "summary": {
+    "en": "Fictional demonstration tour in Vellenstadt.",
+    "de": "Fiktive Demonstrationstour in Vellenstadt."
+  },
+  "art": "stamps/dark-history-of-vienna.svg",
+  "issued": 2027,
+  "commercial": {
+    "price_status": "announced",
+    "currency": "CHF",
+    "purchase_unit": "tour",
+    "price": {
+      "amount_minor": 1490
+    },
+    "entitlement": {
+      "devices": 2
+    },
+    "reference_price": {
+      "amount_minor": 1990,
+      "kind": "regular"
+    }
+  },
+  "preview": {
+    "status": "confirmed",
+    "stops": 2
+  },
+  "narration": {
+    "status": "confirmed",
+    "languages": [
+      "de",
+      "fr"
+    ]
+  },
+  "durations": {
+    "status": "provisional",
+    "modes": [
+      {
+        "id": "short",
+        "minutes": 120
+      },
+      {
+        "id": "balanced",
+        "minutes": 180
+      },
+      {
+        "id": "full",
+        "minutes": 240
+      }
+    ]
+  },
+  "distance": {
+    "status": "provisional",
+    "metres": 4200
+  },
+  "detours": {
+    "status": "unknown"
+  },
+  "features": [
+    "stops-stories",
+    "pace",
+    "detours",
+    "offline"
+  ],
+  "route": {
+    "type": "point_to_point",
+    "entries": [
+      {
+        "stop": "vellenstadt-vellenstadt-stop-a"
+      },
+      {
+        "stop": "vellenstadt-vellenstadt-stop-b"
+      },
+      {
+        "stop": "vellenstadt-vellenstadt-stop-c"
+      },
+      {
+        "story": "snow-on-the-river"
+      },
+      {
+        "stop": "vellenstadt-vellenstadt-stop-d"
+      },
+      {
+        "stop": "vellenstadt-vellenstadt-stop-e"
+      },
+      {
+        "stop": "vellenstadt-vellenstadt-stop-f"
+      },
+      {
+        "stop": "vellenstadt-vellenstadt-stop-g"
+      }
+    ]
+  },
+  "practical": {
+    "start": {
+      "en": "Starts at the first fictional stop.",
+      "de": "Start an der ersten fiktiven Station."
+    },
+    "end": {
+      "en": "Ends at the last fictional stop.",
+      "de": "Ende an der letzten fiktiven Station."
+    }
+  },
+  "seo_description": {
+    "en": "Fictional demonstration tour: {tour.stops} stops.",
+    "de": "Fiktive Demonstrationstour: {tour.stops} Stationen."
+  },
+  "demo": {
+    "sentences": {
+      "en": [
+        "This is a fictional demonstration stop.",
+        "Nothing here describes a real place."
+      ],
+      "de": [
+        "Dies ist eine fiktive Demonstrationsstation.",
+        "Nichts hier beschreibt einen echten Ort."
+      ]
+    }
+  }
+}

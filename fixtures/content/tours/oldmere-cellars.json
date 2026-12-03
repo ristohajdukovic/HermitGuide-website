@@ -1,0 +1,40 @@
+{
+  "fixture": true,
+  "id": "oldmere-cellars",
+  "slug": "oldmere-cellars",
+  "code": "OC",
+  "order": 110,
+  "publication": "published",
+  "availability": "coming_soon",
+  "destination": "oldmere",
+  "themes": [
+    "history"
+  ],
+  "title": {
+    "en": "Oldmere Cellars",
+    "de": "Oldmere Cellars (DE)"
+  },
+  "summary": {
+    "en": "Fictional demonstration tour in Oldmere.",
+    "de": "Fiktive Demonstrationstour in Altmeer."
+  },
+  "art": "stamps/music-of-vienna.svg",
+  "commercial": {
+    "price_status": "unannounced"
+  },
+  "preview": {
+    "status": "unknown"
+  },
+  "narration": {
+    "status": "unannounced"
+  },
+  "durations": {
+    "status": "unknown"
+  },
+  "distance": {
+    "status": "unknown"
+  },
+  "detours": {
+    "status": "unknown"
+  }
+}

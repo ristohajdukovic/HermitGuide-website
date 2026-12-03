@@ -38,6 +38,11 @@ PAGES = {
     'PM-Imprint': ('/imprint/', 'imprint'),
     'PM-GetApp': ('/get-app/', 'get-app'),
 }
+# content-driven builds (tools/content/generate.py) write the page registry next to the generated canvas pages:
+# every static page plus one page per published tour and destination. Without it, the list above is used.
+REGISTRY = SRC / 'canvas' / 'pages.json'
+if REGISTRY.exists():
+    PAGES = {n: (p['path'], p['script']) for n, p in json.loads(REGISTRY.read_text(encoding='utf-8'))['pages'].items()}
 TITLES = {  # pages whose canvas file has no SEO title/description of its own
     'PM-Home': ('Hermit Guide — GPS self-guided walking audio tours',
                 'Self-guided GPS walking audio tours. Stories where they happened, and between the stops too. Ask your guide, take detours and walk at your own pace. Start in Vienna.'),
@@ -98,7 +103,7 @@ def link_map(text, prefix):
     def rep(m):
         page, anchor = m.group(1), m.group(2) or ''
         return prefix + PAGES['PM-' + page][0] + anchor
-    return re.sub(r'PM-([A-Za-z-]+)\.dc\.html(#[\w-]+)?', rep, text)
+    return re.sub(r'PM-([A-Za-z0-9-]+)\.dc\.html(#[\w-]+)?', rep, text)
 
 
 def real_forms(tpl, kind):
@@ -212,7 +217,10 @@ def board_de(body):
 def build_page(name, lang, qr):
     path, slug = PAGES[name]
     prefix = LANGS[lang]
-    raw = (SRC / 'canvas' / f'{name}.dc.html').read_text(encoding='utf-8')
+    # a content-driven build renders each locale separately (canvas/<lang>/); static UI text is still translated below
+    localized = SRC / 'canvas' / lang / f'{name}.dc.html'
+    localized = localized if lang != 'en' and localized.exists() else None
+    raw = (localized or SRC / 'canvas' / f'{name}.dc.html').read_text(encoding='utf-8')
     raw = link_map(raw, prefix)
     for blob in LOGO_BLOBS:
         raw = raw.replace(blob, '/assets/img/hermit-guide-icon.svg')
@@ -232,7 +240,7 @@ def build_page(name, lang, qr):
     if name in ('PM-Contact', 'PM-Partner'):
         body = real_forms(body, 'contact' if name == 'PM-Contact' else 'partner')
     body = translate_markup(body, lang)
-    if lang == 'de':
+    if lang == 'de' and not localized:
         body = board_de(body)
     body = store_links(lang_switch(body, lang, path), lang)
     script = re.search(r'<script type="text/x-dc" data-dc-script data-props=\'([^\']*)\'>(.*?)</script>', raw, re.S)

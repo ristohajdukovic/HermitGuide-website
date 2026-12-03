@@ -1,0 +1,29 @@
+[
+  {
+    "fixture": true,
+    "id": "northmark",
+    "code": "NM",
+    "name": {
+      "en": "Northmark",
+      "de": "Nordmark"
+    }
+  },
+  {
+    "fixture": true,
+    "id": "vellen",
+    "code": "VL",
+    "name": {
+      "en": "Vellen Lake Republic",
+      "de": "Republik Vellensee"
+    }
+  },
+  {
+    "fixture": true,
+    "id": "asterra",
+    "code": "AS",
+    "name": {
+      "en": "Asterra",
+      "de": "Asterra"
+    }
+  }
+]

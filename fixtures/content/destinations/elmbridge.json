@@ -1,0 +1,37 @@
+{
+  "fixture": true,
+  "id": "elmbridge",
+  "slug": "elmbridge",
+  "code": "ELM",
+  "country": "northmark",
+  "publication": "published",
+  "order": 20,
+  "name": {
+    "en": "Elmbridge",
+    "de": "Ulmenbrück"
+  },
+  "card_art": "cards/prague.svg",
+  "search_keywords": {
+    "en": "elmbridge elmbridge fixture",
+    "de": "elmbridge ulmenbrück fixture"
+  },
+  "local_name": "Ulmenbrück",
+  "stamp": {
+    "art": "cards/prague.svg",
+    "issued": 2027
+  },
+  "page": {
+    "hero_title": {
+      "en": "Elmbridge, story by story.",
+      "de": "Ulmenbrück, Geschichte für Geschichte."
+    },
+    "hero_lead": {
+      "en": "Fictional demonstration destination Elmbridge. Every word on this page is test data.",
+      "de": "Fiktives Demonstrationsziel Ulmenbrück. Jedes Wort auf dieser Seite ist Testinhalt."
+    },
+    "tours_heading": {
+      "en": "Pick your walk.",
+      "de": "Such dir deinen Spaziergang aus."
+    }
+  }
+}

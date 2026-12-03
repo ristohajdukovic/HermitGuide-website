@@ -1,0 +1,40 @@
+{
+  "fixture": true,
+  "id": "vellen-coming",
+  "slug": "vellen-coming",
+  "code": "VC",
+  "order": 170,
+  "publication": "published",
+  "availability": "coming_soon",
+  "destination": "vellenstadt",
+  "themes": [
+    "nature"
+  ],
+  "title": {
+    "en": "Vellen Lakeshore",
+    "de": "Vellen Lakeshore (DE)"
+  },
+  "summary": {
+    "en": "Fictional demonstration tour in Vellenstadt.",
+    "de": "Fiktive Demonstrationstour in Vellenstadt."
+  },
+  "art": "stamps/music-of-vienna.svg",
+  "commercial": {
+    "price_status": "unannounced"
+  },
+  "preview": {
+    "status": "unknown"
+  },
+  "narration": {
+    "status": "unannounced"
+  },
+  "durations": {
+    "status": "unknown"
+  },
+  "distance": {
+    "status": "unknown"
+  },
+  "detours": {
+    "status": "unknown"
+  }
+}

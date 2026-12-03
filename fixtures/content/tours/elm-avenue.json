@@ -1,0 +1,115 @@
+{
+  "fixture": true,
+  "id": "elm-avenue",
+  "slug": "elm-avenue",
+  "code": "EA",
+  "order": 70,
+  "publication": "published",
+  "availability": "available",
+  "destination": "elmbridge",
+  "themes": [
+    "nature"
+  ],
+  "title": {
+    "en": "Elm Avenue",
+    "de": "Elm Avenue (DE)"
+  },
+  "summary": {
+    "en": "Fictional demonstration tour in Elmbridge.",
+    "de": "Fiktive Demonstrationstour in Ulmenbrück."
+  },
+  "art": "stamps/smells-of-vienna.svg",
+  "issued": 2027,
+  "commercial": {
+    "price_status": "announced",
+    "currency": "EUR",
+    "purchase_unit": "tour",
+    "price": {
+      "amount_minor": 500
+    },
+    "entitlement": {
+      "devices": 1
+    }
+  },
+  "preview": {
+    "status": "confirmed",
+    "stops": 1
+  },
+  "narration": {
+    "status": "confirmed",
+    "languages": [
+      "de"
+    ]
+  },
+  "durations": {
+    "status": "provisional",
+    "modes": [
+      {
+        "id": "balanced",
+        "minutes": 50
+      }
+    ]
+  },
+  "distance": {
+    "status": "provisional",
+    "metres": 4200
+  },
+  "detours": {
+    "status": "unknown"
+  },
+  "features": [
+    "stops-stories",
+    "pace",
+    "detours",
+    "offline"
+  ],
+  "route": {
+    "type": "point_to_point",
+    "entries": [
+      {
+        "stop": "elmbridge-elmbridge-stop-a"
+      },
+      {
+        "stop": "elmbridge-elmbridge-stop-b"
+      },
+      {
+        "story": "a-bridge-of-elms"
+      },
+      {
+        "stop": "elmbridge-elmbridge-stop-c"
+      },
+      {
+        "stop": "elmbridge-elmbridge-stop-d"
+      },
+      {
+        "stop": "elmbridge-elmbridge-stop-e"
+      }
+    ]
+  },
+  "practical": {
+    "start": {
+      "en": "Starts at the first fictional stop.",
+      "de": "Start an der ersten fiktiven Station."
+    },
+    "end": {
+      "en": "Ends at the last fictional stop.",
+      "de": "Ende an der letzten fiktiven Station."
+    }
+  },
+  "seo_description": {
+    "en": "Fictional demonstration tour: {tour.stops} stops.",
+    "de": "Fiktive Demonstrationstour: {tour.stops} Stationen."
+  },
+  "demo": {
+    "sentences": {
+      "en": [
+        "This is a fictional demonstration stop.",
+        "Nothing here describes a real place."
+      ],
+      "de": [
+        "Dies ist eine fiktive Demonstrationsstation.",
+        "Nichts hier beschreibt einen echten Ort."
+      ]
+    }
+  }
+}

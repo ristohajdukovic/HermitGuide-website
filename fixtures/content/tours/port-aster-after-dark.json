@@ -1,0 +1,118 @@
+{
+  "fixture": true,
+  "id": "port-aster-after-dark",
+  "slug": "port-aster-after-dark",
+  "code": "PAA",
+  "order": 30,
+  "publication": "published",
+  "availability": "available",
+  "destination": "port-aster",
+  "themes": [
+    "nightlife",
+    "history"
+  ],
+  "title": {
+    "en": "Port Aster After Dark",
+    "de": "Port Aster After Dark (DE)"
+  },
+  "summary": {
+    "en": "Fictional demonstration tour in Port Aster.",
+    "de": "Fiktive Demonstrationstour in Port Aster."
+  },
+  "art": "stamps/coffee-houses-of-vienna.svg",
+  "issued": 2027,
+  "commercial": {
+    "price_status": "announced",
+    "currency": "EUR",
+    "purchase_unit": "tour",
+    "price": {
+      "amount_minor": 1299
+    },
+    "entitlement": {
+      "devices": 2
+    }
+  },
+  "preview": {
+    "status": "none"
+  },
+  "narration": {
+    "status": "confirmed",
+    "languages": [
+      "en",
+      "fr",
+      "it"
+    ]
+  },
+  "durations": {
+    "status": "provisional",
+    "modes": [
+      {
+        "id": "short",
+        "minutes": 45
+      },
+      {
+        "id": "full",
+        "minutes": 95
+      }
+    ]
+  },
+  "distance": {
+    "status": "provisional",
+    "metres": 4200
+  },
+  "detours": {
+    "status": "unknown"
+  },
+  "features": [
+    "stops-stories",
+    "pace",
+    "detours",
+    "offline"
+  ],
+  "route": {
+    "type": "point_to_point",
+    "entries": [
+      {
+        "stop": "port-aster-harbour-gate"
+      },
+      {
+        "stop": "port-aster-lighthouse-steps"
+      },
+      {
+        "stop": "port-aster-rope-walk"
+      },
+      {
+        "stop": "port-aster-customs-house"
+      },
+      {
+        "stop": "port-aster-fish-market"
+      }
+    ]
+  },
+  "practical": {
+    "start": {
+      "en": "Starts at the first fictional stop.",
+      "de": "Start an der ersten fiktiven Station."
+    },
+    "end": {
+      "en": "Ends at the last fictional stop.",
+      "de": "Ende an der letzten fiktiven Station."
+    }
+  },
+  "seo_description": {
+    "en": "Fictional demonstration tour: {tour.stops} stops.",
+    "de": "Fiktive Demonstrationstour: {tour.stops} Stationen."
+  },
+  "demo": {
+    "sentences": {
+      "en": [
+        "This is a fictional demonstration stop.",
+        "Nothing here describes a real place."
+      ],
+      "de": [
+        "Dies ist eine fiktive Demonstrationsstation.",
+        "Nichts hier beschreibt einen echten Ort."
+      ]
+    }
+  }
+}

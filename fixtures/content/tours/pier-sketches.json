@@ -1,0 +1,44 @@
+{
+  "fixture": true,
+  "id": "pier-sketches",
+  "slug": "pier-sketches",
+  "code": "PS",
+  "order": 60,
+  "publication": "published",
+  "availability": "coming_soon",
+  "destination": "port-aster",
+  "themes": [
+    "art"
+  ],
+  "title": {
+    "en": "Pier Sketches",
+    "de": "Pier Sketches (DE)"
+  },
+  "summary": {
+    "en": "Fictional demonstration tour in Port Aster.",
+    "de": "Fiktive Demonstrationstour in Port Aster."
+  },
+  "art": "stamps/imperial-vienna.svg",
+  "commercial": {
+    "price_status": "unannounced"
+  },
+  "preview": {
+    "status": "unknown"
+  },
+  "narration": {
+    "status": "planned",
+    "languages": [
+      "en",
+      "de"
+    ]
+  },
+  "durations": {
+    "status": "unknown"
+  },
+  "distance": {
+    "status": "unknown"
+  },
+  "detours": {
+    "status": "unknown"
+  }
+}

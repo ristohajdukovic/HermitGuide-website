@@ -1,0 +1,80 @@
+[
+  {
+    "fixture": true,
+    "id": "fixture-what-is-this",
+    "scope": {
+      "type": "global"
+    },
+    "q": {
+      "en": "What is this catalogue?",
+      "de": "Was ist dieser Katalog?"
+    },
+    "a": {
+      "en": "A fictional demonstration catalogue for testing the content architecture.",
+      "de": "Ein fiktiver Demonstrationskatalog zum Testen der Inhaltsarchitektur."
+    }
+  },
+  {
+    "fixture": true,
+    "id": "fixture-free-preview",
+    "scope": {
+      "type": "global"
+    },
+    "q": {
+      "en": "Can I try a tour for free?",
+      "de": "Kann ich eine Tour gratis testen?"
+    },
+    "a": {
+      "en": "Yes. {all.preview} on every tour.",
+      "de": "Ja. {all.preview} bei jeder Tour."
+    }
+  },
+  {
+    "fixture": true,
+    "id": "fixture-port-aster-start",
+    "scope": {
+      "type": "destination",
+      "id": "port-aster"
+    },
+    "q": {
+      "en": "Where do walks in Port Aster start?",
+      "de": "Wo starten Spaziergänge in Port Aster?"
+    },
+    "a": {
+      "en": "{tour:harbour-lights.title} starts at {tour:harbour-lights.start_stop}.",
+      "de": "{tour:harbour-lights.title} startet bei {tour:harbour-lights.start_stop}."
+    }
+  },
+  {
+    "fixture": true,
+    "id": "fixture-harbour-price",
+    "scope": {
+      "type": "tour",
+      "id": "harbour-lights"
+    },
+    "q": {
+      "en": "What does it cost?",
+      "de": "Was kostet sie?"
+    },
+    "a": {
+      "en": "{tour:harbour-lights.price}, {tour:harbour-lights.devices_included}.",
+      "de": "{tour:harbour-lights.price}, {tour:harbour-lights.devices_included}."
+    }
+  },
+  {
+    "fixture": true,
+    "id": "fixture-kiyora-price",
+    "scope": {
+      "type": "tour",
+      "id": "kiyora-temple-steps"
+    },
+    "q": {
+      "en": "What does it cost?",
+      "de": "Was kostet sie?"
+    },
+    "a": {
+      "en": "{tour:kiyora-temple-steps.price}.",
+      "de": "{tour:kiyora-temple-steps.price}."
+    }
+  }
+]
