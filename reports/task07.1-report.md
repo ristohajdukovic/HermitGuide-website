@@ -127,7 +127,7 @@ Apply commits once; Cancel, × and Escape discard (focus back to Filters); Back 
 | | |
 |---|---|
 | Preview commit | `c27aafb` |
-| Promotion commit | see below (pushed to `main`) |
+| Promotion commit | `a150d3a`; GitHub Pages run 47374966656 succeeded |
 | Rollback | `3663e95` (approved Task 06.1). Revert the Task 07/07.1 commits or restore `site/` and the canvas pages from it; the previous stylesheet upload `/_blob/44a27bdb…` still exists on the canvas |
 
 ## 12. Canvas
@@ -145,3 +145,15 @@ Apply commits once; Cancel, × and Escape discard (focus back to Filters); Back 
 - Filtered: `/tours/?theme=history`, `/tours/?city=vienna&language=en`, `/tours/?duration=over-120`
 - Fictional catalogue (noindex): `/preview/fixtures/tours/`; component showcase `/design-system/`
 - Rollback reference: `3663e95`
+
+## Deployed check (GitHub Pages, `a150d3a`, in Chrome)
+
+| URL | Result |
+|---|---|
+| `/tours/` | new catalogue, no Featured block; “6 tours · 1 available now · 5 coming soon”; €6.99, no struck price |
+| `/de/tours/` | “6 Touren · 1 jetzt verfügbar · 5 demnächst”; 6,99 € |
+| `/tours/?theme=history` · `/de/tours/?theme=history` | 2 tours (1 available, 1 coming soon); chip History / Geschichte |
+| `/tours/?city=vienna&language=en` | 1 tour; chips Vienna, English |
+| `/tours/?duration=over-120` | 1 tour (Imperial Vienna, 150-minute mode) |
+| `/tours/?city=constructor&theme=history` | notice “…left out: city=constructor”; removed from the address; History kept |
+| `/preview/fixtures/tours/?currency=CHF` | 9 tours (1 CHF tour + 8 not yet priced); chip CHF |
