@@ -1342,10 +1342,6 @@
     "en": "Browse tours in {name}",
     "de": "Touren in {name} ansehen"
   },
-  "dest.cta.explore": {
-    "en": "Explore tours in {name}",
-    "de": "Touren in {name} entdecken"
-  },
   "dest.cta.browse_all": {
     "en": "Browse all tours in {name}",
     "de": "Alle Touren in {name} ansehen"
@@ -1362,16 +1358,6 @@
     "en": "Browse all destinations",
     "de": "Alle Reiseziele ansehen"
   },
-  "dest.more": {
-    "en": {
-      "one": "See this tour in the catalogue",
-      "other": "Browse all {n} tours in {name}"
-    },
-    "de": {
-      "one": "Diese Tour im Katalog ansehen",
-      "other": "Alle {n} Touren in {name} ansehen"
-    }
-  },
   "dest.themes.kicker": {
     "en": "Explore by interest",
     "de": "Nach Interesse entdecken"
@@ -1383,22 +1369,6 @@
   "dest.themes.lead": {
     "en": "Each theme opens the tour catalogue for {destination.name}, filtered by that theme.",
     "de": "Jedes Thema öffnet den Tourenkatalog für {destination.name}, gefiltert nach diesem Thema."
-  },
-  "dest.plan_tour.kicker": {
-    "en": "Plan your walk",
-    "de": "Plan deinen Spaziergang"
-  },
-  "dest.plan_tour.heading": {
-    "en": "Before you walk {tour}",
-    "de": "Vor deinem Spaziergang: {tour}"
-  },
-  "dest.plan_tour.lead": {
-    "en": "These details apply to this tour only.",
-    "de": "Diese Angaben gelten nur für diese Tour."
-  },
-  "dest.plan_tour.link": {
-    "en": "{tour}: tour details",
-    "de": "{tour}: alle Details"
   },
   "dest.plan.kicker": {
     "en": "Plan your visit",
@@ -1425,8 +1395,8 @@
     "de": "Bereit für {name}?"
   },
   "dest.final.lead.available": {
-    "en": "Pick a tour, download it in the app and start where you like.",
-    "de": "Such dir eine Tour aus, lade sie in der App herunter und starte, wo du willst."
+    "en": "Pick a tour and download it in the app before you go.",
+    "de": "Such dir eine Tour aus und lade sie vor dem Spaziergang in der App herunter."
   },
   "dest.final.h.soon": {
     "en": "{name} is on the way.",
@@ -1465,8 +1435,8 @@
     "de": "Audio-Stadtspaziergänge in {name} — Hermit Guide"
   },
   "seo.dest.description.available": {
-    "en": "Self-guided GPS audio walking tours in {name}. Stories where they happened, a guide you can ask, at your own pace.",
-    "de": "Selbstgeführte GPS-Audio-Stadtspaziergänge in {name}. Geschichten dort, wo sie passiert sind, ein Guide, den du fragen kannst, in deinem Tempo."
+    "en": "Self-guided GPS audio walking tours in {name}: stories where they happened, at your own pace.",
+    "de": "Selbstgeführte GPS-Audio-Stadtspaziergänge in {name}: Geschichten dort, wo sie passiert sind, in deinem Tempo."
   },
   "seo.dest.title.soon": {
     "en": "{name}, coming soon — Hermit Guide",
@@ -1515,5 +1485,71 @@
   "dest.stories.between": {
     "en": "Stories between the stops",
     "de": "Geschichten zwischen den Stationen"
+  },
+  "dest.cta.explore_short": {
+    "en": "Explore tours",
+    "de": "Touren entdecken"
+  },
+  "dest.cta.discover": {
+    "en": "Discover {name}",
+    "de": "{name} entdecken"
+  },
+  "dest.more.available": {
+    "en": {
+      "one": "Show the available tour in {name}",
+      "other": "Show all {n} available tours in {name}"
+    },
+    "de": {
+      "one": "Die verfügbare Tour in {name} anzeigen",
+      "other": "Alle {n} verfügbaren Touren in {name} anzeigen"
+    }
+  },
+  "dest.more.soon": {
+    "en": {
+      "one": "Show the upcoming tour in {name}",
+      "other": "Show all {n} upcoming tours in {name}"
+    },
+    "de": {
+      "one": "Die kommende Tour in {name} anzeigen",
+      "other": "Alle {n} kommenden Touren in {name} anzeigen"
+    }
+  },
+  "dest.more.paused": {
+    "en": {
+      "one": "Show the temporarily unavailable tour in {name}",
+      "other": "Show all {n} temporarily unavailable tours in {name}"
+    },
+    "de": {
+      "one": "Die vorübergehend nicht verfügbare Tour in {name} anzeigen",
+      "other": "Alle {n} vorübergehend nicht verfügbaren Touren in {name} anzeigen"
+    }
+  },
+  "dest.practical": {
+    "en": "See the route and practical information for {tour}.",
+    "de": "Route und praktische Infos zu {tour} ansehen."
+  },
+  "dir.filter.unavailable": {
+    "en": "Temporarily unavailable",
+    "de": "Vorübergehend nicht verfügbar"
+  },
+  "dir.reset_filters": {
+    "en": "Clear search and filters",
+    "de": "Suche und Filter löschen"
+  },
+  "dir.none_av.available": {
+    "en": "No destination has tours available now.",
+    "de": "Kein Reiseziel hat gerade verfügbare Touren."
+  },
+  "dir.none_av.coming-soon": {
+    "en": "No destination is coming soon.",
+    "de": "Kein Reiseziel ist demnächst geplant."
+  },
+  "dir.none_av.unavailable": {
+    "en": "No destination has only temporarily unavailable tours.",
+    "de": "Kein Reiseziel hat nur vorübergehend nicht verfügbare Touren."
+  },
+  "dir.none_both": {
+    "en": "No destination matches “[q]” with this availability.",
+    "de": "Kein Reiseziel passt zu „[q]“ mit dieser Verfügbarkeit."
   }
 }

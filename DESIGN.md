@@ -717,20 +717,32 @@ Grid: 3 columns ≥1181px, 2 at 621–1180px, 1 below.
 
 Chips, shortcuts, group toggles, Show more and notice buttons ≥44px tall, filter options 40px on desktop and 44px below 981px; no text below 13px in cards, counts or options; tested 320–2560px, 844×390, EN/DE, default and `?font=one`.
 
-## 20. Destinations (Task 08, review preview)
+## 20. Destinations (Tasks 08 and 08.1)
 
 ### 20.1 Directory
 
-Hero: “Where will you walk?”, destination-independent lead, destination search (the search field component; a clear button replaces the search icon while there is a term). Then “All destinations” with a live count (`role=status`) and, when useful, availability choices (pill buttons with `aria-pressed`, 44px). Cards in a 4-column grid (3 ≤1180px, 2 ≤860px, 1 ≤480px), grouped under mono country headings with counts when grouping applies. No departure board on the directory. Empty search: message with the term and “Show all destinations” / “Browse all tours”.
+Hero: “Where will you walk?”, destination-independent lead, destination search (the search field component; a clear button replaces the search icon while there is a term). Then “All destinations” with a live count (`role=status`), “Clear search and filters” while a term or choice is active, and the availability choices when useful (pill buttons with `aria-pressed`, 44px). Cards in a 4-column grid (3 ≤1180px, 2 ≤860px, 1 ≤480px), under mono country headings with counts when grouping applies (empty groups hidden). No departure board. Empty results name the cause (search, availability, or both) and offer “Show all destinations” / “Browse all tours”.
 
-### 20.2 Destination card
+### 20.2 Destination card states
 
-Stamp card: artwork (5:4; 5:2 on phones) with a Coming soon / Temporarily unavailable badge where it applies, country (mono), name (wraps, never truncated), one line per count (available in bold; upcoming and unavailable muted), and one action (“Explore X →” or “Browse tours in X →”). Announced places without a page have no link and no action.
+| State | Artwork badge | Lines | Action |
+|---|---|---|---|
+| available | — | “N tours available” (bold), upcoming / unavailable lines (muted) | Explore X → |
+| soon | Coming soon | “N tours coming soon” | Explore X → (page) |
+| paused | Temporarily unavailable | “N tours temporarily unavailable” | Explore X → |
+| editorial | — | “No tours yet” | Explore X → |
+| announced | Coming soon | — | none (not a link) |
 
-### 20.3 Destination page
+Names wrap and are never truncated. Artwork 5:4 (5:2 on phones).
 
-Hero with the red status line (country · counts) and state-dependent actions; Tours in X with availability sections (mono headings with counts, the same as the catalogue); Explore by interest (theme pills with counts); Stories; Local information; Plan your walk (named after its tour); FAQ; Related destinations (destination cards); a centred final action. Sections without content are not rendered, so there are no empty headings or gaps.
+### 20.3 Generic artwork fallback
 
-### 20.4 Checks
+`media/fallback/destination.svg`: the illustration frame (120×100) with sun, postmark waves, two hills in the brand green and navy, a dashed footpath and a red flag; no landmark, no text, decorative (`aria-hidden`). Used automatically wherever destination art is absent or in preparation; no page-specific CSS.
 
-320–2560px, 844×390, EN/DE, default and `?font=one`: no overflow, actions and choices ≥44px, no text below 13px, contrast ≥4.5:1 on all sampled text (Chromium only).
+### 20.4 Destination page
+
+Hero: title, red mono status line, one primary action (Explore tours → local tours) and an optional outline action (Discover X → local information or stories). Tours in X: availability groups with mono headings and counts; a footer with “Browse all tours in X” and, where configured, a text link to one tour's route and practical information. Then explore by interest (theme pills with counts), stories, local information, plan your visit (destination-wide only), FAQ, related destinations (destination cards, up to 3), a centred final action. Sections without content are not rendered.
+
+### 20.5 Checks
+
+320–2560px, 844×390 and the breakpoint boundaries (480/481, 620/621, 720/721, 860/861, 980/981, 1180/1181), EN/DE, default and `?font=one`: no overflow, actions and choices ≥44px, no text below 13px, contrast ≥4.5:1 on all sampled text (Chromium only).

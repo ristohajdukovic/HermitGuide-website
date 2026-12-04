@@ -422,9 +422,20 @@ class Renderer:
             return self.page['rec']
         return self.placement('demo')[0]
 
+    ART_FALLBACK = 'fallback/destination.svg'      # Task 08.1: the generic Hermit Guide artwork (content/media)
+
+    def dest_art(self, d, kind='card'):
+        """A destination's artwork: its own file when it has one; the stamp falls back to the card art; both fall back to
+        the generic artwork when absent or in preparation (CONTENT.md "Optional artwork")."""
+        card = d.get('card_art') if isinstance(d.get('card_art'), str) else None
+        if kind == 'stamp':
+            st = (d.get('stamp') or {}).get('art')
+            return st if isinstance(st, str) else (card or self.ART_FALLBACK)
+        return card or self.ART_FALLBACK
+
     def art(self, t):
         """Media fallback: a tour without its own stamp art uses its destination's card art."""
-        return t.get('art') or t['_dest']['card_art']
+        return t.get('art') or self.dest_art(t['_dest'])
 
     def stamp_art(self, ref):
         return media(self.cat, ref)
@@ -522,7 +533,7 @@ class Renderer:
         return ''.join(self.lc_card(t, i) for i, t in enumerate(self.cat.listed_tours))
 
     def city_card(self, d):
-        art = self.stamp_art(d['card_art'])
+        art = self.stamp_art(self.dest_art(d))
         name, country = esc(self.L(d['name'])), esc(self.dest_view(d, 'country'))
         if d['_page']:            # a destination page links its card, with or without tours (Task 03.1)
             parts = [self.ui('count.tours', n=len(d['_available']))] if d['_available'] or not d['_soon'] else []
@@ -581,7 +592,7 @@ class Renderer:
     def city_card_v2(self, d, i=None):
         """Destination stamp card: country, name, artwork, availability, counts, one action. A destination with a page
         links to it; one without a page but with tours opens the filtered catalogue; otherwise no link."""
-        art = self.stamp_art(d['card_art']) if d.get('card_art') else ''
+        art = self.stamp_art(self.dest_art(d))
         name, country = esc(self.L(d['name'])), esc(self.dest_view(d, 'country'))
         state = self.dest_state(d)
         # the card id is the slug, as before: search results link to PM-Cities#<slug> for destinations without a page
@@ -637,11 +648,17 @@ class Renderer:
             rows.append({'i': i, 'id': d['id'], 'slug': d['slug'], 'state': self.dest_state(d), 'country': d['country'],
                          'g': list(by).index(d['country']) if grouped else -1, 'text': text})
         states = {r['state'] for r in rows}
-        avail = []          # availability choices only when they separate something
-        if 'available' in states and states & {'soon', 'announced'}:
-            avail = [{'id': '', 'label': self.ui('dir.filter.all')}, {'id': 'available', 'label': self.ui('dir.filter.available')},
-                     {'id': 'coming-soon', 'label': self.ui('dir.filter.soon')}]
-        labels = {k.replace('.', '_'): self.ui('dir.' + k) for k in ('count.one', 'count.other', 'none_q', 'none_filter', 'reset', 'reset_all', 'filter.label')}
+        # availability choices (CONTENT.md 18.1): each shown only when destinations of that kind exist and the directory
+        # holds more than one kind; a choice named in the address is shown while it is selected, even when hidden
+        kinds = [('available', 'dir.filter.available', bool(states & {'available'})),
+                 ('coming-soon', 'dir.filter.soon', bool(states & {'soon', 'announced'})),
+                 ('unavailable', 'dir.filter.unavailable', bool(states & {'paused'}))]
+        useful = sum(1 for _, _, on in kinds if on) >= 2
+        avail = [{'id': '', 'label': self.ui('dir.filter.all'), 'show': useful}] + [
+            {'id': k, 'label': self.ui(lbl), 'show': useful and on} for k, lbl, on in kinds]
+        labels = {k.replace('.', '_').replace('-', '_'): self.ui('dir.' + k) for k in (
+            'count.one', 'count.other', 'none_q', 'none_filter', 'none_both', 'none_av.available', 'none_av.coming-soon', 'none_av.unavailable',
+            'reset', 'reset_all', 'reset_filters', 'filter.label')}
         labels['placeholder'] = self.ui('dir.search.placeholder')
         data = {'dests': rows, 'groups': len(by) if grouped else 0, 'avail': avail, 'labels': labels}
         return f'const HG_DESTDATA = {js(data)};'
@@ -655,22 +672,37 @@ class Renderer:
             parts.append(self.ui('status.coming_soon'))
         return ' · '.join(parts)
 
+    def dest_discover(self, d):
+        """the destination's own editorial content, for the secondary hero action (none: no action)"""
+        page = d.get('page') or {}
+        if page.get('local'):
+            return '#local'
+        if self.dest_story_list(d):
+            return '#stories'
+        return None
+
     def dest_hero_ctas(self, d):
+        """Task 08.1: one primary action to the local tours, an optional secondary one to the destination's own content;
+        the filtered catalogue link sits with the tour listing"""
         name, st = self.L(d['name']), self.dest_state(d)
-        dirs = f'<a class="btn btn-line" href="{self.cat.static_link("PM-Cities")}">{esc(self.ui("dest.cta.destinations"))}</a>'
+        disc = self.dest_discover(d)
+        second = f'<a class="btn btn-line" href="{disc}">{esc(self.ui("dest.cta.discover", name=name))}</a>' if disc else ''
         if st == 'available':
-            return (f'<a class="btn btn-red" href="#tours">{esc(self.ui("dest.cta.explore", name=name))}</a>'
-                    f'<a class="btn btn-line" href="{self.dest_catalogue_href(d)}">{esc(self.ui("dest.cta.browse_all", name=name))}</a>')
+            return f'<a class="btn btn-red" href="#tours">{esc(self.ui("dest.cta.explore_short"))}</a>{second}'
         if st == 'soon':
-            return f'<a class="btn btn-red" href="#tours">{esc(self.ui("dest.cta.upcoming"))}</a>{dirs}'
+            return f'<a class="btn btn-red" href="#tours">{esc(self.ui("dest.cta.upcoming"))}</a>{second}'
         if st == 'paused':
-            return f'<a class="btn btn-line" href="#tours">{esc(self.ui("dest.cta.paused"))}</a>{dirs}'
-        return dirs
+            return f'<a class="btn btn-line" href="#tours">{esc(self.ui("dest.cta.paused"))}</a>{second}'
+        return second or f'<a class="btn btn-line" href="{self.cat.static_link("PM-Cities")}">{esc(self.ui("dest.cta.destinations"))}</a>'
+
+    AV_PARAM = {'available': 'available', 'paused': 'unavailable', 'soon': 'coming-soon'}     # Task 07 URL values
 
     def dest_tour_sections(self, d):
         """Available now → temporarily unavailable → coming soon. One available tour: the stronger tour card; several: the
-        catalogue card grid. Each section shows at most site.json destination.tours_max cards and then links to the
-        filtered catalogue, whose count is the real total."""
+        catalogue card grid. At most site.json destination.tours_max cards per group; a longer group links to the
+        catalogue filtered by destination and that availability. Below the groups: the catalogue for the destination,
+        and, when page.plan_tour names one of its tours, one pointer to that tour's route and practical information
+        (the facts themselves stay on the tour page)."""
         cap = int((self.cat.site.get('destination') or {}).get('tours_max', 6))
         name = self.L(d['name'])
         out = []
@@ -685,10 +717,15 @@ class Renderer:
                 body = '<ul class="lc-grid cx-grid dt-grid">' + ''.join(self.lc_card_v2(t, 0, bound=False) for t in shown) + '</ul>'
             more = ''
             if len(items) > len(shown):
-                more = (f'<p class="dt-more"><a class="btn btn-line" href="{self.dest_catalogue_href(d)}">'
-                        f'{esc(self.ui("dest.more", n=len(d["_tours"]), name=name))}</a></p>')
+                more = (f'<p class="dt-more"><a class="btn btn-line" href="{esc_attr(self.dest_catalogue_href(d) + "&availability=" + self.AV_PARAM[key])}">'
+                        f'{esc(self.ui("dest.more." + key, n=len(items), name=name))}</a></p>')
             out.append(f'<div class="dt-sec dt-{key}"><h3 class="cx-sec-h"><span>{esc(self.ui(head))}</span><span class="cx-sec-n">{len(items)}</span></h3>{body}{more}</div>')
-        return ''.join(out)
+        foot = f'<a class="btn btn-line" href="{self.dest_catalogue_href(d)}">{esc(self.ui("dest.cta.browse_all", name=name))}</a>'
+        t = self.dest_plan_tour(d)
+        if t:
+            foot += (f'<a class="dt-practical" href="{self.href("tour", t["id"], "#route")}">'
+                     f'{esc(self.ui("dest.practical", tour=self.L(t["title"])))}</a>')
+        return ''.join(out) + f'<div class="dt-foot">{foot}</div>'
 
     def dest_theme_list(self, d):
         """Themes of the destination's listed tours (each tour counted once per theme: the count is what the filtered
@@ -723,17 +760,20 @@ class Renderer:
         return t if t and t.get('_page') and t['destination'] == d['id'] else None
 
     def dest_related(self, d):
-        """explicit page.related first; otherwise same country, then other destinations with tours available now; never
-        the current one, only published, at most destination.related_max (3)"""
+        """page.related (explicit, in its order) first, then destinations in the same country, then destinations with tours
+        available now; each group in directory order; never the current one, never twice, published only, at most
+        site.json destination.related_max (3). No proximity is claimed."""
         cap = int((self.cat.site.get('destination') or {}).get('related_max', 3))
         pub = [x for x in self.dest_list() if x['id'] != d['id']]
-        rel = (d.get('page') or {}).get('related')
-        if rel:
-            ids = [r for r in rel if any(x['id'] == r for x in pub)]
-            return [next(x for x in pub if x['id'] == r) for r in ids][:cap]
+        by = {x['id']: x for x in pub}
+        explicit = [by[r] for r in ((d.get('page') or {}).get('related') or []) if r in by]
         same = [x for x in pub if x['country'] == d['country']]
-        other = [x for x in pub if x['country'] != d['country'] and x['_available']]
-        return (same + other)[:cap]
+        avail = [x for x in pub if x['_available']]
+        out, seen = [], set()
+        for x in explicit + same + avail:
+            if x['id'] not in seen:
+                seen.add(x['id']); out.append(x)
+        return out[:cap]
 
     def dest_final(self, d):
         name, st = self.L(d['name']), self.dest_state(d)
@@ -1438,7 +1478,8 @@ class Renderer:
             rec = self.cat.get('tour', args['tour']) if 'tour' in args else p
             return esc(self.view(rec, args['field']))
         if name == 'issued':
-            return esc(self.ui('stamp.issued', year=p['stamp']['issued']))
+            yr = (p.get('stamp') or {}).get('issued')
+            return esc(self.ui('stamp.issued', year=yr)) if yr else ''
         if name == 'text':                    # a localized editorial field of the page record, with tokens
             val = p
             for part in args['field'].split('.'):
@@ -1534,19 +1575,6 @@ class Renderer:
             if part == 'stories_heading':
                 hd = (p.get('page') or {}).get('stories_heading')
                 return esc(self.fill(self.L(hd), destination=p)) if hd else esc(self.ui('dest.stories.heading', destination=p))
-            if part == 'plan_tour':
-                t = self.dest_plan_tour(p)
-                rows = [('plan.start', self.tour_view(t, 'start')), ('plan.end', self.tour_view(t, 'end'))]
-                if self.known(t, 'durations'):
-                    rows.append(('plan.time', self.tour_view(t, 'duration_modes')))
-                if (t.get('practical') or {}).get('tickets'):
-                    rows.append(('plan.tickets', self.L(t['practical']['tickets'])))
-                return '<dl class="know">\n' + ''.join(f'<div><dt class="mono">{esc(self.ui(k))}</dt><dd>{esc(v)}</dd></div>\n' for k, v in rows) + '</dl>'
-            if part == 'plan_tour_heading':
-                return esc(self.ui('dest.plan_tour.heading', tour=self.L(self.dest_plan_tour(p)['title'])))
-            if part == 'plan_tour_link':
-                t = self.dest_plan_tour(p)
-                return f'<a class="btn btn-line" href="{self.href("tour", t["id"])}">{esc(self.ui("dest.plan_tour.link", tour=self.L(t["title"])))}</a>'
             if part == 'plan':
                 rows = p['page']['plan']
                 return '<dl class="know">\n' + ''.join(f'<div><dt class="mono">{esc(self.L(r["label"]))}</dt><dd>{esc(self.fill(self.L(r["text"]), destination=p))}</dd></div>\n' for r in rows) + '</dl>'
@@ -1584,7 +1612,7 @@ class Renderer:
         if name == 'included':
             return self.included(p)
         if name == 'stamp_art':
-            return self.stamp_art(p['stamp']['art'])
+            return self.stamp_art(self.dest_art(p, 'stamp'))
         if name == 'local_tips':
             tips = p['page']['local']['tips']
             return '<ul class="hw-grid">' + ''.join(f'<li class="hw-card">{media(self.cat, x["icon"])}<h3>{esc(self.L(x["title"]))}</h3><p>{esc(self.L(x["text"]))}</p></li>' for x in tips) + '</ul>'
@@ -1673,8 +1701,6 @@ class Renderer:
                 return bool(self.dest_theme_list(p))
             if part == 'stories':
                 return bool(self.dest_story_list(p))
-            if part == 'plan_tour':
-                return bool(self.dest_plan_tour(p))
             if part == 'plan':
                 return bool(page.get('plan'))
             if part == 'related':

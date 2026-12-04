@@ -217,6 +217,13 @@ def report(content, base=None):
         st = cat.claims[rule['claim']]['state']
         if st not in ('uniform', 'all'):
             lines.append(f'| editorial: {rule["claim"]} | {st} | **review** {", ".join(rule["pages"])}: {rule["note"]} |')
+    # Task 08.1: destination copy claims without a recorded source (content/editorial/verification.json)
+    reg = next((d / 'editorial/verification.json' for d in (Path(content), Path(base) if base else None) if d and (d / 'editorial/verification.json').exists()), None)
+    if reg:
+        entries = json.loads(reg.read_text(encoding='utf-8')).get('entries', [])
+        lines += ['', '## Editorial claims (destination copy)', '', '| Destination | Record · field | Claim | Kind | Status | Source | Review |', '|---|---|---|---|---|---|---|']
+        for e in entries:
+            lines.append(f'| {e["destination"]} | `{e["record"]}` · `{e["field"]}` | {e["claim"]} | {e["kind"]} | **{e["status"]}** | {e.get("source") or "—"} | {e["review"]} |')
     return '\n'.join(lines) + '\n'
 
 

@@ -192,6 +192,19 @@ class Catalog:
                 return d / 'media' / ref
         return None
 
+    ART_STATES = ('none', 'in_preparation')     # Task 08.1: artwork intentionally absent, or being prepared
+
+    def _art(self, rec, field, ref):
+        """Destination artwork is optional (Task 08.1): absent, null, or {"status": "none" | "in_preparation"} uses the
+        generic fallback; a path must exist (an invalid path is still an error); anything else is an error."""
+        if ref is None:
+            return
+        if isinstance(ref, dict):
+            if ref.get('status') not in self.ART_STATES:
+                self.err(rec, field, 'a media path, or {"status": "none"} / {"status": "in_preparation"}', f'got {ref!r}')
+            return
+        self._media(rec, field, ref)
+
     def _media(self, rec, field, ref, required=True):
         if ref is None:
             if required:
@@ -217,9 +230,9 @@ class Catalog:
         if not re.match(r'^[A-Z]{2,4}$', str(d.get('code', ''))):
             self.err(d, 'code', 'a 2–4 letter badge code for search results (e.g. VIE)', f'got {d.get("code")!r}')
         if self.is_public(d):
-            self._media(d, 'card_art', d.get('card_art'))
+            self._art(d, 'card_art', d.get('card_art'))
             if d.get('page'):          # a page needs its own editorial content; tours are optional (Task 03.1)
-                self._media(d, 'stamp.art', (d.get('stamp') or {}).get('art'))
+                self._art(d, 'stamp.art', (d.get('stamp') or {}).get('art'))
                 for key in ('hero_title', 'hero_lead', 'tours_heading'):
                     self.localized(d, f'page.{key}', d['page'].get(key))
             self.localized(d, 'search_keywords', d.get('search_keywords'))

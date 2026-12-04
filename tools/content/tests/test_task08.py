@@ -82,7 +82,7 @@ check('real: Vienna available, the other six announced (no page, no tours)', {x[
       {'vienna': 'available', 'prague': 'announced', 'bratislava': 'announced', 'budapest': 'announced', 'ljubljana': 'announced', 'zagreb': 'announced', 'krakow': 'announced'},
       {x['id']: x['state'] for x in d['dests']})
 check('real: seven countries with one destination each: no country headings', d['groups'] == 0 and 'dir-group' not in body(C))
-check('real: availability choices (available and coming-soon places exist)', [o['id'] for o in d['avail']] == ['', 'available', 'coming-soon'])
+check('real: availability choices shown: All, Available now, Coming soon (no paused destinations, so no Temporarily unavailable)', [o['id'] for o in d['avail'] if o['show']] == ['', 'available', 'coming-soon'] and [o['id'] for o in d['avail']] == ['', 'available', 'coming-soon', 'unavailable'])
 check('real: editorial order (record order, then name)', [x['id'] for x in d['dests']] == ['vienna', 'prague', 'bratislava', 'budapest', 'ljubljana', 'zagreb', 'krakow'])
 v = card(C, 'vienna')
 check('real: Vienna card: country, name, "1 tour available", "5 tours coming soon", link to its page',
@@ -98,26 +98,43 @@ check('real: destination-independent introduction (EN, DE)', UI['dir.lead']['en'
 check('real: directory has no departure board (homepage keeps it)', 'depb-grid' not in body(C) and 'depb-grid' in body(P['PM-Home']))
 check('real: one card per published destination', len(re.findall(r'<li class="\{\{d\d+\}\}"', body(C))) == 7)
 V, Vde = P['PM-City-Vienna'], P['de/PM-City-Vienna']
-check('real Vienna: hero actions "Explore tours in Vienna" (#tours) and "Browse all tours in Vienna" (?city=vienna)',
-      'href="#tours">Explore tours in Vienna</a>' in V and 'href="PM-Tours.dc.html?city=vienna">Browse all tours in Vienna</a>' in V
-      and 'Touren in Wien entdecken' in Vde and 'href="PM-Tours.dc.html?city=vienna">Alle Touren in Wien ansehen</a>' in Vde)
+hero = re.search(r'<div class="hero-ctas">(.*?)</div>', V).group(1)
+hero_de = re.search(r'<div class="hero-ctas">(.*?)</div>', Vde).group(1)
+check('real Vienna (08.1): hero = "Explore tours" (#tours) + "Discover Vienna" (#local); no catalogue link in the hero',
+      hero == '<a class="btn btn-red" href="#tours">Explore tours</a><a class="btn btn-line" href="#local">Discover Vienna</a>'
+      and hero_de == '<a class="btn btn-red" href="#tours">Touren entdecken</a><a class="btn btn-line" href="#local">Wien entdecken</a>', (hero, hero_de))
+foot = re.search(r'<div class="dt-foot">(.*?)</div>', V).group(1)
+check('real Vienna (08.1): "Browse all tours in Vienna" (?city=vienna) and the practical pointer sit with the tours',
+      'href="PM-Tours.dc.html?city=vienna">Browse all tours in Vienna</a>' in foot
+      and 'href="PM-Tour-Imperial-Vienna.dc.html#route">See the route and practical information for Imperial Vienna.</a>' in foot
+      and 'href="PM-Tour-Imperial-Vienna.dc.html#route">Route und praktische Infos zu ' in Vde, foot)
 check('real Vienna: status line from records', 'Austria · 1 tour available · 5 tours coming soon' in V and 'Österreich · 1 Tour verfügbar · 5 Touren folgen demnächst' in Vde)
 check('real Vienna: available tour (stronger card) and five coming-soon cards without links or prices',
       V.count('class="tourcard"') == 1 and re.search(r'dt-soon">.*?</div>', V, re.S) and len(re.findall(r'lc-soon-card', re.search(r'class="dt-sec dt-soon">(.*?)</ul>', V, re.S).group(1))) == 5
       and 'class="price"' not in re.search(r'class="dt-sec dt-soon">(.*?)</ul>', V, re.S).group(1))
 check('real Vienna: no interest section (one tour available)', 'id="interests"' not in V)
 check('real Vienna: editorial stories kept (6)', len(re.findall(r'class="stamp pmc', re.search(r'<section id="stories".*?</section>', V, re.S).group(0))) == 6)
-plan = re.search(r'<section id="plan-tour".*?</section>', V, re.S)
-check('real Vienna: Imperial Vienna start/end facts only in a section named after the tour', plan and 'Before you walk Imperial Vienna' in plan.group(0)
-      and 'These details apply to this tour only.' in plan.group(0) and 'href="PM-Tour-Imperial-Vienna.dc.html"' in plan.group(0)
-      and 'id="plan"' not in V and 'Good to know.' not in V, sections(V))
-start = 'Starts outside the Vienna State Opera'
-check('real Vienna: the start point appears nowhere else on the page', V.count(start) == 1 if start in V else True, V.count(start))
+IV = cat.get('tour', 'imperial-vienna')
+from render import Renderer
+import fmt as _fmt
+rr = Renderer(cat, _fmt.Formatter(cat.locales['locales'], cat.currencies, cat.languages), 'en', {})
+tour_facts = [rr.tour_view(IV, 'start'), rr.tour_view(IV, 'end'), rr.tour_view(IV, 'duration_modes')] + ([rr.L(IV['practical']['tickets'])] if (IV.get('practical') or {}).get('tickets') else [])
+check('real Vienna (08.1): no tour start, end, duration modes or ticket facts on the destination page; no plan section',
+      not any(x and x in body(V) for x in tour_facts) and 'id="plan-tour"' not in V and 'id="plan"' not in V, [x for x in tour_facts if x in body(V)])
+check('real Vienna (08.1): those facts remain on the tour page (start point, durations)', tour_facts[0] in body(P['PM-Tour-Imperial-Vienna']) and '1 h 30' in body(P['PM-Tour-Imperial-Vienna']))
 check('real Vienna: FAQ, final action to the filtered catalogue, no duplicate download band',
       'id="faq"' in V and 'id="get-app"' not in V and 'class="ft3-dl"' in V and V.count('href="PM-Tours.dc.html?city=vienna"') == 2)
+claims = ['ask your guide anything', 'a guide you can ask', 'free audio guide', 'best self-guided', 'start where you like', 'questions to the guide.',
+          'frag deinen Guide alles', 'den du fragen kannst', 'kostenlosen Audioguide', 'der beste', 'starte, wo du willst', 'Hermit Guide beantwortet außerdem']
+check('real Vienna (08.1): no unconditional guide-question, free-guide, best-tour or start-anywhere claims (EN, DE, incl. metadata)',
+      not [c for c in claims if c in V or c in Vde], [c for c in claims if c in V or c in Vde])
+faq = re.search(r'<div class="faq">(.*?)</div>\n</div>', V, re.S).group(1)
+check('real Vienna (08.1): FAQ answers derive tour facts from records (title, preview, stops)',
+      'Can I try a Vienna tour before buying it?' in faq and 'Yes. Imperial Vienna: First 2 stops free' in faq and 'Imperial Vienna, with 12 stops' in faq
+      and 'questions to the guide where a tour offers them' in faq, faq[:300])
 check('real Vienna: no related destinations (no other destination with tours or in Austria)', 'id="related"' not in V)
 check('real Vienna: metadata from records', '<title>Vienna audio walking tours — Hermit Guide</title>' in V and '<title>Audio-Stadtspaziergänge in Wien — Hermit Guide</title>' in Vde)
-check('real Vienna: section order', [s for s in sections(V)] == ['tours', 'stories', 'local', 'plan-tour', 'faq', 'next-step'], sections(V))
+check('real Vienna: section order', [s for s in sections(V)] == ['tours', 'stories', 'local', 'faq', 'next-step'], sections(V))
 check('real: Imperial Vienna facts unchanged on the tour page', '€6.99' in P['PM-Tour-Imperial-Vienna'] and '9.99' not in body(P['PM-Tour-Imperial-Vienna'])
       and '6,99 €' in P['de/PM-Tour-Imperial-Vienna'])
 
@@ -192,7 +209,7 @@ def rd_story(c, sid):
 try:
     _, O = mutate(one_destination)
     od = data(O['PM-Cities'])
-    check('1 destination: one card, no grouping, no availability choices', len(od['dests']) == 1 and od['groups'] == 0 and od['avail'] == [])
+    check('1 destination: one card, no grouping, no availability choices shown', len(od['dests']) == 1 and od['groups'] == 0 and not any(o['show'] for o in od['avail']))
 except AssertionError as e:
     check('1 destination: generation', False, e)
 
@@ -252,8 +269,9 @@ try:
     MP = M['PM-City-Port-Aster']
     shown = len(re.findall(r'class="stamp lc cx-card', re.search(r'class="dt-sec dt-available">(.*?)</ul>', MP, re.S).group(1)))
     n_av = len([t for t in pa if t['availability'] == 'available'])
-    check(f'{len(pa)} tours in one destination: at most 6 cards per section, accurate section count, link to the filtered catalogue',
-          shown == 6 and f'<span class="cx-sec-n">{n_av}</span>' in MP and f'Browse all {len(pa)} tours in Port Aster' in MP and 'href="PM-Tours.dc.html?city=port-aster"' in MP, (shown, n_av, len(pa)))
+    check(f'{len(pa)} tours in one destination: at most 6 cards per group, accurate group count, group link keeps city + availability',
+          shown == 6 and f'<span class="cx-sec-n">{n_av}</span>' in MP and f'Show all {n_av} available tours in Port Aster' in MP
+          and 'href="PM-Tours.dc.html?city=port-aster&availability=available"' in MP and 'href="PM-Tours.dc.html?city=port-aster">Browse all tours in Port Aster' in MP, (shown, n_av, len(pa)))
     check(f'{len(pa)} tours: hero status counts every tour', f'{n_av} tours available' in MP)
     th = re.findall(r'theme=([\w-]+)"[^>]*><span class="cx-theme-l">[^<]+</span><span class="cx-theme-n">(\d+)</span>', MP)
     check(f'{len(pa)} tours: theme counts = tours with that theme', all(int(n) == len([t for t in pa if tid in t['themes']]) for tid, n in th) and len(th) >= 5, th)
@@ -296,6 +314,124 @@ try:
     check('…and the catalogue no longer lists it', 'kiyora' not in json.dumps([t['city'] for t in json.loads(re.search(r'const HG_CATDATA = (.*?);\n', A['PM-Tours'], re.S).group(1))['tours']]))
 except AssertionError as e:
     check('archive last tour: generation', False, e)
+
+# ------------------------------------------------------------------------------------------------ Task 08.1 additions
+import catalogue_engine as ce  # noqa: E402
+
+
+def art_variant(fn):
+    try:
+        return mutate(fn)
+    except AssertionError:
+        return None, None
+
+
+def no_card(c):
+    x = rd(c, 'destinations/kiyora.json'); x.pop('card_art'); wr(c, 'destinations/kiyora.json', x)
+    t = rd(c, 'tours/kiyora-gardens.json'); t.pop('art', None); wr(c, 'tours/kiyora-gardens.json', t)   # a tour without its own art
+
+
+def no_stamp(c):
+    x = rd(c, 'destinations/kiyora.json'); x['stamp'].pop('art'); wr(c, 'destinations/kiyora.json', x)
+
+
+def no_stamp_at_all(c):
+    x = rd(c, 'destinations/kiyora.json'); x.pop('stamp'); wr(c, 'destinations/kiyora.json', x)
+
+
+def none_at_all(c):
+    x = rd(c, 'destinations/kiyora.json'); x['card_art'] = {'status': 'in_preparation'}; x['stamp']['art'] = {'status': 'none'}; wr(c, 'destinations/kiyora.json', x)
+
+
+FB = 'data-art="fallback"'
+own_card = re.search(r'<svg[^>]*>', open(FIX / 'media' / rd(FIX, 'destinations/kiyora.json')['card_art']).read() if (FIX / 'media' / rd(FIX, 'destinations/kiyora.json')['card_art']).exists()
+                     else open(CONTENT / 'media' / rd(FIX, 'destinations/kiyora.json')['card_art']).read()).group(0)
+check('artwork complete: Kiyora card shows its own art, no fallback', FB not in card(FC, 'kiyora') and own_card in card(FC, 'kiyora'))
+_, A1 = art_variant(no_card)
+check('artwork: missing card art → generic fallback on the card, on tours without their own art; the hero keeps its stamp',
+      A1 and FB in card(A1['PM-Cities'], 'kiyora') and FB in A1['PM-Tours'] and FB not in re.search(r'<div class="city-visual">.*?</div></div></div>', A1['PM-City-Kiyora'], re.S).group(0))
+_, A2 = art_variant(no_stamp)
+check('artwork: missing stamp art → the hero uses the card art', A2 and own_card in re.search(r'<div class="city-visual">.*?</div></div></div>', A2['PM-City-Kiyora'], re.S).group(0))
+_, A3 = art_variant(no_stamp_at_all)
+check('artwork: no stamp record at all → hero renders, no empty "Issued" line', A3 and 'PM-City-Kiyora' in A3 and 'Issued' not in re.search(r'<div class="city-visual">.*?</div></div></div>', A3['PM-City-Kiyora'], re.S).group(0))
+_, A4 = art_variant(none_at_all)
+check('artwork: none / in preparation → fallback on card, hero and related cards; no broken image',
+      A4 and FB in card(A4['PM-Cities'], 'kiyora') and FB in re.search(r'<div class="city-visual">.*?</div></div></div>', A4['PM-City-Kiyora'], re.S).group(0)
+      and '<img' not in card(A4['PM-Cities'], 'kiyora'))
+fb = (CONTENT / 'media/fallback/destination.svg').read_text()
+check('fallback artwork: same 120×100 frame as the illustrations, decorative (aria-hidden), no text', 'viewBox="0 0 120 100"' in fb and 'aria-hidden="true"' in fb and '<text' not in fb)
+
+
+def bad_path(c):
+    x = rd(c, 'destinations/kiyora.json'); x['card_art'] = 'cards/missing-kiyora.svg'; wr(c, 'destinations/kiyora.json', x)
+
+
+def bad_state(c):
+    x = rd(c, 'destinations/kiyora.json'); x['stamp']['art'] = {'status': 'maybe'}; wr(c, 'destinations/kiyora.json', x)
+
+
+for name, fn, field in (('invalid path', bad_path, 'card_art'), ('unknown state', bad_state, 'stamp.art')):
+    tmp = Path(tempfile.mkdtemp()); c = tmp / 'content'; shutil.copytree(FIX, c); fn(c)
+    vcat, _ = generate.load(c, CONTENT)
+    errs = [i for i in vcat.errors() if i.id == 'kiyora' and i.field == field]
+    check(f'artwork validation: {name} in {field} is an error naming the field', errs, [str(i) for i in vcat.errors()][:2])
+    shutil.rmtree(tmp)
+
+# theme and group counts against the catalogue engine (the one implementation of catalogue matching)
+for label, pages in (('fixtures', F), ('20 tours', M if 'M' in globals() else None)):
+    if not pages:
+        continue
+    cat_html = pages['PM-Tours']
+    dp = pages['PM-City-Port-Aster']
+    links = re.findall(r'href="PM-Tours\.dc\.html(\?city=port-aster[^"]*)"[^>]*>(?:<span class="cx-theme-l">[^<]+</span><span class="cx-theme-n">(\d+)</span>|([^<]+))', dp)
+    script = 'const t = (q) => HG_CAT.results(HG_CAT.parse(q).state).total; console.log(JSON.stringify(%s.map((q) => t(q))));' % json.dumps([q.replace('&amp;', '&') for q, _, _ in links])
+    totals = ce.run(cat_html, script)
+    themes_ok = all(int(n) == tot for (q, n, _), tot in zip(links, totals) if n)
+    groups = [(q, tot) for (q, n, _), tot in zip(links, totals) if 'availability=' in q]
+    sec = {k: int(v) for k, v in re.findall(r'class="dt-sec dt-(\w+)"><h3 class="cx-sec-h"><span>[^<]+</span><span class="cx-sec-n">(\d+)</span>', dp)}
+    amap = {'available': 'available', 'unavailable': 'paused', 'coming-soon': 'soon'}
+    groups_ok = all(tot == sec[amap[re.search(r'availability=([\w-]+)', q).group(1)]] for q, tot in groups)
+    whole = [tot for (q, n, _), tot in zip(links, totals) if q == '?city=port-aster']
+    check(f'{label}: every theme count = filtered catalogue total (engine)', themes_ok and any(n for _, n, _ in links), list(zip([q for q, _, _ in links], totals)))
+    check(f'{label}: group links keep city + availability; totals = group counts; city link = all listed tours', groups_ok and whole and whole[0] == sum(sec.values()), (groups, sec, whole))
+
+# related destinations: explicit first, no duplicates, no self, published only, deterministic
+def related_cfg(c):
+    x = rd(c, 'destinations/port-aster.json')
+    x['page']['related'] = ['kiyora', 'kiyora', 'port-aster', 'not-a-place', 'oldmere']
+    wr(c, 'destinations/port-aster.json', x)
+    y = rd(c, 'destinations/oldmere.json'); y['publication'] = 'published'; wr(c, 'destinations/oldmere.json', y)
+
+
+try:
+    _, RL = mutate(related_cfg)
+    rel = re.findall(r'<h3 class="lc-t">([^<]+)</h3>', re.search(r'<section id="related".*?</section>', RL['PM-City-Port-Aster'], re.S).group(0))
+    check('related: explicit first (Kiyora, Oldmere), then same country; no duplicates, no self, max 3', rel == ['Kiyora', 'Oldmere', 'Elmbridge'], rel)
+    _, RL2 = mutate(related_cfg)
+    rel2 = re.findall(r'<h3 class="lc-t">([^<]+)</h3>', re.search(r'<section id="related".*?</section>', RL2['PM-City-Port-Aster'], re.S).group(0))
+    check('related: deterministic (two generations identical)', rel == rel2)
+except AssertionError as e:
+    check('related: generation', False, e)
+
+# availability semantics in the generated directory data
+fav = {o['id']: o['show'] for o in fd['avail']}
+check('fixtures: all four availability choices shown (available, upcoming, paused destinations exist)', fav == {'': True, 'available': True, 'coming-soon': True, 'unavailable': True}, fav)
+check('editorial destination is not "coming soon"; paused stays listed', states['lantern-bay'] == 'editorial' and states['greywater'] == 'paused')
+
+# editorial verification register: every claim occurs verbatim in its record field
+reg = json.loads((CONTENT / 'editorial/verification.json').read_text(encoding='utf-8'))
+
+
+def field_text(rec, path):
+    v = rec
+    for part in re.findall(r'[^.\[\]]+', path):
+        v = v[int(part)] if part.isdigit() else v[part]
+    return v['en'] if isinstance(v, dict) else v
+
+
+bad = [e['claim'] for e in reg['entries'] if e['claim'] not in field_text(json.loads((CONTENT / e['record']).read_text(encoding='utf-8')), e['field'])]
+check(f'editorial register: {len(reg["entries"])} claims, each found verbatim in its field', not bad and len(reg['entries']) >= 10, bad)
+check('editorial register: status values valid, sources recorded or empty', all(e['status'] in ('unverified', 'verified', 'corrected', 'suppressed') for e in reg['entries']))
 
 w = max(len(n) for n, _, _ in res)
 for n, ok, dd in res:

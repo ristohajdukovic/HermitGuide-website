@@ -17,21 +17,24 @@ const HG_TEXT = {
   }
 };
 /* ---- end Search text ---- */
-const HG_DESTDATA = {"dests": [{"i": 0, "id": "port-aster", "slug": "port-aster", "state": "available", "country": "northmark", "g": 0, "text": "Port Aster Port Aster Nordmark Northmark NM PAS port aster port aster fixture port aster port aster fixture"}, {"i": 1, "id": "elmbridge", "slug": "elmbridge", "state": "available", "country": "northmark", "g": 0, "text": "Elmbridge Ulmenbrück Ulmenbrück Nordmark Northmark NM ELM elmbridge elmbridge fixture elmbridge ulmenbrück fixture"}, {"i": 2, "id": "oldmere", "slug": "oldmere", "state": "soon", "country": "northmark", "g": 0, "text": "Altmeer Oldmere Oldmere Nordmark Northmark NM OLD oldmere oldmere fixture oldmere altmeer fixture"}, {"i": 3, "id": "vellenstadt", "slug": "vellenstadt", "state": "available", "country": "vellen", "g": 1, "text": "Vellenstadt Vellenstadt Republik Vellensee Vellen Lake Republic VL VEL vellenstadt vellenstadt fixture vellenstadt vellenstadt fixture"}, {"i": 4, "id": "saint-aubrelle", "slug": "saint-aubrelle", "state": "available", "country": "vellen", "g": 1, "text": "Saint-Aubrelle-sur-la-Grande-Rivière-des-Cormorans Saint-Aubrelle-sur-la-Grande-Rivière-des-Cormorans Republik Vellensee Vellen Lake Republic VL SAB saint aubrelle saint-aubrelle-sur-la-grande-rivière-des-cormorans fixture saint aubrelle saint-aubrelle-sur-la-grande-rivière-des-cormorans fixture"}, {"i": 5, "id": "kiyora", "slug": "kiyora", "state": "available", "country": "asterra", "g": 2, "text": "Kiyora Kiyora Asterra AS KIY kiyora kiyora fixture kiyora kiyora fixture"}, {"i": 6, "id": "lantern-bay", "slug": "lantern-bay", "state": "editorial", "country": "northmark", "g": 0, "text": "Lantern Bay Laternenbucht Lantern Bay Nordmark Northmark NM LAN lantern bay lantern bay fixture lantern bay laternenbucht fixture"}, {"i": 7, "id": "greywater", "slug": "greywater", "state": "paused", "country": "vellen", "g": 1, "text": "Grauwasser Greywater Greywater Republik Vellensee Vellen Lake Republic VL GRY greywater greywater fixture greywater grauwasser fixture"}], "groups": 3, "avail": [{"id": "", "label": "All destinations"}, {"id": "available", "label": "Available now"}, {"id": "coming-soon", "label": "Coming soon"}], "labels": {"count_one": "[n] destination", "count_other": "[n] destinations", "none_q": "No destination matches “[q]”.", "none_filter": "No destination matches this selection.", "reset": "Clear the search", "reset_all": "Show all destinations", "filter_label": "Show", "placeholder": "Destination or country"}};
-/* ---- Destination directory (components/destinations/directory.js), Task 08 ----
+const HG_DESTDATA = {"dests": [{"i": 0, "id": "port-aster", "slug": "port-aster", "state": "available", "country": "northmark", "g": 0, "text": "Port Aster Port Aster Nordmark Northmark NM PAS port aster port aster fixture port aster port aster fixture"}, {"i": 1, "id": "elmbridge", "slug": "elmbridge", "state": "available", "country": "northmark", "g": 0, "text": "Elmbridge Ulmenbrück Ulmenbrück Nordmark Northmark NM ELM elmbridge elmbridge fixture elmbridge ulmenbrück fixture"}, {"i": 2, "id": "oldmere", "slug": "oldmere", "state": "soon", "country": "northmark", "g": 0, "text": "Altmeer Oldmere Oldmere Nordmark Northmark NM OLD oldmere oldmere fixture oldmere altmeer fixture"}, {"i": 3, "id": "vellenstadt", "slug": "vellenstadt", "state": "available", "country": "vellen", "g": 1, "text": "Vellenstadt Vellenstadt Republik Vellensee Vellen Lake Republic VL VEL vellenstadt vellenstadt fixture vellenstadt vellenstadt fixture"}, {"i": 4, "id": "saint-aubrelle", "slug": "saint-aubrelle", "state": "available", "country": "vellen", "g": 1, "text": "Saint-Aubrelle-sur-la-Grande-Rivière-des-Cormorans Saint-Aubrelle-sur-la-Grande-Rivière-des-Cormorans Republik Vellensee Vellen Lake Republic VL SAB saint aubrelle saint-aubrelle-sur-la-grande-rivière-des-cormorans fixture saint aubrelle saint-aubrelle-sur-la-grande-rivière-des-cormorans fixture"}, {"i": 5, "id": "kiyora", "slug": "kiyora", "state": "available", "country": "asterra", "g": 2, "text": "Kiyora Kiyora Asterra AS KIY kiyora kiyora fixture kiyora kiyora fixture"}, {"i": 6, "id": "lantern-bay", "slug": "lantern-bay", "state": "editorial", "country": "northmark", "g": 0, "text": "Lantern Bay Laternenbucht Lantern Bay Nordmark Northmark NM LAN lantern bay lantern bay fixture lantern bay laternenbucht fixture"}, {"i": 7, "id": "greywater", "slug": "greywater", "state": "paused", "country": "vellen", "g": 1, "text": "Grauwasser Greywater Greywater Republik Vellensee Vellen Lake Republic VL GRY greywater greywater fixture greywater grauwasser fixture"}], "groups": 3, "avail": [{"id": "", "label": "All destinations", "show": true}, {"id": "available", "label": "Available now", "show": true}, {"id": "coming-soon", "label": "Coming soon", "show": true}, {"id": "unavailable", "label": "Temporarily unavailable", "show": true}], "labels": {"count_one": "[n] destination", "count_other": "[n] destinations", "none_q": "No destination matches “[q]”.", "none_filter": "No destination matches this selection.", "none_both": "No destination matches “[q]” with this availability.", "none_av_available": "No destination has tours available now.", "none_av_coming_soon": "No destination is coming soon.", "none_av_unavailable": "No destination has only temporarily unavailable tours.", "reset": "Clear the search", "reset_all": "Show all destinations", "reset_filters": "Clear search and filters", "filter_label": "Show", "placeholder": "Destination or country"}};
+/* ---- Destination directory (components/destinations/directory.js), Tasks 08 and 08.1 ----
  * Filters the generated destination cards by a search term (HG_TEXT: names in every website language, local names,
  * country names and codes, the records' search keywords; accent-, case- and whitespace-insensitive) and by
  * availability. Data: HG_DESTDATA (generated). URL: ?q=… (replaceState while typing) and ?availability=available|
- * coming-soon (one history entry per choice); other parameters are kept. CONTENT.md "Destinations" documents it.
+ * coming-soon|unavailable (one history entry per choice); other parameters are kept. CONTENT.md "Destinations".
+ * Availability (derived states, see the renderer): available = at least one tour available now; coming-soon = no tour
+ * available, upcoming tours or an announced place; unavailable = only temporarily unavailable tours. Destinations with
+ * a page and no tours appear under All only.
  */
 const HG_DIR = (function () {
-  const D = HG_DESTDATA, fill = HG_TEXT.fill;
+  const D = HG_DESTDATA, fill = HG_TEXT.fill, L = D.labels;
   const MAXQ = 120;
   const AVAIL = new Set(D.avail.map((o) => o.id).filter(Boolean));
+  const MATCH = new Map([['available', ['available']], ['coming-soon', ['soon', 'announced']], ['unavailable', ['paused']]]);
   D.dests.forEach((d) => { d.n = HG_TEXT.norm(d.text); });
   const cleanQ = (s) => { const q = String(s == null ? '' : s).replace(/\s+/g, ' ').trim().slice(0, MAXQ).trim(); return HG_TEXT.norm(q) ? q : ''; };
-  // "available" = tours on sale; "coming-soon" = no tours on sale yet but upcoming tours or an announced place
-  const inAvail = (d, av) => !av || (av === 'available' ? d.state === 'available' : (d.state === 'soon' || d.state === 'announced'));
+  const inAvail = (d, av) => !av || (MATCH.has(av) && MATCH.get(av).indexOf(d.state) !== -1);
   function parse(search) {
     let p; try { p = new URLSearchParams(search || ''); } catch (e) { p = new URLSearchParams(''); }
     const av = p.get('availability') || '';
@@ -41,7 +44,7 @@ const HG_DIR = (function () {
     let p; try { p = new URLSearchParams(search || ''); } catch (e) { p = new URLSearchParams(''); }
     p.delete('q'); p.delete('availability');
     if (cleanQ(st.q)) p.set('q', cleanQ(st.q));
-    if (st.av) p.set('availability', st.av);
+    if (st.av && AVAIL.has(st.av)) p.set('availability', st.av);
     const out = p.toString();
     return out ? '?' + out : '';
   }
@@ -55,28 +58,32 @@ const HG_DIR = (function () {
     window.addEventListener('popstate', () => { const s = parse(location.search); c.setState({ dq: s.q, av: s.av }); });
   }
   function vals(c) {
-    const s = c.state, st = { q: s.dq || '', av: s.av || '' };
+    const s = c.state, st = { q: cleanQ(s.dq), av: s.av || '' };
     const hit = D.dests.filter((d) => matches(d, st));
     const set = new Set(hit.map((d) => d.id));
     const v = {};
     D.dests.forEach((d) => { v['d' + d.i] = set.has(d.id) ? 'lc-li' : 'lc-li is-off'; });
-    for (let g = 0; g < D.groups; g++) {
+    for (let g = 0; g < D.groups; g++) {                  // a country heading only with visible destinations
       const n = hit.filter((d) => d.g === g).length;
       v['gh' + g] = n === 0; v['gn' + g] = String(n);
     }
-    v.dirCount = fill(D.labels[hit.length === 1 ? 'count_one' : 'count_other'], { n: hit.length });
+    v.dirCount = fill(L[hit.length === 1 ? 'count_one' : 'count_other'], { n: hit.length });
     v.dirEmpty = hit.length === 0;
-    v.dirEmptyText = st.q ? fill(D.labels.none_q, { q: cleanQ(st.q) }) : D.labels.none_filter;
+    // say which choice produced nothing: the search, the availability, or both together
+    v.dirEmptyText = st.q && st.av ? fill(L.none_both, { q: st.q }) : st.q ? fill(L.none_q, { q: st.q })
+      : st.av ? L['none_av_' + st.av.replace('-', '_')] : L.none_filter;
     v.dirQ = s.dq || '';
-    v.hasQ = !!cleanQ(st.q);
+    v.hasQ = !!st.q;
+    v.dirActive = !!(st.q || st.av);
     v.onDirQ = (e) => { const q = e.target.value; c.setState({ dq: q }); history.replaceState(history.state, '', url({ q: q, av: st.av })); };
-    v.onDirKey = (e) => { if (e.key === 'Enter') e.preventDefault(); if (e.key === 'Escape' && c.state.dq) { e.preventDefault(); v.clearQ(); } };
     v.clearQ = () => { c.setState({ dq: '' }); history.replaceState(history.state, '', url({ q: '', av: st.av })); setTimeout(() => { const i = document.getElementById('dq'); if (i) i.focus(); }, 30); };
+    v.onDirKey = (e) => { if (e.key === 'Enter') e.preventDefault(); if (e.key === 'Escape' && c.state.dq) { e.preventDefault(); v.clearQ(); } };
     v.resetAll = () => { c.setState({ dq: '', av: '' }); history.pushState(history.state, '', url({ q: '', av: '' })); };
-    v.hasAvail = D.avail.length > 0;
-    v.availOpts = D.avail.map((o) => ({ label: o.label, pressed: (st.av === o.id) ? 'true' : 'false', cls: 'dir-av' + (st.av === o.id ? ' is-on' : ''),
+    const opts = D.avail.filter((o) => o.show || (o.id && o.id === st.av) || (!o.id && st.av && !D.avail.find((x) => x.id === st.av).show));
+    v.hasAvail = opts.length > 0;
+    v.availOpts = opts.map((o) => ({ label: o.label, pressed: (st.av === o.id) ? 'true' : 'false', cls: 'dir-av' + (st.av === o.id ? ' is-on' : ''),
       go: () => { if (st.av === o.id) return; c.setState({ av: o.id }); history.pushState(history.state, '', url({ q: st.q, av: o.id })); } }));
-    v.dirLabels = D.labels;
+    v.dirLabels = L;
     return v;
   }
   return { init: init, vals: vals, parse: parse, serialize: serialize, matches: matches, cleanQ: cleanQ };

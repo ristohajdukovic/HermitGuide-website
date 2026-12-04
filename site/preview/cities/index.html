@@ -68,6 +68,7 @@
 <section id="dir-list" class="sec band dir" aria-labelledby="dir-h">
 <div class="wrap">
 <div class="dir-bar"><h2 id="dir-h" class="serif cx-h">All destinations</h2><p class="cx-count" role="status" aria-live="polite">7 destinations</p>
+
 <div class="dir-avs" role="group" aria-label="Show"><button type="button" class="dir-av is-on" aria-pressed="true" data-on-click="h4">All destinations</button><button type="button" class="dir-av" aria-pressed="false" data-on-click="h5">Available now</button><button type="button" class="dir-av" aria-pressed="false" data-on-click="h6">Coming soon</button></div>
 </div>
 
@@ -143,6 +144,7 @@
 <section id="dir-list" class="sec band dir" aria-labelledby="dir-h">
 <div class="wrap">
 <div class="dir-bar"><h2 id="dir-h" class="serif cx-h">All destinations</h2><p class="cx-count" role="status" aria-live="polite">{{dirCount}}</p>
+<sc-if value="{{dirActive}}" hint-placeholder-val="{{ false }}"><button type="button" class="linkbtn dir-reset" onClick="{{resetAll}}">{{dirLabels.reset_filters}}</button></sc-if>
 <sc-if value="{{hasAvail}}" hint-placeholder-val="{{ false }}"><div class="dir-avs" role="group" aria-label="{{dirLabels.filter_label}}"><sc-for list="{{availOpts}}" as="o"><button type="button" class="{{o.cls}}" aria-pressed="{{o.pressed}}" onClick="{{o.go}}">{{o.label}}</button></sc-for></div></sc-if>
 </div>
 <sc-if value="{{dirEmpty}}" hint-placeholder-val="{{ false }}"><div class="cx-empty"><p class="cx-empty-t">{{dirEmptyText}}</p><div class="cx-empty-a"><button type="button" class="btn btn-line" onClick="{{resetAll}}">{{dirLabels.reset_all}}</button><a class="btn btn-line" href="/preview/tours/">Browse all tours</a></div></div></sc-if>

@@ -37,6 +37,7 @@ body{margin:0}
 <section id="dir-list" class="sec band dir" aria-labelledby="dir-h">
 <div class="wrap">
 <div class="dir-bar"><h2 id="dir-h" class="serif cx-h">[[hg:t:dir.list_label]]</h2><p class="cx-count" role="status" aria-live="polite">{{dirCount}}</p>
+<sc-if value="{{dirActive}}" hint-placeholder-val="{{ false }}"><button type="button" class="linkbtn dir-reset" onClick="{{resetAll}}">{{dirLabels.reset_filters}}</button></sc-if>
 <sc-if value="{{hasAvail}}" hint-placeholder-val="{{ false }}"><div class="dir-avs" role="group" aria-label="{{dirLabels.filter_label}}"><sc-for list="{{availOpts}}" as="o"><button type="button" class="{{o.cls}}" aria-pressed="{{o.pressed}}" onClick="{{o.go}}">{{o.label}}</button></sc-for></div></sc-if>
 </div>
 <sc-if value="{{dirEmpty}}" hint-placeholder-val="{{ false }}"><div class="cx-empty"><p class="cx-empty-t">{{dirEmptyText}}</p><div class="cx-empty-a"><button type="button" class="btn btn-line" onClick="{{resetAll}}">{{dirLabels.reset_all}}</button><a class="btn btn-line" href="PM-Tours.dc.html">[[hg:t:dest.cta.browse_tours]]</a></div></div></sc-if>
