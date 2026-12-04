@@ -127,7 +127,16 @@ Not run: Safari/iOS, Firefox, real devices, screen readers.
 | | |
 |---|---|
 | Preview | https://ristohajdukovic.github.io/HermitGuide-website/preview/cities/ |
-| Commit | see the push below |
+| Commit | `2efd123`; GitHub Pages run 47380856557 succeeded |
 | Rollback | `e89e9ab` (approved Task 07.1) |
 | Default website and canvas | unchanged |
 | Review asset versions | `reports/task08/canvas-assets-review.txt`: stylesheet PENDING upload at promotion (review copy `b62ab922…`, uploaded `e74401ee…`); inline scripts current incl. `directory.js` (2 pages) |
+
+## Deployed preview check (Chrome, `2efd123`)
+
+| Page | Result |
+|---|---|
+| `/preview/cities/` | title “Destinations — …”, new lead, 7 cards, no board; search “Wien” → Vienna |
+| `/preview/de/cities/` | “Reiseziele — Hermit Guide Audio-Stadtspaziergänge”, “7 Reiseziele” |
+| `/preview/cities/vienna/` | “Austria · 1 tour available · 5 tours coming soon”; “Explore tours in Vienna” (#tours), “Browse all tours in Vienna” (`/HermitGuide-website/preview/tours/?city=vienna`); sections tours, stories, local, plan-tour, faq, next-step |
+| `/cities/` (default) | unchanged (board, Task 05 cards) |
