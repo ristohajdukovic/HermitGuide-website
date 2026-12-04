@@ -152,7 +152,7 @@ Theme counts: every Port Aster theme count equals the catalogue engine's result 
 | | |
 |---|---|
 | Preview commit | `ce9ff9a` |
-| Promotion commit | see the deployment check below |
+| Promotion commit | `f31324e`; GitHub Pages run 47391922215 succeeded |
 | Published | https://ristohajdukovic.github.io/HermitGuide-website/cities/ · `/de/cities/` · `/cities/vienna/` · `/de/cities/vienna/` |
 | Rollback | `e89e9ab` (Task 07.1); previous stylesheet upload `/_blob/5a6d20d3…` remains on the canvas |
 
@@ -162,3 +162,13 @@ Theme counts: every Port Aster theme count equals the catalogue engine's result 
 2. The 14 register claims need editorial verification before commercial publication (Task 10).
 3. Vienna FAQ 2 states which tour can be walked today; it stays true only while Imperial Vienna is the available tour (the title and facts update from the records, the sentence does not).
 4. “Plan your visit” stays hidden until destination-wide planning content exists.
+
+## Deployed check (Chrome, `f31324e`)
+
+| Page | Result |
+|---|---|
+| `/cities/` | “Destinations — …”, new lead, 7 cards, no board, choices All · Available now · Coming soon |
+| `/de/cities/` | “Reiseziele — …”, “7 Reiseziele”, German lead |
+| `/cities/vienna/` | hero “Explore tours” (#tours) + “Discover Vienna” (#local); tours footer “Browse all tours in Vienna” + practical pointer; sections tours, stories, local, faq, next-step; no guide-question, free-guide or start-point text; FAQ 1 “Can I try a Vienna tour before buying it?”; new meta description |
+| `/de/cities/vienna/` | “Touren entdecken” + “Wien entdecken”; no unconditional claims; FAQ 1 “Kann ich eine Wiener Tour vor dem Kauf ausprobieren?” |
+| `/tours/imperial-vienna/` | €6.99, no struck price, `#route` present |
