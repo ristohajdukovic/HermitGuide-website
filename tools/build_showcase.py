@@ -321,7 +321,13 @@ def city(name, country, count, go=True, art=True):
     c = copy.copy(city_tpl)
     c.select_one('.lc-t').string = name; c.select_one('.lc-tags').string = country
     a = c.select_one('a'); a['href'] = '#'
-    c.select_one('.lc-len').string = count
+    ln = c.select_one('.lc-len')
+    if ln:
+        ln.string = count
+    else:                    # Task 08 destination card: one line per count
+        ns = c.select('.dc-n')
+        for x in ns[1:]: x.decompose()
+        if ns: ns[0].string = count
     g = c.select_one('.cc-go')
     if go: g.clear(); g.append(soup(f'Explore {name} <span aria-hidden="true">→</span>'))
     else: g.decompose()

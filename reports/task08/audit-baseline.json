@@ -1,0 +1,230 @@
+{
+ "cities": {
+  "status": 200,
+  "h": 3052,
+  "title": "Cities — Hermit Guide audio walking tours",
+  "desc": "Self-guided audio walking tours by city: Vienna today, with Prague, Bratislava, Budapest, Ljubljana, Zagreb and Kraków coming next.",
+  "sections": [
+   "sec tours-top pg-hero: Where will you walk?",
+   "ticker depb: Destinations",
+   "sec cities-list: ",
+   "get-app: Download the Hermit Guide app"
+  ],
+  "links": [
+   "Home -> /",
+   "VVVLENLENVIIIZBCZBCIEEEUDNUDNENNNVBTVBTN -> /cities/vienna/",
+   "Coming soonPrague · Bratislava · Budapes -> /cities/",
+   "AustriaVienna1 tour · 5 comingExplore Vi -> /cities/vienna/",
+   "Download on theApp Store -> /get-app/",
+   "GET IT ONGoogle Play -> /get-app/"
+  ],
+  "cards": [
+   "AUSTRIA | Vienna | 1 TOUR · 5 COMING | Explore Vienna →",
+   "Coming soon | CZECHIA | Prague | COMING SOON",
+   "Coming soon | SLOVAKIA | Bratislava | COMING SOON",
+   "Coming soon | HUNGARY | Budapest | COMING SOON",
+   "Coming soon | SLOVENIA | Ljubljana | COMING SOON",
+   "Coming soon | CROATIA | Zagreb | COMING SOON",
+   "Coming soon | POLAND | Kraków | COMING SOON"
+  ]
+ },
+ "cities_de": {
+  "status": 200,
+  "h": 3120,
+  "title": "Städte — Hermit Guide Audio-Stadtspaziergänge",
+  "desc": "Selbstgeführte Audio-Stadtspaziergänge nach Stadt: heute Wien, demnächst Prag, Bratislava, Budapest, Ljubljana, Zagreb und Krakau.",
+  "sections": [
+   "sec tours-top pg-hero: Wo spazierst du als Nächstes?",
+   "ticker depb: Reiseziele",
+   "sec cities-list: ",
+   "get-app: Lade die Hermit Guide App herunter"
+  ],
+  "links": [
+   "Start -> /de/",
+   "WWWLENLENWIIIZBCZBCIEEEUDNUDNENNNVBTVBTN -> /de/cities/vienna/",
+   "DemnächstPrag · Bratislava · Budapest ·  -> /de/cities/",
+   "ÖsterreichWien1 Tour · 5 folgenWien entd -> /de/cities/vienna/",
+   "Laden imApp Store -> /de/get-app/",
+   "JETZT BEIGoogle Play -> /de/get-app/"
+  ],
+  "cards": [
+   "ÖSTERREICH | Wien | 1 TOUR · 5 FOLGEN | Wien entdecken →",
+   "Demnächst | TSCHECHIEN | Prag | DEMNÄCHST",
+   "Demnächst | SLOWAKEI | Bratislava | DEMNÄCHST",
+   "Demnächst | UNGARN | Budapest | DEMNÄCHST",
+   "Demnächst | SLOWENIEN | Ljubljana | DEMNÄCHST",
+   "Demnächst | KROATIEN | Zagreb | DEMNÄCHST",
+   "Demnächst | POLEN | Krakau | DEMNÄCHST"
+  ]
+ },
+ "vienna": {
+  "status": 200,
+  "h": 5623,
+  "title": "Vienna audio walking tours — Hermit Guide",
+  "desc": "Self-guided GPS audio walking tours in Vienna. Stories where they happened, a guide you can ask, at your own pace.",
+  "sections": [
+   "hero: Vienna, story by story.",
+   "tours: Pick your walk.",
+   "stories: The Vienna most visitors walk past.",
+   "local: Six things most visitors miss.",
+   "plan: Good to know.",
+   "faq: Before you go",
+   "get-app: Download the Hermit Guide app"
+  ],
+  "links": [
+   "Home -> /",
+   "Destinations -> /cities/",
+   "See all tours -> #tours",
+   "Imperial Vienna: Court, Culture and City -> /tours/imperial-vienna/",
+   "Explore this walk -> /tours/imperial-vienna/",
+   "See all tours -> /tours/",
+   "How Mozart made a livingVienna -> /tours/imperial-vienna/#story-01-02",
+   "A church built for its patronVienna -> /tours/imperial-vienna/#story-02-03",
+   "From meadows to the city's parkVienna -> /tours/imperial-vienna/#story-03-04",
+   "A centre of Jewish learningVienna -> /tours/imperial-vienna/#story-05-06",
+   "Making room on GrabenVienna -> /tours/imperial-vienna/#story-07-08",
+   "Pastry from Bohemian kitchensVienna -> /tours/imperial-vienna/#story-08-09",
+   "See all questions -> /help/",
+   "Download on theApp Store -> /get-app/",
+   "GET IT ONGoogle Play -> /get-app/"
+  ],
+  "cards": []
+ },
+ "vienna_de": {
+  "status": 200,
+  "h": 5846,
+  "title": "Audio-Stadtspaziergänge in Wien — Hermit Guide",
+  "desc": "Selbstgeführte GPS-Audio-Stadtspaziergänge in Wien. Geschichten dort, wo sie passiert sind, ein Guide, den du fragen kannst, in deinem Tempo.",
+  "sections": [
+   "hero: Wien, Geschichte für Geschichte.",
+   "tours: Such dir deinen Spaziergang aus.",
+   "stories: Das Wien, an dem die meisten vorbeigehen.",
+   "local: Sechs Dinge, die die meisten verpassen.",
+   "plan: Gut zu wissen.",
+   "faq: Bevor du losgehst",
+   "get-app: Lade die Hermit Guide App herunter"
+  ],
+  "links": [
+   "Start -> /de/",
+   "Reiseziele -> /de/cities/",
+   "Alle Touren ansehen -> #tours",
+   "Kaiserliches Wien: Hof, Kultur und Stadt -> /de/tours/imperial-vienna/",
+   "Diesen Spaziergang ansehen -> /de/tours/imperial-vienna/",
+   "Alle Touren ansehen -> /de/tours/",
+   "Wie Mozart sein Geld verdienteWien -> /de/tours/imperial-vienna/#story-01-02",
+   "Eine Kirche für ihren SchutzpatronWien -> /de/tours/imperial-vienna/#story-02-03",
+   "Von der Wiese zum StadtparkWien -> /de/tours/imperial-vienna/#story-03-04",
+   "Ein Zentrum jüdischer GelehrsamkeitWien -> /de/tours/imperial-vienna/#story-05-06",
+   "Platz schaffen am GrabenWien -> /de/tours/imperial-vienna/#story-07-08",
+   "Mehlspeisen aus böhmischen KüchenWien -> /de/tours/imperial-vienna/#story-08-09",
+   "Alle Fragen ansehen -> /de/help/",
+   "Laden imApp Store -> /de/get-app/",
+   "JETZT BEIGoogle Play -> /de/get-app/"
+  ],
+  "cards": []
+ },
+ "fx_cities": {
+  "status": 200,
+  "h": 3411,
+  "title": "Cities — Hermit Guide audio walking tours",
+  "desc": "Self-guided audio walking tours by city: Vienna today, with Prague, Bratislava, Budapest, Ljubljana, Zagreb and Kraków coming next.",
+  "sections": [
+   "sec tours-top pg-hero: Where will you walk?",
+   "ticker depb: Destinations",
+   "sec cities-list: ",
+   "get-app: Download the Hermit Guide app"
+  ],
+  "links": [
+   "Home -> /preview/fixtures/",
+   "PPPLENLENPOOOZBCZBCORRRUDMUDMRTTTVBSVBST -> /preview/fixtures/cities/port-aster/",
+   "SSSLENLENSAAAZCDZCDAIIIUDNUDNINNNVBTVBTN -> /preview/fixtures/cities/saint-aubrelle/",
+   "EEEMFOMFOELLLZBCZBCLMMMUDNUDNMBBBVCTVCTB -> /preview/fixtures/cities/elmbridge/",
+   "KKKMEOMEOKIIIZBCZBCIYYYTDMTDMYOOOVBTVBTO -> /preview/fixtures/cities/kiyora/",
+   "Coming soonOldmere · Lantern Bay · Greyw -> /preview/fixtures/cities/",
+   "NorthmarkPort Aster4 tours · 2 comingExp -> /preview/fixtures/cities/port-aster/",
+   "NorthmarkElmbridge1 tourExplore Elmbridg -> /preview/fixtures/cities/elmbridge/",
+   "NorthmarkOldmere3 comingExplore Oldmere  -> /preview/fixtures/cities/oldmere/",
+   "Vellen Lake RepublicVellenstadt3 tours · -> /preview/fixtures/cities/vellenstadt/",
+   "Vellen Lake RepublicSaint-Aubrelle-sur-l -> /preview/fixtures/cities/saint-aubrelle/",
+   "AsterraKiyora3 tours · 1 comingExplore K -> /preview/fixtures/cities/kiyora/",
+   "NorthmarkLantern Bay0 toursExplore Lante -> /preview/fixtures/cities/lantern-bay/",
+   "Vellen Lake RepublicGreywater0 toursExpl -> /preview/fixtures/cities/greywater/",
+   "Download on theApp Store -> /preview/fixtures/get-app/",
+   "GET IT ONGoogle Play -> /preview/fixtures/get-app/"
+  ],
+  "cards": [
+   "NORTHMARK | Port Aster | 4 TOURS · 2 COMING | Explore Port Aster →",
+   "NORTHMARK | Elmbridge | 1 TOUR | Explore Elmbridge →",
+   "NORTHMARK | Oldmere | 3 COMING | Explore Oldmere →",
+   "VELLEN LAKE REPUBLIC | Vellenstadt | 3 TOURS · 1 COMING | Explore Vellenstadt →",
+   "VELLEN LAKE REPUBLIC | Saint-Aubrelle-sur-la-Grande-Rivière-des-Cormorans | 2 TOURS · 1 CO",
+   "ASTERRA | Kiyora | 3 TOURS · 1 COMING | Explore Kiyora →",
+   "NORTHMARK | Lantern Bay | 0 TOURS | Explore Lantern Bay →",
+   "VELLEN LAKE REPUBLIC | Greywater | 0 TOURS | Explore Greywater →"
+  ]
+ },
+ "fx_kiyora": {
+  "status": 200,
+  "h": 3157,
+  "title": "Kiyora audio walking tours — Hermit Guide",
+  "desc": "Self-guided GPS audio walking tours in Kiyora. Stories where they happened, a guide you can ask, at your own pace.",
+  "sections": [
+   "hero: Kiyora, story by story.",
+   "tours: Pick your walk.",
+   "get-app: Download the Hermit Guide app"
+  ],
+  "links": [
+   "Home -> /preview/fixtures/",
+   "Destinations -> /preview/fixtures/cities/",
+   "See all tours -> #tours",
+   "Kiyora Temple Steps -> /preview/fixtures/tours/kiyora-temple-steps/",
+   "Explore this walk -> /preview/fixtures/tours/kiyora-temple-steps/",
+   "Kiyora Night Market -> /preview/fixtures/tours/kiyora-night-market/",
+   "Explore this walk -> /preview/fixtures/tours/kiyora-night-market/",
+   "Kiyora Gardens -> /preview/fixtures/tours/kiyora-gardens/",
+   "Explore this walk -> /preview/fixtures/tours/kiyora-gardens/",
+   "See all tours -> /preview/fixtures/tours/",
+   "Download on theApp Store -> /preview/fixtures/get-app/",
+   "GET IT ONGoogle Play -> /preview/fixtures/get-app/"
+  ],
+  "cards": []
+ },
+ "fx_oldmere": {
+  "status": 200,
+  "h": 2604,
+  "title": "Oldmere audio walking tours — Hermit Guide",
+  "desc": "Self-guided GPS audio walking tours in Oldmere. Stories where they happened, a guide you can ask, at your own pace.",
+  "sections": [
+   "hero: Oldmere, story by story.",
+   "tours: Pick your walk.",
+   "get-app: Download the Hermit Guide app"
+  ],
+  "links": [
+   "Home -> /preview/fixtures/",
+   "Destinations -> /preview/fixtures/cities/",
+   "See all tours -> #tours",
+   "See all tours -> /preview/fixtures/tours/",
+   "Download on theApp Store -> /preview/fixtures/get-app/",
+   "GET IT ONGoogle Play -> /preview/fixtures/get-app/"
+  ],
+  "cards": []
+ },
+ "fx_lantern": {
+  "status": 200,
+  "h": 1645,
+  "title": "Lantern Bay audio walking tours — Hermit Guide",
+  "desc": "Self-guided GPS audio walking tours in Lantern Bay. Stories where they happened, a guide you can ask, at your own pace.",
+  "sections": [
+   "hero: Lantern Bay, story by story.",
+   "get-app: Download the Hermit Guide app"
+  ],
+  "links": [
+   "Home -> /preview/fixtures/",
+   "Destinations -> /preview/fixtures/cities/",
+   "See all tours -> /preview/fixtures/tours/",
+   "Download on theApp Store -> /preview/fixtures/get-app/",
+   "GET IT ONGoogle Play -> /preview/fixtures/get-app/"
+  ],
+  "cards": []
+ }
+}

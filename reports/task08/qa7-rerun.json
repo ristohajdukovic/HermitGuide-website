@@ -1,0 +1,307 @@
+[
+ [
+  "real: default summary",
+  true,
+  "6 tours \u00b7 1 available now \u00b7 5 coming soon"
+ ],
+ [
+  "real: 6 cards visible",
+  true,
+  ""
+ ],
+ [
+  "theme shortcut \u2192 ?theme=history",
+  true,
+  "http://localhost:8772/preview/tours/?theme=history"
+ ],
+ [
+  "theme shortcut filters to 2",
+  true,
+  "['imperial-vienna', 'dark-history-of-vienna']"
+ ],
+ [
+  "one history entry per committed action",
+  true,
+  ""
+ ],
+ [
+  "chip shown for the theme",
+  true,
+  ""
+ ],
+ [
+  "Back restores the unfiltered catalogue",
+  true,
+  "http://localhost:8772/preview/tours/"
+ ],
+ [
+  "Forward re-applies the filter",
+  true,
+  ""
+ ],
+ [
+  "reload keeps the filter",
+  true,
+  ""
+ ],
+ [
+  "card opens the tour page",
+  true,
+  "http://localhost:8772/preview/tours/imperial-vienna/"
+ ],
+ [
+  "Back from the tour page returns to the filtered catalogue",
+  true,
+  "http://localhost:8772/preview/tours/?theme=history"
+ ],
+ [
+  "language change keeps ?theme=history",
+  true,
+  "http://localhost:8772/preview/de/tours/?theme=history"
+ ],
+ [
+  "German page applies the same filter",
+  true,
+  ""
+ ],
+ [
+  "direct link ?city=vienna&language=en \u2192 1 tour",
+  true,
+  ""
+ ],
+ [
+  "invalid values: notice",
+  true,
+  ""
+ ],
+ [
+  "invalid values removed from the address",
+  true,
+  "http://localhost:8772/preview/tours/?theme=history"
+ ],
+ [
+  "?font=one kept when filtering",
+  true,
+  "http://localhost:8772/preview/tours/?font=one&theme=food"
+ ],
+ [
+  "?font=one still applies one font",
+  true,
+  "one-font js"
+ ],
+ [
+  "typing shows suggestions, no history entry",
+  true,
+  ""
+ ],
+ [
+  "Enter filters the catalogue (?q=oper)",
+  true,
+  "('http://localhost:8772/preview/tours/?q=oper', ['imperial-vienna'])"
+ ],
+ [
+  "search chip shown",
+  true,
+  ""
+ ],
+ [
+  "search ignores case, accents and spaces",
+  true,
+  "['imperial-vienna', 'smells-of-vienna', 'dark-history-of-vienna', 'coffee-houses-of-vienna', 'gardens-and-parks-of-vienna', 'music-of-vienna']"
+ ],
+ [
+  "no-match search: empty state with recovery",
+  true,
+  ""
+ ],
+ [
+  "no-match search: summary \"No tours match\"",
+  true,
+  ""
+ ],
+ [
+  "\"Clear the search\" restores all tours",
+  true,
+  "http://localhost:8772/preview/tours/"
+ ],
+ [
+  "coming-soon suggestion links to the filtered catalogue and its card",
+  true,
+  "/preview/tours/?q=Smells%20of%20Vienna#tour-smells-of-vienna"
+ ],
+ [
+  "home: Enter opens the Tours catalogue with the term",
+  true,
+  "http://localhost:8772/preview/tours/?q=wien"
+ ],
+ [
+  "fixtures: summary with three states",
+  true,
+  "23 tours \u00b7 13 available now \u00b7 2 temporarily unavailable \u00b7 8 coming soon"
+ ],
+ [
+  "fixtures: 12 + 2 + 6 cards before \"Show more\"",
+  true,
+  "20"
+ ],
+ [
+  "Show more reveals the 13th tour and moves focus to it",
+  true,
+  "tour-kiyora-gardens"
+ ],
+ [
+  "Back from a tour keeps \"Show more\" position",
+  true,
+  "21"
+ ],
+ [
+  "price sort disabled with several currencies, with an explanation",
+  true,
+  ""
+ ],
+ [
+  "a price-sort link without a currency explains why it does not apply",
+  true,
+  ""
+ ],
+ [
+  "duration filter: card shows the matching mode",
+  true,
+  "Fits: Full 2 h 20"
+ ],
+ [
+  "sorted cards are in sorted document order (reading and Tab order)",
+  true,
+  ""
+ ],
+ [
+  "EUR price sort: EUR tours ascending first, other currencies after",
+  true,
+  "['\u20ac4.50', '\u20ac5.00', '\u20ac6.50', '\u20ac7.99', '\u20ac8.99', '\u20ac9.99', '\u20ac11.00', '\u20ac12.99']"
+ ],
+ [
+  "country/city conflict explained with both ways out",
+  true,
+  "['Kiyora is not in Northmark, so no tour can match both.\\nRemove Kiyora\\nRemove Northmark']"
+ ],
+ [
+  "conflict resolution keeps the other choice",
+  true,
+  "http://localhost:8772/preview/fixtures/tours/?country=northmark"
+ ],
+ [
+  "desktop: option applies at once (?language=fr)",
+  true,
+  "http://localhost:8772/preview/fixtures/tours/?language=fr"
+ ],
+ [
+  "desktop: groups stay open after a change",
+  true,
+  ""
+ ],
+ [
+  "options with no results are shown disabled",
+  true,
+  "11"
+ ],
+ [
+  "selected option toggles off",
+  true,
+  "http://localhost:8772/preview/fixtures/tours/"
+ ],
+ [
+  "GitHub Pages path: filter from the URL",
+  true,
+  ""
+ ],
+ [
+  "GitHub Pages path: URL keeps the repository prefix",
+  true,
+  "http://localhost:8773/HermitGuide-website/preview/tours/"
+ ],
+ [
+  "GitHub Pages path: card link keeps the prefix",
+  true,
+  "/HermitGuide-website/preview/tours/imperial-vienna/"
+ ],
+ [
+  "GitHub Pages path: home search lands on the prefixed catalogue",
+  true,
+  "http://localhost:8773/HermitGuide-website/preview/tours/?q=oper"
+ ],
+ [
+  "no console errors on desktop runs",
+  true,
+  "[]"
+ ],
+ [
+  "sheet: dialog role and modal",
+  true,
+  ""
+ ],
+ [
+  "sheet: focus moves to its heading",
+  true,
+  ""
+ ],
+ [
+  "sheet: background inert",
+  true,
+  ""
+ ],
+ [
+  "sheet: pending change does not touch the URL",
+  true,
+  "http://localhost:8772/preview/fixtures/tours/"
+ ],
+ [
+  "sheet: Apply shows the pending count",
+  true,
+  "Show 1 tour"
+ ],
+ [
+  "Escape closes and discards",
+  true,
+  ""
+ ],
+ [
+  "focus returns to the Filters button",
+  true,
+  ""
+ ],
+ [
+  "reopened sheet starts from the applied state",
+  true,
+  ""
+ ],
+ [
+  "Apply commits once (?language=it) and closes",
+  true,
+  "http://localhost:8772/preview/fixtures/tours/?language=it"
+ ],
+ [
+  "Cancel keeps the applied state",
+  true,
+  ""
+ ],
+ [
+  "mobile: Filters action next to the result count",
+  true,
+  ""
+ ],
+ [
+  "no console errors on mobile",
+  true,
+  "[]"
+ ],
+ [
+  "no JS: tour and city links usable",
+  true,
+  ""
+ ],
+ [
+  "no JS: search is a form to the catalogue",
+  true,
+  ""
+ ]
+]

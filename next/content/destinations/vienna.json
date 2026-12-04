@@ -1,0 +1,137 @@
+{
+  "id": "vienna",
+  "slug": "vienna",
+  "code": "VIE",
+  "country": "austria",
+  "publication": "published",
+  "order": 10,
+  "name": {
+    "en": "Vienna",
+    "de": "Wien"
+  },
+  "card_art": "cards/vienna.svg",
+  "search_keywords": {
+    "en": "wien vienna austria city",
+    "de": "wien vienna österreich austria stadt city"
+  },
+  "local_name": "Wien",
+  "stamp": {
+    "art": "stamps/imperial-vienna.svg",
+    "issued": 2026
+  },
+  "page": {
+    "hero_title": {
+      "en": "Vienna, story by story.",
+      "de": "Wien, Geschichte für Geschichte."
+    },
+    "hero_lead": {
+      "en": "Self-guided audio walking tours through Vienna. Hear the city's stories where they happened, ask your guide anything, and walk at your own pace.",
+      "de": "Selbstgeführte Audio-Stadtspaziergänge durch Wien. Hör die Geschichten der Stadt dort, wo sie passiert sind, frag deinen Guide alles und geh in deinem eigenen Tempo."
+    },
+    "tours_heading": {
+      "en": "Pick your walk.",
+      "de": "Such dir deinen Spaziergang aus."
+    },
+    "stories_heading": {
+      "en": "The Vienna most visitors walk past.",
+      "de": "Das Wien, an dem die meisten vorbeigehen."
+    },
+    "stories": [
+      "how-mozart-made-a-living",
+      "a-church-built-for-its-patron",
+      "from-meadows-to-the-citys-park",
+      "a-centre-of-jewish-learning",
+      "making-room-on-graben",
+      "pastry-from-bohemian-kitchens"
+    ],
+    "local": {
+      "kicker": {
+        "en": "Know Vienna like a local",
+        "de": "Wien kennen wie die Einheimischen"
+      },
+      "heading": {
+        "en": "Six things most visitors miss.",
+        "de": "Sechs Dinge, die die meisten verpassen."
+      },
+      "lead": {
+        "en": "Small habits and odd facts that make the city easier, and more fun.",
+        "de": "Kleine Gewohnheiten und seltsame Fakten, die die Stadt leichter machen, und lustiger."
+      },
+      "tips": [
+        {
+          "icon": "icons/tip-vienna-fountains.svg",
+          "title": {
+            "en": "Drink from the fountains",
+            "de": "Trink aus den Brunnen"
+          },
+          "text": {
+            "en": "Vienna’s tap water is Alpine spring water. It reaches the city in about 36 hours, without a single pump, and around 1,800 drinking fountains are free to use.",
+            "de": "Wiens Leitungswasser ist Quellwasser aus den Alpen. Es erreicht die Stadt in rund 36 Stunden, ganz ohne Pumpe, und rund 1.800 Trinkbrunnen sind gratis."
+          }
+        },
+        {
+          "icon": "icons/tip-vienna-wine.svg",
+          "title": {
+            "en": "Wine inside the city",
+            "de": "Wein mitten in der Stadt"
+          },
+          "text": {
+            "en": "No other city has more vineyards within its limits, about 700 hectares. A branch hung above a wine tavern’s door means it is open.",
+            "de": "Keine andere Stadt hat mehr Weingärten innerhalb ihrer Grenzen, rund 700 Hektar. Hängt ein Buschen über der Tür eines Heurigen, ist er geöffnet."
+          }
+        },
+        {
+          "icon": "icons/tip-vienna-coffee.svg",
+          "title": {
+            "en": "One coffee, three hours",
+            "de": "Ein Kaffee, drei Stunden"
+          },
+          "text": {
+            "en": "In a coffee house you can stay all afternoon on one cup. The water comes free. UNESCO calls it a place where “only the coffee is found on the bill”.",
+            "de": "Im Kaffeehaus kannst du mit einer Tasse den ganzen Nachmittag bleiben. Das Wasser gibt’s gratis dazu. Die UNESCO nennt es einen Ort, an dem „nur der Kaffee auf der Rechnung steht“."
+          }
+        },
+        {
+          "icon": "icons/tip-vienna-einspanner.svg",
+          "title": {
+            "en": "Order an Einspänner",
+            "de": "Bestell einen Einspänner"
+          },
+          "text": {
+            "en": "A mokka under a cap of whipped cream, first made so carriage drivers’ coffee stayed warm on the coach box.",
+            "de": "Ein Mokka unter einer Haube aus Schlagobers, einst erfunden, damit der Kaffee der Kutscher auf dem Kutschbock warm blieb."
+          }
+        },
+        {
+          "icon": "icons/tip-vienna-naschmarkt.svg",
+          "title": {
+            "en": "Saturday at the Naschmarkt",
+            "de": "Samstag am Naschmarkt"
+          },
+          "text": {
+            "en": "Every Saturday from 6:30, around 400 sellers fill the flea market by U4 Kettenbrückengasse. Come early for the best finds.",
+            "de": "Jeden Samstag ab 6:30 füllen rund 400 Händlerinnen und Händler den Flohmarkt bei der U4 Kettenbrückengasse. Komm früh für die besten Funde."
+          }
+        },
+        {
+          "icon": "icons/tip-vienna-tram-71.svg",
+          "title": {
+            "en": "“Taking the 71”",
+            "de": "„Mit dem 71er fahren“"
+          },
+          "text": {
+            "en": "Tram 71 once carried coffins to the Central Cemetery, so locals still say it of someone who has died. Beethoven and Schubert were moved there in 1888.",
+            "de": "Die Straßenbahnlinie 71 brachte einst Särge zum Zentralfriedhof, deshalb sagen Wiener das bis heute über jemanden, der gestorben ist. Beethoven und Schubert wurden 1888 dorthin umgebettet."
+          }
+        }
+      ]
+    },
+    "plan_tour": "imperial-vienna",
+    "faqs": [
+      "is-there-a-free-audio-guide-for-vienna",
+      "whats-the-best-self-guided-walk-for-a-first-visit",
+      "do-i-need-mobile-data-in-vienna",
+      "audio-guide-or-guided-tour-in-vienna"
+    ]
+  }
+}

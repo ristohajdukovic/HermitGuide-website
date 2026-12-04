@@ -716,3 +716,21 @@ Grid: 3 columns ≥1181px, 2 at 621–1180px, 1 below.
 ### 19.4 Targets and text
 
 Chips, shortcuts, group toggles, Show more and notice buttons ≥44px tall, filter options 40px on desktop and 44px below 981px; no text below 13px in cards, counts or options; tested 320–2560px, 844×390, EN/DE, default and `?font=one`.
+
+## 20. Destinations (Task 08, review preview)
+
+### 20.1 Directory
+
+Hero: “Where will you walk?”, destination-independent lead, destination search (the search field component; a clear button replaces the search icon while there is a term). Then “All destinations” with a live count (`role=status`) and, when useful, availability choices (pill buttons with `aria-pressed`, 44px). Cards in a 4-column grid (3 ≤1180px, 2 ≤860px, 1 ≤480px), grouped under mono country headings with counts when grouping applies. No departure board on the directory. Empty search: message with the term and “Show all destinations” / “Browse all tours”.
+
+### 20.2 Destination card
+
+Stamp card: artwork (5:4; 5:2 on phones) with a Coming soon / Temporarily unavailable badge where it applies, country (mono), name (wraps, never truncated), one line per count (available in bold; upcoming and unavailable muted), and one action (“Explore X →” or “Browse tours in X →”). Announced places without a page have no link and no action.
+
+### 20.3 Destination page
+
+Hero with the red status line (country · counts) and state-dependent actions; Tours in X with availability sections (mono headings with counts, the same as the catalogue); Explore by interest (theme pills with counts); Stories; Local information; Plan your walk (named after its tour); FAQ; Related destinations (destination cards); a centred final action. Sections without content are not rendered, so there are no empty headings or gaps.
+
+### 20.4 Checks
+
+320–2560px, 844×390, EN/DE, default and `?font=one`: no overflow, actions and choices ≥44px, no text below 13px, contrast ≥4.5:1 on all sampled text (Chromium only).

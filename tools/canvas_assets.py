@@ -37,7 +37,8 @@ COMPONENTS = {'function HermitWalk(section)': 'src/components/hermit-walk/hermit
               'const HG_DEMO = (function ()': 'src/components/demo-player/demo-player.js',
               'const HG_TEXT = {': 'src/components/catalogue/text.js',              # Task 07
               'const HG_CAT = (function ()': 'src/components/catalogue/catalogue.js',
-              'const HG_TOURS = (function ()': 'src/components/catalogue/tours-page.js'}
+              'const HG_TOURS = (function ()': 'src/components/catalogue/tours-page.js',
+              'const HG_DIR = (function ()': 'src/components/destinations/directory.js'}       # Task 08
 REVIEW = False
 
 

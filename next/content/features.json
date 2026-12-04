@@ -1,0 +1,28 @@
+[
+  {
+    "id": "stops-stories",
+    "icon": "icons/feature-stops-stories.svg",
+    "shared_with_app": true,
+    "included": true
+  },
+  {
+    "id": "pace",
+    "icon": "icons/feature-pace.svg",
+    "requires": "durations",
+    "shared_with_app": true,
+    "included": true
+  },
+  {
+    "id": "detours",
+    "icon": "icons/feature-detours.svg",
+    "requires": "confirmed_detours",
+    "shared_with_app": true,
+    "included": true
+  },
+  {
+    "id": "offline",
+    "icon": "icons/feature-offline.svg",
+    "shared_with_app": true,
+    "included": true
+  }
+]

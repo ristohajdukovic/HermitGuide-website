@@ -124,7 +124,10 @@ def main():
     check('tour pages generated (EN, DE)', all(page(src1, n) and page(src1, n, 'de') for n in ('PM-Tour-Hoshimura-Rooftops', 'PM-Tour-Hoshimura-Guilds')))
     check('pages registered once, automatically', reg1['PM-Tour-Hoshimura-Rooftops']['path'] == '/tours/hoshimura-rooftops/' and reg1['PM-City-Hoshimura']['path'] == '/cities/hoshimura/')
     cities = page(src1, 'PM-Cities')
-    check('destination card added with generated count', re.search(r'<h3 class="lc-t">Hoshimura</h3><div class="lc-foot"><span class="mono lc-len">2 tours</span>', cities))
+    if 'dir-grid' in cities:     # Task 08 directory card: one line per count
+        check('destination card added with generated count', re.search(r'<h3 class="lc-t">Hoshimura</h3><div class="dc-lines"><span class="dc-n dc-available">2 tours available</span>', cities))
+    else:
+        check('destination card added with generated count', re.search(r'<h3 class="lc-t">Hoshimura</h3><div class="lc-foot"><span class="mono lc-len">2 tours</span>', cities))
     check('country count updated (Asterra 3 → 5 available)', opt(src0, 'Asterra')[0] == 3 and opt(src1, 'Asterra')[0] == 5, f'{opt(src0, "Asterra")} → {opt(src1, "Asterra")}')
     check('new theme filter option and count', opt(src0, 'Architecture') is None and opt(src1, 'Architecture') == (2, 0), str(opt(src1, 'Architecture')))
     check('new theme in German', opt(src1, 'Architektur', 'de') == (2, 0))
@@ -136,7 +139,10 @@ def main():
     hi_de = index(src1, 'PM-Tours', 'HG_INDEX', 'de')
     check('German search entries', any(r['title'] == 'Dächer von Hoshimura' and 'Stadt' not in r['sub'] for r in hi_de))
     dest = page(src1, 'PM-City-Hoshimura')
-    check('destination page lists its tours', dest.count('class="tourcard"') == 2 and 'Two tours today.' in dest)
+    if 'class="dt"' in dest:     # Task 08: several available tours use the catalogue card grid
+        check('destination page lists its tours', dest.count('class="stamp lc cx-card"') == 2 and 'Two tours today.' in dest)
+    else:
+        check('destination page lists its tours', dest.count('class="tourcard"') == 2 and 'Two tours today.' in dest)
     check('stories link to the tour route anchors', 'PM-Tour-Hoshimura-Rooftops.dc.html#story-01-02' in dest and 'PM-Tour-Hoshimura-Rooftops.dc.html#story-03-04' in dest)
     tour = page(src1, 'PM-Tour-Hoshimura-Rooftops')
     check('metadata from the record (EN)', '<title>Hoshimura Rooftops audio walking tour — Hermit Guide</title>' in tour)

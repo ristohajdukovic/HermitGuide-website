@@ -691,3 +691,49 @@ Available (first) → Temporarily unavailable (page kept, price for reference, n
 ### 17.8 Homepage and other links
 
 Explore by interest (shown only when `homepage.interest.min_themes` themes have tours on sale) ends each theme with “All <theme> tours” → `/tours/?theme=<id>`. Destination pages keep their “See all tours” link to the whole catalogue (Task 08 redesigns them).
+
+## 18. Destinations: directory and destination pages (Task 08, review preview)
+
+Status: implemented in `next/`, shown at `/preview/cities/` and `/preview/cities/{slug}/`; the default site keeps the Task 05 directory until promotion. Renderers: `tools/content/render.py` (“destinations v2”); browser script `components/destinations/directory.js` (`HG_DIR`, uses `HG_TEXT`).
+
+### 18.1 Destination state (derived, never typed)
+
+| State | Rule (listed tours = published tours of the destination) | Directory card | Page |
+|---|---|---|---|
+| available | at least one tour available now | “N tours available” (+ upcoming / unavailable lines) | hero “Explore tours in X”, “Browse all tours in X” |
+| soon | none available, at least one coming soon | badge Coming soon, “N tours coming soon” | “See upcoming tours”; final “X is on the way.” |
+| paused | only temporarily unavailable tours | badge, “N tours temporarily unavailable” | final points to tours available elsewhere |
+| editorial | published page (`page` content), no listed tours | “No tours yet” | no tours section; final “Browse all destinations” |
+| announced | published, no page, no tours | badge Coming soon, no link | — |
+
+Counts are generated per state and never merged (“5 tours” is never written for five announced tours). A card links to the destination page when there is one; otherwise, if it has listed tours, to the catalogue filtered to it (`/tours/?city={slug}`); otherwise it has no link. Draft and archived tours never count; archiving a destination's last tour turns its page editorial.
+
+### 18.2 Directory order, grouping, search
+
+- **Order:** record `order` (editorial priority), then the localized name (accent- and case-insensitive), then id.
+- **Grouping:** by country only when there are several countries and at least one has several destinations (otherwise the country stays on each card). Countries follow the order of their first destination; each heading shows its visible count.
+- **Availability choices** (All destinations · Available now · Coming soon) appear only when the directory has both available and upcoming/announced destinations. “Available now” = state available; “Coming soon” = soon or announced; paused and editorial destinations appear under All.
+- **Search** (`HG_TEXT`, the catalogue's normalisation): destination names in every website language, local name, country names in every language, country and destination codes, and the record's `search_keywords` (where geographical aliases such as “praha” live). All words must match; accents, case and spaces are ignored. Wien and Vienna find the same destination.
+- **URL:** `/cities/?q=…&availability=available|coming-soon`. Typing updates the address with `replaceState`; an availability choice adds one history entry; Back/Forward re-read it; unknown values and punctuation-only terms are dropped; other parameters (`font=one`) are kept; language links keep the query. Without JavaScript every card and link is present.
+- The directory has no departure board: it repeated the cards below it. The homepage board is unchanged.
+
+### 18.3 Destination page sections (one template: `templates/destination.dc.html`)
+
+| # | Section | Shown when | Source |
+|---|---|---|---|
+| 1 | Hero | always | `page.hero_title`, `page.hero_lead`; status line from the country and counts; actions by state (18.1) |
+| 2 | Tours in X | listed tours | Available now → Temporarily unavailable → Coming soon; one available tour uses the tour card, several the catalogue card grid; at most `site.json → destination.tours_max` (6) per section, then “Browse all N tours in X” → `/tours/?city={slug}` |
+| 3 | Explore by interest | ≥ `destination.themes_min_tours` (3) tours available now and ≥2 themes among its listed tours | themes of its listed tours; count = tours with that theme (a multi-theme tour counts once in each); link `/tours/?city={slug}&theme={id}` |
+| 4 | Stories | stories exist | `page.stories` (editorial selection) or else published stories whose `destination` is this one (at most `destination.stories_max`, 6); story links unchanged (route anchors) |
+| 5 | Local information | `page.local` | unchanged |
+| 6 | Plan your visit | `page.plan` (destination-wide rows `{label, text}`) | none exist yet, so hidden |
+| 6b | Plan your walk: {tour} | `page.plan_tour` names a tour of this destination with a page | start, end, durations, tickets of **that tour only**, headed with its name and “These details apply to this tour only.”, linking to the tour |
+| 7 | FAQ | `page.faqs` | destination-scoped FAQ records |
+| 8 | Related destinations | any | `page.related` (explicit ids) first; otherwise same country, then other destinations with tours available now; never the current one; published only; at most `destination.related_max` (3); destination cards |
+| 9 | Final action | always | by state (18.1); available: “Browse all tours in X” + “Get the app” page link. No store-badge band, so the shared footer shows its single download block |
+
+Metadata by state: `seo.dest.title.*` / `seo.dest.description.*` (an upcoming or editorial page never claims tours you can take). Canonical URLs, slugs and the sitemap rules are unchanged.
+
+### 18.4 Adding a destination
+
+Add the destination record (and country if new); give it `page` content for a page. Cards, counts, grouping, ordering, search, filtered links, themes, related destinations and metadata follow automatically. No page-specific CSS, script or template.

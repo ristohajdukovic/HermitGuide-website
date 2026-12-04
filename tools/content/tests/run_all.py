@@ -31,6 +31,7 @@ run('website languages from locales.json (hypothetical third locale)', [sys.exec
 run('homepage adapts to any catalogue', [sys.executable, str(ROOT / 'tools/content/tests/test_homepage.py')])
 run('Task 06: walk, departure board, phone demo', [sys.executable, str(ROOT / 'tools/content/tests/test_task06.py')])
 run('Task 07: catalogue engine, data and sizes', [sys.executable, str(ROOT / 'tools/content/tests/test_task07.py')])
+run('Task 08: destination directory and pages', [sys.executable, str(ROOT / 'tools/content/tests/test_task08.py')])
 run('counts and currency formats', [sys.executable, str(ROOT / 'tools/content/tests/test_counts.py')])
 with tempfile.TemporaryDirectory() as a, tempfile.TemporaryDirectory() as b:
     for d in (a, b):

@@ -1,0 +1,11 @@
+         review copy next/css/site.css differs from the upload: upload it and record it at promotion
+PENDING  /_blob/5a6d20d3d9817f3aeca342e45f44896c  src/css/site.css  uploaded e74401eec721  repository b62ab9227fae  (32 pages)
+ok       /_blob/772d5becbd8ed4de3e480e780a5aaabc  src/img/hermit-guide-icon.svg  uploaded 4ff3280bbac6  repository 4ff3280bbac6  (32 pages)
+ok       /_blob/7b4611e2b95730090f251eb7a48a4f15  src/components/hermit-walk/hermit-walk.svg  uploaded ffa119b8bb7c  repository ffa119b8bb7c  (2 pages)
+ok       inline src/components/hermit-walk/hermit-walk.js (a22176e8a31c)  in 2 pages
+ok       inline src/components/demo-player/demo-player.js (1f6224ae3ce8)  in 6 pages
+ok       inline src/components/catalogue/text.js (61fdc2713703)  in 6 pages
+ok       inline src/components/catalogue/catalogue.js (2874cb02dd32)  in 2 pages
+ok       inline src/components/catalogue/tours-page.js (91d01a5761f2)  in 2 pages
+ok       inline next/components/destinations/directory.js (501f458cc2f6)  in 2 pages
+canvas assets: 3 uploads used, 0 problem(s)

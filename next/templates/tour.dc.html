@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>[[hg:t:seo.tour.title]]</title>
+<meta name="description" content="[[hg:text field=seo_description]]">
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/5a6d20d3d9817f3aeca342e45f44896c">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&amp;family=Caveat:wght@500..700&amp;family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&amp;display=swap">
+<style>
+body{margin:0}
+:where(a){color:inherit}
+</style>
+</helmet>
+<div class="{{pmCls}}">
+[[hg:header]]
+<main id="top" tabindex="-1" inert="{{menuOpen}}">
+<section class="hero" aria-labelledby="tour-h">
+<div class="wrap hero-grid">
+<div class="hero-copy">
+[[hg:crumbs]]
+<h1 id="tour-h" class="serif d1">[[hg:v field=title]]</h1>
+<p class="lead">[[hg:v field=summary]]</p>
+[[hg:facts]]
+<div class="hero-buy">[[hg:price]][[hg:tour_cta]]</div>
+</div>
+[[hg:if:demo]]
+<div class="hero-media"><div class="phone hero-ph" role="group" aria-label="Audio demo">
+<div class="screen light" style="height: 748px;"><span class="notch" aria-hidden="true"></span>
+<div class="sbar" aria-hidden="true"><span>9:41</span><svg width="44" height="14" viewBox="0 0 44 14" aria-hidden="true"><rect x="0" y="9" width="3" height="5" rx="1" fill="currentColor"></rect><rect x="5" y="6" width="3" height="8" rx="1" fill="currentColor"></rect><rect x="10" y="3" width="3" height="11" rx="1" fill="currentColor"></rect><rect x="15" y="0" width="3" height="14" rx="1" fill="currentColor"></rect><rect x="23" y="2" width="20" height="10" rx="3" fill="none" stroke="currentColor" stroke-width="1.5"></rect><rect x="25" y="4" width="14" height="6" rx="1.5" fill="currentColor"></rect></svg></div>
+<div class="np">
+<div style="display: flex; justify-content: space-between; align-items: center;"><span class="mono" style="font-size: 11px;">[[hg:phone part=tour]]</span><span class="pill" style="font-size: 11px; padding: 3px 9px;">[[hg:phone part=stop_of]]</span></div>
+<div class="np-art"><div class="stamp"><div class="stamp-in"><div class="stamp-art">[[hg:phone part=art]]</div><div class="stamp-row"><span class="stamp-name">[[hg:phone part=stamp_name]]</span><span class="stamp-val">N°01</span></div><span class="stamp-iss">[[hg:phone part=stamp_iss]]</span></div></div></div>
+<div style="display: flex; flex-direction: column; gap: 2px;">
+<div style="display: flex; align-items: center; gap: 10px;"><p class="serif" style="font-size: 28px; line-height: 1;">[[hg:phone part=stop_name]]</p><sc-if value="{{playing}}" hint-placeholder-val="{{ false }}"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span></sc-if></div>
+<span class="mono" style="font-size: 10px;">[[hg:phone part=here]]</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px;">
+<div class="np-bar" role="progressbar" aria-label="Story progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{progPct}}" aria-valuetext="{{posLabel}}"><i style="width: {{progPct}}%;"></i></div>
+<div style="display: flex; justify-content: space-between;"><span class="mono" style="font-size: 10px;">{{posLabel}}</span><span class="mono" style="font-size: 10px;">Device voice</span></div>
+</div>
+<div class="np-ctrl">
+<button type="button" class="sk" aria-label="Previous sentence" onClick="{{back}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 18l-6-6 6-6M19 18l-6-6 6-6"></path></svg></button>
+<button type="button" class="pl" aria-label="{{playLabel}}" onClick="{{togglePlay}}"><sc-if value="{{playing}}" hint-placeholder-val="{{ false }}"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"></rect><rect x="14" y="5" width="4" height="14" rx="1"></rect></svg></sc-if><sc-if value="{{paused}}" hint-placeholder-val="{{ true }}"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"></path></svg></sc-if></button>
+<button type="button" class="sk" aria-label="Next sentence" onClick="{{fwd}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 6l6 6-6 6M5 6l6 6-6 6"></path></svg></button>
+</div>
+<p class="np-cap">{{caption}}</p><p class="sr" role="status">{{demoStatus}}</p>
+<sc-if value="{{noVoice}}" hint-placeholder-val="{{ false }}"><a class="np-how" href="PM-How.dc.html">How it works</a></sc-if>
+[[hg:if:demo_qa]]
+<p class="np-ask-cap">In the app, you can ask about this stop.</p>
+[[hg:endif]]
+</div>
+</div></div></div>
+[[hg:endif]]
+</div>
+</section>
+
+<section id="route" class="sec band" aria-labelledby="route-h">
+<div class="wrap">
+<div class="sbs-head"><span class="mono">The route</span><h2 id="route-h" class="serif d2">[[hg:route_heading]]</h2><p class="lead">[[hg:route_lead]]</p></div>
+[[hg:route]]
+</div>
+</section>
+
+<section id="included" class="sec" aria-labelledby="inc-h">
+<div class="wrap">
+<div class="sbs-head"><span class="mono">What's included</span><h2 id="inc-h" class="serif d2">Everything for the walk.</h2></div>
+[[hg:included]]
+</div>
+</section>
+
+[[hg:if:faqs]]
+<section id="faq" class="sec band" aria-labelledby="tfaq-h">
+<div class="wrap two faq-two">
+<div class="faq-side"><span class="mono">FAQ</span><h2 id="tfaq-h" class="serif d2">Before you go</h2><p class="lead">The questions we hear most about this tour.</p><a class="btn btn-line faq-all" href="PM-FAQ.dc.html">See all questions</a></div>
+<div class="faq">[[hg:faq]]</div>
+</div>
+</section>
+[[hg:endif]]
+
+<section id="get-app" class="getapp" aria-labelledby="dl-h">
+<div class="wrap getapp-in">
+<span class="getapp-icon"><img src="/_blob/772d5becbd8ed4de3e480e780a5aaabc" alt=""></span>
+<h2 id="dl-h" class="serif getapp-h">Download the Hermit Guide app</h2>
+<div class="getapp-btns"><a class="sbadge" href="#app-store"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"></rect><path d="M10.5 18.5h3"></path></svg><span><small>Download on the</small><b>App Store</b></span></a><a class="sbadge" href="#google-play"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 3v18l14.5-9z"></path></svg><span><small>GET IT ON</small><b>Google Play</b></span></a></div>
+</div>
+</section>
+</main>
+[[hg:footer]]
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"askPlanned": {"editor": "boolean", "default": false, "section": "Content"}, "showReviews": {"editor": "boolean", "default": false, "section": "Content"}, "oneFont": {"editor": "boolean", "default": false, "section": "Typography"}, "$preview": {"width": 1440, "height": 4200}}'>
+[[hg:js:demo]]
+[[hg:js:component name=demo-player/demo-player.js]]
+[[hg:js:nav]]
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    HG_NAV.init(this);
+    this.state = { menuOpen: false };
+    HG_DEMO.init(this);
+  }
+  renderVals() {
+    const s = this.state;
+    return {
+      ...HG_NAV.vals(this),
+      ...HG_DEMO.vals(this, { play: [[hg:js:text:phone.play]], end: [[hg:js:text:phone.caption_end]] }),
+      askPlanned: !!this.props.askPlanned, pmCls: this.props.oneFont ? 'pm one-font' : 'pm',
+      showReviews: !!this.props.showReviews
+    };
+  }
+}
+</script>
+</body>
+</html>

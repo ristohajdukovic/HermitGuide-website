@@ -540,6 +540,219 @@ class Renderer:
     def city_cards(self):
         return ''.join(self.city_card(d) for d in self.cat.destinations if d['publication'] == 'published')
 
+    # ------------------------------------------------------------------------------- destinations v2 (Task 08)
+    # Directory and destination pages. States, counts, ordering, related destinations and filtered catalogue links are
+    # derived here from the records; CONTENT.md "Destinations" documents the rules. v1 renderers above stay unchanged.
+    def dest_state(self, d):
+        """available (tours on sale) · soon (upcoming tours only) · paused (only temporarily unavailable tours) ·
+        editorial (a published page, no listed tours) · announced (published, no page, no tours: an announced place)"""
+        if d['_available']:
+            return 'available'
+        if d['_soon']:
+            return 'soon'
+        if d['_paused']:
+            return 'paused'
+        return 'editorial' if d['_page'] else 'announced'
+
+    def dest_sorted(self, dests):
+        """editorial priority (record order) first, then the localized name (case- and accent-insensitive)"""
+        import unicodedata
+        key = lambda x: unicodedata.normalize('NFD', x).encode('ascii', 'ignore').decode().lower()
+        return sorted(dests, key=lambda d: (d.get('order', 10 ** 6), key(self.L(d['name'])), d['id']))
+
+    def dest_list(self):
+        return self.dest_sorted([d for d in self.cat.destinations if d['publication'] == 'published'])
+
+    def dest_catalogue_href(self, d, theme=None):
+        """the Tours catalogue filtered by this destination (and a theme): the Task 07 URL contract, stable ids"""
+        q = f'?city={d["slug"]}' + (f'&theme={theme}' if theme else '')
+        return self.cat.static_link('PM-Tours') + q
+
+    def dest_counts(self, d):
+        parts = []
+        if d['_available']:
+            parts.append(self.ui('city.count.available', n=len(d['_available'])))
+        if d['_soon']:
+            parts.append(self.ui('city.count.soon', n=len(d['_soon'])))
+        if d['_paused']:
+            parts.append(self.ui('city.count.paused', n=len(d['_paused'])))
+        return parts
+
+    def city_card_v2(self, d, i=None):
+        """Destination stamp card: country, name, artwork, availability, counts, one action. A destination with a page
+        links to it; one without a page but with tours opens the filtered catalogue; otherwise no link."""
+        art = self.stamp_art(d['card_art']) if d.get('card_art') else ''
+        name, country = esc(self.L(d['name'])), esc(self.dest_view(d, 'country'))
+        state = self.dest_state(d)
+        # the card id is the slug, as before: search results link to PM-Cities#<slug> for destinations without a page
+        li = f'<li class="{{{{d{i}}}}}" id="{d["slug"]}">' if i is not None else '<li class="lc-li">'
+        badge = {'soon': 'status.coming_soon', 'announced': 'status.coming_soon', 'paused': 'status.temporarily_unavailable'}.get(state)
+        badge = f'<span class="stamp-badge soonb">{esc(self.ui(badge))}</span>' if badge else ''
+        art_box = f'<div class="stamp-art">{art}{badge}</div>' if art else (f'<div class="dc-noart">{badge}</div>' if badge else '')
+        counts = self.dest_counts(d)
+        if state == 'editorial':
+            counts = [self.ui('city.count.none')]
+        lines = ''.join(f'<span class="dc-n dc-{k}">{esc(x)}</span>' for k, x in zip(
+            [k for k in ('available', 'soon', 'paused') if d['_' + k]] if state != 'editorial' else ['none'], counts))
+        lines = f'<div class="dc-lines">{lines}</div>' if lines else ''
+        head = f'<span class="mono lc-tags">{country}</span><h3 class="lc-t">{name}</h3>'
+        if d['_page'] or d['_tours']:
+            href = self.href('destination', d['id']) if d['_page'] else self.dest_catalogue_href(d)
+            go = self.ui('city.explore', name=self.L(d['name'])) if d['_page'] else self.ui('city.browse', name=self.L(d['name']))
+            return (f'{li}<a class="stamp lc dc-card dc-{state}" href="{href}"><div class="stamp-in">{art_box}{head}{lines}'
+                    f'<div class="lc-foot"><span class="cc-go">{esc(go)} <span aria-hidden="true">→</span></span></div></div></a></li>')
+        soon = esc(self.ui('status.coming_soon'))
+        return (f'{li}<div class="stamp lc lc-soon-card dc-card dc-{state}" role="group" aria-label="{esc_attr(self.ui("card.soon_label", name=self.L(d["name"])))}">'
+                f'<div class="stamp-in">{art_box}{head}<div class="lc-foot"><span class="mono lc-soon">{soon}</span></div></div></div></li>')
+
+    def dest_grouped(self):
+        """Group by country only when it helps: several countries and at least one with several destinations."""
+        ds = self.dest_list()
+        by = {}
+        for d in ds:
+            by.setdefault(d['country'], []).append(d)
+        return len(by) > 1 and any(len(v) > 1 for v in by.values()), by, ds
+
+    def city_directory(self):
+        grouped, by, ds = self.dest_grouped()
+        idx = {d['id']: i for i, d in enumerate(ds)}
+        if not grouped:
+            return '<ul class="lc-grid cities-grid dir-grid">' + ''.join(self.city_card_v2(d, idx[d['id']]) for d in ds) + '</ul>'
+        out = []
+        for gi, (cid, items) in enumerate(by.items()):       # countries in the order of their first destination
+            c = self.cat.get('country', cid)
+            out.append(f'<section class="dir-group" hidden="{{{{gh{gi}}}}}" aria-labelledby="dir-c-{cid}"><h2 id="dir-c-{cid}" class="dir-ch">'
+                       f'<span>{esc(self.L(c["name"]))}</span><span class="dir-cn">{{{{gn{gi}}}}}</span></h2>'
+                       f'<ul class="lc-grid cities-grid dir-grid">' + ''.join(self.city_card_v2(d, idx[d['id']]) for d in items) + '</ul></section>')
+        return ''.join(out)
+
+    def js_destinations(self):
+        grouped, by, ds = self.dest_grouped()
+        names = lambda rec: ' '.join(sorted({v for v in (rec.get('name') or {}).values() if isinstance(v, str)}))
+        rows = []
+        for i, d in enumerate(ds):
+            c = self.cat.get('country', d['country'])
+            text = ' '.join(x for x in [names(d), d.get('local_name') or '', names(c), c.get('code') or '', d.get('code') or '',
+                                         ' '.join(v for v in (d.get('search_keywords') or {}).values() if isinstance(v, str))] if x)
+            rows.append({'i': i, 'id': d['id'], 'slug': d['slug'], 'state': self.dest_state(d), 'country': d['country'],
+                         'g': list(by).index(d['country']) if grouped else -1, 'text': text})
+        states = {r['state'] for r in rows}
+        avail = []          # availability choices only when they separate something
+        if 'available' in states and states & {'soon', 'announced'}:
+            avail = [{'id': '', 'label': self.ui('dir.filter.all')}, {'id': 'available', 'label': self.ui('dir.filter.available')},
+                     {'id': 'coming-soon', 'label': self.ui('dir.filter.soon')}]
+        labels = {k.replace('.', '_'): self.ui('dir.' + k) for k in ('count.one', 'count.other', 'none_q', 'none_filter', 'reset', 'reset_all', 'filter.label')}
+        labels['placeholder'] = self.ui('dir.search.placeholder')
+        data = {'dests': rows, 'groups': len(by) if grouped else 0, 'avail': avail, 'labels': labels}
+        return f'const HG_DESTDATA = {js(data)};'
+
+    # destination page ----------------------------------------------------------------------------------------
+    def dest_status_line(self, d):
+        parts = [self.dest_view(d, 'country')] + self.dest_counts(d)
+        if self.dest_state(d) == 'editorial':
+            parts.append(self.ui('city.count.none'))
+        if self.dest_state(d) == 'announced':
+            parts.append(self.ui('status.coming_soon'))
+        return ' · '.join(parts)
+
+    def dest_hero_ctas(self, d):
+        name, st = self.L(d['name']), self.dest_state(d)
+        dirs = f'<a class="btn btn-line" href="{self.cat.static_link("PM-Cities")}">{esc(self.ui("dest.cta.destinations"))}</a>'
+        if st == 'available':
+            return (f'<a class="btn btn-red" href="#tours">{esc(self.ui("dest.cta.explore", name=name))}</a>'
+                    f'<a class="btn btn-line" href="{self.dest_catalogue_href(d)}">{esc(self.ui("dest.cta.browse_all", name=name))}</a>')
+        if st == 'soon':
+            return f'<a class="btn btn-red" href="#tours">{esc(self.ui("dest.cta.upcoming"))}</a>{dirs}'
+        if st == 'paused':
+            return f'<a class="btn btn-line" href="#tours">{esc(self.ui("dest.cta.paused"))}</a>{dirs}'
+        return dirs
+
+    def dest_tour_sections(self, d):
+        """Available now → temporarily unavailable → coming soon. One available tour: the stronger tour card; several: the
+        catalogue card grid. Each section shows at most site.json destination.tours_max cards and then links to the
+        filtered catalogue, whose count is the real total."""
+        cap = int((self.cat.site.get('destination') or {}).get('tours_max', 6))
+        name = self.L(d['name'])
+        out = []
+        for key, head, items in (('available', 'filter.available_now', d['_available']), ('paused', 'status.temporarily_unavailable', d['_paused']),
+                                 ('soon', 'status.coming_soon', d['_soon'])):
+            if not items:
+                continue
+            shown = items[:cap]
+            if key == 'available' and len(items) == 1 and items[0]['_page']:
+                body = self.tour_cards(shown, 'destination')
+            else:
+                body = '<ul class="lc-grid cx-grid dt-grid">' + ''.join(self.lc_card_v2(t, 0, bound=False) for t in shown) + '</ul>'
+            more = ''
+            if len(items) > len(shown):
+                more = (f'<p class="dt-more"><a class="btn btn-line" href="{self.dest_catalogue_href(d)}">'
+                        f'{esc(self.ui("dest.more", n=len(d["_tours"]), name=name))}</a></p>')
+            out.append(f'<div class="dt-sec dt-{key}"><h3 class="cx-sec-h"><span>{esc(self.ui(head))}</span><span class="cx-sec-n">{len(items)}</span></h3>{body}{more}</div>')
+        return ''.join(out)
+
+    def dest_theme_list(self, d):
+        """Themes of the destination's listed tours (each tour counted once per theme: the count is what the filtered
+        catalogue link shows); empty unless the destination has at least destination.themes_min_tours tours available
+        now and its tours span two themes."""
+        cfg = self.cat.site.get('destination') or {}
+        ts = d['_tours']
+        if len(d['_available']) < int(cfg.get('themes_min_tours', 3)):
+            return []
+        out = []
+        for th in self.cat.themes:
+            n = len({t['id'] for t in ts if th['id'] in t['themes']})
+            if n:
+                out.append((th, n))
+        return out if len(out) >= 2 else []
+
+    def dest_themes(self, d):
+        return '<ul class="cx-themes-l">' + ''.join(
+            f'<li><a class="cx-theme" href="{esc_attr(self.dest_catalogue_href(d, th["id"]))}" aria-label="{esc_attr(self.L(th["name"]) + ", " + self.ui("count.tours", n=n))}">'
+            f'<span class="cx-theme-l">{esc(self.L(th["name"]))}</span><span class="cx-theme-n">{n}</span></a></li>' for th, n in self.dest_theme_list(d)) + '</ul>'
+
+    def dest_story_list(self, d):
+        """the page's editorial selection when it has one; otherwise published stories of this destination (at most 6)"""
+        page = d.get('page') or {}
+        if page.get('stories'):
+            return [self.cat.get('story', s) for s in page['stories']]
+        cap = int((self.cat.site.get('destination') or {}).get('stories_max', 6))
+        return [s for s in self.cat.stories if s.get('destination') == d['id'] and s.get('publication', 'published') == 'published'][:cap]
+
+    def dest_plan_tour(self, d):
+        t = self.cat.get('tour', (d.get('page') or {}).get('plan_tour')) if (d.get('page') or {}).get('plan_tour') else None
+        return t if t and t.get('_page') and t['destination'] == d['id'] else None
+
+    def dest_related(self, d):
+        """explicit page.related first; otherwise same country, then other destinations with tours available now; never
+        the current one, only published, at most destination.related_max (3)"""
+        cap = int((self.cat.site.get('destination') or {}).get('related_max', 3))
+        pub = [x for x in self.dest_list() if x['id'] != d['id']]
+        rel = (d.get('page') or {}).get('related')
+        if rel:
+            ids = [r for r in rel if any(x['id'] == r for x in pub)]
+            return [next(x for x in pub if x['id'] == r) for r in ids][:cap]
+        same = [x for x in pub if x['country'] == d['country']]
+        other = [x for x in pub if x['country'] != d['country'] and x['_available']]
+        return (same + other)[:cap]
+
+    def dest_final(self, d):
+        name, st = self.L(d['name']), self.dest_state(d)
+        app = f'<a class="btn btn-line" href="{self.cat.static_link("PM-GetApp")}">{esc(self.ui("dest.final.app"))}</a>'
+        dirs = f'<a class="btn btn-line" href="{self.cat.static_link("PM-Cities")}">{esc(self.ui("dest.cta.destinations"))}</a>'
+        if st == 'available':
+            btns = f'<a class="btn btn-red" href="{self.dest_catalogue_href(d)}">{esc(self.ui("dest.cta.browse_all", name=name))}</a>{app}'
+        elif st in ('soon', 'paused'):
+            btns = f'<a class="btn btn-red" href="{self.cat.static_link("PM-Tours")}?availability=available">{esc(self.ui("dest.final.available_elsewhere"))}</a>{dirs}'
+        else:
+            btns = dirs
+        return (f'<h2 id="final-h" class="serif d2">{esc(self.ui("dest.final.h." + st, name=name))}</h2>'
+                f'<p class="lead">{esc(self.ui("dest.final.lead." + st, name=name))}</p><div class="btn-row">{btns}</div>')
+
+    def dest_meta(self, d, part):
+        st = self.dest_state(d)
+        key = 'available' if st == 'available' else st
+        return self.ui(f'seo.dest.{part}.{key}', name=self.L(d['name']), country=self.dest_view(d, 'country'))
+
     def story_link(self, s):
         """A story links to the route anchor of the first tour that tells it (none: no link)."""
         if not s['_tours']:
@@ -839,14 +1052,14 @@ class Renderer:
                 'tours_href': cat.static_link('PM-Tours'), 'cities_href': cat.static_link('PM-Cities')}
         return f'const HG_CATDATA = {js(data)};'
 
-    def lc_card_v2(self, t, i):
+    def lc_card_v2(self, t, i, bound=True):
         """Catalogue stamp card (Task 07): destination · themes, title, summary, duration, languages, availability, price,
         free preview; the whole stamp is one link (no nested controls). Coming soon: no link, no price, no invented facts."""
         L = self.L
         tags = esc(self.ui('card.tags', destination=self.tour_view(t, 'destination'), themes=self.tour_view(t, 'themes')))
         art = self.stamp_art(self.art(t))
         title, summ = esc(L(t['title'])), esc(L(t['summary']))
-        li = f'<li class="{{{{c{i}}}}}" style="{{{{o{i}}}}}" id="tour-{t["slug"]}">'
+        li = (f'<li class="{{{{c{i}}}}}" style="{{{{o{i}}}}}" id="tour-{t["slug"]}">' if bound else '<li class="lc-li">')
         meta = []
         if self.known(t, 'durations'):
             meta.append(self.tour_view(t, 'duration_range'))
@@ -855,10 +1068,10 @@ class Renderer:
         lines = f'<span class="mono lc-len">{esc(" · ".join(meta))}</span>' if meta else ''
         if self.shown(t['narration']):
             lines += f'<span class="cx-lang">{esc(self.ui("cat.card.audio", langs=self.tour_view(t, "languages")))}</span>'
-        match = f'<span class="cx-match">{{{{m{i}}}}}</span>'
+        match = f'<span class="cx-match">{{{{m{i}}}}}</span>' if bound else ''
         if t['availability'] == 'coming_soon' or not t['_page']:
             soon = esc(self.ui('status.coming_soon'))
-            return (f'{li}<div class="stamp lc cx-card lc-soon-card" role="group" tabindex="-1" aria-label="{esc_attr(self.ui("card.soon_label", name=L(t["title"])))}">'
+            return (f'{li}<div class="stamp lc cx-card lc-soon-card" role="group"{' tabindex="-1"' if bound else ''} aria-label="{esc_attr(self.ui("card.soon_label", name=L(t["title"])))}">'
                     f'<div class="stamp-in"><div class="stamp-art">{art}<span class="stamp-badge soonb">{soon}</span></div>'
                     f'<span class="mono lc-tags">{tags}</span><h3 class="lc-t">{title}</h3><p class="lc-p">{summ}</p>'
                     f'<div class="cx-lines">{lines}{match}</div>'
@@ -1299,7 +1512,53 @@ class Renderer:
         if name == 'filter':
             return self.filter_options(args['group'])
         if name == 'city_cards':
-            return self.city_cards()
+            return self.city_directory() if args.get('v') == '2' else self.city_cards()
+        if name == 'js:destinations':
+            return self.js_destinations()
+        if name.startswith('dest:'):                      # Task 08 destination page parts
+            part = name[5:]
+            if part == 'status':
+                return esc(self.dest_status_line(p))
+            if part == 'ctas':
+                return self.dest_hero_ctas(p)
+            if part == 'tours':
+                return self.dest_tour_sections(p)
+            if part == 'themes':
+                return self.dest_themes(p)
+            if part == 'stories':
+                return self.story_cards(self.dest_story_list(p))
+            if part == 'stories_lead':
+                return esc(self.ui('dest.stories_lead', n=len(self.dest_story_list(p))))
+            if part == 'stories_kicker':      # an editorial selection keeps its wording; derived stories get a neutral one
+                return esc(self.ui('dest.stories.between' if (p.get('page') or {}).get('stories') else 'dest.stories.kicker'))
+            if part == 'stories_heading':
+                hd = (p.get('page') or {}).get('stories_heading')
+                return esc(self.fill(self.L(hd), destination=p)) if hd else esc(self.ui('dest.stories.heading', destination=p))
+            if part == 'plan_tour':
+                t = self.dest_plan_tour(p)
+                rows = [('plan.start', self.tour_view(t, 'start')), ('plan.end', self.tour_view(t, 'end'))]
+                if self.known(t, 'durations'):
+                    rows.append(('plan.time', self.tour_view(t, 'duration_modes')))
+                if (t.get('practical') or {}).get('tickets'):
+                    rows.append(('plan.tickets', self.L(t['practical']['tickets'])))
+                return '<dl class="know">\n' + ''.join(f'<div><dt class="mono">{esc(self.ui(k))}</dt><dd>{esc(v)}</dd></div>\n' for k, v in rows) + '</dl>'
+            if part == 'plan_tour_heading':
+                return esc(self.ui('dest.plan_tour.heading', tour=self.L(self.dest_plan_tour(p)['title'])))
+            if part == 'plan_tour_link':
+                t = self.dest_plan_tour(p)
+                return f'<a class="btn btn-line" href="{self.href("tour", t["id"])}">{esc(self.ui("dest.plan_tour.link", tour=self.L(t["title"])))}</a>'
+            if part == 'plan':
+                rows = p['page']['plan']
+                return '<dl class="know">\n' + ''.join(f'<div><dt class="mono">{esc(self.L(r["label"]))}</dt><dd>{esc(self.fill(self.L(r["text"]), destination=p))}</dd></div>\n' for r in rows) + '</dl>'
+            if part == 'related':
+                return ''.join(self.city_card_v2(x) for x in self.dest_related(p))
+            if part == 'final':
+                return self.dest_final(p)
+            if part in ('title', 'description'):
+                return esc(self.dest_meta(p, part))
+            if part == 'tours_lead':
+                return self.directive('tours_lead', {})
+            raise KeyError(f'unknown destination part {part!r}')
         if name == 'board':
             return self.board_v2() if args.get('v') == '2' else self.board()
         if name == 'phone':
@@ -1406,6 +1665,23 @@ class Renderer:
             return bool(self.featured_tours('home.featured'))
         if name == 'themes':           # Home "Explore by interest": only with enough published inventory
             return bool(self.interest_themes())
+        if name.startswith('dest_'):                    # Task 08 destination page sections
+            part = name[5:]
+            if part == 'tours':
+                return bool(p['_tours'])
+            if part == 'themes':
+                return bool(self.dest_theme_list(p))
+            if part == 'stories':
+                return bool(self.dest_story_list(p))
+            if part == 'plan_tour':
+                return bool(self.dest_plan_tour(p))
+            if part == 'plan':
+                return bool(page.get('plan'))
+            if part == 'related':
+                return bool(self.dest_related(p))
+            if part == 'faqs':
+                return bool([q for q in page.get('faqs', []) if self.cat.get('faq', q)])
+            raise KeyError(f'unknown condition {name!r}')
         if name in ('stories', 'local'):
             return bool(page.get(name))
         if name == 'plan':

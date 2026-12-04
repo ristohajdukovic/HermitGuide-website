@@ -144,8 +144,9 @@ check('C none available: no "explore now" board entry', 'depb-e live' not in P['
 check('C none available: search says no city is available yet', 'No tour for “{{q}}” yet. More cities are coming soon.' in P['PM-Tours'])
 check('C none available: tour page has no purchase action', 'aria-disabled="true">Temporarily unavailable</span>' in P['PM-Tour-Imperial-Vienna']
       and 'href="PM-GetApp.dc.html">First 2 stops free' not in P['PM-Tour-Imperial-Vienna'])
+V8 = 'class="dt"' in P['PM-City-Vienna']      # Task 08 destination template: availability sections
 check('C none available: Vienna page counts only upcoming tours, keeps the paused tour card', 'Five tours on the way.' in P['PM-City-Vienna']
-      and 'class="tourcard"' in P['PM-City-Vienna'])
+      and ('class="dt-sec dt-paused"' in P['PM-City-Vienna'] if V8 else 'class="tourcard"' in P['PM-City-Vienna']))
 check('C none available: Help "Which cities" and Press handle zero', 'More cities are being prepared.' not in P['PM-FAQ'] and 'Prague' in P['PM-FAQ']
       and text('faq.cities_soon', 'other').split('{')[0] in P['PM-FAQ'])
 check('C none available: no unresolved tokens', *no_leftovers(P))
@@ -172,11 +173,12 @@ cat, P = build(tmp / 'f', CONTENT)
 check('E available destination has a page', 'PM-City-Port-Aster' in P)
 check('E upcoming-only destination has a page with its upcoming tours', 'PM-City-Oldmere' in P and P['PM-City-Oldmere'].count('lc-soon-card') == 3
       and 'Three tours on the way.' in P['PM-City-Oldmere'])
-check('E paused-only destination has a page, tour card without purchase action', 'PM-City-Greywater' in P and 'class="tourcard"' in P['PM-City-Greywater']
+check('E paused-only destination has a page, tour card without purchase action', 'PM-City-Greywater' in P
+      and ('class="dt-sec dt-paused"' in P['PM-City-Greywater'] and 'btn btn-red" href="PM-GetApp' not in P['PM-City-Greywater'] if 'class="dt"' in P['PM-City-Greywater'] else 'class="tourcard"' in P['PM-City-Greywater'])
       and 'Its tour is temporarily unavailable.' in P['PM-City-Greywater'] and 'aria-disabled="true"' in P['PM-Tour-Greywater-Mills'])
 lb = P.get('PM-City-Lantern-Bay', '')
 check('E editorial destination without tours has a page, no tours section, CTA to all tours',
-      lb and 'id="tours"' not in lb and 'href="PM-Tours.dc.html">See all tours</a></div>' in lb)
+      lb and 'id="tours"' not in lb and ('href="PM-Cities.dc.html">Browse all destinations</a>' in lb if 'dest-final' in lb else 'href="PM-Tours.dc.html">See all tours</a></div>' in lb))
 check('E its city card links to the page', 'href="PM-City-Lantern-Bay.dc.html"' in P['PM-Cities'])
 g = json.loads((tmp / 'f/tours/greywater-mills.json').read_text())
 g['publication'] = 'archived'

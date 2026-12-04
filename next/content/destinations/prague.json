@@ -1,0 +1,17 @@
+{
+  "id": "prague",
+  "slug": "prague",
+  "code": "PRG",
+  "country": "czechia",
+  "publication": "published",
+  "order": 20,
+  "name": {
+    "en": "Prague",
+    "de": "Prag"
+  },
+  "card_art": "cards/prague.svg",
+  "search_keywords": {
+    "en": "prague praha czech",
+    "de": "prag prague praha tschechien czech"
+  }
+}

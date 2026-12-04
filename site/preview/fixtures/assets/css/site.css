@@ -1247,3 +1247,46 @@ html.cx-lock{overflow:hidden}
 .cx-tools .sortl{min-width:0;max-width:100%}
 .cx-tools .sorts{min-width:0;max-width:100%;width:auto;text-overflow:ellipsis}
 @media (max-width:720px){.cx-tools .sortl{flex:1 1 auto;justify-content:flex-end}.cx-tools .sorts{flex:0 1 auto}}
+
+/* ===================================================================== Task 08: destinations (DESIGN.md "Destinations") */
+.dir-head{margin-bottom:24px}
+.pm .sec.dir-top{padding-bottom:48px}
+.dir-search .dir-clear,.dir-search .dir-go{cursor:pointer}
+.dir-search .dir-go{cursor:default}
+.dir.sec{padding-top:48px}
+.dir-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;margin-bottom:24px}
+.dir-avs{display:flex;flex-wrap:wrap;gap:8px;margin-left:auto}
+.dir-av{min-height:44px;padding:6px 16px;border-radius:var(--radius-pill);border:var(--border-strong) solid var(--navy);background:var(--card);color:var(--navy);font:inherit;font-weight:var(--fw-bold);font-size:15px;cursor:pointer}
+.dir-av:hover{background:#fff}
+.dir-av.is-on{background:var(--navy);color:var(--card)}
+.dir-av:focus-visible{outline:3px solid var(--color-focus);outline-offset:2px}
+.dir-group+.dir-group{margin-top:48px}
+.dir-group[hidden]{display:none}
+.pm .dir-ch{display:flex;align-items:baseline;gap:10px;margin:0 0 18px;font-size:13px;font-family:var(--font-mono);letter-spacing:var(--ls-label);text-transform:uppercase;color:var(--muted);font-weight:var(--fw-bold)}
+.dir-cn{padding:1px 8px;border-radius:var(--radius-pill);background:rgba(27,36,64,.08);color:var(--navy)}
+.dir-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.dc-card .stamp-in{padding:16px 16px 18px;gap:8px}
+.dc-card .stamp-art{aspect-ratio:5/4}
+.dc-card .lc-t{overflow-wrap:anywhere;hyphens:auto}
+.dc-noart{position:relative;min-height:40px}
+.dc-lines{display:flex;flex-direction:column;gap:2px;font-size:14px;line-height:20px;color:var(--navy)}
+.dc-available{font-weight:var(--fw-bold)}
+.dc-n.dc-soon,.dc-n.dc-paused,.dc-n.dc-none{color:var(--muted)}
+.dc-card:focus-visible{outline:3px solid var(--color-focus);outline-offset:4px}
+.dir-grid .lc-li.is-off{display:none}
+.dest-status{margin:4px 0 0;font-size:12px;color:var(--red-ink);overflow-wrap:anywhere}
+.dt-sec+.dt-sec{margin-top:40px}
+.dt{margin-top:32px}
+.dt .tour-grid{margin-top:0!important}
+.dt-more{margin:24px 0 0}
+.dest-themes .cx-themes-l{list-style:none;margin:28px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.dest-rel{margin-top:32px}
+.dest-final{text-align:center}
+.dest-final-in{display:flex;flex-direction:column;align-items:center;gap:16px;max-width:760px}
+.dest-final .lead{margin:0}
+.dest-final .btn-row{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:8px}
+@media (max-width:1180px){.dir-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:860px){.dir-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:720px){.dir-avs{margin-left:0;width:100%}.pm .sec.dir-top{padding-bottom:32px}.dir.sec{padding-top:32px}}
+@media (max-width:480px){.dir-grid{grid-template-columns:minmax(0,1fr)}.dc-card .stamp-art{aspect-ratio:5/2}}
+@media (max-width:720px){.dir-bar .dir-avs{order:3}}
