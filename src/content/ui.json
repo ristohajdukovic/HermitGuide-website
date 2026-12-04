@@ -1239,5 +1239,317 @@
   "cat.cur_any": {
     "en": "All currencies",
     "de": "Alle Währungen"
+  },
+  "dir.seo.title": {
+    "en": "Destinations — Hermit Guide audio walking tours",
+    "de": "Reiseziele — Hermit Guide Audio-Stadtspaziergänge"
+  },
+  "dir.seo.description": {
+    "en": "Find self-guided audio walking tours by destination: places to explore now and destinations on the way.",
+    "de": "Finde selbstgeführte Audio-Stadtspaziergänge nach Reiseziel: Orte, die du jetzt entdecken kannst, und Reiseziele, die bald folgen."
+  },
+  "dir.lead": {
+    "en": "Discover destinations through their stories, streets and hidden details.",
+    "de": "Entdecke Reiseziele über ihre Geschichten, Straßen und verborgenen Details."
+  },
+  "dir.search.label": {
+    "en": "Search destinations",
+    "de": "Reiseziele durchsuchen"
+  },
+  "dir.search.placeholder": {
+    "en": "Destination or country",
+    "de": "Reiseziel oder Land"
+  },
+  "dir.list_label": {
+    "en": "All destinations",
+    "de": "Alle Reiseziele"
+  },
+  "dir.filter.label": {
+    "en": "Show",
+    "de": "Anzeigen"
+  },
+  "dir.filter.all": {
+    "en": "All destinations",
+    "de": "Alle Reiseziele"
+  },
+  "dir.filter.available": {
+    "en": "Available now",
+    "de": "Jetzt verfügbar"
+  },
+  "dir.filter.soon": {
+    "en": "Coming soon",
+    "de": "Demnächst"
+  },
+  "dir.count.one": {
+    "en": "[n] destination",
+    "de": "[n] Reiseziel"
+  },
+  "dir.count.other": {
+    "en": "[n] destinations",
+    "de": "[n] Reiseziele"
+  },
+  "dir.none_q": {
+    "en": "No destination matches “[q]”.",
+    "de": "Kein Reiseziel passt zu „[q]“."
+  },
+  "dir.none_filter": {
+    "en": "No destination matches this selection.",
+    "de": "Kein Reiseziel passt zu dieser Auswahl."
+  },
+  "dir.reset": {
+    "en": "Clear the search",
+    "de": "Suche löschen"
+  },
+  "dir.reset_all": {
+    "en": "Show all destinations",
+    "de": "Alle Reiseziele anzeigen"
+  },
+  "city.count.available": {
+    "en": {
+      "one": "1 tour available",
+      "other": "{n} tours available"
+    },
+    "de": {
+      "one": "1 Tour verfügbar",
+      "other": "{n} Touren verfügbar"
+    }
+  },
+  "city.count.soon": {
+    "en": {
+      "one": "1 tour coming soon",
+      "other": "{n} tours coming soon"
+    },
+    "de": {
+      "one": "1 Tour folgt demnächst",
+      "other": "{n} Touren folgen demnächst"
+    }
+  },
+  "city.count.paused": {
+    "en": {
+      "one": "1 tour temporarily unavailable",
+      "other": "{n} tours temporarily unavailable"
+    },
+    "de": {
+      "one": "1 Tour vorübergehend nicht verfügbar",
+      "other": "{n} Touren vorübergehend nicht verfügbar"
+    }
+  },
+  "city.count.none": {
+    "en": "No tours yet",
+    "de": "Noch keine Touren"
+  },
+  "city.browse": {
+    "en": "Browse tours in {name}",
+    "de": "Touren in {name} ansehen"
+  },
+  "dest.cta.browse_all": {
+    "en": "Browse all tours in {name}",
+    "de": "Alle Touren in {name} ansehen"
+  },
+  "dest.cta.upcoming": {
+    "en": "See upcoming tours",
+    "de": "Kommende Touren ansehen"
+  },
+  "dest.cta.paused": {
+    "en": "See the tours",
+    "de": "Zu den Touren"
+  },
+  "dest.cta.destinations": {
+    "en": "Browse all destinations",
+    "de": "Alle Reiseziele ansehen"
+  },
+  "dest.themes.kicker": {
+    "en": "Explore by interest",
+    "de": "Nach Interesse entdecken"
+  },
+  "dest.themes.heading": {
+    "en": "What are you curious about in {destination.name}?",
+    "de": "Was interessiert dich in {destination.name}?"
+  },
+  "dest.themes.lead": {
+    "en": "Each theme opens the tour catalogue for {destination.name}, filtered by that theme.",
+    "de": "Jedes Thema öffnet den Tourenkatalog für {destination.name}, gefiltert nach diesem Thema."
+  },
+  "dest.plan.kicker": {
+    "en": "Plan your visit",
+    "de": "Plan deinen Besuch"
+  },
+  "dest.related.kicker": {
+    "en": "More destinations",
+    "de": "Weitere Reiseziele"
+  },
+  "dest.related.heading": {
+    "en": "Where to walk next.",
+    "de": "Wohin als Nächstes?"
+  },
+  "dest.final.app": {
+    "en": "Get the app",
+    "de": "App herunterladen"
+  },
+  "dest.final.available_elsewhere": {
+    "en": "See tours available now",
+    "de": "Jetzt verfügbare Touren ansehen"
+  },
+  "dest.final.h.available": {
+    "en": "Ready to walk {name}?",
+    "de": "Bereit für {name}?"
+  },
+  "dest.final.lead.available": {
+    "en": "Pick a tour and download it in the app before you go.",
+    "de": "Such dir eine Tour aus und lade sie vor dem Spaziergang in der App herunter."
+  },
+  "dest.final.h.soon": {
+    "en": "{name} is on the way.",
+    "de": "{name} ist in Vorbereitung."
+  },
+  "dest.final.lead.soon": {
+    "en": "Tours here are announced but not available yet.",
+    "de": "Die Touren hier sind angekündigt, aber noch nicht verfügbar."
+  },
+  "dest.final.h.paused": {
+    "en": "Tours in {name} are paused for now.",
+    "de": "Die Touren in {name} pausieren gerade."
+  },
+  "dest.final.lead.paused": {
+    "en": "Their pages stay online, but they cannot be bought at the moment.",
+    "de": "Ihre Seiten bleiben online, kaufen kannst du sie gerade aber nicht."
+  },
+  "dest.final.h.editorial": {
+    "en": "No tours in {name} yet.",
+    "de": "Noch keine Touren in {name}."
+  },
+  "dest.final.lead.editorial": {
+    "en": "Find a destination with tours you can walk today.",
+    "de": "Finde ein Reiseziel mit Touren, die du heute gehen kannst."
+  },
+  "dest.final.h.announced": {
+    "en": "{name} is on the way.",
+    "de": "{name} ist in Vorbereitung."
+  },
+  "dest.final.lead.announced": {
+    "en": "Tours here are announced but not available yet.",
+    "de": "Die Touren hier sind angekündigt, aber noch nicht verfügbar."
+  },
+  "seo.dest.title.available": {
+    "en": "{name} audio walking tours — Hermit Guide",
+    "de": "Audio-Stadtspaziergänge in {name} — Hermit Guide"
+  },
+  "seo.dest.description.available": {
+    "en": "Self-guided GPS audio walking tours in {name}: stories where they happened, at your own pace.",
+    "de": "Selbstgeführte GPS-Audio-Stadtspaziergänge in {name}: Geschichten dort, wo sie passiert sind, in deinem Tempo."
+  },
+  "seo.dest.title.soon": {
+    "en": "{name}, coming soon — Hermit Guide",
+    "de": "{name}, demnächst — Hermit Guide"
+  },
+  "seo.dest.description.soon": {
+    "en": "Self-guided audio walking tours in {name} are coming soon to Hermit Guide.",
+    "de": "Selbstgeführte Audio-Stadtspaziergänge in {name} kommen bald zu Hermit Guide."
+  },
+  "seo.dest.title.paused": {
+    "en": "{name} — Hermit Guide",
+    "de": "{name} — Hermit Guide"
+  },
+  "seo.dest.description.paused": {
+    "en": "Hermit Guide audio walking tours in {name} are temporarily unavailable.",
+    "de": "Die Hermit-Guide-Audio-Stadtspaziergänge in {name} sind vorübergehend nicht verfügbar."
+  },
+  "seo.dest.title.editorial": {
+    "en": "{name}, {country} — Hermit Guide",
+    "de": "{name}, {country} — Hermit Guide"
+  },
+  "seo.dest.description.editorial": {
+    "en": "{name} on Hermit Guide. No tours are available here yet.",
+    "de": "{name} bei Hermit Guide. Hier gibt es noch keine Touren."
+  },
+  "seo.dest.title.announced": {
+    "en": "{name}, coming soon — Hermit Guide",
+    "de": "{name}, demnächst — Hermit Guide"
+  },
+  "seo.dest.description.announced": {
+    "en": "Self-guided audio walking tours in {name} are coming soon to Hermit Guide.",
+    "de": "Selbstgeführte Audio-Stadtspaziergänge in {name} kommen bald zu Hermit Guide."
+  },
+  "dest.cta.browse_tours": {
+    "en": "Browse all tours",
+    "de": "Alle Touren ansehen"
+  },
+  "dest.stories.heading": {
+    "en": "Stories from {destination.name}.",
+    "de": "Geschichten aus {destination.name}."
+  },
+  "dest.stories.kicker": {
+    "en": "Stories",
+    "de": "Geschichten"
+  },
+  "dest.stories.between": {
+    "en": "Stories between the stops",
+    "de": "Geschichten zwischen den Stationen"
+  },
+  "dest.cta.explore_short": {
+    "en": "Explore tours",
+    "de": "Touren entdecken"
+  },
+  "dest.cta.discover": {
+    "en": "Discover {name}",
+    "de": "{name} entdecken"
+  },
+  "dest.more.available": {
+    "en": {
+      "one": "Show the available tour in {name}",
+      "other": "Show all {n} available tours in {name}"
+    },
+    "de": {
+      "one": "Die verfügbare Tour in {name} anzeigen",
+      "other": "Alle {n} verfügbaren Touren in {name} anzeigen"
+    }
+  },
+  "dest.more.soon": {
+    "en": {
+      "one": "Show the upcoming tour in {name}",
+      "other": "Show all {n} upcoming tours in {name}"
+    },
+    "de": {
+      "one": "Die kommende Tour in {name} anzeigen",
+      "other": "Alle {n} kommenden Touren in {name} anzeigen"
+    }
+  },
+  "dest.more.paused": {
+    "en": {
+      "one": "Show the temporarily unavailable tour in {name}",
+      "other": "Show all {n} temporarily unavailable tours in {name}"
+    },
+    "de": {
+      "one": "Die vorübergehend nicht verfügbare Tour in {name} anzeigen",
+      "other": "Alle {n} vorübergehend nicht verfügbaren Touren in {name} anzeigen"
+    }
+  },
+  "dest.practical": {
+    "en": "See the route and practical information for {tour}.",
+    "de": "Route und praktische Infos zu {tour} ansehen."
+  },
+  "dir.filter.unavailable": {
+    "en": "Temporarily unavailable",
+    "de": "Vorübergehend nicht verfügbar"
+  },
+  "dir.reset_filters": {
+    "en": "Clear search and filters",
+    "de": "Suche und Filter löschen"
+  },
+  "dir.none_av.available": {
+    "en": "No destination has tours available now.",
+    "de": "Kein Reiseziel hat gerade verfügbare Touren."
+  },
+  "dir.none_av.coming-soon": {
+    "en": "No destination is coming soon.",
+    "de": "Kein Reiseziel ist demnächst geplant."
+  },
+  "dir.none_av.unavailable": {
+    "en": "No destination has only temporarily unavailable tours.",
+    "de": "Kein Reiseziel hat nur vorübergehend nicht verfügbare Touren."
+  },
+  "dir.none_both": {
+    "en": "No destination matches “[q]” with this availability.",
+    "de": "Kein Reiseziel passt zu „[q]“ mit dieser Verfügbarkeit."
   }
 }

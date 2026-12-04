@@ -1,0 +1,44 @@
+{
+ "note": "From the canvas (list_assets / list_files), version 1796405915-b637, 2026-12-04.",
+ "assets": [
+  {
+   "opaque_id": "82b1bbab806f35bbbdf08b49f22f2403",
+   "content_type": "text/css",
+   "size_bytes": 111034,
+   "sha256": "800375ea4ad5a69296b3c2fba43a9652f51b830238f90e3c0b4c3021aaced21c",
+   "source_sha256": "800375ea4ad5a69296b3c2fba43a9652f51b830238f90e3c0b4c3021aaced21c"
+  },
+  {
+   "opaque_id": "772d5becbd8ed4de3e480e780a5aaabc",
+   "content_type": "image/svg+xml",
+   "size_bytes": 4469,
+   "sha256": "94e5cecd046412ea22f1eb89074334e9e1ccb37e841febf53905cbd42b478a8a",
+   "source_sha256": "4ff3280bbac617558a3b75ec3245ba731dfe98bee4ea3d015bcb1e78312d9ef5"
+  },
+  {
+   "opaque_id": "7b4611e2b95730090f251eb7a48a4f15",
+   "content_type": "image/svg+xml",
+   "size_bytes": 130400,
+   "sha256": "83c1e9e58f7871afdf2be27473f739457747e15b87d5026875a959275ca582bd",
+   "source_sha256": "ffa119b8bb7c5432318f277e9cbc069fe7cb37acae2413ec68ee7fab9ca7f373"
+  }
+ ],
+ "pages": {
+  "PM-About": "ea65372d48987eda0ac0cd26805547f6a487e4369e671f177eef712ebbfb0b71",
+  "PM-Cities": "97961a1a8ca0e6e211b93b3c64e94d6e6533735abe66be878362df291ece9e73",
+  "PM-City-Vienna": "a89b4198f9f8b5eccf83260731f7142abf697aac50041dd3b70e1c2ffc3a6048",
+  "PM-Contact": "8a0ff36c7931d25a59c633aefaece593bf621ad4746ae7f9e652e3c2e856d47b",
+  "PM-FAQ": "1b0b17b954224d06113c9154468dd7baae6eee3c16d72965335884e0269aa201",
+  "PM-GetApp": "6276bfe6af03782333bb2cd7d1b51ba00d863a83fb69280fe04452b07674fc63",
+  "PM-Home": "f3c0c587dbbfa72f9a976ed5ccd2130430cff907449b1cff82dcf1f7cce1489c",
+  "PM-How": "670de9c30dace682188a744ab7cbbb9b4273e775217941b2859504821304206c",
+  "PM-Imprint": "f222edade9b9f84a21f9ab724461b402a865822b507cb48a0c569627fe53f95a",
+  "PM-Partner": "5b55c768fbeef27698105ca8c3e4d682fb995aeaef3c06efa07cc928a3b7c175",
+  "PM-Press": "9c8ca3be08ea4e09829d2b8714c82c677ecc3651d654107a0cc4eacc2f7e0b54",
+  "PM-Privacy": "36af0e3ba5e67c09f373f36c910a12432b92c015a3dd9a39351e131f2ce3acfd",
+  "PM-Stories": "3b26a04ebb16dc2dd6e048ba3ce37f47b4cd4db784f796e24ac0523d5dd31693",
+  "PM-Terms": "7022904a4ae3f4a5d35a398939453401f030b5b0a53ef8e1ddcc275f5ca4d88e",
+  "PM-Tour-Imperial-Vienna": "1a3e63b7cd8f32f030ede7c610324a36ab8eaa0f2e5c938567345536a709d083",
+  "PM-Tours": "b0ab207dba181bb28e2d3893745f04f81284aea0576b623344745dfe85b985d5"
+ }
+}

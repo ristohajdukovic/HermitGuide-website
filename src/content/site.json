@@ -97,5 +97,12 @@
         50000
       ]
     }
+  },
+  "destination": {
+    "_doc": "Task 08 destination pages (CONTENT.md \"Destinations\"): tours_max = cards per availability section before the link to the filtered catalogue; themes_min_tours = tours available now a destination needs before its Explore-by-interest section appears (it also needs two themes); stories_max = stories shown when the page has no editorial selection; related_max = related destinations shown.",
+    "tours_max": 6,
+    "themes_min_tours": 3,
+    "stories_max": 6,
+    "related_max": 3
   }
 }

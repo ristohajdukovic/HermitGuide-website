@@ -1,0 +1,322 @@
+[
+ [
+  "directory: 7 destinations, Vienna first",
+  true,
+  ""
+ ],
+ [
+  "directory: count says \"7 destinations\"",
+  true,
+  ""
+ ],
+ [
+  "search \"Wien\" \u2192 ['vienna']",
+  true,
+  "['vienna']"
+ ],
+ [
+  "search \"vienna\" \u2192 ['vienna']",
+  true,
+  "['vienna']"
+ ],
+ [
+  "search \"  VIENNA \" \u2192 ['vienna']",
+  true,
+  "['vienna']"
+ ],
+ [
+  "search \"Osterreich\" \u2192 ['vienna']",
+  true,
+  "['vienna']"
+ ],
+ [
+  "search \"\u00d6sterreich\" \u2192 ['vienna']",
+  true,
+  "['vienna']"
+ ],
+ [
+  "search \"krakow\" \u2192 ['krakow']",
+  true,
+  "['krakow']"
+ ],
+ [
+  "search \"Krakau\" \u2192 ['krakow']",
+  true,
+  "['krakow']"
+ ],
+ [
+  "search \"Polen\" \u2192 ['krakow']",
+  true,
+  "['krakow']"
+ ],
+ [
+  "search \"praha\" \u2192 ['prague']",
+  true,
+  "['prague']"
+ ],
+ [
+  "search state in the URL (replaceState)",
+  true,
+  "http://localhost:8772/cities/?q=praha"
+ ],
+ [
+  "no match: message names the term and offers recovery",
+  true,
+  ""
+ ],
+ [
+  "clear button resets the search and refocuses the field",
+  true,
+  ""
+ ],
+ [
+  "Escape clears the search",
+  true,
+  ""
+ ],
+ [
+  "Available now: Vienna only, ?availability=available, one history entry",
+  true,
+  "http://localhost:8772/cities/?availability=available"
+ ],
+ [
+  "pressed state on the choice",
+  true,
+  ""
+ ],
+ [
+  "Coming soon: the six announced destinations",
+  true,
+  ""
+ ],
+ [
+  "Back restores Available now",
+  true,
+  ""
+ ],
+ [
+  "direct link with search + availability: combined (none), other parameters kept",
+  true,
+  ""
+ ],
+ [
+  "invalid availability and punctuation-only term are dropped from the address",
+  true,
+  "http://localhost:8772/cities/"
+ ],
+ [
+  "language switch keeps the directory state",
+  true,
+  "http://localhost:8772/de/cities/?availability=available"
+ ],
+ [
+  "German labels",
+  true,
+  ""
+ ],
+ [
+  "German page finds the English name",
+  true,
+  ""
+ ],
+ [
+  "no board on the directory; homepage board unchanged",
+  true,
+  ""
+ ],
+ [
+  "homepage still has its board",
+  true,
+  ""
+ ],
+ [
+  "fixtures: country headings in order",
+  true,
+  "['NORTHMARK', 'VELLEN LAKE REPUBLIC', 'ASTERRA']"
+ ],
+ [
+  "search by country: its destinations, other groups hidden",
+  true,
+  "(['port-aster', 'elmbridge', 'oldmere', 'lantern-bay'], [False, True, True])"
+ ],
+ [
+  "multi-word search on a long name",
+  true,
+  ""
+ ],
+ [
+  "fixtures Coming soon: upcoming-only destination",
+  true,
+  ""
+ ],
+ [
+  "every directory card link resolves",
+  true,
+  "[]"
+ ],
+ [
+  "Vienna hero (08.1): \"Explore tours\" \u2192 #tours, \"Discover Vienna\" \u2192 #local",
+  true,
+  "[['Explore tours', '#tours'], ['Discover Vienna', '#local']]"
+ ],
+ [
+  "hero action scrolls to the local tours",
+  true,
+  ""
+ ],
+ [
+  "secondary action scrolls to the local information",
+  true,
+  ""
+ ],
+ [
+  "Vienna page: no tour start point, no unconditional guide-question claim",
+  true,
+  ""
+ ],
+ [
+  "practical pointer opens the tour route",
+  true,
+  "http://localhost:8772/tours/imperial-vienna/#route"
+ ],
+ [
+  "\"Browse all tours in Vienna\" (with the tours) \u2192 /tours/?city=vienna with 6 tours",
+  true,
+  "http://localhost:8772/tours/?city=vienna"
+ ],
+ [
+  "Vienna DE: hero \"Touren entdecken\" / \"Wien entdecken\", no \"frag deinen Guide alles\"",
+  true,
+  ""
+ ],
+ [
+  "Port Aster theme links: catalogue total = theme count (5 themes)",
+  true,
+  "[['/preview/fixtures/tours/?city=port-aster&theme=history', 4], ['/preview/fixtures/tours/?city=port-aster&theme=food', 2], ['/preview/fixtures/tours/?city=port-aster&theme=nature', 1], ['/preview/fixtures/tours/?city=port-aster&theme=art',"
+ ],
+ [
+  "destination page language switch",
+  true,
+  "http://localhost:8772/preview/fixtures/de/cities/port-aster/"
+ ],
+ [
+  "upcoming-only page: no price or purchase wording",
+  true,
+  ""
+ ],
+ [
+  "editorial page: no tours section, discovery action",
+  true,
+  ""
+ ],
+ [
+  "keyboard: search \u2192 availability choices \u2192 cards",
+  true,
+  "['dir-av is-on|All destinations', 'dir-av|Available now', 'dir-av|Coming soon', 'stamp lc dc-card dc-available|AustriaVienna1 tour ', 'sbadge|Download on theApp S', 'sbadge|GET IT ONGoogle Play', 'ft4-logo|Hermit Guide', 'ft3-soc|Facebook']"
+ ],
+ [
+  "hidden choice named in the URL: applied, shown pressed, with All to go back",
+  true,
+  "['All destinations', 'Available now', 'Coming soon', 'Temporarily unavailable']"
+ ],
+ [
+  "...empty state names the availability choice; count 0",
+  true,
+  ""
+ ],
+ [
+  "...reset action visible",
+  true,
+  ""
+ ],
+ [
+  "reset clears search and availability",
+  true,
+  ""
+ ],
+ [
+  "search + availability with no match: combined message",
+  true,
+  ""
+ ],
+ [
+  "search alone with no match: search message",
+  true,
+  ""
+ ],
+ [
+  "leading/trailing spaces trimmed; font=one kept",
+  true,
+  ""
+ ],
+ [
+  "language switch keeps the search",
+  true,
+  "http://localhost:8772/de/cities/?font=one&q=wien"
+ ],
+ [
+  "reload keeps the search",
+  true,
+  ""
+ ],
+ [
+  "fixtures: Temporarily unavailable shows Greywater only; empty country groups hidden",
+  true,
+  ""
+ ],
+ [
+  "fixtures: editorial Lantern Bay is not \"coming soon\"",
+  true,
+  ""
+ ],
+ [
+  "Back returns to Temporarily unavailable",
+  true,
+  ""
+ ],
+ [
+  "Forward returns to Coming soon",
+  true,
+  ""
+ ],
+ [
+  "missing artwork: fallback on Kiyora (in preparation) and Greywater (absent) cards; no broken images",
+  true,
+  "([True, True], 0)"
+ ],
+ [
+  "missing artwork: destination hero uses the fallback",
+  true,
+  ""
+ ],
+ [
+  "Pages path: search from the URL",
+  true,
+  ""
+ ],
+ [
+  "Pages path: card link keeps the prefix",
+  true,
+  "/HermitGuide-website/cities/vienna/"
+ ],
+ [
+  "Pages path: filtered catalogue link keeps the prefix",
+  true,
+  "/HermitGuide-website/tours/?city=vienna"
+ ],
+ [
+  "no console errors",
+  true,
+  "[]"
+ ],
+ [
+  "no JS: all destination cards and links present",
+  true,
+  ""
+ ],
+ [
+  "no JS: destination page links work",
+  true,
+  ""
+ ]
+]

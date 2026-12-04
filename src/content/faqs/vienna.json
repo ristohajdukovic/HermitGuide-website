@@ -6,12 +6,12 @@
       "id": "vienna"
     },
     "q": {
-      "en": "Is there a free audio guide for Vienna?",
-      "de": "Gibt es einen kostenlosen Audioguide für Wien?"
+      "en": "Can I try a Vienna tour before buying it?",
+      "de": "Kann ich eine Wiener Tour vor dem Kauf ausprobieren?"
     },
     "a": {
-      "en": "Yes. {tour:imperial-vienna.title}: {tour:imperial-vienna.preview}, {tour:imperial-vienna.preview_stop_names}, with a few questions to the guide.",
-      "de": "Ja. {tour:imperial-vienna.title}: {tour:imperial-vienna.preview}, {tour:imperial-vienna.preview_stop_names}, mit ein paar Fragen an den Guide."
+      "en": "Yes. {tour:imperial-vienna.title}: {tour:imperial-vienna.preview}, {tour:imperial-vienna.preview_stop_names}. You unlock the rest of the tour by buying it in the app.",
+      "de": "Ja. {tour:imperial-vienna.title}: {tour:imperial-vienna.preview}, {tour:imperial-vienna.preview_stop_names}. Den Rest der Tour schaltest du frei, indem du sie in der App kaufst."
     }
   },
   {
@@ -21,12 +21,12 @@
       "id": "vienna"
     },
     "q": {
-      "en": "What's the best self-guided walk for a first visit?",
-      "de": "Welcher selbstgeführte Spaziergang ist der beste für den ersten Besuch?"
+      "en": "Which Vienna tour can I walk today?",
+      "de": "Welche Wiener Tour kann ich heute gehen?"
     },
     "a": {
-      "en": "A walk from the Opera to the Hofburg covers the cathedral, the court and the coffee houses in one afternoon. {tour:imperial-vienna.title} does it in {tour:imperial-vienna.stops} stops.",
-      "de": "Ein Spaziergang von der Oper zur Hofburg verbindet Dom, Hof und Kaffeehäuser an einem Nachmittag. {tour:imperial-vienna.title} schafft das in {tour:imperial-vienna.stops} Stationen."
+      "en": "{tour:imperial-vienna.title}, with {tour:imperial-vienna.stops} stops: {tour:imperial-vienna.summary} Tours marked “Coming soon” on this page are not available yet.",
+      "de": "{tour:imperial-vienna.title}, mit {tour:imperial-vienna.stops} Stationen: {tour:imperial-vienna.summary} Touren, die auf dieser Seite mit „Demnächst“ markiert sind, gibt es noch nicht."
     }
   },
   {
@@ -40,8 +40,8 @@
       "de": "Brauche ich mobile Daten in Wien?"
     },
     "a": {
-      "en": "Not for the stories and the map: download on hotel wifi. Live questions need a connection.",
-      "de": "Nicht für die Geschichten und die Karte: Lade sie im Hotel-WLAN herunter. Live-Fragen brauchen eine Verbindung."
+      "en": "Download the tour on wifi before you go. What works without a connection depends on the tour: its page lists what it includes.",
+      "de": "Lade die Tour vorher im WLAN herunter. Was ohne Verbindung funktioniert, hängt von der Tour ab: Ihre Seite zeigt, was enthalten ist."
     }
   },
   {
@@ -55,8 +55,8 @@
       "de": "Audioguide oder Führung in Wien?"
     },
     "a": {
-      "en": "A guided tour sets the time and pace; an audio guide lets you start and stop when you like. Hermit Guide also answers your questions.",
-      "de": "Eine Führung gibt Zeit und Tempo vor, ein Audioguide lässt dich starten und stoppen, wann du willst. Hermit Guide beantwortet außerdem deine Fragen."
+      "en": "A guided tour sets the time and the pace; an audio guide lets you pause and continue when you like. Each tour page shows what else it includes, such as questions to the guide where a tour offers them.",
+      "de": "Eine Führung gibt Zeit und Tempo vor, mit einem Audioguide pausierst du und gehst weiter, wann du willst. Jede Tourseite zeigt, was sonst enthalten ist, etwa Fragen an den Guide, wo eine Tour sie anbietet."
     }
   }
 ]

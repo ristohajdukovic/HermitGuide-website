@@ -42,7 +42,10 @@ check('no fixture sitemap at a crawler location', not (fx / 'sitemap.xml').exist
 fjs = (fx / 'assets/js/pages/home.js').read_text()
 rjs = (SITE / 'assets/js/pages/home.js').read_text()
 check('fixture search data lives only in fixture scripts', 'Harbour Lights' in fjs and 'Harbour Lights' not in rjs)
-check('real catalogue counts unchanged by fixtures', '<span class="mono lc-len">1 tour · 5 coming</span>' in (SITE / 'cities/index.html').read_text())
+cities = (SITE / 'cities/index.html').read_text()
+check('real catalogue counts unchanged by fixtures', '<span class="mono lc-len">1 tour · 5 coming</span>' in cities           # Task 05 card
+      or ('<span class="dc-n dc-available">1 tour available</span><span class="dc-n dc-soon">5 tours coming soon</span>' in cities   # Task 08 card
+          and 'Harbour' not in cities and 'Port Aster' not in cities))
 allfx = ''.join(p.read_text() for p in fx.rglob('*.html')) + ''.join(p.read_text() for p in fx.rglob('*.js'))
 check('fixture drafts and archived tours never rendered', 'Unreleased Draft Tour' not in allfx and 'Retired Walk' not in allfx and 'A story still in draft' not in allfx)
 check('upcoming-only fixture destination keeps its own page (Task 03.1)', (fx / 'cities/oldmere/index.html').exists())

@@ -32,3 +32,22 @@ States: **provisional** = current website value · **proposed** = app-handoff va
 | devices | uniform (value 2, min 2) | the "uniform" text of every UI string with `"claim": "devices"` |
 | qa | uniform (value True, min True) | the "uniform" text of every UI string with `"claim": "qa"` |
 | preview_qa | uniform (value 2, min 2) | the "uniform" text of every UI string with `"claim": "preview_qa"` |
+
+## Editorial claims (destination copy)
+
+| Destination | Record · field | Claim | Kind | Status | Source | Review |
+|---|---|---|---|---|---|---|
+| vienna | `destinations/vienna.json` · `page.local.tips[0].text` | reaches the city in about 36 hours, without a single pump | figure | **unverified** | — | Check travel time and gravity-only supply against Wiener Wasser (MA 31) before publication. |
+| vienna | `destinations/vienna.json` · `page.local.tips[0].text` | around 1,800 drinking fountains are free to use | figure | **unverified** | — | Current count of public drinking fountains (MA 31 publishes one); may change yearly. |
+| vienna | `destinations/vienna.json` · `page.local.tips[1].text` | No other city has more vineyards within its limits | superlative | **unverified** | — | Superlative: needs a citable comparison or rewording. |
+| vienna | `destinations/vienna.json` · `page.local.tips[1].text` | about 700 hectares | figure | **unverified** | — | Current vineyard area within city limits (Stadt Wien / Weinbau statistics). |
+| vienna | `destinations/vienna.json` · `page.local.tips[1].text` | A branch hung above a wine tavern’s door means it is open | practical | **unverified** | — | Check the custom (Buschen ausg’steckt) wording with a local editor. |
+| vienna | `destinations/vienna.json` · `page.local.tips[2].text` | In a coffee house you can stay all afternoon on one cup. The water comes free. | practical | **unverified** | — | Practice varies by café; consider softening. |
+| vienna | `destinations/vienna.json` · `page.local.tips[2].text` | UNESCO calls it a place where “only the coffee is found on the bill” | quotation | **unverified** | — | Quotation: verify the exact wording and source (UNESCO Austrian intangible heritage entry, 2011) or paraphrase. |
+| vienna | `destinations/vienna.json` · `page.local.tips[3].text` | first made so carriage drivers’ coffee stayed warm on the coach box | historical | **unverified** | — | Origin story is traditional; verify or present as a popular account. |
+| vienna | `destinations/vienna.json` · `page.local.tips[4].text` | Every Saturday from 6:30 | practical | **unverified** | — | Opening time of the Naschmarkt flea market; practical information that can change. |
+| vienna | `destinations/vienna.json` · `page.local.tips[4].text` | around 400 sellers | figure | **unverified** | — | Number of stalls; changes; needs a current source. |
+| vienna | `destinations/vienna.json` · `page.local.tips[5].text` | Tram 71 once carried coffins to the Central Cemetery | historical | **unverified** | — | Historical: verify (wartime use) and the wording of the local saying. |
+| vienna | `destinations/vienna.json` · `page.local.tips[5].text` | Beethoven and Schubert were moved there in 1888 | historical | **unverified** | — | Date of the reburials at the Zentralfriedhof; verify. |
+| vienna | `destinations/vienna.json` · `page.local.heading` | Six things most visitors miss. | superlative | **unverified** | — | “Most visitors” is unsupported; consider rewording. |
+| vienna | `destinations/vienna.json` · `page.stories_heading` | The Vienna most visitors walk past. | superlative | **unverified** | — | “Most visitors” is unsupported; consider rewording. |
