@@ -220,7 +220,8 @@ No idle loops, unnecessary layout reads or layout instability were reintroduced.
 
 | | |
 |---|---|
-| Commit | see the push below |
+| Commit | `4c99ff5`, GitHub Pages run succeeded |
+| Deployed check (cache-busted) | EN: street alt text, “Narration lengths vary by tour…”, “…down an example street”, “Sentence 1 of 5 · Device voice”, €6.99, no 9.99, navigation Tours · Destinations · How it works · Stories · Help. DE: “Die Erzähllängen sind je nach Tour verschieden…”, “…durch eine Beispielstraße”, “Satz 1 von 5 · Gerätestimme”, 6,99 €, no 9,99, navigation Touren · Reiseziele · So funktioniert’s · Geschichten · Hilfe |
 | URL | https://ristohajdukovic.github.io/HermitGuide-website/ |
 | Rollback | `3803622`: `git revert` the Task 06 and 06.1 commits, or restore `site/` and the canvas pages from `3803622`. The canvas uploads from Task 05.1 still exist: `/_blob/2d6760…` (stylesheet) and `/_blob/5020b5…` (town) |
 
