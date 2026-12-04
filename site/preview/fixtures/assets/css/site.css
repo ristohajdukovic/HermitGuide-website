@@ -1240,3 +1240,10 @@ html.cx-lock{overflow:hidden}
 @media (max-height:500px) and (max-width:980px){.cx-fp.is-open .fp-head{position:static}.cx-fp.is-open .fp-foot{padding-top:8px;padding-bottom:max(8px,env(safe-area-inset-bottom))}.cx-fp .fp-foot .btn{min-height:44px}}
 @media (prefers-reduced-motion:reduce){.fg-chev{transition:none}}
 .int-all{display:inline-flex;align-items:center;min-height:44px;margin-top:8px;font-weight:var(--fw-bold);color:var(--red-ink)}
+/* Task 07.1 */
+.cx-or{margin:10px 0 0;font-size:13px;line-height:18px;color:var(--muted)}
+.cx-l .lc-li{scroll-margin-top:96px}
+.cx-tools{min-width:0;max-width:100%}
+.cx-tools .sortl{min-width:0;max-width:100%}
+.cx-tools .sorts{min-width:0;max-width:100%;width:auto;text-overflow:ellipsis}
+@media (max-width:720px){.cx-tools .sortl{flex:1 1 auto;justify-content:flex-end}.cx-tools .sorts{flex:0 1 auto}}

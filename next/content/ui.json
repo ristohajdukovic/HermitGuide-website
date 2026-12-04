@@ -1231,5 +1231,13 @@
   "cat.sort.cur_first": {
     "en": "[label] (choose a currency under Price first)",
     "de": "[label] (zuerst unter Preis eine Währung wählen)"
+  },
+  "cat.or_hint": {
+    "en": "Several choices in one group show tours that match any of them.",
+    "de": "Mehrere Häkchen in einer Gruppe zeigen Touren, die zu einem davon passen."
+  },
+  "cat.cur_any": {
+    "en": "All currencies",
+    "de": "Alle Währungen"
   }
 }

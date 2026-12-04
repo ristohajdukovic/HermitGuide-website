@@ -337,7 +337,7 @@ class Renderer:
         tours = self.cat.static_link('PM-Tours')
         return (f'<form class="{cls}" role="search" action="{tours}" method="get" onKeyDown="{{{{onFormKey}}}}">\n'
                 f'<label class="sr" for="q">{esc(ui("search.label"))}</label>\n'
-                f'<input id="q" name="q" type="search" autocomplete="off" enterkeyhint="search" placeholder="{esc_attr(ui(args.get("placeholder", "search.placeholder")))}" role="combobox" '
+                f'<input id="q" name="q" type="search" autocomplete="off" enterkeyhint="search" maxlength="120" placeholder="{esc_attr(ui(args.get("placeholder", "search.placeholder")))}" role="combobox" '
                 f'aria-autocomplete="list" aria-controls="q-pop" aria-expanded="{{{{showPopStr}}}}" value="{{{{q}}}}" onChange="{{{{onQ}}}}" '
                 f'onFocus="{{{{onFocus}}}}" onBlur="{{{{onBlur}}}}" onKeyDown="{{{{onKey}}}}">\n'
                 f'<button type="submit" class="go" aria-label="{esc_attr(ui("search.button"))}" onClick="{{{{onGo}}}}" onBlur="{{{{onBlur}}}}">{self.SEARCH_ICON}</button>\n'
@@ -770,8 +770,8 @@ class Renderer:
             if i == 0:
                 out.append({'id': f'{cur.lower()}-lt{major(hi)}', 'lo': 0, 'hi': hi, 'label': self.ui('filter.price.under', amount=money(hi))})
             else:
-                out.append({'id': f'{cur.lower()}-{major(lo)}-{major(hi)}', 'lo': lo, 'hi': hi,
-                            'label': self.ui('filter.price.between', a=money(lo), b=f.money(hi - 1, cur, loc))})
+                out.append({'id': f'{cur.lower()}-{major(lo)}-{major(hi)}', 'lo': lo, 'hi': hi,     # both ends exact: €10.00 – €19.99
+                            'label': self.ui('filter.price.between', a=f.money(lo, cur, loc), b=f.money(hi - 1, cur, loc))})
             lo = hi
         if th:
             out.append({'id': f'{cur.lower()}-gte{major(lo)}', 'lo': lo, 'hi': None, 'label': self.ui('filter.price.from', amount=money(lo))})
@@ -815,25 +815,27 @@ class Renderer:
         fam['language'] = [{'id': l, 'label': f.language(l, loc)} for l in cat.languages if l in used('langs')]
         kinds = {r['price']['k'] for r in rows}
         fam['price'] = ([{'id': 'free', 'label': self.ui('filter.price.free'), 'kind': 'free'}] if 'free' in kinds else []) + \
-                       ([{'id': 'preview', 'label': self.ui('filter.price.preview'), 'kind': 'preview'}] if any(r['preview'] for r in rows) else []) + \
+                       ([{'id': 'preview', 'label': self.ui('filter.price.preview'), 'kind': 'preview'}] if any(r['preview'] and r['price']['k'] == 'announced' for r in rows) else []) + \
                        ([{'id': 'unannounced', 'label': self.ui('filter.price.unannounced'), 'kind': 'unannounced'}] if 'unannounced' in kinds else [])
         fam['availability'] = [{'id': 'available', 'label': self.ui('filter.available_now')},
                                {'id': 'coming-soon', 'label': self.ui('status.coming_soon')},
                                {'id': 'unavailable', 'label': self.ui('status.temporarily_unavailable')}]
         currencies = sorted({r['price']['cur'] for r in rows if r['price']['k'] == 'announced'}, key=lambda c: list(cat.currencies).index(c) if c in cat.currencies else 99)
-        cur = {c: {'label': self.ui('filter.currency.option', code=c, symbol=f.currencies[c]['symbol']), 'digits': f.currencies[c]['minor_digits'],
+        cur = {c: {'label': c if f.currencies[c]['symbol'] == c else self.ui('filter.currency.option', code=c, symbol=f.currencies[c]['symbol']),
+                   'digits': f.currencies[c]['minor_digits'],
                    'bands': self.cat_bands(c)} for c in currencies}
         mode_names = {m: self.ui('mode.' + m) for m in sorted({m for r in rows for m, _ in r['modes']}) if 'mode.' + m in cat.ui}
         labels = {k: self.ui('cat.' + k) for k in (
             'results.one', 'results.other', 'available', 'soon', 'paused', 'none', 'search_for', 'chip.remove', 'chip.search', 'chip.sort',
             'clear_all', 'clear_family', 'empty.catalogue', 'empty.search', 'empty.filters', 'invalid', 'conflict',
             'remove', 'more', 'match', 'match.join', 'sort.needs_currency', 'apply.one', 'apply.other', 'apply.none', 'summary.only_soon',
-            'active', 'cancel', 'sort.cur_first', 'themes_label', 'clear_search', 'clear_filters', 'dismiss', 'clear_family_aria', 'cur_hint')}
+            'active', 'cancel', 'sort.cur_first', 'or_hint', 'cur_any', 'themes_label', 'clear_search', 'clear_filters', 'dismiss', 'clear_family_aria', 'cur_hint')}
         fams = {k: self.ui('cat.fam.' + k) for k in ('country', 'city', 'theme', 'duration', 'language', 'price', 'availability', 'currency')}
         sorts = {k: self.ui('cat.sort.' + k) for k in ('rec', 'price-asc', 'price-desc', 'short', 'long')}
         data = {'tours': rows, 'fam': fam, 'cur': cur, 'modes': mode_names, 'labels': labels, 'fams': fams, 'sorts': sorts,
                 'minutes': {str(m): f.minutes(m, loc) for m in sorted({x for r in rows for _, x in r['modes']})},
                 'page': int(self.cat_cfg().get('page_size', 12)), 'soonPage': int(self.cat_cfg().get('soon_page_size', 6)),
+                'pausedPage': int(self.cat_cfg().get('paused_page_size', 6)),
                 'tours_href': cat.static_link('PM-Tours'), 'cities_href': cat.static_link('PM-Cities')}
         return f'const HG_CATDATA = {js(data)};'
 
@@ -856,7 +858,7 @@ class Renderer:
         match = f'<span class="cx-match">{{{{m{i}}}}}</span>'
         if t['availability'] == 'coming_soon' or not t['_page']:
             soon = esc(self.ui('status.coming_soon'))
-            return (f'{li}<div class="stamp lc cx-card lc-soon-card" aria-label="{esc_attr(self.ui("card.soon_label", name=L(t["title"])))}">'
+            return (f'{li}<div class="stamp lc cx-card lc-soon-card" role="group" tabindex="-1" aria-label="{esc_attr(self.ui("card.soon_label", name=L(t["title"])))}">'
                     f'<div class="stamp-in"><div class="stamp-art">{art}<span class="stamp-badge soonb">{soon}</span></div>'
                     f'<span class="mono lc-tags">{tags}</span><h3 class="lc-t">{title}</h3><p class="lc-p">{summ}</p>'
                     f'<div class="cx-lines">{lines}{match}</div>'

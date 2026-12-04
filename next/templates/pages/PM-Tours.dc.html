@@ -27,7 +27,7 @@ body{margin:0}
 <div class="head-stack"><h1 id="tours-h" class="serif d1">Our tours</h1><p class="lead">Self-guided audio walking tours. Pick a city, pick a story.</p></div>
 [[hg:search v=2]]
 </div>
-<sc-if value="{{hasThemes}}" hint-placeholder-val="{{ true }}"><nav class="cx-themes" aria-label="{{lbl.themes_label}}"><ul><sc-for list="{{themes}}" as="r" hint-placeholder-count="4"><li><a class="{{r.cls}}" href="{{r.href}}" aria-current="{{r.cur}}" onClick="{{r.go}}"><span class="cx-theme-l">{{r.label}}</span><span class="cx-theme-n">{{r.n}}</span></a></li></sc-for></ul></nav></sc-if>
+<sc-if value="{{hasThemes}}" hint-placeholder-val="{{ true }}"><nav class="cx-themes" aria-label="{{lbl.themes_label}}"><ul><sc-for list="{{themes}}" as="r" hint-placeholder-count="4"><li><a class="{{r.cls}}" href="{{r.href}}" aria-current="{{r.cur}}" aria-label="{{r.aria}}" onClick="{{r.go}}"><span class="cx-theme-l">{{r.label}}</span><span class="cx-theme-n">{{r.n}}</span></a></li></sc-for></ul></nav></sc-if>
 </div>
 </section>
 
@@ -45,11 +45,12 @@ body{margin:0}
 <div class="tl cx-l">
 <aside class="{{fpCls}}" id="filters" aria-labelledby="fp-h" role="{{fpRole}}" aria-modal="{{fpModal}}" onKeyDown="{{fpKey}}">
 <div class="fp-head"><h3 id="fp-h" tabindex="-1">Filters</h3><sc-if value="{{pendActive}}" hint-placeholder-val="{{ false }}"><button type="button" class="linkbtn" onClick="{{clearPanel}}">Clear all</button></sc-if><button type="button" class="fp-close" aria-label="Close filters" onClick="{{cancelF}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div>
+<p class="cx-or">{{lbl.or_hint}}</p>
 <div class="fp-body">
 <sc-for list="{{groups}}" as="g" hint-placeholder-count="5"><div class="fg cx-fg"><h4 class="fg-h"><button type="button" class="fg-t" aria-expanded="{{g.openStr}}" aria-controls="{{g.pid}}" onClick="{{g.tog}}"><span>{{g.label}}</span><span class="fg-on">{{g.nOn}}</span><svg class="fg-chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button></h4>
 <div id="{{g.pid}}" class="fg-b" hidden="{{g.shut}}">
 <sc-if value="{{g.hasCur}}" hint-placeholder-val="{{ false }}"><div class="cx-cur" role="radiogroup" aria-label="{{fams.currency}}"><p class="mono cx-cur-h">{{fams.currency}}</p><sc-for list="{{g.cur}}" as="o"><button type="button" role="radio" class="{{o.cls}}" aria-checked="{{o.onStr}}" onClick="{{o.tog}}"><span class="fo-box" aria-hidden="true"></span><span class="fo-l">{{o.label}}</span><span class="fo-n">{{o.n}}</span></button></sc-for><sc-if value="{{g.curHint}}" hint-placeholder-val="{{ false }}"><p class="cx-hint">{{lbl.cur_hint}}</p></sc-if></div></sc-if>
-<ul class="fo-list" role="group" aria-label="{{g.label}}"><sc-for list="{{g.opts}}" as="o"><li><button type="button" role="checkbox" class="{{o.cls}}" aria-checked="{{o.onStr}}" aria-disabled="{{o.off}}" onClick="{{o.tog}}"><span class="fo-box" aria-hidden="true"></span><span class="fo-l">{{o.label}}</span><span class="fo-n">{{o.n}}</span></button></li></sc-for></ul>
+<ul class="fo-list" role="group" aria-label="{{g.label}}"><sc-for list="{{g.opts}}" as="o"><li><button type="button" role="checkbox" class="{{o.cls}}" aria-checked="{{o.onStr}}" aria-disabled="{{o.off}}" aria-label="{{o.aria}}" onClick="{{o.tog}}"><span class="fo-box" aria-hidden="true"></span><span class="fo-l">{{o.label}}</span><span class="fo-n">{{o.n}}</span></button></li></sc-for></ul>
 <sc-if value="{{g.hasOn}}" hint-placeholder-val="{{ false }}"><button type="button" class="linkbtn fg-clear" aria-label="{{g.clearAria}}" onClick="{{g.clear}}">{{lbl.clear_family}}</button></sc-if>
 </div></div></sc-for>
 </div>
@@ -63,7 +64,8 @@ body{margin:0}
 <ul class="lc-grid cx-grid">[[hg:catalogue section=available]]</ul>
 <sc-if value="{{moreAv}}" hint-placeholder-val="{{ false }}"><button type="button" class="btn btn-line cx-more" onClick="{{showMoreAv}}">{{moreAvLabel}}</button></sc-if></div>[[hg:endif]]
 [[hg:if:cat_paused]]<div class="cx-sec" hidden="{{hidePaused}}"><h3 class="cx-sec-h"><span>[[hg:t:status.temporarily_unavailable]]</span><span class="cx-sec-n">{{nPaused}}</span></h3>
-<ul class="lc-grid cx-grid">[[hg:catalogue section=paused]]</ul></div>[[hg:endif]]
+<ul class="lc-grid cx-grid">[[hg:catalogue section=paused]]</ul>
+<sc-if value="{{morePaused}}" hint-placeholder-val="{{ false }}"><button type="button" class="btn btn-line cx-more" onClick="{{showMorePaused}}">{{morePausedLabel}}</button></sc-if></div>[[hg:endif]]
 [[hg:if:cat_soon]]<div class="cx-sec cx-sec-soon" hidden="{{hideSoon}}"><h3 class="cx-sec-h"><span>[[hg:t:status.coming_soon]]</span><span class="cx-sec-n">{{nSoon}}</span></h3>
 <ul class="lc-grid cx-grid">[[hg:catalogue section=soon]]</ul>
 <sc-if value="{{moreSoon}}" hint-placeholder-val="{{ false }}"><button type="button" class="btn btn-line cx-more" onClick="{{showMoreSoon}}">{{moreSoonLabel}}</button></sc-if></div>[[hg:endif]]

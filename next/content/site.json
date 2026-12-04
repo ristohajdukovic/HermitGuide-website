@@ -75,9 +75,10 @@
     }
   },
   "catalogue": {
-    "_doc": "Task 07 catalogue (CONTENT.md \"Catalogue\"): page_size = available results shown before \"Show more\"; soon_page_size the same for coming soon; price_bands = per currency, ascending thresholds in minor units (bands: under the first, between, from the last). A currency without bands offers no price ranges.",
+    "_doc": "Task 07 catalogue (CONTENT.md \"Catalogue\"): page_size, paused_page_size and soon_page_size = results of each availability section shown before \"Show more\" (available, temporarily unavailable, coming soon); price_bands = per currency, ascending thresholds in minor units (bands: under the first, between, from the last). A currency without bands is still listed and can be chosen; it offers no price ranges.",
     "page_size": 12,
     "soon_page_size": 6,
+    "paused_page_size": 6,
     "price_bands": {
       "EUR": [
         1000,

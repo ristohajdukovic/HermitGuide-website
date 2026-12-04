@@ -597,9 +597,8 @@ The homepage has no product facts of its own. What it shows comes from:
 **Adding a tour** needs no homepage change: add it to `home.featured` to feature it; its themes count toward Explore by interest automatically.
 
 
-## 17. Catalogue: search, filters, sorting, URLs (Task 07, review preview)
+## 17. Catalogue: search, filters, sorting, URLs (Tasks 07 and 07.1)
 
-Status: implemented in `next/` and shown at `/preview/tours/`; the default site still uses the Task 05.1 catalogue until promotion.
 **One engine:** `components/catalogue/catalogue.js` (`HG_CAT`) computes results, facet counts, sorting, chips, conflicts and the URL; `components/catalogue/text.js` (`HG_TEXT`) normalises every search (catalogue and suggestions). `tours-page.js` only holds the page's interaction. No other file matches, counts or sorts tours.
 
 ### 17.1 Data the page carries (`[[hg:js:catalogue]]` → `HG_CATDATA`)
@@ -619,6 +618,7 @@ Status: implemented in `next/` and shown at `/preview/tours/`; the default site 
 
 ### 17.2 Search
 
+`HG_CAT.cleanQ` (used when typing is submitted, when a URL is read and when one is written): runs of spaces → one space, trimmed, at most **120 characters**, and a term without letters or digits (`!?`) is no term; the field has `maxlength=120`. So a long term gives the same results before and after a reload.
 `HG_TEXT.norm`: Unicode NFD, accents removed, `ß`→`ss`, `ł`→`l`, `ø`→`o`, `đ`→`d`, `æ`→`ae`, `œ`→`oe`, lower case, punctuation and runs of spaces → one space. Every word of the term must occur in the tour's text (word order free, substrings allowed). Suggestions (Home, Tours) use the same function; they list tours with a page, coming-soon tours (they link to `/tours/?q=<title>#tour-<slug>`, never to a page that does not exist) and destinations, at most 8, plus “Show tours matching …”. Submitting (Enter, the search button, that link) filters the catalogue on Tours and opens `/tours/?q=…` elsewhere; without JavaScript the field is a GET form to `/tours/`.
 
 ### 17.3 Filter rules
@@ -630,12 +630,30 @@ Status: implemented in `next/` and shown at `/preview/tours/`; the default site 
 | Theme | `theme` | theme ids | any of the tour's themes |
 | Duration | `duration` | `under-60` (≤59 min), `60-120` (60–120 inclusive), `over-120` (≥121) | **any** experience mode in the range; unknown durations never match |
 | Narration language | `language` | language ids (`languages.json`) | any announced narration language; independent of the website language |
-| Price | `price` | `free`, `preview`, `unannounced`, currency bands (`eur-lt10`, `eur-10-20`, `eur-gte20`, `jpy-lt1000`, …) | bands compare minor units in **their own** currency only; no conversion, no live rates |
+| Price | `price` | `free`, `preview`, `unannounced`, ranges of the currency in scope (`eur-lt10`, `eur-10-20`, `eur-gte20`, `jpy-lt1000`, …) | see 17.3a |
 | Availability | `availability` | `available`, `coming-soon`, `unavailable` | none selected = all three |
 
 Several values in one family: **OR**. Different families: **AND**. A submitted search term: **AND**. A tour is counted and shown once whatever matches.
 **Facet counts** are contextual: an option's count = tours that match every *other* family, the search term and that option (the same `matches` function as the results). Unselected options with 0 are shown disabled; selected options always stay visible. A family is hidden when it cannot change the results (one option that every tour has), unless it holds a selection.
-**Currency:** with one currency it is the scope automatically. With several, Price shows a currency choice (`currency=EUR`); the chosen currency's bands appear, and bands already selected in another currency stay as chips. Price sorting needs that scope.
+**Currency:** see 17.3a.
+
+### 17.3a Currency and price contract (Task 07.1)
+
+| Case | Behaviour |
+|---|---|
+| One currency in the catalogue | It is the scope automatically: its ranges show and price sorting works; no currency control; `?currency=` for it is implied (not repeated in the URL) |
+| Several currencies, none chosen | All tours; no ranges; price sorting disabled (the options say “choose a currency under Price first”) |
+| A currency chosen (`currency=CHF`) | **Restriction:** paid tours with an announced price in another currency are left out; free tours and tours whose price is not announced stay (they have no price to compare). Ranges of that currency appear; price sorting works |
+| Switching currency | Ranges of the old currency are removed (never carried into another currency) |
+| Clearing it (chip, “All currencies”, Clear) | Every currency again; its ranges are removed with it |
+| A link with a range but no currency (`?price=eur-lt10`) | The range's currency is meant (`currency=EUR`) |
+| A link mixing currencies (`?currency=CHF&price=eur-lt10`) | The other currency's range is reported and dropped |
+| Free (`commercial.free: true`) | Its own option; counts as 0 in price sorting; never a range |
+| Free preview | A paid tour with an announced price and a preview: its own option, not “free” |
+| Not announced | Its own option; last in price sorting; never in a range |
+| Currency without configured ranges | Listed, choosable and sortable; it simply offers no ranges |
+
+Ranges come from `site.json` → `catalogue.price_bands` (ascending thresholds in minor units): EUR 10/20, CHF 10/20, CZK 200/500, JPY 1,000/2,000. Labels are exact and do not overlap: “Under €10”, “€10.00 – €19.99”, “€20 and more” (German “Unter 10 €”, “10,00 € – 19,99 €”); a range no tour falls into is not offered. Raw amounts of different currencies are never compared; there is no conversion and no exchange rate.
 **Conflicts:** a selected city outside every selected country gives a notice with “Remove <city>” and “Remove <country>”; nothing is dropped silently.
 
 ### 17.4 Sorting (`sort`)
@@ -657,16 +675,18 @@ Available (first) → Temporarily unavailable (page kept, price for reference, n
 
 `/tours/?q=…&country=…&city=…&theme=…&duration=…&language=…&price=…&currency=…&availability=…&sort=…`
 
-- Values are ids (never translated names), several comma-separated (`?theme=history,food`), duplicates dropped, order kept.
+- Values are ids (never translated names), several comma-separated (`?theme=history,food`) or repeated (`?theme=history&theme=food`); duplicates and empty values dropped, order kept.
+- Validation uses `Map`/`Set` lookups built from the data, so inherited names (`constructor`, `__proto__`, `toString`, `hasOwnProperty`) are unknown values. Unknown values are reported (shown as text, at most 40 characters each) and removed with `replaceState`, keeping valid selections and other parameters.
 - Defaults are omitted (`sort=rec`, no currency with one currency). Other parameters (`font=one`, tracking) are kept.
-- Unknown values (`city=atlantis`, `duration=over-2h`, `sort=newest`) are reported in a notice and removed with `replaceState`.
-- Each committed action (option on desktop, Apply in the sheet, search submit, chip, sort, shortcut) adds **one** history entry; typing does not. Back/Forward re-read the URL. “Show more” is stored in `history.state` (`cxLim`, `cxSoon`), so returning from a tour page shows the same list.
+- Unknown values (`city=atlantis`, `duration=over-2h`, `sort=newest`, `currency=XYZ`) are reported in a notice and removed.
+- Each committed action (option on desktop, Apply in the sheet, search submit, chip, sort, shortcut) adds **one** history entry; typing does not. Back/Forward re-read the URL. “Show more” extents are stored per section in `history.state.cxLim` (`av`, `paused`, `soon`), so returning from a tour page or reloading shows the same list; a directly opened URL starts from the first page of each section.
+- `#tour-<slug>` (the target of an upcoming-tour suggestion) raises that section's extent until the card is shown, scrolls it below the sticky header and focuses it; it also works when only the hash changes.
 - Language links keep the query, so a filtered view survives a language change. Canonical and sitemap keep the bare `/tours/`.
 - Examples: `/tours/?city=vienna`, `/tours/?theme=history`, `/tours/?city=vienna&language=en`, `/tours/?currency=EUR&sort=price-asc`.
 
 ### 17.7 Pagination
 
-`site.json` → `catalogue.page_size` (available, 12) and `soon_page_size` (6); temporarily unavailable tours all show. Beyond that an accessible “Show N more” button (no infinite scroll); focus moves to the first new card. Cards are generated once and only change class and order; small catalogues never show the button.
+`site.json` → `catalogue.page_size` (available, 12), `paused_page_size` (temporarily unavailable, 6) and `soon_page_size` (coming soon, 6). Each section has its own “Show N more” button (no infinite scroll); focus moves to the first new card (coming-soon cards are focusable groups with a name). Cards are generated once and only change class and order; small catalogues never show the button.
 
 ### 17.8 Homepage and other links
 

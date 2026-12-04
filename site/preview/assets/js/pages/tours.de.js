@@ -17,81 +17,131 @@ const HG_TEXT = {
   }
 };
 /* ---- end Search text ---- */
-const HG_CATDATA = {"tours": [{"id": "imperial-vienna", "slug": "imperial-vienna", "i": 0, "av": "available", "ord": 0, "title": "Kaiserliches Wien", "country": "austria", "city": "vienna", "themes": ["history"], "modes": [["short", 90], ["balanced", 120], ["full", 150]], "langs": ["en", "de"], "price": {"k": "announced", "cur": "EUR", "minor": 699}, "preview": true, "page": true, "text": "Kaiserliches Wien Hof, Kultur und Stadtleben Hof, Kultur und Stadtleben, von der Staatsoper zum Heldenplatz. Von der Staatsoper zum Heldenplatz, durch die Straßen, die der Hof, seine Musiker und seine Kaffeehäuser geprägt haben. Vienna Wien Wien Austria Österreich Geschichte History kaiserlich kaiserliches imperial geschichte history habsburg hofburg oper opera tour spaziergang walk wien vienna österreich austria stadt city"}, {"id": "smells-of-vienna", "slug": "smells-of-vienna", "i": 1, "av": "coming_soon", "ord": 1, "title": "Düfte Wiens", "country": "austria", "city": "vienna", "themes": ["food"], "modes": [], "langs": [], "price": {"k": "unannounced"}, "preview": false, "page": false, "text": "Düfte Wiens Märkte, Bäckereien und Gewürzläden, immer der Nase nach. Vienna Wien Wien Austria Österreich Essen & Trinken Food & drink wien vienna österreich austria stadt city"}, {"id": "dark-history-of-vienna", "slug": "dark-history-of-vienna", "i": 2, "av": "coming_soon", "ord": 2, "title": "Dunkle Geschichte Wiens", "country": "austria", "city": "vienna", "themes": ["history"], "modes": [], "langs": [], "price": {"k": "unannounced"}, "preview": false, "page": false, "text": "Dunkle Geschichte Wiens Pest, Grüfte und Hinrichtungen, nach Sonnenuntergang. Vienna Wien Wien Austria Österreich Geschichte History wien vienna österreich austria stadt city"}, {"id": "coffee-houses-of-vienna", "slug": "coffee-houses-of-vienna", "i": 3, "av": "coming_soon", "ord": 3, "title": "Wiener Kaffeehäuser", "country": "austria", "city": "vienna", "themes": ["food"], "modes": [], "langs": [], "price": {"k": "unannounced"}, "preview": false, "page": false, "text": "Wiener Kaffeehäuser Die Tische, an denen Schriftsteller, Spione und Revolutionäre saßen. Vienna Wien Wien Austria Österreich Essen & Trinken Food & drink wien vienna österreich austria stadt city"}, {"id": "gardens-and-parks-of-vienna", "slug": "gardens-and-parks-of-vienna", "i": 4, "av": "coming_soon", "ord": 4, "title": "Gärten & Parks in Wien", "country": "austria", "city": "vienna", "themes": ["nature"], "modes": [], "langs": [], "price": {"k": "unannounced"}, "preview": false, "page": false, "text": "Gärten & Parks in Wien Schlossgärten, Stadtparks und die Geschichten, die in ihnen wurzeln. Vienna Wien Wien Austria Österreich Natur Nature wien vienna österreich austria stadt city"}, {"id": "music-of-vienna", "slug": "music-of-vienna", "i": 5, "av": "coming_soon", "ord": 5, "title": "Musik in Wien", "country": "austria", "city": "vienna", "themes": ["music"], "modes": [], "langs": [], "price": {"k": "unannounced"}, "preview": false, "page": false, "text": "Musik in Wien Von Mozart bis Strauss, durch die Straßen, in denen sie spielten. Vienna Wien Wien Austria Österreich Music Musik wien vienna österreich austria stadt city"}], "fam": {"country": [{"id": "austria", "label": "Österreich"}], "city": [{"id": "vienna", "label": "Wien", "country": "austria"}], "theme": [{"id": "history", "label": "Geschichte"}, {"id": "food", "label": "Essen & Trinken"}, {"id": "nature", "label": "Natur"}, {"id": "music", "label": "Musik"}], "duration": [{"id": "under-60", "label": "Unter 1 Stunde", "min": 0, "max": 59}, {"id": "60-120", "label": "1 – 2 Stunden", "min": 60, "max": 120}, {"id": "over-120", "label": "Über 2 Stunden", "min": 121, "max": null}], "language": [{"id": "en", "label": "Englisch"}, {"id": "de", "label": "Deutsch"}], "price": [{"id": "preview", "label": "Mit kostenloser Vorschau", "kind": "preview"}, {"id": "unannounced", "label": "Preis noch nicht bekannt", "kind": "unannounced"}], "availability": [{"id": "available", "label": "Jetzt verfügbar"}, {"id": "coming-soon", "label": "Demnächst"}, {"id": "unavailable", "label": "Vorübergehend nicht verfügbar"}]}, "cur": {"EUR": {"label": "EUR (€)", "digits": 2, "bands": [{"id": "eur-lt10", "lo": 0, "hi": 1000, "label": "Unter 10 €"}, {"id": "eur-10-20", "lo": 1000, "hi": 2000, "label": "10 € – 19,99 €"}, {"id": "eur-gte20", "lo": 2000, "hi": null, "label": "20 € und mehr"}]}}, "modes": {"balanced": "Ausgewogen", "full": "Voll", "short": "Kurz"}, "labels": {"results.one": "[n] Tour", "results.other": "[n] Touren", "available": "[n] jetzt verfügbar", "soon": "[n] demnächst", "paused": "[n] vorübergehend nicht verfügbar", "none": "Keine passenden Touren", "search_for": "Touren zu „[q]“ anzeigen", "chip.remove": "[label] entfernen", "chip.search": "Suche: „[q]“", "chip.sort": "Sortierung: [label]", "clear_all": "Alle löschen", "clear_family": "Löschen", "empty.catalogue": "Noch gibt es keine Touren im Katalog. Wirf einen Blick auf die Städte, die wir vorbereiten.", "empty.search": "Keine Tour passt zu „[q]“.", "empty.filters": "Keine Tour passt zu diesen Filtern.", "invalid": "Einige Filter aus diesem Link gibt es nicht mehr; sie wurden weggelassen: [list].", "conflict": "[city] liegt nicht in [country], daher passt keine Tour zu beidem.", "remove": "[label] entfernen", "more": "[n] weitere anzeigen", "match": "Passt: [modes]", "match.join": " · ", "sort.needs_currency": "Wähle eine Währung, um nach Preis zu sortieren: Preise in verschiedenen Währungen lassen sich nicht vergleichen.", "apply.one": "1 Tour anzeigen", "apply.other": "[n] Touren anzeigen", "apply.none": "Keine passenden Touren", "summary.only_soon": "Mit dieser Auswahl ist gerade keine Tour verfügbar; [n] demnächst.", "active": "Aktive Filter", "cancel": "Abbrechen", "sort.cur_first": "[label] (zuerst unter Preis eine Währung wählen)", "themes_label": "Nach Thema stöbern", "clear_search": "Suche löschen", "clear_filters": "Filter löschen", "dismiss": "Ausblenden", "clear_family_aria": "[label] löschen", "cur_hint": "Wähle eine Währung, um Preisbereiche zu sehen."}, "fams": {"country": "Land", "city": "Stadt", "theme": "Thema", "duration": "Dauer", "language": "Sprache der Erzählung", "price": "Preis", "availability": "Verfügbarkeit", "currency": "Währung"}, "sorts": {"rec": "Empfohlen", "price-asc": "Preis: aufsteigend", "price-desc": "Preis: absteigend", "short": "Kürzeste zuerst", "long": "Längste zuerst"}, "minutes": {"90": "1 h 30", "120": "2 h", "150": "2 h 30"}, "page": 12, "soonPage": 6, "tours_href": "/preview/de/tours/", "cities_href": "/preview/de/cities/"};
-/* ---- Catalogue engine (components/catalogue/catalogue.js), Task 07 ----
+const HG_CATDATA = {"tours": [{"id": "imperial-vienna", "slug": "imperial-vienna", "i": 0, "av": "available", "ord": 0, "title": "Kaiserliches Wien", "country": "austria", "city": "vienna", "themes": ["history"], "modes": [["short", 90], ["balanced", 120], ["full", 150]], "langs": ["en", "de"], "price": {"k": "announced", "cur": "EUR", "minor": 699}, "preview": true, "page": true, "text": "Kaiserliches Wien Hof, Kultur und Stadtleben Hof, Kultur und Stadtleben, von der Staatsoper zum Heldenplatz. Von der Staatsoper zum Heldenplatz, durch die Straßen, die der Hof, seine Musiker und seine Kaffeehäuser geprägt haben. Vienna Wien Wien Austria Österreich Geschichte History kaiserlich kaiserliches imperial geschichte history habsburg hofburg oper opera tour spaziergang walk wien vienna österreich austria stadt city"}, {"id": "smells-of-vienna", "slug": "smells-of-vienna", "i": 1, "av": "coming_soon", "ord": 1, "title": "Düfte Wiens", "country": "austria", "city": "vienna", "themes": ["food"], "modes": [], "langs": [], "price": {"k": "unannounced"}, "preview": false, "page": false, "text": "Düfte Wiens Märkte, Bäckereien und Gewürzläden, immer der Nase nach. Vienna Wien Wien Austria Österreich Essen & Trinken Food & drink wien vienna österreich austria stadt city"}, {"id": "dark-history-of-vienna", "slug": "dark-history-of-vienna", "i": 2, "av": "coming_soon", "ord": 2, "title": "Dunkle Geschichte Wiens", "country": "austria", "city": "vienna", "themes": ["history"], "modes": [], "langs": [], "price": {"k": "unannounced"}, "preview": false, "page": false, "text": "Dunkle Geschichte Wiens Pest, Grüfte und Hinrichtungen, nach Sonnenuntergang. Vienna Wien Wien Austria Österreich Geschichte History wien vienna österreich austria stadt city"}, {"id": "coffee-houses-of-vienna", "slug": "coffee-houses-of-vienna", "i": 3, "av": "coming_soon", "ord": 3, "title": "Wiener Kaffeehäuser", "country": "austria", "city": "vienna", "themes": ["food"], "modes": [], "langs": [], "price": {"k": "unannounced"}, "preview": false, "page": false, "text": "Wiener Kaffeehäuser Die Tische, an denen Schriftsteller, Spione und Revolutionäre saßen. Vienna Wien Wien Austria Österreich Essen & Trinken Food & drink wien vienna österreich austria stadt city"}, {"id": "gardens-and-parks-of-vienna", "slug": "gardens-and-parks-of-vienna", "i": 4, "av": "coming_soon", "ord": 4, "title": "Gärten & Parks in Wien", "country": "austria", "city": "vienna", "themes": ["nature"], "modes": [], "langs": [], "price": {"k": "unannounced"}, "preview": false, "page": false, "text": "Gärten & Parks in Wien Schlossgärten, Stadtparks und die Geschichten, die in ihnen wurzeln. Vienna Wien Wien Austria Österreich Natur Nature wien vienna österreich austria stadt city"}, {"id": "music-of-vienna", "slug": "music-of-vienna", "i": 5, "av": "coming_soon", "ord": 5, "title": "Musik in Wien", "country": "austria", "city": "vienna", "themes": ["music"], "modes": [], "langs": [], "price": {"k": "unannounced"}, "preview": false, "page": false, "text": "Musik in Wien Von Mozart bis Strauss, durch die Straßen, in denen sie spielten. Vienna Wien Wien Austria Österreich Music Musik wien vienna österreich austria stadt city"}], "fam": {"country": [{"id": "austria", "label": "Österreich"}], "city": [{"id": "vienna", "label": "Wien", "country": "austria"}], "theme": [{"id": "history", "label": "Geschichte"}, {"id": "food", "label": "Essen & Trinken"}, {"id": "nature", "label": "Natur"}, {"id": "music", "label": "Musik"}], "duration": [{"id": "under-60", "label": "Unter 1 Stunde", "min": 0, "max": 59}, {"id": "60-120", "label": "1 – 2 Stunden", "min": 60, "max": 120}, {"id": "over-120", "label": "Über 2 Stunden", "min": 121, "max": null}], "language": [{"id": "en", "label": "Englisch"}, {"id": "de", "label": "Deutsch"}], "price": [{"id": "preview", "label": "Mit kostenloser Vorschau", "kind": "preview"}, {"id": "unannounced", "label": "Preis noch nicht bekannt", "kind": "unannounced"}], "availability": [{"id": "available", "label": "Jetzt verfügbar"}, {"id": "coming-soon", "label": "Demnächst"}, {"id": "unavailable", "label": "Vorübergehend nicht verfügbar"}]}, "cur": {"EUR": {"label": "EUR (€)", "digits": 2, "bands": [{"id": "eur-lt10", "lo": 0, "hi": 1000, "label": "Unter 10 €"}, {"id": "eur-10-20", "lo": 1000, "hi": 2000, "label": "10,00 € – 19,99 €"}, {"id": "eur-gte20", "lo": 2000, "hi": null, "label": "20 € und mehr"}]}}, "modes": {"balanced": "Ausgewogen", "full": "Voll", "short": "Kurz"}, "labels": {"results.one": "[n] Tour", "results.other": "[n] Touren", "available": "[n] jetzt verfügbar", "soon": "[n] demnächst", "paused": "[n] vorübergehend nicht verfügbar", "none": "Keine passenden Touren", "search_for": "Touren zu „[q]“ anzeigen", "chip.remove": "[label] entfernen", "chip.search": "Suche: „[q]“", "chip.sort": "Sortierung: [label]", "clear_all": "Alle löschen", "clear_family": "Löschen", "empty.catalogue": "Noch gibt es keine Touren im Katalog. Wirf einen Blick auf die Städte, die wir vorbereiten.", "empty.search": "Keine Tour passt zu „[q]“.", "empty.filters": "Keine Tour passt zu diesen Filtern.", "invalid": "Einige Filter aus diesem Link gibt es nicht mehr; sie wurden weggelassen: [list].", "conflict": "[city] liegt nicht in [country], daher passt keine Tour zu beidem.", "remove": "[label] entfernen", "more": "[n] weitere anzeigen", "match": "Passt: [modes]", "match.join": " · ", "sort.needs_currency": "Wähle eine Währung, um nach Preis zu sortieren: Preise in verschiedenen Währungen lassen sich nicht vergleichen.", "apply.one": "1 Tour anzeigen", "apply.other": "[n] Touren anzeigen", "apply.none": "Keine passenden Touren", "summary.only_soon": "Mit dieser Auswahl ist gerade keine Tour verfügbar; [n] demnächst.", "active": "Aktive Filter", "cancel": "Abbrechen", "sort.cur_first": "[label] (zuerst unter Preis eine Währung wählen)", "or_hint": "Mehrere Häkchen in einer Gruppe zeigen Touren, die zu einem davon passen.", "cur_any": "Alle Währungen", "themes_label": "Nach Thema stöbern", "clear_search": "Suche löschen", "clear_filters": "Filter löschen", "dismiss": "Ausblenden", "clear_family_aria": "[label] löschen", "cur_hint": "Wähle eine Währung, um Preisbereiche zu sehen."}, "fams": {"country": "Land", "city": "Stadt", "theme": "Thema", "duration": "Dauer", "language": "Sprache der Erzählung", "price": "Preis", "availability": "Verfügbarkeit", "currency": "Währung"}, "sorts": {"rec": "Empfohlen", "price-asc": "Preis: aufsteigend", "price-desc": "Preis: absteigend", "short": "Kürzeste zuerst", "long": "Längste zuerst"}, "minutes": {"90": "1 h 30", "120": "2 h", "150": "2 h 30"}, "page": 12, "soonPage": 6, "pausedPage": 6, "tours_href": "/preview/de/tours/", "cities_href": "/preview/de/cities/"};
+/* ---- Catalogue engine (components/catalogue/catalogue.js), Tasks 07 and 07.1 ----
  * One implementation of the Tours catalogue rules, used for the result cards, the result and facet counts, the sort
  * order, the URL state and (HG_TEXT) the search suggestions. Data: HG_CATDATA, generated from the content records.
  * The contract is documented in CONTENT.md "Catalogue"; this file is its only implementation.
- *
  * Needs HG_TEXT (components/catalogue/text.js) before it.
  *
- * Families: country, city, theme, duration, language, price, availability.
+ * Families: country, city, theme, duration, language, price, availability; plus the currency choice.
  *   - several selections in one family: OR; selections in different families: AND; a submitted search term: AND.
  *   - duration: a tour matches a range when at least one of its experience modes lies in it (unknown durations never match).
  *   - language: narration languages shown on the website (confirmed or provisional); unknown or planned never match.
- *   - price: free (a free tour), preview (a paid tour with a free preview), unannounced, and per-currency ranges
+ *   - price: free (a free tour), preview (a paid tour with a free preview), unannounced, and ranges of ONE currency
  *     (ids carry the currency, e.g. eur-lt10). Amounts of different currencies are never compared.
+ *   - currency (several currencies only): a restriction. Paid tours with an announced price in another currency are
+ *     left out; free tours and tours without an announced price stay. Price ranges always belong to it.
  *   - availability: available, coming-soon, unavailable (temporarily). No selection = all three.
- * Facet count of an option = tours matching every other family, the search term and that option (each tour once).
+ * Facet count of an option = tours the catalogue would show after that action (each tour once).
+ *
+ * Every lookup of a visitor-supplied value goes through a Map or Set built from the data (never a plain object), so
+ * names such as "constructor", "__proto__" or "toString" are unknown values, not matches.
  */
 const HG_CAT = (function () {
   const D = HG_CATDATA;
   const FAMS = ['country', 'city', 'theme', 'duration', 'language', 'price', 'availability'];
-  const AV = { available: 'available', 'coming-soon': 'coming_soon', unavailable: 'temporarily_unavailable' };
+  const FAMSET = new Set(FAMS);
+  const AV = new Map([['available', 'available'], ['coming-soon', 'coming_soon'], ['unavailable', 'temporarily_unavailable']]);
   const SORTS = ['rec', 'price-asc', 'price-desc', 'short', 'long'];
+  const SORTSET = new Set(SORTS);
+  const KINDS = new Set(['free', 'preview', 'unannounced']);
+  const MAXQ = 120;          // longest search term, the same for typing, submitting and reading a URL
+  const own = (o, k) => o != null && Object.prototype.hasOwnProperty.call(o, k);
   D.tours.forEach((t) => { t.n = HG_TEXT.norm(t.text); });
-  const opt = {};
-  FAMS.forEach((f) => { opt[f] = {}; (D.fam[f] || []).forEach((o) => { opt[f][o.id] = o; }); });
-  const bands = {};   // price band id → {cur, lo, hi, label}
-  Object.keys(D.cur).forEach((c) => D.cur[c].bands.forEach((b) => { bands[b.id] = { cur: c, lo: b.lo, hi: b.hi, label: b.label }; }));
-  const currencies = Object.keys(D.cur);
+  const OPT = new Map();
+  FAMS.forEach((f) => { const m = new Map(); (own(D.fam, f) ? D.fam[f] : []).forEach((o) => m.set(String(o.id), o)); OPT.set(f, m); });
+  const CUR = new Map();      // currency code → { label, digits, bands }
+  const BANDS = new Map();    // price band id → { cur, lo, hi, label }
+  Object.keys(D.cur).forEach((c) => {
+    CUR.set(c, D.cur[c]);
+    (D.cur[c].bands || []).forEach((b) => BANDS.set(b.id, { cur: c, lo: b.lo, hi: b.hi, label: b.label }));
+  });
+  const currencies = Array.from(CUR.keys());
+  const multi = currencies.length > 1;
 
   function empty() {
     const f = {}; FAMS.forEach((k) => { f[k] = []; });
     return { q: '', f: f, cur: '', sort: 'rec' };
   }
+  function copy(st) { return JSON.parse(JSON.stringify(st)); }
+  // search terms: runs of spaces → one, trimmed, at most MAXQ characters; a term with no letters or digits is no term
+  function cleanQ(s) {
+    const q = String(s == null ? '' : s).replace(/\s+/g, ' ').trim().slice(0, MAXQ).trim();
+    return HG_TEXT.norm(q) ? q : '';
+  }
   // the currency that price ranges and price sorting refer to: the only one in the catalogue, or the visitor's choice
-  function scope(st) { return currencies.length === 1 ? currencies[0] : (st.cur && D.cur[st.cur] ? st.cur : ''); }
-  function validPrice(id) { return !!(opt.price[id] || bands[id]); }
+  function scope(st) { return multi ? (st.cur && CUR.has(st.cur) ? st.cur : '') : (currencies[0] || ''); }
+  function valid(f, v) {
+    if (f === 'price') return KINDS.has(v) ? OPT.get('price').has(v) : BANDS.has(v);
+    return OPT.has(f) && OPT.get(f).has(v);
+  }
   function label(fam, id) {
-    if (fam === 'price' && bands[id]) return bands[id].label;
-    if (fam === 'currency') return D.cur[id] ? D.cur[id].label : id;
-    return opt[fam] && opt[fam][id] ? opt[fam][id].label : id;
+    if (fam === 'price' && BANDS.has(id)) return BANDS.get(id).label;
+    if (fam === 'currency') return CUR.has(id) ? CUR.get(id).label : '';
+    return OPT.has(fam) && OPT.get(fam).has(id) ? OPT.get(fam).get(id).label : '';
+  }
+  // price ranges of other currencies than the chosen one are dropped (switching currency, or a link mixing them)
+  function keepBands(st) {
+    const sc = scope(st);
+    st.f.price = st.f.price.filter((v) => !BANDS.has(v) || BANDS.get(v).cur === sc);
+    return st;
   }
 
   /* ---------------------------------------------------------------- URL contract (CONTENT.md) */
   // ?q=… &country=a,b &city=… &theme=… &duration=… &language=… &price=… &currency=EUR &availability=… &sort=…
-  // Values are record ids / slugs (never translated names); several values comma-separated; unknown parameters are kept.
+  // Values are record ids / slugs (never translated names); several values comma-separated or repeated parameters;
+  // empty values and duplicates are ignored; unknown values are reported; unknown parameters are kept.
   const PARAMS = ['q', 'country', 'city', 'theme', 'duration', 'language', 'price', 'currency', 'availability', 'sort'];
+  const show = (s) => (s.length > 40 ? s.slice(0, 39) + '…' : s);
   function parse(search) {
-    const p = new URLSearchParams(search || ''), st = empty(), invalid = [];
-    st.q = (p.get('q') || '').replace(/\s+/g, ' ').trim().slice(0, 120);
+    let p;
+    try { p = new URLSearchParams(search || ''); } catch (e) { p = new URLSearchParams(''); }
+    const st = empty(), invalid = [];
+    st.q = cleanQ(p.getAll('q').find((x) => cleanQ(x)) || '');
     FAMS.forEach((f) => {
-      const raw = (p.get(f) || '').split(',').map((x) => x.trim()).filter(Boolean);
-      raw.forEach((v) => {
-        const ok = f === 'price' ? validPrice(v) : !!opt[f][v];
-        if (ok && st.f[f].indexOf(v) === -1) st.f[f].push(v);
-        else if (!ok) invalid.push(f + '=' + v);
-      });
+      p.getAll(f).forEach((raw) => String(raw).split(',').map((x) => x.trim()).filter(Boolean).forEach((v) => {
+        if (valid(f, v)) { if (st.f[f].indexOf(v) === -1) st.f[f].push(v); }
+        else invalid.push(f + '=' + show(v));
+      }));
     });
-    const cur = (p.get('currency') || '').toUpperCase();
-    if (cur && D.cur[cur]) st.cur = cur; else if (cur) invalid.push('currency=' + cur);
-    const s = p.get('sort') || 'rec';
-    if (SORTS.indexOf(s) !== -1) st.sort = s; else invalid.push('sort=' + s);
+    const curs = p.getAll('currency').map((x) => String(x).trim().toUpperCase()).filter(Boolean);
+    curs.forEach((c) => {
+      if (!CUR.has(c)) invalid.push('currency=' + show(c));
+      else if (!multi) { /* one currency: implied, nothing to choose */ }
+      else if (!st.cur) st.cur = c;
+      else if (st.cur !== c) invalid.push('currency=' + c);
+    });
+    // price ranges belong to one currency: without a currency in the link, the first range's currency is meant
+    const bandCurs = st.f.price.filter((v) => BANDS.has(v)).map((v) => BANDS.get(v).cur);
+    if (multi && !st.cur && bandCurs.length) st.cur = bandCurs[0];
+    const before = st.f.price.slice();
+    keepBands(st);
+    before.filter((v) => st.f.price.indexOf(v) === -1).forEach((v) => invalid.push('price=' + v));
+    const sorts = p.getAll('sort').filter(Boolean);
+    sorts.forEach((s) => { if (!SORTSET.has(s)) invalid.push('sort=' + show(s)); });
+    st.sort = sorts.find((s) => SORTSET.has(s)) || 'rec';
     return { state: st, invalid: invalid };
   }
   function serialize(st, search) {
-    const p = new URLSearchParams(search || '');
+    let p;
+    try { p = new URLSearchParams(search || ''); } catch (e) { p = new URLSearchParams(''); }
     PARAMS.forEach((k) => p.delete(k));
-    if (st.q) p.set('q', st.q);
+    const q = cleanQ(st.q);
+    if (q) p.set('q', q);
     FAMS.forEach((f) => { if (st.f[f].length) p.set(f, st.f[f].join(',')); });
-    if (st.cur && currencies.length > 1) p.set('currency', st.cur);
+    if (st.cur && multi) p.set('currency', st.cur);
     if (st.sort && st.sort !== 'rec') p.set('sort', st.sort);
     const out = p.toString().replace(/%2C/g, ',');
     return out ? '?' + out : '';
   }
 
   /* ---------------------------------------------------------------- matching */
+  function modesIn(t, durId) {
+    const b = OPT.get('duration').get(durId);
+    if (!b) return [];
+    return t.modes.filter((m) => m[1] >= (b.min || 0) && (b.max === null || b.max === undefined || m[1] <= b.max));
+  }
   function inFam(t, f, vals) {
     if (!vals.length) return true;
     switch (f) {
@@ -99,33 +149,32 @@ const HG_CAT = (function () {
       case 'city': return vals.indexOf(t.city) !== -1;
       case 'theme': return t.themes.some((x) => vals.indexOf(x) !== -1);
       case 'language': return t.langs.some((x) => vals.indexOf(x) !== -1);
-      case 'availability': return vals.some((v) => AV[v] === t.av);
+      case 'availability': return vals.some((v) => AV.get(v) === t.av);
       case 'duration': return vals.some((v) => modesIn(t, v).length > 0);
       case 'price': return vals.some((v) => {
         if (v === 'free') return t.price.k === 'free';
-        if (v === 'preview') return t.preview;
+        if (v === 'preview') return t.price.k === 'announced' && t.preview;
         if (v === 'unannounced') return t.price.k === 'unannounced';
-        const b = bands[v];
+        const b = BANDS.get(v);
         return !!b && t.price.k === 'announced' && t.price.cur === b.cur && t.price.minor >= b.lo && (b.hi === null || t.price.minor < b.hi);
       });
     }
     return true;
   }
-  function modesIn(t, durId) {
-    const b = opt.duration[durId];
-    if (!b) return [];
-    return t.modes.filter((m) => m[1] >= (b.min || 0) && (b.max === null || b.max === undefined || m[1] <= b.max));
+  // currency choice: paid tours priced in another currency are left out; free and not-yet-priced tours stay
+  function inCurrency(t, st) {
+    return !(multi && st.cur && t.price.k === 'announced' && t.price.cur !== st.cur);
   }
   function matches(t, st, skip) {
     if (st.q && !HG_TEXT.match(t.n, HG_TEXT.norm(st.q))) return false;
+    if (skip !== 'currency' && !inCurrency(t, st)) return false;
     for (let i = 0; i < FAMS.length; i++) if (FAMS[i] !== skip && !inFam(t, FAMS[i], st.f[FAMS[i]])) return false;
     return true;
   }
 
   /* ---------------------------------------------------------------- sorting */
-  // Recommended = editorial order (record "order", then id). Price: within the currency scope, unknown or other
-  // currencies after the priced ones. Shortest: by the shortest mode, ascending. Longest: by the longest mode, descending.
-  // Ties keep the editorial order, so results never jump.
+  // Recommended = editorial order (record "order", then id). Price: within the currency scope, unknown prices after.
+  // Shortest: by the shortest mode, ascending. Longest: by the longest mode, descending. Ties keep the editorial order.
   function key(t, st) {
     const sc = scope(st);
     switch (st.sort) {
@@ -156,71 +205,80 @@ const HG_CAT = (function () {
     const by = (av) => sortList(hit.filter((t) => t.av === av), st);
     const r = { available: by('available'), paused: by('temporarily_unavailable'), soon: by('coming_soon') };
     r.total = hit.length; r.nAv = r.available.length; r.nPaused = r.paused.length; r.nSoon = r.soon.length;
-    r.hit = {}; hit.forEach((t) => { r.hit[t.id] = true; });
+    r.hit = new Set(hit.map((t) => t.id));
     return r;
   }
-  // contextual: each option counts the tours that would match with it, keeping every other family (each tour once)
+  // contextual: each option counts the tours the catalogue would show with it, keeping every other choice
   function facets(st) {
     const out = {};
     FAMS.forEach((f) => {
       const base = D.tours.filter((t) => matches(t, st, f));
-      out[f] = (D.fam[f] || []).map((o) => ({ id: o.id, label: o.label, n: base.filter((t) => inFam(t, f, [o.id])).length, on: st.f[f].indexOf(o.id) !== -1 }));
+      out[f] = (own(D.fam, f) ? D.fam[f] : []).map((o) => ({ id: o.id, label: o.label, n: base.filter((t) => inFam(t, f, [o.id])).length, on: st.f[f].indexOf(o.id) !== -1 }));
       if (f === 'price') {
         const sc = scope(st);
-        const ids = Object.keys(bands).filter((id) => bands[id].cur === sc || st.f.price.indexOf(id) !== -1);
-        ids.forEach((id) => out.price.push({ id: id, label: bands[id].label, n: base.filter((t) => inFam(t, 'price', [id])).length, on: st.f.price.indexOf(id) !== -1, band: true }));
+        BANDS.forEach((b, id) => {
+          if (b.cur === sc) out.price.push({ id: id, label: b.label, n: base.filter((t) => inFam(t, 'price', [id])).length, on: st.f.price.indexOf(id) !== -1, band: true });
+        });
       }
     });
-    // currency (a scope for price ranges and price sorting): tours priced in it, given all other choices
-    const base = D.tours.filter((t) => matches(t, st));
-    out.currency = currencies.length > 1 ? currencies.map((c) => ({ id: c, label: D.cur[c].label, n: base.filter((t) => t.price.k === 'announced' && t.price.cur === c).length, on: st.cur === c })) : [];
+    // currency: what the catalogue shows after choosing it (ranges of another currency are dropped by the choice)
+    out.currency = multi ? currencies.map((c) => ({ id: c, label: CUR.get(c).label, on: st.cur === c,
+      n: results(st.cur === c ? st : toggle(st, 'currency', c)).total })) : [];
     return out;
   }
   // a selected city outside every selected country: say so, with both ways out (Task 07 §6)
   function conflicts(st) {
     if (!st.f.country.length || !st.f.city.length) return [];
-    return st.f.city.filter((c) => opt.city[c] && st.f.country.indexOf(opt.city[c].country) === -1)
-      .map((c) => ({ city: c, country: st.f.country.length === 1 ? st.f.country[0] : st.f.country.join(',') }));
+    return st.f.city.filter((c) => OPT.get('city').has(c) && st.f.country.indexOf(OPT.get('city').get(c).country) === -1)
+      .map((c) => ({ city: c, country: st.f.country.join(',') }));
   }
   function chips(st) {
     const out = [];
     if (st.q) out.push({ kind: 'q', fam: 'q', id: st.q, label: HG_TEXT.fill(D.labels['chip.search'], { q: st.q }) });
     FAMS.forEach((f) => st.f[f].forEach((id) => out.push({ kind: 'f', fam: f, id: id, label: label(f, id) })));
-    if (st.cur && currencies.length > 1) out.push({ kind: 'cur', fam: 'currency', id: st.cur, label: label('currency', st.cur) });
+    if (st.cur && multi) out.push({ kind: 'cur', fam: 'currency', id: st.cur, label: label('currency', st.cur) });
     if (st.sort !== 'rec') out.push({ kind: 'sort', fam: 'sort', id: st.sort, label: HG_TEXT.fill(D.labels['chip.sort'], { label: D.sorts[st.sort] }) });
     return out;
   }
   function toggle(st, fam, id) {
-    const n = JSON.parse(JSON.stringify(st));
-    if (fam === 'currency') {        // one currency at a time; its ranges stay selectable, other currencies' ranges stay too
+    const n = copy(st);
+    if (fam === 'currency') {        // one currency at a time; choosing or clearing it drops ranges of other currencies
+      if (!multi || !CUR.has(id)) return n;
       n.cur = n.cur === id ? '' : id;
-      return n;
+      return keepBands(n);
     }
+    if (!FAMSET.has(fam) || !valid(fam, id)) return n;
     const i = n.f[fam].indexOf(id);
     if (i === -1) n.f[fam].push(id); else n.f[fam].splice(i, 1);
+    return keepBands(n);
+  }
+  function clearFam(st, fam) {
+    const n = copy(st);
+    if (fam === 'currency') { n.cur = ''; return keepBands(n); }
+    if (FAMSET.has(fam)) n.f[fam] = [];
     return n;
   }
   function remove(st, chip) {
-    const n = JSON.parse(JSON.stringify(st));
-    if (chip.kind === 'q') n.q = '';
-    else if (chip.kind === 'cur') n.cur = '';
-    else if (chip.kind === 'sort') n.sort = 'rec';
-    else n.f[chip.fam] = n.f[chip.fam].filter((x) => x !== chip.id);
+    const n = copy(st);
+    if (chip.kind === 'q') { n.q = ''; return n; }
+    if (chip.kind === 'cur') return clearFam(n, 'currency');
+    if (chip.kind === 'sort') { n.sort = 'rec'; return n; }
+    if (FAMSET.has(chip.fam)) n.f[chip.fam] = n.f[chip.fam].filter((x) => x !== chip.id);
     return n;
   }
-  function clearFam(st, fam) { const n = JSON.parse(JSON.stringify(st)); if (fam === 'currency') n.cur = ''; else n.f[fam] = []; return n; }
-  function active(st) { return !!st.q || FAMS.some((f) => st.f[f].length) || (!!st.cur && currencies.length > 1); }
+  function active(st) { return !!st.q || FAMS.some((f) => st.f[f].length) || (!!st.cur && multi); }
   // the modes that make a tour match the selected duration ranges (shown on the card while a duration filter is on)
   function matchedModes(t, st) {
     if (!st.f.duration.length) return [];
-    const seen = {};
-    st.f.duration.forEach((d) => modesIn(t, d).forEach((m) => { seen[m[0]] = m; }));
-    return t.modes.filter((m) => seen[m[0]]);
+    const seen = new Set();
+    st.f.duration.forEach((d) => modesIn(t, d).forEach((m) => seen.add(m[0])));
+    return t.modes.filter((m) => seen.has(m[0]));
   }
   function priceSortable(st) { return !!scope(st); }
-  return { D: D, FAMS: FAMS, SORTS: SORTS, empty: empty, parse: parse, serialize: serialize, matches: matches, results: results, facets: facets,
-           conflicts: conflicts, chips: chips, toggle: toggle, remove: remove, clearFam: clearFam, active: active, scope: scope,
-           matchedModes: matchedModes, priceSortable: priceSortable, label: label, sortList: sortList, modesIn: modesIn };
+  return { D: D, FAMS: FAMS, SORTS: SORTS, MAXQ: MAXQ, multi: multi, empty: empty, cleanQ: cleanQ, parse: parse, serialize: serialize,
+           matches: matches, results: results, facets: facets, conflicts: conflicts, chips: chips, toggle: toggle, remove: remove,
+           clearFam: clearFam, active: active, scope: scope, matchedModes: matchedModes, priceSortable: priceSortable, label: label,
+           sortList: sortList, modesIn: modesIn, own: own };
 })();
 /* ---- end Catalogue engine ---- */
 const HG_INDEX = [{"badge": "IV", "title": "Kaiserliches Wien", "sub": "Tour · Wien · 1 h 30 – 2 h 30 · 6,99 €", "href": "/preview/de/tours/imperial-vienna/", "keys": "Kaiserliches Wien Hof, Kultur und Stadtleben Hof, Kultur und Stadtleben, von der Staatsoper zum Heldenplatz. Von der Staatsoper zum Heldenplatz, durch die Straßen, die der Hof, seine Musiker und seine Kaffeehäuser geprägt haben. Vienna Wien Wien Austria Österreich Geschichte History kaiserlich kaiserliches imperial geschichte history habsburg hofburg oper opera tour spaziergang walk wien vienna österreich austria stadt city", "soon": false}, {"badge": "SV", "title": "Düfte Wiens", "sub": "Tour · Wien · Demnächst", "href": "/preview/de/tours/?q=D%C3%BCfte%20Wiens#tour-smells-of-vienna", "keys": "Düfte Wiens Märkte, Bäckereien und Gewürzläden, immer der Nase nach. Vienna Wien Wien Austria Österreich Essen & Trinken Food & drink wien vienna österreich austria stadt city", "soon": true}, {"badge": "DH", "title": "Dunkle Geschichte Wiens", "sub": "Tour · Wien · Demnächst", "href": "/preview/de/tours/?q=Dunkle%20Geschichte%20Wiens#tour-dark-history-of-vienna", "keys": "Dunkle Geschichte Wiens Pest, Grüfte und Hinrichtungen, nach Sonnenuntergang. Vienna Wien Wien Austria Österreich Geschichte History wien vienna österreich austria stadt city", "soon": true}, {"badge": "CH", "title": "Wiener Kaffeehäuser", "sub": "Tour · Wien · Demnächst", "href": "/preview/de/tours/?q=Wiener%20Kaffeeh%C3%A4user#tour-coffee-houses-of-vienna", "keys": "Wiener Kaffeehäuser Die Tische, an denen Schriftsteller, Spione und Revolutionäre saßen. Vienna Wien Wien Austria Österreich Essen & Trinken Food & drink wien vienna österreich austria stadt city", "soon": true}, {"badge": "GP", "title": "Gärten & Parks in Wien", "sub": "Tour · Wien · Demnächst", "href": "/preview/de/tours/?q=G%C3%A4rten%20%26%20Parks%20in%20Wien#tour-gardens-and-parks-of-vienna", "keys": "Gärten & Parks in Wien Schlossgärten, Stadtparks und die Geschichten, die in ihnen wurzeln. Vienna Wien Wien Austria Österreich Natur Nature wien vienna österreich austria stadt city", "soon": true}, {"badge": "MV", "title": "Musik in Wien", "sub": "Tour · Wien · Demnächst", "href": "/preview/de/tours/?q=Musik%20in%20Wien#tour-music-of-vienna", "keys": "Musik in Wien Von Mozart bis Strauss, durch die Straßen, in denen sie spielten. Vienna Wien Wien Austria Österreich Music Musik wien vienna österreich austria stadt city", "soon": true}, {"badge": "VIE", "title": "Wien", "sub": "Stadt · Österreich · jetzt verfügbar", "href": "/preview/de/cities/vienna/", "keys": "Vienna Wien Wien Austria Österreich wien vienna österreich austria stadt city"}, {"badge": "PRG", "title": "Prag", "sub": "Stadt · Tschechien · demnächst", "href": "/preview/de/cities/#prague", "keys": "Prag Prague  Czechia Tschechien prag prague praha tschechien czech"}, {"badge": "BTS", "title": "Bratislava", "sub": "Stadt · Slowakei · demnächst", "href": "/preview/de/cities/#bratislava", "keys": "Bratislava  Slovakia Slowakei bratislava pressburg slowakei slovakia"}, {"badge": "BUD", "title": "Budapest", "sub": "Stadt · Ungarn · demnächst", "href": "/preview/de/cities/#budapest", "keys": "Budapest  Hungary Ungarn budapest ungarn hungary"}, {"badge": "LJU", "title": "Ljubljana", "sub": "Stadt · Slowenien · demnächst", "href": "/preview/de/cities/#ljubljana", "keys": "Ljubljana  Slovenia Slowenien ljubljana laibach slowenien slovenia"}, {"badge": "ZAG", "title": "Zagreb", "sub": "Stadt · Kroatien · demnächst", "href": "/preview/de/cities/#zagreb", "keys": "Zagreb  Croatia Kroatien zagreb agram kroatien croatia"}, {"badge": "KRK", "title": "Krakau", "sub": "Stadt · Polen · demnächst", "href": "/preview/de/cities/#krakow", "keys": "Krakau Kraków  Poland Polen krakau krakow kraków polen poland"}];
@@ -255,29 +313,34 @@ const HG_SEARCH = {
     };
   },
 };
-/* ---- Tours page (components/catalogue/tours-page.js), Task 07 ----
+/* ---- Tours page (components/catalogue/tours-page.js), Tasks 07 and 07.1 ----
  * The Tours page's state and bindings on top of the catalogue engine (HG_CAT). No catalogue rule lives here: results,
  * counts, sorting, chips, conflicts and the URL format all come from HG_CAT. This file owns the interaction:
  *   - applied state (state.st) = the URL; committed actions push one history entry (never per keystroke);
  *   - the mobile filter sheet edits a pending copy (state.pend); Apply commits it, Cancel / Escape / close discard it;
- *   - "Show more" keeps its position in history.state, so Back from a tour page returns to the same list.
+ *   - each availability section has its own "Show more" extent (state.lim), kept in history.state, so Back from a
+ *     tour page returns to the same list;
+ *   - a link to #tour-<slug> (an upcoming tour found by search) reveals and scrolls to that card.
  * DESIGN.md "Catalogue" describes the layout and the states.
  */
 const HG_TOURS = (function () {
-  const C = HG_CAT, D = C.D;
+  const C = HG_CAT, D = C.D, own = C.own;
   const lbl = {};
   Object.keys(D.labels).forEach((k) => { lbl[k.replace(/\./g, '_')] = D.labels[k]; });
   const fill = HG_TEXT.fill;
   const clone = (x) => JSON.parse(JSON.stringify(x));
   const plural = (base, n) => fill(D.labels[base + (n === 1 ? '.one' : '.other')], { n: n });
+  const SECS = ['av', 'paused', 'soon'];
+  const PAGE = { av: D.page, paused: D.pausedPage, soon: D.soonPage };   // site.json → catalogue.*page_size
+  const firstLim = () => ({ av: PAGE.av, paused: PAGE.paused, soon: PAGE.soon });
   // options that exist anywhere in the catalogue (an option no listed tour has is never offered)
-  const present = {};
+  const present = new Map();
   C.FAMS.forEach((f) => {
-    const ids = (D.fam[f] || []).map((o) => o.id);
-    if (f === 'price') Object.keys(D.cur).forEach((cur) => D.cur[cur].bands.forEach((b) => ids.push(b.id)));
+    const ids = (own(D.fam, f) ? D.fam[f] : []).map((o) => o.id);
+    if (f === 'price') Object.keys(D.cur).forEach((cur) => (D.cur[cur].bands || []).forEach((b) => ids.push(b.id)));
     ids.forEach((id) => {
       const st = C.empty(); st.f[f] = [id];
-      present[f + ':' + id] = D.tours.filter((t) => C.matches(t, st)).length;
+      present.set(f + ':' + id, D.tours.filter((t) => C.matches(t, st)).length);
     });
   });
   const total = D.tours.length;
@@ -285,6 +348,11 @@ const HG_TOURS = (function () {
 
   function url(st) { return location.pathname + C.serialize(st, location.search); }
   function hs() { return history.state && typeof history.state === 'object' ? history.state : {}; }
+  function limFrom(h) {        // the extent kept in history.state, never smaller than one page per section
+    const l = firstLim(), k = h && h.cxLim;
+    if (k && typeof k === 'object') SECS.forEach((s) => { const v = parseInt(k[s], 10); if (v > l[s]) l[s] = v; });
+    return l;
+  }
   function focusLater(sel) {
     setTimeout(() => { const el = typeof sel === 'string' ? document.querySelector(sel) : sel(); if (el) el.focus({ preventScroll: false }); }, 30);
   }
@@ -302,43 +370,69 @@ const HG_TOURS = (function () {
       if (act && act !== document.activeElement && document.contains(act)) act.focus({ preventScroll: true });
     });
   }
+  // #tour-<slug>: raise that section's extent so the card is shown, then bring it into view below the sticky header
+  function reveal(c, slug) {
+    const t = D.tours.find((x) => x.slug === slug);
+    if (!t) return;
+    const r = C.results(c.state.st);
+    const sec = t.av === 'available' ? ['av', r.available] : t.av === 'coming_soon' ? ['soon', r.soon] : ['paused', r.paused];
+    const i = sec[1].findIndex((x) => x.id === t.id);
+    if (i === -1) return;
+    if (i >= c.state.lim[sec[0]]) {
+      const lim = Object.assign({}, c.state.lim);
+      lim[sec[0]] = Math.ceil((i + 1) / PAGE[sec[0]]) * PAGE[sec[0]];
+      history.replaceState(Object.assign({}, hs(), { cxLim: lim }), '');
+      c.setState({ lim: lim });
+    }
+    setTimeout(() => {
+      const li = document.getElementById('tour-' + slug), card = li && li.querySelector('.lc');
+      if (!card) return;
+      const still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      li.scrollIntoView({ block: 'start', behavior: still ? 'auto' : 'smooth' });
+      card.focus({ preventScroll: true });
+    }, 60);
+  }
 
   function commit(c, st) {
     const href = url(st);
-    if (href !== location.pathname + location.search) history.pushState({ cxLim: D.page, cxSoon: D.soonPage }, '', href);
-    c.setState({ st: st, q: st.q, lim: D.page, soonLim: D.soonPage, invalid: [] });
+    if (href !== location.pathname + location.search) history.pushState({ cxLim: firstLim() }, '', href);
+    c.setState({ st: st, q: st.q, lim: firstLim(), invalid: [] });
   }
   // a change from the filter controls: pending while the sheet is open, applied at once otherwise
   function change(c, st) {
     if (c.state.fOpen) c.setState({ pend: st });
     else commit(c, st);
   }
-  function closeSheet(c, apply) {
+  function closeSheet(c, apply, refocus) {
     const st = c.state.pend;
     lock(false);
     c.setState({ fOpen: false, pend: null });
     if (apply && st) commit(c, st);
-    focusLater('.fp-open');
+    if (refocus !== false) focusLater('.fp-open');
   }
 
   function init(c) {
     const p = C.parse(location.search);
-    const h = hs();
-    Object.assign(c.state, { st: p.state, q: p.state.q, invalid: p.invalid, lim: h.cxLim || D.page, soonLim: h.cxSoon || D.soonPage,
-      fOpen: false, pend: null, open: {} });
-    // values a link names that do not exist (any more) are reported and dropped from the address
-    if (p.invalid.length) history.replaceState(Object.assign({}, h), '', url(p.state) + location.hash);
-    c.onSearch = (term) => commit(c, Object.assign(clone(c.state.st), { q: term }));
+    Object.assign(c.state, { st: p.state, q: p.state.q, invalid: p.invalid, lim: limFrom(hs()), fOpen: false, pend: null, open: {} });
+    // the address states the applied choices: unknown values (reported), empty values and duplicates are dropped
+    const clean = url(p.state);
+    if (clean !== location.pathname + location.search) history.replaceState(Object.assign({}, hs()), '', clean + location.hash);
+    c.onSearch = (term) => commit(c, Object.assign(clone(c.state.st), { q: C.cleanQ(term) }));
     window.addEventListener('popstate', () => {
-      const q = C.parse(location.search), s = hs();
+      const q = C.parse(location.search);
       lock(false);
-      c.setState({ st: q.state, q: q.state.q, invalid: q.invalid, lim: s.cxLim || D.page, soonLim: s.cxSoon || D.soonPage, fOpen: false, pend: null });
+      c.setState({ st: q.state, q: q.state.q, invalid: q.invalid, lim: limFrom(hs()), fOpen: false, pend: null });
     });
+    // a page restored from the back/forward cache never comes back locked behind a sheet
+    window.addEventListener('pageshow', (e) => { if (e.persisted && c.state.fOpen) closeSheet(c, false, false); else lock(false); });
     if (window.matchMedia) {   // the sheet is a small-screen control: widening the window closes it without applying
       const mq = window.matchMedia('(min-width: 981px)');
       const on = (e) => { if (e.matches && c.state.fOpen) closeSheet(c, false); };
       if (mq.addEventListener) mq.addEventListener('change', on);
     }
+    const byHash = () => { const m = /^#tour-([a-z0-9-]+)$/.exec(location.hash || ''); if (m) setTimeout(() => reveal(c, m[1]), 0); };
+    byHash();
+    window.addEventListener('hashchange', byHash);
   }
 
   function vals(c) {
@@ -351,19 +445,18 @@ const HG_TOURS = (function () {
     if (typeof queueMicrotask === 'function') queueMicrotask(reorder);
 
     /* cards: one class/order/match binding per catalogue card (the markup is generated, never rebuilt) */
-    const pos = {};
-    r.available.forEach((t, i) => { pos[t.id] = [i, i < s.lim]; });
-    r.paused.forEach((t, i) => { pos[t.id] = [i, true]; });
-    r.soon.forEach((t, i) => { pos[t.id] = [i, i < s.soonLim]; });
+    const pos = new Map();
+    const lists = { av: r.available, paused: r.paused, soon: r.soon };
+    SECS.forEach((sec) => lists[sec].forEach((t, i) => pos.set(t.id, [i, i < s.lim[sec]])));
     D.tours.forEach((t) => {
-      const p = pos[t.id];
+      const p = pos.get(t.id);
       v['c' + t.i] = p && p[1] ? 'lc-li' : 'lc-li is-off';
       v['o' + t.i] = 'order:' + (p ? p[0] : 0);
       const mm = C.matchedModes(t, st);
-      v['m' + t.i] = mm.length ? fill(D.labels.match, { modes: mm.map((m) => (D.modes[m[0]] || m[0]) + ' ' + (D.minutes[m[1]] || m[1])).join(D.labels['match.join']) }) : '';
+      v['m' + t.i] = mm.length ? fill(D.labels.match, { modes: mm.map((x) => (own(D.modes, x[0]) ? D.modes[x[0]] : x[0]) + ' ' + (own(D.minutes, String(x[1])) ? D.minutes[String(x[1])] : x[1])).join(D.labels['match.join']) }) : '';
     });
 
-    /* result summary (role=status) */
+    /* result summary (role=status): the total, then how it splits by availability */
     const parts = [];
     if (r.total) {
       parts.push(plural('results', r.total));
@@ -373,21 +466,22 @@ const HG_TOURS = (function () {
     v.countLabel = r.total ? parts.join(' · ') : D.labels.none;
     v.nAv = r.nAv; v.nPaused = r.nPaused; v.nSoon = r.nSoon;
     v.hideAv = r.nAv === 0; v.hidePaused = r.nPaused === 0; v.hideSoon = r.nSoon === 0;
-    v.moreAv = r.nAv > s.lim; v.moreAvLabel = fill(D.labels.more, { n: Math.min(D.page, r.nAv - s.lim) });
-    v.moreSoon = r.nSoon > s.soonLim; v.moreSoonLabel = fill(D.labels.more, { n: Math.min(D.soonPage, r.nSoon - s.soonLim) });
-    const more = (key, list, step) => () => {
-      const from = s[key], to = from + step, first = list[from];
-      const patch = {}; patch[key] = to;
-      const keep = Object.assign({}, hs()); keep[key === 'lim' ? 'cxLim' : 'cxSoon'] = to;
-      history.replaceState(keep, '');
-      c.setState(patch);
+    // "Show more" per section: the same control, its own page size, focus to the first newly shown card
+    const more = (sec) => () => {
+      const from = s.lim[sec], first = lists[sec][from];
+      const lim = Object.assign({}, s.lim); lim[sec] = from + PAGE[sec];
+      history.replaceState(Object.assign({}, hs(), { cxLim: lim }), '');
+      c.setState({ lim: lim });
       if (first) focusLater(() => { const li = document.getElementById('tour-' + first.slug); return li && li.querySelector('.lc'); });
     };
-    v.showMoreAv = more('lim', r.available, D.page);
-    v.showMoreSoon = more('soonLim', r.soon, D.soonPage);
+    [['Av', 'av', r.nAv], ['Paused', 'paused', r.nPaused], ['Soon', 'soon', r.nSoon]].forEach(([k, sec, n]) => {
+      v['more' + k] = n > s.lim[sec];
+      v['more' + k + 'Label'] = fill(D.labels.more, { n: Math.min(PAGE[sec], n - s.lim[sec]) });
+      v['showMore' + k] = more(sec);
+    });
 
     /* empty and exceptional states (the empty catalogue is static markup) */
-    const filtersOn = C.FAMS.some((f) => st.f[f].length);
+    const filtersOn = C.FAMS.some((f) => st.f[f].length) || (!!st.cur && C.multi);
     v.showEmpty = total > 0 && r.total === 0;
     v.emptyText = st.q && !filtersOn ? fill(D.labels['empty.search'], { q: st.q }) : D.labels['empty.filters'];
     v.emptyActs = [];
@@ -404,8 +498,8 @@ const HG_TOURS = (function () {
     });
     v.hasChips = v.chips.length > 0;
     v.clearAll = () => commit(c, C.empty());
-    v.fBadge = (() => { const n = C.FAMS.reduce((a, f) => a + st.f[f].length, 0); return n ? ' (' + n + ')' : ''; })();
-    v.invalidText = s.invalid && s.invalid.length ? fill(D.labels.invalid, { list: s.invalid.join(', ') }) : '';
+    v.fBadge = (() => { const n = C.FAMS.reduce((a, f) => a + st.f[f].length, 0) + (st.cur && C.multi ? 1 : 0); return n ? ' (' + n + ')' : ''; })();
+    v.invalidText = s.invalid && s.invalid.length ? fill(D.labels.invalid, { list: s.invalid.slice(0, 6).join(', ') + (s.invalid.length > 6 ? ', …' : '') }) : '';
     v.dismissInvalid = () => c.setState({ invalid: [] });
     v.conflicts = C.conflicts(st).map((k) => {
       const country = st.f.country.map((x) => C.label('country', x)).join(' / ');
@@ -416,9 +510,9 @@ const HG_TOURS = (function () {
     });
 
     /* sort: price only within one currency */
-    const priceOk = C.priceSortable(st);
     // without a currency the price options stay in the list, disabled, and say what they need; the note under the
     // toolbar appears when a link asks for a price sort that cannot apply
+    const priceOk = C.priceSortable(st);
     const needCur = nCur > 1 && !priceOk;
     v.sortOpts = C.SORTS.map((id) => {
       const off = id.indexOf('price') === 0 && !priceOk;
@@ -426,39 +520,45 @@ const HG_TOURS = (function () {
     });
     v.sortNote = needCur && st.sort.indexOf('price') === 0;
     v.sortDesc = v.sortNote ? 'cx-sort-note' : false;
-    v.onSort = (e) => commit(c, Object.assign(clone(st), { sort: e.target.value }));
+    v.onSort = (e) => { const val = e && e.target ? e.target.value : 'rec'; commit(c, Object.assign(clone(st), { sort: C.SORTS.indexOf(val) !== -1 ? val : 'rec' })); };
 
     /* theme shortcuts: the theme filter itself, as links (they also work as plain links) */
-    const th = facA.theme.filter((o) => present['theme:' + o.id] || o.on);
+    const th = facA.theme.filter((o) => present.get('theme:' + o.id) || o.on);
     v.hasThemes = th.length >= 2;
     v.themes = th.map((o) => {
       const next = C.toggle(st, 'theme', o.id);
       return { label: o.label, n: o.n, cls: 'cx-theme' + (o.on ? ' is-on' : '') + (o.n === 0 && !o.on ? ' is-zero' : ''), cur: o.on ? 'true' : false,
-               href: url(next), go: (e) => { e.preventDefault(); commit(c, next); } };
+               aria: o.label + ', ' + plural('results', o.n), href: url(next), go: (e) => { e.preventDefault(); commit(c, next); } };
     });
 
     /* filter panel groups (pending state while the sheet is open) */
     const groups = [];
     C.FAMS.forEach((f) => {
-      const opts = fac[f].filter((o) => present[f + ':' + o.id] || o.on);
+      const opts = fac[f].filter((o) => present.get(f + ':' + o.id) || o.on);
       const sel = ed.f[f].length;
       // a family appears when it can change the results (one option every tour has does not), or when it holds a selection
-      if (!opts.length) return;
-      if (f !== 'price' && opts.length === 1 && !sel && present[f + ':' + opts[0].id] === total) return;
+      if (!opts.length && !(f === 'price' && nCur > 1)) return;
+      if (f !== 'price' && opts.length === 1 && !sel && present.get(f + ':' + opts[0].id) === total) return;
       const g = { f: f, label: D.fams[f], pid: 'fg-' + f, nOn: sel ? String(sel) : '', hasOn: sel > 0,
                   clear: () => change(c, C.clearFam(ed, f)), clearAria: fill(D.labels.clear_family_aria, { label: D.fams[f] }) };
       g.opts = opts.map((o) => {
         const off = !o.on && o.n === 0;
-        return { label: o.label, n: o.n, onStr: o.on ? 'true' : 'false', off: off, cls: 'fo' + (off ? ' is-zero' : ''),
-                 tog: () => { if (!off) change(c, C.toggle(ed, f, o.id)); } };
+        return { label: o.label, n: o.n, aria: o.label + ', ' + plural('results', o.n), onStr: o.on ? 'true' : 'false', off: off,
+                 cls: 'fo' + (off ? ' is-zero' : ''), tog: () => { if (!off) change(c, C.toggle(ed, f, o.id)); } };
       });
       g.hasCur = f === 'price' && nCur > 1;
-      g.cur = g.hasCur ? fac.currency.map((o) => ({ label: o.label, n: o.n, onStr: o.on ? 'true' : 'false', cls: 'fo fo-radio', tog: () => change(c, C.toggle(ed, 'currency', o.id)) })) : [];
+      g.cur = [];
+      if (g.hasCur) {
+        const any = C.clearFam(ed, 'currency');
+        g.cur.push({ label: D.labels.cur_any, n: C.results(any).total, onStr: ed.cur ? 'false' : 'true', cls: 'fo fo-radio', tog: () => change(c, any) });
+        fac.currency.forEach((o) => g.cur.push({ label: o.label, n: o.n, onStr: o.on ? 'true' : 'false', cls: 'fo fo-radio',
+          tog: () => { if (!o.on) change(c, C.toggle(ed, 'currency', o.id)); } }));
+      }
       g.curHint = g.hasCur && !C.scope(ed);
       groups.push(g);
     });
     groups.forEach((g, i) => {
-      const open = g.f in s.open ? s.open[g.f] : (i < 5 || g.hasOn);
+      const open = own(s.open, g.f) ? s.open[g.f] : (i < 5 || g.hasOn);
       g.openStr = open ? 'true' : 'false'; g.shut = !open;
       g.tog = () => { const o = Object.assign({}, c.state.open); o[g.f] = !open; c.setState({ open: o }); };
     });

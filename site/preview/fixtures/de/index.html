@@ -62,7 +62,7 @@
 <p class="lead">Kopfhörer auf, den Geschichten auf deinem Handy folgen und die Stadt auf deine Art erkunden. Von den großen Sehenswürdigkeiten bis zu den kleinen Dingen, an denen die meisten vorbeigehen.</p>
 <form class="tsearch hero-search" role="search" action="/preview/fixtures/de/tours/" method="get" data-on-keydown="h2">
 <label class="sr" for="q">Suche nach einer Tour oder einer Stadt</label>
-<input id="q" name="q" type="search" autocomplete="off" enterkeyhint="search" placeholder="Wo möchtest du losgehen?" role="combobox" aria-autocomplete="list" aria-controls="q-pop" aria-expanded="false" value="" data-dc-bound="" data-on-change="h3" data-on-focus="h4" data-on-blur="h5" data-on-keydown="h6">
+<input id="q" name="q" type="search" autocomplete="off" enterkeyhint="search" maxlength="120" placeholder="Wo möchtest du losgehen?" role="combobox" aria-autocomplete="list" aria-controls="q-pop" aria-expanded="false" value="" data-dc-bound="" data-on-change="h3" data-on-focus="h4" data-on-blur="h5" data-on-keydown="h6">
 <button type="submit" class="go" aria-label="Suchen" data-on-click="h7" data-on-blur="h8"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg></button>
 
 </form>
@@ -308,7 +308,7 @@
 <p class="lead">Kopfhörer auf, den Geschichten auf deinem Handy folgen und die Stadt auf deine Art erkunden. Von den großen Sehenswürdigkeiten bis zu den kleinen Dingen, an denen die meisten vorbeigehen.</p>
 <form class="tsearch hero-search" role="search" action="/preview/fixtures/de/tours/" method="get" onKeyDown="{{onFormKey}}">
 <label class="sr" for="q">Suche nach einer Tour oder einer Stadt</label>
-<input id="q" name="q" type="search" autocomplete="off" enterkeyhint="search" placeholder="Wo möchtest du losgehen?" role="combobox" aria-autocomplete="list" aria-controls="q-pop" aria-expanded="{{showPopStr}}" value="{{q}}" onChange="{{onQ}}" onFocus="{{onFocus}}" onBlur="{{onBlur}}" onKeyDown="{{onKey}}">
+<input id="q" name="q" type="search" autocomplete="off" enterkeyhint="search" maxlength="120" placeholder="Wo möchtest du losgehen?" role="combobox" aria-autocomplete="list" aria-controls="q-pop" aria-expanded="{{showPopStr}}" value="{{q}}" onChange="{{onQ}}" onFocus="{{onFocus}}" onBlur="{{onBlur}}" onKeyDown="{{onKey}}">
 <button type="submit" class="go" aria-label="Suchen" onClick="{{onGo}}" onBlur="{{onBlur}}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg></button>
 <sc-if value="{{showPop}}" hint-placeholder-val="{{ false }}">
 <div id="q-pop" class="tpop" role="listbox" aria-label="Ergebnisse">

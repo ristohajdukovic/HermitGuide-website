@@ -129,14 +129,14 @@ ok('CHF 14.90 in the CHF 10–20 band, not in EUR 10–20', ids(st({ price: ['ch
 ok('JPY 980 under ¥1,000 (no minor units)', ids(st({ price: ['jpy-lt1000'] })) === 'h');
 ok('several currencies: no scope until one is chosen', C.scope(st({})) === '' && !C.priceSortable(st({})) && C.scope(st({ cur: 'CHF' })) === 'CHF');
 ok('facets: price bands only of the chosen currency', C.facets(st({ cur: 'JPY' })).price.filter((o) => o.band).map((o) => o.id).join() === 'jpy-lt1000,jpy-gte1000');
-ok('facets: a selected band of another currency stays visible', C.facets(st({ cur: 'JPY', price: ['eur-lt10'] })).price.some((o) => o.id === 'eur-lt10' && o.on));
-ok('currency facet counts tours priced in it', JSON.stringify(C.facets(st({})).currency.map((o) => [o.id, o.n])) === JSON.stringify([['EUR', 3], ['CHF', 1], ['JPY', 1]]));
+ok('choosing another currency removes ranges of the old one', JSON.stringify(C.toggle(st({ cur: 'EUR', price: ['eur-lt10', 'free'] }), 'currency', 'CHF').f.price) === '["free"]');
+ok('currency facet = what the catalogue shows after choosing it (free and unpriced tours stay)', JSON.stringify(C.facets(st({})).currency.map((o) => [o.id, o.n])) === JSON.stringify([['EUR', 6], ['CHF', 4], ['JPY', 4]]), C.facets(st({})).currency.map((o) => [o.id, o.n]));
 // sorting
 const order = (s) => C.results(s).available.map((t) => t.id).join('');
 ok('recommended = editorial order', order(st({})) === 'abcdeh');
 ok('price sort without a currency keeps the editorial order', order(st({ sort: 'price-asc' })) === 'abcdeh');
-ok('price low→high in EUR: free first, other currencies and unknown last (editorial)', order(st({ sort: 'price-asc', cur: 'EUR' })) === 'eabcdh', order(st({ sort: 'price-asc', cur: 'EUR' })));
-ok('price high→low in EUR: unknown and other currencies still last', order(st({ sort: 'price-desc', cur: 'EUR' })) === 'baecdh', order(st({ sort: 'price-desc', cur: 'EUR' })));
+ok('price low→high in EUR: free first, unannounced last, other currencies left out', order(st({ sort: 'price-asc', cur: 'EUR' })) === 'eabc', order(st({ sort: 'price-asc', cur: 'EUR' })));
+ok('price high→low in EUR: unannounced still last', order(st({ sort: 'price-desc', cur: 'EUR' })) === 'baec', order(st({ sort: 'price-desc', cur: 'EUR' })));
 ok('shortest: by shortest mode, unknown last', order(st({ sort: 'short' })) === 'habcde', order(st({ sort: 'short' })));
 ok('longest: by longest mode, unknown last', order(st({ sort: 'long' })) === 'dchbae', order(st({ sort: 'long' })));
 ok('ties keep the editorial order (stable)', (() => { const x = st({ sort: 'price-asc', cur: 'EUR' }); return C.sortList(D.tours.filter((t) => t.price.minor === 699), x).map((t) => t.id).join('') === 'ag'; })());
@@ -159,6 +159,39 @@ ok('chips: search, each value, currency, sort', chips.map((c) => c.kind + ':' + 
 ok('remove one chip keeps the rest', JSON.stringify(C.remove(cs, chips[1]).f.theme) === '["food"]' && C.remove(cs, chips[0]).q === '' && C.remove(cs, chips[4]).sort === 'rec');
 ok('clear a family', C.clearFam(cs, 'theme').f.theme.length === 0 && C.clearFam(cs, 'currency').cur === '');
 ok('toggle adds and removes', JSON.stringify(C.toggle(C.toggle(st({}), 'city', 'kyoto'), 'city', 'kyoto').f.city) === '[]');
+
+// ---- Task 07.1: malformed URL values never match, never throw, are reported and removed
+const evil = C.parse('?city=constructor&theme=toString&language=__proto__&price=hasOwnProperty&duration=valueOf&availability=constructor&country=__proto__&sort=constructor&currency=__proto__');
+ok('inherited names are unknown values (7 families, sort, currency)', evil.invalid.length === 9 && !C.active(evil.state) && evil.state.sort === 'rec', evil.invalid);
+ok('inherited names create no match and no state', C.results(evil.state).total === 8 && C.serialize(evil.state, '') === '');
+ok('toggle/label ignore unknown families and values', JSON.stringify(C.toggle(st({}), 'city', 'constructor')) === JSON.stringify(st({})) && JSON.stringify(C.toggle(st({}), '__proto__', 'x')) === JSON.stringify(st({})) && C.label('city', 'constructor') === '' && C.label('currency', 'toString') === '');
+ok('currency=TOSTRING / constructor rejected', C.parse('?currency=toString').invalid.length === 1 && C.parse('?currency=toString').state.cur === '');
+ok('empty values and empty lists ignored silently', C.parse('?city=&theme=,,&q=').invalid.length === 0 && !C.active(C.parse('?city=&theme=,,').state));
+ok('repeated parameters merge, duplicates dropped', JSON.stringify(C.parse('?city=vienna&city=kyoto&city=vienna').state.f.city) === '["vienna","kyoto"]');
+ok('encoded commas split values; encoded punctuation in the term is text', JSON.stringify(C.parse('?city=vienna%2Ckyoto').state.f.city) === '["vienna","kyoto"]' && C.parse('?q=caf%C3%A9%21%3F').state.q === 'café!?' && ids(C.parse('?q=caf%C3%A9%21%3F').state) === 'b');
+ok('obsolete ids reported (d3, architecture, over-2h)', C.parse('?duration=d3,over-2h&theme=architecture').invalid.length === 3);
+ok('valid values survive next to invalid ones', JSON.stringify(C.parse('?city=atlantis,vienna&theme=toString,history').state.f) === JSON.stringify(st({ city: ['vienna'], theme: ['history'] }).f));
+ok('long invalid values are shortened in the notice', C.parse('?city=' + 'x'.repeat(300)).invalid[0].length <= 46, C.parse('?city=' + 'x'.repeat(300)).invalid[0].length);
+const long = 'imperial ' + 'vienna '.repeat(40);
+const sub = C.cleanQ(long), viaUrl = C.parse(C.serialize(Object.assign(st({}), { q: long }), '')).state.q;
+ok('long terms: the same 120-character term when submitted and after reload', sub.length <= C.MAXQ && sub === viaUrl && ids(st({ q: sub })) === ids(C.parse('?q=' + encodeURIComponent(long)).state), [sub.length, viaUrl.length]);
+ok('punctuation-only and blank terms are no term', C.parse('?q=%21%21%21').state.q === '' && C.cleanQ('  ?! ') === '' && C.cleanQ('  zurich  ') === 'zurich');
+ok('whitespace in the URL term collapses', C.parse('?q=%20%20imperial%20%20%20vienna%20').state.q === 'imperial vienna');
+// ---- currency contract
+ok('currency restricts paid tours; free and unannounced stay (CHF)', ids(st({ cur: 'CHF' })) === 'cdef', ids(st({ cur: 'CHF' })));
+ok('currency + free / unannounced options stay distinct', ids(st({ cur: 'CHF', price: ['free'] })) === 'e' && ids(st({ cur: 'CHF', price: ['unannounced'] })) === 'cf');
+ok('clearing the currency removes its ranges and restores every currency', JSON.stringify(C.clearFam(st({ cur: 'EUR', price: ['eur-lt10', 'free'] }), 'currency').f.price) === '["free"]' && C.results(C.clearFam(st({ cur: 'EUR' }), 'currency')).total === 8);
+ok('removing the currency chip does the same', (() => { const s0 = st({ cur: 'EUR', price: ['eur-lt10'] }); const ch = C.chips(s0).find((x) => x.kind === 'cur'); const n = C.remove(s0, ch); return n.cur === '' && n.f.price.length === 0; })());
+ok('a range link without a currency implies its currency', C.parse('?price=eur-lt10').state.cur === 'EUR' && C.parse('?price=eur-lt10').invalid.length === 0);
+ok('a range of another currency than the link\'s currency is reported and dropped', (() => { const p = C.parse('?currency=CHF&price=eur-lt10,chf-10-20'); return p.state.cur === 'CHF' && JSON.stringify(p.state.f.price) === '["chf-10-20"]' && p.invalid.join() === 'price=eur-lt10'; })());
+ok('ranges of two currencies: the first currency wins, the rest reported', (() => { const p = C.parse('?price=jpy-lt1000,eur-lt10'); return p.state.cur === 'JPY' && JSON.stringify(p.state.f.price) === '["jpy-lt1000"]' && p.invalid.length === 1; })());
+ok('two different currency parameters: the first applies, the second is reported', C.parse('?currency=EUR&currency=CHF').state.cur === 'EUR' && C.parse('?currency=EUR&currency=CHF').invalid.join() === 'currency=CHF');
+ok('facets show ranges of the chosen currency only', C.facets(st({ cur: 'CHF' })).price.filter((o) => o.band).every((o) => o.id.indexOf('chf-') === 0) && C.facets(st({})).price.filter((o) => o.band).length === 0);
+let curOk = true;
+[st({}), st({ theme: ['history'] }), st({ cur: 'EUR', price: ['eur-lt10'] }), st({ q: 'vienna', cur: 'JPY' })].forEach((s0) => C.facets(s0).currency.forEach((o) => {
+  if (o.n !== C.results(o.on ? s0 : C.toggle(s0, 'currency', o.id)).total) curOk = false; }));
+ok('currency counts equal the results of choosing that currency (4 states)', curOk);
+ok('chips and URL follow the currency', C.serialize(st({ cur: 'JPY' }), '') === '?currency=JPY' && C.chips(st({ cur: 'JPY' })).some((x) => x.kind === 'cur' && x.label === 'JPY'));
 console.log(JSON.stringify(R));
 '''
 
@@ -170,6 +203,24 @@ def engine_part():
     empty['tours'] = []
     r = ce.run_data(empty, 'const r = HG_CAT.results(HG_CAT.empty()); console.log(JSON.stringify([r.total, HG_CAT.facets(HG_CAT.empty()).theme.map((o) => o.n)]));')
     check('engine: empty catalogue gives 0 results and 0 counts', r == [0, [0, 0, 0]], r)
+
+    one = copy.deepcopy(SYN)
+    one['tours'] = [t for t in one['tours'] if t['price'].get('cur') in (None, 'EUR')]
+    one['cur'] = {'EUR': SYN['cur']['EUR']}
+    r = ce.run_data(one, r'''
+const C = HG_CAT, s = (q) => C.parse(q).state;
+console.log(JSON.stringify({ scope: C.scope(C.empty()), sortable: C.priceSortable(C.empty()), bands: C.facets(C.empty()).price.filter((o) => o.band).map((o) => o.id),
+  cur: C.parse('?currency=EUR'), curFacet: C.facets(C.empty()).currency.length, order: C.results(s('?sort=price-asc')).available.map((t) => t.id).join(''),
+  band: C.results(s('?price=eur-lt10')).available.map((t) => t.id).join('') }));''')
+    check('one currency: price ranges and sorting work without choosing a currency', r['scope'] == 'EUR' and r['sortable'] and r['bands'] == ['eur-lt10', 'eur-10-20', 'eur-gte20'] and r['curFacet'] == 0, r)
+    check('one currency: ?currency=EUR is implied (not an error, not repeated in the URL)', r['cur']['invalid'] == [] and r['cur']['state']['cur'] == '', r['cur'])
+    check('one currency: price sort and range filter', r['order'] == 'eabc' and r['band'] == 'a', r)
+    nob = copy.deepcopy(SYN)
+    nob['cur']['JPY']['bands'] = []
+    r = ce.run_data(nob, r'''
+const C = HG_CAT, s = C.parse('?currency=JPY').state;
+console.log(JSON.stringify({ ids: C.results(s).available.map((t) => t.id).join(''), bands: C.facets(s).price.filter((o) => o.band).length, cur: C.facets(C.empty()).currency.map((o) => o.id), sortable: C.priceSortable(s) }));''')
+    check('a currency without configured ranges is still listed, chosen and sorted', r['ids'] == 'ceh' and r['bands'] == 0 and 'JPY' in r['cur'] and r['sortable'], r)
 
 
 # ------------------------------------------------------------------------------------------------ 2. generated pages
@@ -297,9 +348,28 @@ def size_part():
         check(f'{n} tours: "Show more" only beyond {r[2]} results', (n > r[2]) == (r[1] > r[2]))
 
 
+def empty_part():
+    """0 listed tours: the content model always needs a demo tour, so the empty catalogue is rendered with the
+    listing emptied after loading (the page logic and the engine see exactly what an empty catalogue gives them)."""
+    from render import Renderer
+    cat, fmt = generate.load(FIX, CONTENT)
+    pages, _ = generate.registry(cat)
+    cat.links = {(p['kind'], p['id']): f'{n}.dc.html' for n, p in pages.items() if p['kind'] != 'static'}
+    cat.static_link = lambda name: f'{name}.dc.html'
+    import render as _render
+    _render.COMPONENTS = TEMPLATES.parent / 'components'
+    cat.listed_tours = []
+    html = Renderer(cat, fmt, 'en', {'kind': 'static', 'rec': None, 'name': 'PM-Tours'}).render((TEMPLATES / 'pages/PM-Tours.dc.html').read_text(encoding='utf-8'))
+    d = ce.data(html)
+    r = ce.run(html, 'const r = HG_CAT.results(HG_CAT.empty()); console.log(JSON.stringify([r.total, HG_CATDATA.fam.theme.length]));')
+    check('0 tours: empty catalogue message with a link to the cities, no cards', 'There are no tours in the catalogue yet' in html and 'PM-Cities.dc.html' in html and not cards(html), len(cards(html)))
+    check('0 tours: no data, no options, 0 results', d['tours'] == [] and r == [0, 0], r)
+
+
 if __name__ == '__main__':
     engine_part()
     page_part()
+    empty_part()
     size_part()
     w = max(len(n) for n, _, _ in res)
     for n, ok, d in res:
