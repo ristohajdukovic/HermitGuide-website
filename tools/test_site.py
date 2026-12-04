@@ -66,10 +66,10 @@ async def main():
         # tours filters + sort + mobile sheet
         tp = await b.new_page(viewport={'width': 1440, 'height': 900}); await tp.goto(B + '/tours/'); await tp.wait_for_function('window.__dcReady === true')
         await tp.click('.fo:has-text("History")'); await tp.wait_for_timeout(100)
-        cnt = await tp.evaluate("document.querySelector('.tl-bar')?.innerText||''")
+        cnt = await tp.evaluate("(document.querySelector('.cx-count') || document.querySelector('.tl-bar'))?.innerText||''")
         check('1 available now' in cnt and '1 coming soon' in cnt, f'tours filter History -> {cnt.strip()[:50]!r}')
         await tp.click('.fo:has-text("History")'); await tp.wait_for_timeout(100)
-        cnt0 = await tp.evaluate("document.querySelector('.all-count')?.innerText||''")
+        cnt0 = await tp.evaluate("(document.querySelector('.cx-count') || document.querySelector('.all-count'))?.innerText||''")
         check('1 available now' in cnt0 and '5 coming soon' in cnt0, f'tours count without filters -> {cnt0.strip()!r}')
         await tp.select_option('select', index=1); await tp.wait_for_timeout(100)
         first = await tp.evaluate("[...document.querySelectorAll('.lc-li:not(.is-off)')].sort((a,b)=>getComputedStyle(a).order-getComputedStyle(b).order).map(e=>e.innerText.split('\\n').find(x=>x.length>6))[0]")
@@ -97,7 +97,7 @@ async def main():
         cap = await hp.evaluate("document.querySelector('.np-cap')?.textContent||''")
         check(lab0 != lab1 or ('cannot read the demo aloud' in cap and lab1 == lab0), f'phone player toggles, or falls back without a voice ({lab0!r} -> {lab1!r}, {cap[:40]!r})')
         dt = await b.new_page(viewport={'width': 1440, 'height': 900}); await dt.goto(B + '/de/tours/'); await dt.wait_for_function('window.__dcReady === true')
-        dc = await dt.evaluate("document.querySelector('.all-count')?.innerText||''")
+        dc = await dt.evaluate("(document.querySelector('.cx-count') || document.querySelector('.all-count'))?.innerText||''")
         check('1 jetzt verfügbar' in dc and '5 demnächst' in dc, f'German tours count -> {dc.strip()!r}')
         # German version: search, pace, language switch
         dp = await b.new_page(viewport={'width': 1440, 'height': 900}); await dp.goto(B + '/de/'); await dp.wait_for_function('window.__dcReady === true')

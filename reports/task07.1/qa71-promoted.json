@@ -1,0 +1,402 @@
+[
+ [
+  "inherited names reported as unknown",
+  true,
+  "Some filters in this link no longer exist and were left out: city=constructor, theme=__proto__, language=toString, currency=__PROTO__, sort=hasOwnProperty.\nDismiss"
+ ],
+ [
+  "valid selection kept, invalid removed, unrelated parameters kept",
+  true,
+  "http://localhost:8772/tours/?utm_source=x&font=one&theme=history"
+ ],
+ [
+  "results follow only the valid selection",
+  true,
+  ""
+ ],
+ [
+  "visitor search text is shown as text, never markup",
+  true,
+  "('Search: \u201c<img src=x onerror=\"alert(1)\"><b>bold</b>\u201d', 0, [])"
+ ],
+ [
+  "invalid values shown as text in the notice",
+  true,
+  "Some filters in this link no longer exist and were left out: city=<script>alert(2)</script>.\nDismiss"
+ ],
+ [
+  "no-results state shows the term as text",
+  true,
+  ""
+ ],
+ [
+  "long term: same results and same URL after reload",
+  true,
+  "(151, ['imperial-vienna'])"
+ ],
+ [
+  "search field accepts at most 120 characters",
+  true,
+  ""
+ ],
+ [
+  "punctuation-only term and empty values: plain catalogue, clean URL, no notice",
+  true,
+  "http://localhost:8772/tours/"
+ ],
+ [
+  "repeated parameters merge into one list",
+  true,
+  "http://localhost:8772/tours/?theme=history,food"
+ ],
+ [
+  "choosing CHF leaves out paid tours in other currencies",
+  true,
+  "['CHF\\xa014.90']"
+ ],
+ [
+  "CHF: summary = sum of section counts; each section shows up to its page size",
+  true,
+  "[[1, 1], [8, 6]]"
+ ],
+ [
+  "CHF range selected with a precise label",
+  true,
+  "http://localhost:8772/preview/fixtures/tours/?price=chf-10-20&currency=CHF"
+ ],
+ [
+  "switching to EUR removes the CHF range",
+  true,
+  "http://localhost:8772/preview/fixtures/tours/?currency=EUR"
+ ],
+ [
+  "EUR ranges offered with exact bounds (\u20ac20 and more has no tour, so not offered)",
+  true,
+  "['Free preview included', 'Price not announced yet', 'Under \u20ac10', '\u20ac10.00 \u2013 \u20ac19.99']"
+ ],
+ [
+  "removing the currency chip restores every currency",
+  true,
+  ""
+ ],
+ [
+  "German: currency and ranges in German format",
+  true,
+  "['Alle W\u00e4hrungen', 'EUR (\u20ac)', 'CZK (K\u010d)', 'CHF', 'JPY (\u00a5)', 'Mit kostenloser Vorschau', 'Preis noch nicht bekannt', 'Unter 1.000\\xa0\u00a5', '1.000\\xa0\u00a5 \u2013 1.999\\xa0\u00a5']"
+ ],
+ [
+  "fixture has an upcoming tour beyond the first six",
+  true,
+  "['fish-market-flavours', 'pier-sketches', 'oldmere-cellars', 'oldmere-gardens', 'oldmere-songs', 'vellen-coming', 'aubrelle-coming', 'kiyora-coming']"
+ ],
+ [
+  "upcoming card beyond the first six revealed, below the sticky header, focused, hash kept",
+  true,
+  "[False, True, True, True, '#tour-kiyora-coming']"
+ ],
+ [
+  "Home: upcoming suggestion links to the catalogue, not a page",
+  true,
+  "/preview/fixtures/tours/?q=Pier%20Sketches#tour-pier-sketches"
+ ],
+ [
+  "\u2026and lands on its visible card",
+  true,
+  "http://localhost:8772/preview/fixtures/tours/?q=Pier+Sketches#tour-pier-sketches"
+ ],
+ [
+  "suggestions for \"kiyora\"",
+  true,
+  "['Kiyora Temple Steps', 'Kiyora Night Market', 'Kiyora Gardens', 'Kiyora Harbour Lights', 'Kiyora']"
+ ],
+ [
+  "suggestions for \"Saint Aubrelle\"",
+  true,
+  "['Cormorant Coast', 'Aubrelle Markets', 'Aubrelle Bell Towers', 'Saint-Aubrelle-sur-la-Grande-Rivi\u00e8re-des-Cormorans']"
+ ],
+ [
+  "suggestions for \"saint-aubrelle-sur-la-grande\"",
+  true,
+  "['Cormorant Coast', 'Aubrelle Markets', 'Aubrelle Bell Towers', 'Saint-Aubrelle-sur-la-Grande-Rivi\u00e8re-des-Cormorans']"
+ ],
+ [
+  "Tours search \"Wien\" finds results",
+  true,
+  "6"
+ ],
+ [
+  "Tours search \"VIENNA\" finds results",
+  true,
+  "6"
+ ],
+ [
+  "Tours search \"osterreich\" finds results",
+  true,
+  "6"
+ ],
+ [
+  "Tours search \"\u00d6sterreich\" finds results",
+  true,
+  "6"
+ ],
+ [
+  "Tours search \"imperial oper\" finds results",
+  true,
+  "1"
+ ],
+ [
+  "Tours search \"Habsburg\" finds results",
+  true,
+  "1"
+ ],
+ [
+  "empty submit returns to the whole catalogue",
+  true,
+  "http://localhost:8772/tours/"
+ ],
+ [
+  "suggestion links all resolve (no nonexistent detail pages)",
+  true,
+  "[]"
+ ],
+ [
+  "80 tours: each section shows its first page and its own Show more",
+  true,
+  "[[12, True], [6, True], [6, True]]"
+ ],
+ [
+  "Show more in section 1 moves focus to a visible new card",
+  true,
+  ""
+ ],
+ [
+  "Show more in section 2 moves focus to a visible new card",
+  true,
+  ""
+ ],
+ [
+  "Show more in section 3 moves focus to a visible new card",
+  true,
+  ""
+ ],
+ [
+  "sections grow independently (24 / 12 / 12)",
+  true,
+  "[24, 12, 12]"
+ ],
+ [
+  "revealed coming-soon card is focusable and named",
+  true,
+  ""
+ ],
+ [
+  "Back from a tour restores all three extents",
+  true,
+  "[24, 12, 12]"
+ ],
+ [
+  "reload keeps the extents of this history entry",
+  true,
+  "[24, 12, 12]"
+ ],
+ [
+  "directly opened URL starts from the first page",
+  true,
+  "(6, 20)"
+ ],
+ [
+  "sorted: document order = visual order in every section",
+  true,
+  ""
+ ],
+ [
+  "J1 Vienna + history + English + over 2 h \u2192 Imperial Vienna, \"Fits: Full 2 h 30\"",
+  true,
+  "(['imperial-vienna'], 'Fits: Full 2 h 30', 'http://localhost:8772/tours/?city=vienna&theme=history&duration=over-120&language=en')"
+ ],
+ [
+  "J2 German site, English narration \u2192 ?language=en, German chip",
+  true,
+  "('http://localhost:8772/de/tours/?language=en', 'SPRACHE DER ERZ\u00c4HLUNG\\nEnglisch')"
+ ],
+ [
+  "J3 history OR nightlife: each tour once, count = cards",
+  true,
+  "(12, ['harbour-lights', 'merchants-and-mints', 'port-aster-after-dark', 'long-title-walk', 'old-town-vellen', 'kiyora-temple-steps', 'kiyora-night-market', 'bridges-of-elmbridge', 'greywater-mills', 'oldmere-cellars', 'aubrelle-coming', 'ki"
+ ],
+ [
+  "J4 conflicting country and city explained",
+  true,
+  ""
+ ],
+ [
+  "J5 removing one chip keeps the others",
+  true,
+  "http://localhost:8772/preview/fixtures/tours/?theme=history&duration=60-120"
+ ],
+ [
+  "J6 JPY + under \u00a51,000 \u2192 \u00a5980 tour; switching to CZK drops the yen range",
+  true,
+  "(('http://localhost:8772/preview/fixtures/tours/?price=jpy-lt1000&currency=JPY', ['kiyora-night-market']), 'http://localhost:8772/preview/fixtures/tours/?currency=CZK')"
+ ],
+ [
+  "J6 counts: summary = sum of the sections after each step",
+  true,
+  "[1, 8]"
+ ],
+ [
+  "J7 price sort without a currency: note, editorial order, option explains",
+  true,
+  ""
+ ],
+ [
+  "J8 searching an upcoming tour shows it under Coming soon",
+  true,
+  ""
+ ],
+ [
+  "J9 no results: message and \"Clear the search\"",
+  true,
+  ""
+ ],
+ [
+  "filter options are named with their counts (\"History, N tours\")",
+  true,
+  "History, 0 tours"
+ ],
+ [
+  "panel explains OR within a group",
+  true,
+  ""
+ ],
+ [
+  "no console errors or dialogs on desktop",
+  true,
+  "([], [])"
+ ],
+ [
+  "390\u00d7844: Tab stays inside the sheet (60 presses)",
+  true,
+  ""
+ ],
+ [
+  "390\u00d7844: pointer hits the sheet, not the page behind",
+  true,
+  ""
+ ],
+ [
+  "390\u00d7844: long filter list scrolls",
+  true,
+  "[True, 'auto']"
+ ],
+ [
+  "390\u00d7844: Apply reachable",
+  true,
+  ""
+ ],
+ [
+  "320\u00d7480: Tab stays inside the sheet (60 presses)",
+  true,
+  ""
+ ],
+ [
+  "320\u00d7480: pointer hits the sheet, not the page behind",
+  true,
+  ""
+ ],
+ [
+  "320\u00d7480: long filter list scrolls",
+  true,
+  "[True, 'auto']"
+ ],
+ [
+  "320\u00d7480: Apply reachable",
+  true,
+  ""
+ ],
+ [
+  "844\u00d7390: Tab stays inside the sheet (60 presses)",
+  true,
+  ""
+ ],
+ [
+  "844\u00d7390: pointer hits the sheet, not the page behind",
+  true,
+  ""
+ ],
+ [
+  "844\u00d7390: long filter list scrolls",
+  true,
+  "[True, 'auto']"
+ ],
+ [
+  "844\u00d7390: Apply reachable",
+  true,
+  ""
+ ],
+ [
+  "Back while the sheet is open: page not locked, sheet closed, background live",
+  true,
+  "[False, None, False]"
+ ],
+ [
+  "widening past 980 px closes the sheet safely",
+  true,
+  "[False, None, False]"
+ ],
+ [
+  "zero-result link: empty state with \"Clear the filters\"",
+  true,
+  ""
+ ],
+ [
+  "zero-result pending choices stay visible and say so",
+  true,
+  "('No tours match', 2)"
+ ],
+ [
+  "\"Clear all\" in the sheet clears pending choices (URL unchanged until Apply)",
+  true,
+  "http://localhost:8772/preview/fixtures/tours/?theme=art&language=it"
+ ],
+ [
+  "Close (\u00d7) discards and returns focus to Filters",
+  true,
+  ""
+ ],
+ [
+  "real Home: no interest section (one theme on sale), no fictional links",
+  true,
+  ""
+ ],
+ [
+  "interest links use theme ids (EN)",
+  true,
+  "[['/preview/fixtures/tours/?theme=history', '6 tours, including:'], ['/preview/fixtures/tours/?theme=food', '3 tours, including:'], ['/preview/fixtures/tours/?theme=nature', '5 tours, including:'], ['/preview/fixtures/tours/?theme=music', '"
+ ],
+ [
+  "interest link opens the filtered catalogue with the tours on sale it counts (EN)",
+  true,
+  "('/preview/fixtures/tours/?theme=history', '6 tours, including:', 6)"
+ ],
+ [
+  "interest links use theme ids (DE)",
+  true,
+  "[['/preview/fixtures/de/tours/?theme=history', '6 Touren, darunter:'], ['/preview/fixtures/de/tours/?theme=food', '3 Touren, darunter:'], ['/preview/fixtures/de/tours/?theme=nature', '5 Touren, darunter:'], ['/preview/fixtures/de/tours/?the"
+ ],
+ [
+  "interest link opens the filtered catalogue with the tours on sale it counts (DE)",
+  true,
+  "('/preview/fixtures/de/tours/?theme=history', '6 Touren, darunter:', 6)"
+ ],
+ [
+  "GitHub Pages path: interest links keep the prefix",
+  true,
+  "/HermitGuide-website/preview/fixtures/tours/?theme=history"
+ ],
+ [
+  "no JS: tour links and the search form work",
+  true,
+  ""
+ ]
+]

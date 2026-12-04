@@ -995,5 +995,249 @@
       "one": "+{n} weitere",
       "other": "+{n} weitere"
     }
+  },
+  "filter.price.between": {
+    "en": "{a} – {b}",
+    "de": "{a} – {b}"
+  },
+  "filter.price.from": {
+    "en": "{amount} and more",
+    "de": "{amount} und mehr"
+  },
+  "filter.price.free": {
+    "en": "Free tour",
+    "de": "Kostenlose Tour"
+  },
+  "filter.price.preview": {
+    "en": "Free preview included",
+    "de": "Mit kostenloser Vorschau"
+  },
+  "filter.price.unannounced": {
+    "en": "Price not announced yet",
+    "de": "Preis noch nicht bekannt"
+  },
+  "filter.currency.option": {
+    "en": "{code} ({symbol})",
+    "de": "{code} ({symbol})"
+  },
+  "cat.results.one": {
+    "en": "[n] tour",
+    "de": "[n] Tour"
+  },
+  "cat.results.other": {
+    "en": "[n] tours",
+    "de": "[n] Touren"
+  },
+  "cat.available": {
+    "en": "[n] available now",
+    "de": "[n] jetzt verfügbar"
+  },
+  "cat.soon": {
+    "en": "[n] coming soon",
+    "de": "[n] demnächst"
+  },
+  "cat.paused": {
+    "en": "[n] temporarily unavailable",
+    "de": "[n] vorübergehend nicht verfügbar"
+  },
+  "cat.none": {
+    "en": "No tours match",
+    "de": "Keine passenden Touren"
+  },
+  "cat.search_for": {
+    "en": "Show tours matching “[q]”",
+    "de": "Touren zu „[q]“ anzeigen"
+  },
+  "cat.chip.remove": {
+    "en": "Remove [label]",
+    "de": "[label] entfernen"
+  },
+  "cat.chip.search": {
+    "en": "Search: “[q]”",
+    "de": "Suche: „[q]“"
+  },
+  "cat.chip.sort": {
+    "en": "Sort: [label]",
+    "de": "Sortierung: [label]"
+  },
+  "cat.clear_all": {
+    "en": "Clear all",
+    "de": "Alle löschen"
+  },
+  "cat.clear_family": {
+    "en": "Clear",
+    "de": "Löschen"
+  },
+  "cat.empty.catalogue": {
+    "en": "There are no tours in the catalogue yet. Have a look at the cities we are preparing.",
+    "de": "Noch gibt es keine Touren im Katalog. Wirf einen Blick auf die Städte, die wir vorbereiten."
+  },
+  "cat.empty.search": {
+    "en": "No tours match “[q]”.",
+    "de": "Keine Tour passt zu „[q]“."
+  },
+  "cat.empty.filters": {
+    "en": "No tours match these filters.",
+    "de": "Keine Tour passt zu diesen Filtern."
+  },
+  "cat.invalid": {
+    "en": "Some filters in this link no longer exist and were left out: [list].",
+    "de": "Einige Filter aus diesem Link gibt es nicht mehr; sie wurden weggelassen: [list]."
+  },
+  "cat.conflict": {
+    "en": "[city] is not in [country], so no tour can match both.",
+    "de": "[city] liegt nicht in [country], daher passt keine Tour zu beidem."
+  },
+  "cat.remove": {
+    "en": "Remove [label]",
+    "de": "[label] entfernen"
+  },
+  "cat.more": {
+    "en": "Show [n] more",
+    "de": "[n] weitere anzeigen"
+  },
+  "cat.match": {
+    "en": "Fits: [modes]",
+    "de": "Passt: [modes]"
+  },
+  "cat.match.join": {
+    "en": " · ",
+    "de": " · "
+  },
+  "cat.sort.needs_currency": {
+    "en": "Choose a currency to sort by price: tours priced in different currencies cannot be compared.",
+    "de": "Wähle eine Währung, um nach Preis zu sortieren: Preise in verschiedenen Währungen lassen sich nicht vergleichen."
+  },
+  "cat.apply.one": {
+    "en": "Show 1 tour",
+    "de": "1 Tour anzeigen"
+  },
+  "cat.apply.other": {
+    "en": "Show [n] tours",
+    "de": "[n] Touren anzeigen"
+  },
+  "cat.apply.none": {
+    "en": "No tours match",
+    "de": "Keine passenden Touren"
+  },
+  "cat.summary.only_soon": {
+    "en": "No tour is available now with these choices; [n] coming soon.",
+    "de": "Mit dieser Auswahl ist gerade keine Tour verfügbar; [n] demnächst."
+  },
+  "cat.fam.country": {
+    "en": "Country",
+    "de": "Land"
+  },
+  "cat.fam.city": {
+    "en": "City",
+    "de": "Stadt"
+  },
+  "cat.fam.theme": {
+    "en": "Theme",
+    "de": "Thema"
+  },
+  "cat.fam.duration": {
+    "en": "Duration",
+    "de": "Dauer"
+  },
+  "cat.fam.language": {
+    "en": "Narration language",
+    "de": "Sprache der Erzählung"
+  },
+  "cat.fam.price": {
+    "en": "Price",
+    "de": "Preis"
+  },
+  "cat.fam.availability": {
+    "en": "Availability",
+    "de": "Verfügbarkeit"
+  },
+  "cat.fam.currency": {
+    "en": "Currency",
+    "de": "Währung"
+  },
+  "cat.sort.rec": {
+    "en": "Recommended",
+    "de": "Empfohlen"
+  },
+  "cat.sort.price-asc": {
+    "en": "Price: low to high",
+    "de": "Preis: aufsteigend"
+  },
+  "cat.sort.price-desc": {
+    "en": "Price: high to low",
+    "de": "Preis: absteigend"
+  },
+  "cat.sort.short": {
+    "en": "Shortest experience first",
+    "de": "Kürzeste zuerst"
+  },
+  "cat.sort.long": {
+    "en": "Longest experience first",
+    "de": "Längste zuerst"
+  },
+  "cat.card.audio": {
+    "en": "Audio: {langs}",
+    "de": "Audio: {langs}"
+  },
+  "cat.card.view": {
+    "en": "View tour",
+    "de": "Tour ansehen"
+  },
+  "cat.theme_all": {
+    "en": "All {theme} tours",
+    "de": "Alle Touren: {theme}"
+  },
+  "cat.active": {
+    "en": "Active filters",
+    "de": "Aktive Filter"
+  },
+  "cat.cancel": {
+    "en": "Cancel",
+    "de": "Abbrechen"
+  },
+  "cat.themes_label": {
+    "en": "Browse by theme",
+    "de": "Nach Thema stöbern"
+  },
+  "cat.clear_search": {
+    "en": "Clear the search",
+    "de": "Suche löschen"
+  },
+  "cat.clear_filters": {
+    "en": "Clear the filters",
+    "de": "Filter löschen"
+  },
+  "cat.see_cities": {
+    "en": "See all cities",
+    "de": "Alle Städte ansehen"
+  },
+  "cat.dismiss": {
+    "en": "Dismiss",
+    "de": "Ausblenden"
+  },
+  "cat.clear_family_aria": {
+    "en": "Clear [label]",
+    "de": "[label] löschen"
+  },
+  "cat.cur_hint": {
+    "en": "Choose a currency to see price ranges.",
+    "de": "Wähle eine Währung, um Preisbereiche zu sehen."
+  },
+  "cat.sorted_by": {
+    "en": "Sort",
+    "de": "Sortieren"
+  },
+  "cat.sort.cur_first": {
+    "en": "[label] (choose a currency under Price first)",
+    "de": "[label] (zuerst unter Preis eine Währung wählen)"
+  },
+  "cat.or_hint": {
+    "en": "Several choices in one group show tours that match any of them.",
+    "de": "Mehrere Häkchen in einer Gruppe zeigen Touren, die zu einem davon passen."
+  },
+  "cat.cur_any": {
+    "en": "All currencies",
+    "de": "Alle Währungen"
   }
 }

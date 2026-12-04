@@ -5,7 +5,7 @@
 <title>Hermit Guide — Self-guided GPS audio walking tours</title>
 <meta name="description" content="Discover cities through stories with Hermit Guide. Explore at your own pace, hear the stories behind landmarks and discover what lies between the stops.">
 <script src="./support.js"></script>
-<link rel="stylesheet" href="/_blob/44a27bdb2c677f8bddf8dbd5115fc30e">
+<link rel="stylesheet" href="/_blob/5a6d20d3d9817f3aeca342e45f44896c">
 </head>
 <body>
 <x-dc>
@@ -28,7 +28,7 @@ body{margin:0}
 <h1 id="hero-h" class="serif d1">Follow your curiosity.</h1>
 <p class="serif hero-sub">Discover cities through stories, at your own pace.</p>
 <p class="lead">Put on your headphones, follow the stories on your phone and explore on your own terms. From famous landmarks to the little things most visitors walk past.</p>
-[[hg:search class=hero-search placeholder=search.placeholder.home all=yes]]
+[[hg:search class=hero-search placeholder=search.placeholder.home v=2]]
 <div class="hero-ctas"><a class="btn btn-red" href="PM-Tours.dc.html">Explore tours</a>[[hg:if:demo_page]]<button type="button" class="btn btn-line" aria-describedby="demo-note" onClick="{{hearStory}}">Try the audio demo</button>[[hg:endif]][[hg:if:not-demo_page]]<a class="btn btn-line" href="PM-How.dc.html">How it works</a>[[hg:endif]]</div>
 [[hg:if:demo_page]]
 <p id="demo-note" class="hero-note">The demo uses your device’s voice, not the recorded narration.</p>
@@ -128,7 +128,7 @@ body{margin:0}
 <section id="interests" class="sec band" aria-labelledby="int-h">
 <div class="wrap">
 <div class="head-stack feat-head"><span class="mono">Explore by interest</span><h2 id="int-h" class="serif d2">What are you curious about?</h2><p class="lead">Tours grouped by what they are about. Every tour page shows its themes.</p></div>
-[[hg:themes]]
+[[hg:themes link=filter]]
 </div>
 </section>
 [[hg:endif]]
@@ -170,8 +170,9 @@ body{margin:0}
 /* ---- Hermit Walk component (components/hermit-walk/hermit-walk.js) ---- */
 [[hg:js:component name=hermit-walk/hermit-walk.js]]
 /* ---- end Hermit Walk ---- */
-[[hg:js:search_index]]
-[[hg:js:search]]
+[[hg:js:component name=catalogue/text.js]]
+[[hg:js:search_index v=2]]
+[[hg:js:search v=2]]
 [[hg:js:demo]]
 [[hg:js:component name=demo-player/demo-player.js]]
 [[hg:js:nav]]

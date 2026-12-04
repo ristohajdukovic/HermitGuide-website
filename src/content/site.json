@@ -19,18 +19,21 @@
     {
       "id": "d1",
       "label": "filter.duration.under_1h",
-      "max": 59
+      "max": 59,
+      "slug": "under-60"
     },
     {
       "id": "d2",
       "label": "filter.duration.1_2h",
       "min": 60,
-      "max": 120
+      "max": 120,
+      "slug": "60-120"
     },
     {
       "id": "d3",
       "label": "filter.duration.over_2h",
-      "min": 121
+      "min": 121,
+      "slug": "over-120"
     }
   ],
   "price_filters": [
@@ -69,6 +72,30 @@
       "live_max_mobile": 2,
       "long_name": 16,
       "soon_max": 6
+    }
+  },
+  "catalogue": {
+    "_doc": "Task 07 catalogue (CONTENT.md \"Catalogue\"): page_size, paused_page_size and soon_page_size = results of each availability section shown before \"Show more\" (available, temporarily unavailable, coming soon); price_bands = per currency, ascending thresholds in minor units (bands: under the first, between, from the last). A currency without bands is still listed and can be chosen; it offers no price ranges.",
+    "page_size": 12,
+    "soon_page_size": 6,
+    "paused_page_size": 6,
+    "price_bands": {
+      "EUR": [
+        1000,
+        2000
+      ],
+      "CHF": [
+        1000,
+        2000
+      ],
+      "JPY": [
+        1000,
+        2000
+      ],
+      "CZK": [
+        20000,
+        50000
+      ]
     }
   }
 }

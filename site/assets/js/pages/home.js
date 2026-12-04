@@ -534,26 +534,53 @@ import { DCLogic, mount } from '../dc.js';
   }
 })(typeof window !== 'undefined' ? window : this);
 /* ---- end Hermit Walk ---- */
-const HG_INDEX = [{"badge": "IV", "title": "Imperial Vienna", "sub": "Tour · Vienna · 1 h 30 – 2 h 30 · €6.99", "href": "/tours/imperial-vienna/", "keys": "imperial history habsburg hofburg opera tour walk"}, {"badge": "VIE", "title": "Vienna", "sub": "City · Austria · available now", "href": "/cities/vienna/", "keys": "wien vienna austria city"}, {"badge": "PRG", "title": "Prague", "sub": "City · Czechia · coming soon", "href": "/cities/#prague", "keys": "prague praha czech"}, {"badge": "BTS", "title": "Bratislava", "sub": "City · Slovakia · coming soon", "href": "/cities/#bratislava", "keys": "bratislava slovakia"}, {"badge": "BUD", "title": "Budapest", "sub": "City · Hungary · coming soon", "href": "/cities/#budapest", "keys": "budapest hungary"}, {"badge": "LJU", "title": "Ljubljana", "sub": "City · Slovenia · coming soon", "href": "/cities/#ljubljana", "keys": "ljubljana slovenia"}, {"badge": "ZAG", "title": "Zagreb", "sub": "City · Croatia · coming soon", "href": "/cities/#zagreb", "keys": "zagreb croatia"}, {"badge": "KRK", "title": "Kraków", "sub": "City · Poland · coming soon", "href": "/cities/#krakow", "keys": "krakow kraków poland"}];
+/* ---- Search text (components/catalogue/text.js), Task 07 ----
+ * One normalisation for every search on the site: the Tours catalogue (HG_CAT) and the search suggestions (HG_SEARCH).
+ */
+const HG_TEXT = {
+  // lower case, accents folded (Kraków → krakow, Ü → u), ß → ss, punctuation and runs of spaces → one space
+  norm(s) {
+    return String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ß/g, 'ss').replace(/[łŁ]/g, 'l').replace(/[øØ]/g, 'o')
+      .replace(/[đĐ]/g, 'd').replace(/[æÆ]/g, 'ae').replace(/[œŒ]/g, 'oe').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+  },
+  // [name] placeholders in catalogue labels (literal replacement: a visitor's "$&" stays text)
+  fill(str, map) { return String(str).replace(/\[(\w+)\]/g, (m, k) => (k in map ? String(map[k]) : m)); },
+  // every word of the query must occur in the text (word starts or inside words)
+  match(normText, normQuery) {
+    if (!normQuery) return true;
+    return normQuery.split(' ').every((w) => normText.indexOf(w) !== -1);
+  }
+};
+/* ---- end Search text ---- */
+const HG_INDEX = [{"badge": "IV", "title": "Imperial Vienna", "sub": "Tour · Vienna · 1 h 30 – 2 h 30 · €6.99", "href": "/tours/imperial-vienna/", "keys": "Imperial Vienna Court, Culture and City Life Court, culture and city life, from the State Opera to Heldenplatz. From the State Opera to Heldenplatz, through the streets that the court, its musicians and its coffee houses shaped. Vienna Wien Wien Austria Österreich Geschichte History imperial history habsburg hofburg opera tour walk wien vienna austria city", "soon": false}, {"badge": "SV", "title": "Smells of Vienna", "sub": "Tour · Vienna · Coming soon", "href": "/tours/?q=Smells%20of%20Vienna#tour-smells-of-vienna", "keys": "Smells of Vienna Markets, bakeries and spice shops, followed by the nose. Vienna Wien Wien Austria Österreich Essen & Trinken Food & drink wien vienna austria city", "soon": true}, {"badge": "DH", "title": "Dark History of Vienna", "sub": "Tour · Vienna · Coming soon", "href": "/tours/?q=Dark%20History%20of%20Vienna#tour-dark-history-of-vienna", "keys": "Dark History of Vienna Plagues, crypts and executions, after the sun goes down. Vienna Wien Wien Austria Österreich Geschichte History wien vienna austria city", "soon": true}, {"badge": "CH", "title": "Coffee Houses of Vienna", "sub": "Tour · Vienna · Coming soon", "href": "/tours/?q=Coffee%20Houses%20of%20Vienna#tour-coffee-houses-of-vienna", "keys": "Coffee Houses of Vienna The tables where writers, spies and revolutionaries sat. Vienna Wien Wien Austria Österreich Essen & Trinken Food & drink wien vienna austria city", "soon": true}, {"badge": "GP", "title": "Gardens & Parks of Vienna", "sub": "Tour · Vienna · Coming soon", "href": "/tours/?q=Gardens%20%26%20Parks%20of%20Vienna#tour-gardens-and-parks-of-vienna", "keys": "Gardens & Parks of Vienna Palace gardens, city parks and the stories planted in them. Vienna Wien Wien Austria Österreich Natur Nature wien vienna austria city", "soon": true}, {"badge": "MV", "title": "Music of Vienna", "sub": "Tour · Vienna · Coming soon", "href": "/tours/?q=Music%20of%20Vienna#tour-music-of-vienna", "keys": "Music of Vienna From Mozart to Strauss, through the streets they played in. Vienna Wien Wien Austria Österreich Music Musik wien vienna austria city", "soon": true}, {"badge": "VIE", "title": "Vienna", "sub": "City · Austria · available now", "href": "/cities/vienna/", "keys": "Vienna Wien Wien Austria Österreich wien vienna austria city"}, {"badge": "PRG", "title": "Prague", "sub": "City · Czechia · coming soon", "href": "/cities/#prague", "keys": "Prag Prague  Czechia Tschechien prague praha czech"}, {"badge": "BTS", "title": "Bratislava", "sub": "City · Slovakia · coming soon", "href": "/cities/#bratislava", "keys": "Bratislava  Slovakia Slowakei bratislava slovakia"}, {"badge": "BUD", "title": "Budapest", "sub": "City · Hungary · coming soon", "href": "/cities/#budapest", "keys": "Budapest  Hungary Ungarn budapest hungary"}, {"badge": "LJU", "title": "Ljubljana", "sub": "City · Slovenia · coming soon", "href": "/cities/#ljubljana", "keys": "Ljubljana  Slovenia Slowenien ljubljana slovenia"}, {"badge": "ZAG", "title": "Zagreb", "sub": "City · Croatia · coming soon", "href": "/cities/#zagreb", "keys": "Zagreb  Croatia Kroatien zagreb croatia"}, {"badge": "KRK", "title": "Kraków", "sub": "City · Poland · coming soon", "href": "/cities/#krakow", "keys": "Krakau Kraków  Poland Polen krakow kraków poland"}];
 const HG_SEARCH = {
-  labels: {"popular": "Popular right now", "one": "{n} result", "other": "{n} results"},
+  labels: {"popular": "Popular right now", "one": "{n} result", "other": "{n} results", "all": "Show tours matching “[q]”"},
+  tours: "/tours/",
+  index: HG_INDEX.map((it) => ({ it: it, n: HG_TEXT.norm(it.title + ' ' + it.sub + ' ' + it.keys) })),
   vals(c) {
-    const s = c.state, q = s.q || '', t = q.trim().toLowerCase();
-    const raw = t ? HG_INDEX.filter((it) => t.split(/\s+/).every((w) => (it.title + ' ' + it.sub + ' ' + it.keys).toLowerCase().indexOf(w) !== -1)) : HG_INDEX.slice(0, 3);
+    const s = c.state, q = s.q || '', t = HG_TEXT.norm(q);
+    const raw = t ? HG_SEARCH.index.filter((x) => HG_TEXT.match(x.n, t)).map((x) => x.it) : HG_INDEX.filter((x) => !x.soon).slice(0, 3);
     const close = () => { clearTimeout(c._bt); c.setState({ focus: false }); };
+    const term = q.replace(/\s+/g, ' ').trim();
+    const allHref = HG_SEARCH.tours + (term ? '?q=' + encodeURIComponent(term) : '') + (location.search.indexOf('font=one') !== -1 ? (term ? '&' : '?') + 'font=one' : '');
+    // submit: the Tours page filters its catalogue in place (onSearch); any other page opens the catalogue
+    const submit = () => { close(); if (typeof c.onSearch === 'function') c.onSearch(term); else location.href = allHref; };
     return {
       q: q,
       onQ: (e) => c.setState({ q: e.target.value, focus: true }),
       onFocus: () => { clearTimeout(c._bt); c.setState({ focus: true }); },
-      // focus moving inside the search (field, button, results) keeps the results open; leaving closes them
       onBlur: (e) => { const n = e && e.relatedTarget; if (n && n.closest && n.closest('.tsearch')) return; clearTimeout(c._bt); c._bt = setTimeout(() => c.setState({ focus: false }), 180); },
       onKey: (e) => { if (e.key === 'Escape' && c.state.focus) { e.preventDefault(); close(); } },
+      onFormKey: (e) => { if (e.key === 'Enter' && e.target && e.target.id === 'q') { e.preventDefault(); submit(); } },
+      onGo: (e) => { e.preventDefault(); submit(); },
+      onAll: (e) => { if (typeof c.onSearch === 'function') { e.preventDefault(); submit(); } else close(); },
       closePop: close,
       showPop: s.focus,
       showPopStr: s.focus ? 'true' : 'false',
       popLabel: t ? HG_SEARCH.labels[raw.length === 1 ? 'one' : 'other'].replace('{n}', raw.length) : HG_SEARCH.labels.popular,
-      results: raw.map((r) => ({ ...r, go: close })),
+      results: raw.slice(0, 8).map((r) => ({ ...r, go: close })),
       noResults: !!t && raw.length === 0,
+      hasTerm: !!t, allHref: allHref, allLabel: HG_TEXT.fill(HG_SEARCH.labels.all, { q: term }),
     };
   },
 };

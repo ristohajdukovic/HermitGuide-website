@@ -534,26 +534,53 @@ import { DCLogic, mount } from '../dc.js';
   }
 })(typeof window !== 'undefined' ? window : this);
 /* ---- end Hermit Walk ---- */
-const HG_INDEX = [{"badge": "IV", "title": "Kaiserliches Wien", "sub": "Tour · Wien · 1 h 30 – 2 h 30 · 6,99 €", "href": "/de/tours/imperial-vienna/", "keys": "kaiserlich kaiserliches imperial geschichte history habsburg hofburg oper opera tour spaziergang walk"}, {"badge": "VIE", "title": "Wien", "sub": "Stadt · Österreich · jetzt verfügbar", "href": "/de/cities/vienna/", "keys": "wien vienna österreich austria stadt city"}, {"badge": "PRG", "title": "Prag", "sub": "Stadt · Tschechien · demnächst", "href": "/de/cities/#prague", "keys": "prag prague praha tschechien czech"}, {"badge": "BTS", "title": "Bratislava", "sub": "Stadt · Slowakei · demnächst", "href": "/de/cities/#bratislava", "keys": "bratislava pressburg slowakei slovakia"}, {"badge": "BUD", "title": "Budapest", "sub": "Stadt · Ungarn · demnächst", "href": "/de/cities/#budapest", "keys": "budapest ungarn hungary"}, {"badge": "LJU", "title": "Ljubljana", "sub": "Stadt · Slowenien · demnächst", "href": "/de/cities/#ljubljana", "keys": "ljubljana laibach slowenien slovenia"}, {"badge": "ZAG", "title": "Zagreb", "sub": "Stadt · Kroatien · demnächst", "href": "/de/cities/#zagreb", "keys": "zagreb agram kroatien croatia"}, {"badge": "KRK", "title": "Krakau", "sub": "Stadt · Polen · demnächst", "href": "/de/cities/#krakow", "keys": "krakau krakow kraków polen poland"}];
+/* ---- Search text (components/catalogue/text.js), Task 07 ----
+ * One normalisation for every search on the site: the Tours catalogue (HG_CAT) and the search suggestions (HG_SEARCH).
+ */
+const HG_TEXT = {
+  // lower case, accents folded (Kraków → krakow, Ü → u), ß → ss, punctuation and runs of spaces → one space
+  norm(s) {
+    return String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ß/g, 'ss').replace(/[łŁ]/g, 'l').replace(/[øØ]/g, 'o')
+      .replace(/[đĐ]/g, 'd').replace(/[æÆ]/g, 'ae').replace(/[œŒ]/g, 'oe').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+  },
+  // [name] placeholders in catalogue labels (literal replacement: a visitor's "$&" stays text)
+  fill(str, map) { return String(str).replace(/\[(\w+)\]/g, (m, k) => (k in map ? String(map[k]) : m)); },
+  // every word of the query must occur in the text (word starts or inside words)
+  match(normText, normQuery) {
+    if (!normQuery) return true;
+    return normQuery.split(' ').every((w) => normText.indexOf(w) !== -1);
+  }
+};
+/* ---- end Search text ---- */
+const HG_INDEX = [{"badge": "IV", "title": "Kaiserliches Wien", "sub": "Tour · Wien · 1 h 30 – 2 h 30 · 6,99 €", "href": "/de/tours/imperial-vienna/", "keys": "Kaiserliches Wien Hof, Kultur und Stadtleben Hof, Kultur und Stadtleben, von der Staatsoper zum Heldenplatz. Von der Staatsoper zum Heldenplatz, durch die Straßen, die der Hof, seine Musiker und seine Kaffeehäuser geprägt haben. Vienna Wien Wien Austria Österreich Geschichte History kaiserlich kaiserliches imperial geschichte history habsburg hofburg oper opera tour spaziergang walk wien vienna österreich austria stadt city", "soon": false}, {"badge": "SV", "title": "Düfte Wiens", "sub": "Tour · Wien · Demnächst", "href": "/de/tours/?q=D%C3%BCfte%20Wiens#tour-smells-of-vienna", "keys": "Düfte Wiens Märkte, Bäckereien und Gewürzläden, immer der Nase nach. Vienna Wien Wien Austria Österreich Essen & Trinken Food & drink wien vienna österreich austria stadt city", "soon": true}, {"badge": "DH", "title": "Dunkle Geschichte Wiens", "sub": "Tour · Wien · Demnächst", "href": "/de/tours/?q=Dunkle%20Geschichte%20Wiens#tour-dark-history-of-vienna", "keys": "Dunkle Geschichte Wiens Pest, Grüfte und Hinrichtungen, nach Sonnenuntergang. Vienna Wien Wien Austria Österreich Geschichte History wien vienna österreich austria stadt city", "soon": true}, {"badge": "CH", "title": "Wiener Kaffeehäuser", "sub": "Tour · Wien · Demnächst", "href": "/de/tours/?q=Wiener%20Kaffeeh%C3%A4user#tour-coffee-houses-of-vienna", "keys": "Wiener Kaffeehäuser Die Tische, an denen Schriftsteller, Spione und Revolutionäre saßen. Vienna Wien Wien Austria Österreich Essen & Trinken Food & drink wien vienna österreich austria stadt city", "soon": true}, {"badge": "GP", "title": "Gärten & Parks in Wien", "sub": "Tour · Wien · Demnächst", "href": "/de/tours/?q=G%C3%A4rten%20%26%20Parks%20in%20Wien#tour-gardens-and-parks-of-vienna", "keys": "Gärten & Parks in Wien Schlossgärten, Stadtparks und die Geschichten, die in ihnen wurzeln. Vienna Wien Wien Austria Österreich Natur Nature wien vienna österreich austria stadt city", "soon": true}, {"badge": "MV", "title": "Musik in Wien", "sub": "Tour · Wien · Demnächst", "href": "/de/tours/?q=Musik%20in%20Wien#tour-music-of-vienna", "keys": "Musik in Wien Von Mozart bis Strauss, durch die Straßen, in denen sie spielten. Vienna Wien Wien Austria Österreich Music Musik wien vienna österreich austria stadt city", "soon": true}, {"badge": "VIE", "title": "Wien", "sub": "Stadt · Österreich · jetzt verfügbar", "href": "/de/cities/vienna/", "keys": "Vienna Wien Wien Austria Österreich wien vienna österreich austria stadt city"}, {"badge": "PRG", "title": "Prag", "sub": "Stadt · Tschechien · demnächst", "href": "/de/cities/#prague", "keys": "Prag Prague  Czechia Tschechien prag prague praha tschechien czech"}, {"badge": "BTS", "title": "Bratislava", "sub": "Stadt · Slowakei · demnächst", "href": "/de/cities/#bratislava", "keys": "Bratislava  Slovakia Slowakei bratislava pressburg slowakei slovakia"}, {"badge": "BUD", "title": "Budapest", "sub": "Stadt · Ungarn · demnächst", "href": "/de/cities/#budapest", "keys": "Budapest  Hungary Ungarn budapest ungarn hungary"}, {"badge": "LJU", "title": "Ljubljana", "sub": "Stadt · Slowenien · demnächst", "href": "/de/cities/#ljubljana", "keys": "Ljubljana  Slovenia Slowenien ljubljana laibach slowenien slovenia"}, {"badge": "ZAG", "title": "Zagreb", "sub": "Stadt · Kroatien · demnächst", "href": "/de/cities/#zagreb", "keys": "Zagreb  Croatia Kroatien zagreb agram kroatien croatia"}, {"badge": "KRK", "title": "Krakau", "sub": "Stadt · Polen · demnächst", "href": "/de/cities/#krakow", "keys": "Krakau Kraków  Poland Polen krakau krakow kraków polen poland"}];
 const HG_SEARCH = {
-  labels: {"popular": "Gerade beliebt", "one": "{n} Ergebnis", "other": "{n} Ergebnisse"},
+  labels: {"popular": "Gerade beliebt", "one": "{n} Ergebnis", "other": "{n} Ergebnisse", "all": "Touren zu „[q]“ anzeigen"},
+  tours: "/de/tours/",
+  index: HG_INDEX.map((it) => ({ it: it, n: HG_TEXT.norm(it.title + ' ' + it.sub + ' ' + it.keys) })),
   vals(c) {
-    const s = c.state, q = s.q || '', t = q.trim().toLowerCase();
-    const raw = t ? HG_INDEX.filter((it) => t.split(/\s+/).every((w) => (it.title + ' ' + it.sub + ' ' + it.keys).toLowerCase().indexOf(w) !== -1)) : HG_INDEX.slice(0, 3);
+    const s = c.state, q = s.q || '', t = HG_TEXT.norm(q);
+    const raw = t ? HG_SEARCH.index.filter((x) => HG_TEXT.match(x.n, t)).map((x) => x.it) : HG_INDEX.filter((x) => !x.soon).slice(0, 3);
     const close = () => { clearTimeout(c._bt); c.setState({ focus: false }); };
+    const term = q.replace(/\s+/g, ' ').trim();
+    const allHref = HG_SEARCH.tours + (term ? '?q=' + encodeURIComponent(term) : '') + (location.search.indexOf('font=one') !== -1 ? (term ? '&' : '?') + 'font=one' : '');
+    // submit: the Tours page filters its catalogue in place (onSearch); any other page opens the catalogue
+    const submit = () => { close(); if (typeof c.onSearch === 'function') c.onSearch(term); else location.href = allHref; };
     return {
       q: q,
       onQ: (e) => c.setState({ q: e.target.value, focus: true }),
       onFocus: () => { clearTimeout(c._bt); c.setState({ focus: true }); },
-      // focus moving inside the search (field, button, results) keeps the results open; leaving closes them
       onBlur: (e) => { const n = e && e.relatedTarget; if (n && n.closest && n.closest('.tsearch')) return; clearTimeout(c._bt); c._bt = setTimeout(() => c.setState({ focus: false }), 180); },
       onKey: (e) => { if (e.key === 'Escape' && c.state.focus) { e.preventDefault(); close(); } },
+      onFormKey: (e) => { if (e.key === 'Enter' && e.target && e.target.id === 'q') { e.preventDefault(); submit(); } },
+      onGo: (e) => { e.preventDefault(); submit(); },
+      onAll: (e) => { if (typeof c.onSearch === 'function') { e.preventDefault(); submit(); } else close(); },
       closePop: close,
       showPop: s.focus,
       showPopStr: s.focus ? 'true' : 'false',
       popLabel: t ? HG_SEARCH.labels[raw.length === 1 ? 'one' : 'other'].replace('{n}', raw.length) : HG_SEARCH.labels.popular,
-      results: raw.map((r) => ({ ...r, go: close })),
+      results: raw.slice(0, 8).map((r) => ({ ...r, go: close })),
       noResults: !!t && raw.length === 0,
+      hasTerm: !!t, allHref: allHref, allLabel: HG_TEXT.fill(HG_SEARCH.labels.all, { q: term }),
     };
   },
 };
