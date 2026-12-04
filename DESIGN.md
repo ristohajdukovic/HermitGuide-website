@@ -657,3 +657,35 @@ One tour on sale → the editorial card (`.feat-tour`); two or more → the stan
 ### 17.5 Comparison
 
 Text in every cell (`.cmpt-text .cv`; Hermit Guide column navy bold, others muted), no yes/no marks, one row per distinction: When you start · Your pace · How the stories start · Between the landmarks · Story length · Detours · Questions · Listening together, with qualified values (“Usually …”, “Typically fixed”, “Depends on the provider/guide”, “On supported tours”). ≤560px: one stacked block per criterion, column name before each value, compact padding (no clipped table). Note below: formats vary.
+
+## 18. Interactive experiences (Task 06, in review at `/preview/`)
+
+The default site keeps the Task 05.1 versions until the product owner approves this section; the preview builds from `next/`.
+
+### 18.1 The Hermit walk
+
+| Item | Specification |
+|---|---|
+| Illustration | `tools/hermit_street_art.py` → `components/hermit-walk/hermit-walk.svg` (3400×600, ~118 KB, served as `/assets/img/hermit-walk.svg`). A side-view old-town street, city-independent: row houses, a clock tower, a café, a park with a bandstand behind a hedge and a garden gate, a domed building at the end. Same palette, outline (`.l`), and the same articulated Hermit and companion as before (`tools/hermit_figures.py`, shared with the town illustration). No prices, durations, seat counts or city names in the art; the only texts are 01–04, SHORT / BALANCED / FULL (translated from the page's `.walk-l` labels) and “?”. |
+| Journey | One street, left to right. 01: the companion waits by the fountain, waves while he walks up, and walks beside him; a card shows two phones playing one story. 02: they stop at the café (`data-hold` .5: the first half of the step is a stop, coffee cup in hand); a card shows pause and three narration lengths, Balanced selected. 03: at the garden gate a detour sign appears, the planned line runs straight on and stays faint (the road not taken); they loop through the park past the bandstand (walkers a little smaller up the path, `data-persp`). 04: at the domed building the Hermit looks up and points; a “?” then an answer card (waveform and lines, no words). |
+| Scroll mapping | Native scrolling only (no wheel/touch listeners, no `scrollTo`, no snapping). Step n runs from checkpoint n to n+1 (`.hw-cp[data-at]`), the last step to the end of the route. Desktop: a step starts when its top third reaches the middle of the window. Phones: when the step comes into view under the pinned art. Forward and backward scrolling are symmetric; the scene always settles on the scroll position. |
+| Desktop ≥981 | Steps left, art pinned right (`top:93px`, `calc(100svh - 117px)`, 440–800px). Steps `min-height:58svh`, list `padding-bottom:26svh`. The street fills the stage height; the camera follows the Hermit with a small look-ahead (composited `translate3d`). |
+| Phones and tablets ≤980 | The art is a compact band pinned under the header (`clamp(200px, 34svh, 300px)`, full bleed); steps have no minimum height, the number sits beside the title. Zoom keeps the walkers ≥ ~50px tall. |
+| Short landscape (≤980 wide, ≤560 tall) | Two columns again: steps left, art pinned right at the window height (no pinned band over the text). |
+| Progress line | `.walk-prog` inside the stage, `aria-hidden`: a route with checkpoints 01–04 and an end marker; the walked part in red (`--p`), the active checkpoint filled red, done ones outlined red. Decorative, not a control; the steps themselves are the ordered list (`aria-current="step"` on the active one). |
+| Reduced motion | No walk cycle, no camera glide, no pops animating: each step shows its moment as a still (`.hw-cp[data-still]`), cut from one to the next. Switching the preference while the page is open is followed. |
+| No JavaScript | The four steps are normal content at full opacity; the `<img>` shows the start of the street (`object-position:4% 50%`); no progress line. |
+| Performance rules | Layout is read only on load, resize, when the section or page changes size (`ResizeObserver`) and when the section enters the view; each frame reads `scrollY` only. Frames run only while something moves; a settled scene requests none. Out of view: no frames and no scroll work. No passers-by, no looping water; headphone waves pulse only while walking. The page runtime's re-render is followed by a `MutationObserver` that restores the step states. |
+
+### 18.2 Departure board (v2)
+
+| Item | Specification |
+|---|---|
+| Content | `board.live` placements (available destinations with a page; at most `site.json homepage.board.live_max`, default 4) stacked in `.depb-lives`; one “coming soon” link to the city list with every published upcoming destination. No destinations at all → no board section (`[[hg:if:board]]`). An upcoming destination is never shown as live. |
+| Names | Tiles per word; names wrap between words and after hyphens; names longer than 14 characters use smaller tiles (`.depb-long`). Accented capitals as tiles (È, Ü, Ó). The link carries the accessible name (“Vienna: explore now…”); the tiles are `aria-hidden`. |
+| Motion | Each tile turns through three letters once, when a quarter of the board is in view (`html.depb-go`, IntersectionObserver), 80 ms per flap, 45 ms stagger per letter (capped at 14): settled within ~1.2 s. Nothing loops. The final name is what is shown before the flip, without JS and with reduced motion. Links work from the first moment. |
+| Rotation | None. A larger catalogue is curated through `board.live` and the cap; the fixture catalogue demonstrates four live destinations, a 49-character accented name and three upcoming cities. |
+
+### 18.3 Phone demo
+
+One player for Home, How it works and tour pages (`components/demo-player/demo-player.js`, `HG_DEMO`). Starts only on a press; one voice at a time (starting a demo stops any other, a playing `<audio>`/`<video>` pauses it); leaving the page or switching language stops the voice (`pagehide`); previous/next jump while playing and only move the place while paused; a missing or failing voice ends with a message (and How it works where that is another page). The phone is a named group (“Audio demo”), the status bar is hidden from screen readers, the caption is no longer a live region (screen readers would read each sentence over the device voice); a polite status line announces playing, paused, finished and failure. Controls: 41/64/41px on desktop, 38/59/38px at 390px plus a 4px invisible margin each (≥44px targets).

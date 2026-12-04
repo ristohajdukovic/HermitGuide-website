@@ -25,7 +25,10 @@
   "board.live": {
     "kind": "destination",
     "ids": [
-      "port-aster"
+      "port-aster",
+      "saint-aubrelle",
+      "elmbridge",
+      "kiyora"
     ]
   },
   "home.stories": {

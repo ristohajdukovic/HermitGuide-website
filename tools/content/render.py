@@ -5,6 +5,7 @@ A directive must be the whole text node (or attribute value, or script expressio
 mixes German data with an English sentence around it. Renderers return escaped HTML, or JavaScript for js:* directives.
 """
 import html, json, random, re
+from pathlib import Path
 
 DIRECTIVE = re.compile(r'\[\[hg:([\w.:-]+)((?:\s+[\w-]+=[^\s\]]+)*)\s*\]\]')
 TOKEN = re.compile(r'(?<!\{)\{([a-z][\w.:|-]*)\}(?!\})')
@@ -36,6 +37,9 @@ CANCEL = ('<svg class="cancel" width="96" height="96" viewBox="0 0 100 100" aria
           'monospace" font-weight="700" font-size="10" fill="#33458A" letter-spacing="1">{bottom}</text><path d="M-40 38 q8 -6 16 0 '
           't16 0 t16 0 M-40 50 q8 -6 16 0 t16 0 t16 0 M-40 62 q8 -6 16 0 t16 0 t16 0" fill="none" stroke="#33458A" stroke-width="2" '
           'transform="translate(30 0)" opacity=".85"></path></svg>')
+
+
+COMPONENTS = None   # src/components (or the preview's overlay): set by generate.py next to the templates
 
 
 class Renderer:
@@ -701,6 +705,52 @@ class Renderer:
                     f'<span class="depb-c">{esc(" · ".join(names))}</span></span></a>')
         return out.rstrip('\n')
 
+    # ------------------------------------------------------------------------------------------- board v2
+    # Task 06: the same split-flap board with several live destinations, long names that wrap between words, and a flip
+    # that runs once when the board comes into view (site.js adds .is-go). Accessible names stay on the links; the tiles
+    # are decorative (aria-hidden). Upcoming destinations are never links to a destination page: they lead to the city
+    # list, labelled "coming soon".
+    def board_live(self):
+        cap = int(((self.cat.site.get('homepage') or {}).get('board') or {}).get('live_max', 4))
+        return [d for d in self.placement('board.live') if d['_status'] == 'available' and d['_page']][:cap]
+
+    def board_soon(self):
+        return [d for d in self.cat.destinations if d['publication'] == 'published' and d['_status'] == 'coming_soon']
+
+    def board_v2(self):
+        live, soon = self.board_live(), self.board_soon()
+        abc = 'ABCDEFGHIKLMNOPRSTUVWZ'
+        out = ''
+        for d in live:
+            name = self.L(d['name'])
+            rnd = random.Random(7)
+            words = re.findall(r'[^\s-]+-?', name.upper())        # wrap between words and after hyphens
+            i = 0
+            tiles = ''
+            for w in words:
+                t = ''
+                for ch in w:
+                    a, b, c = rnd.sample([x for x in abc if x != ch], 3)
+                    t += (f'<span class="sf sf-xl fx" style="--i:{min(i, 14)}"><span class="h t"><b>{esc(ch)}</b></span><span class="h u"><b>{esc(ch)}</b></span>'
+                          + ''.join(f'<span class="h t ft ft{k}"><b>{x}</b></span>' for k, x in enumerate([ch, a, b, c]))
+                          + ''.join(f'<span class="h u fb fb{k}"><b>{x}</b></span>' for k, x in enumerate([a, b, c, ch])) + '</span>')
+                    i += 1
+                tiles += f'<span class="sfw">{t}</span>'
+            word = lambda w: '<span class="sfw">' + ''.join(f'<span class="sf sf-m"><b>{c}</b></span>' for c in w) + '</span>'
+            cta = self.ui('board.cta').split(' ')
+            long_ = ' depb-long' if len(name) > 14 else ''
+            out += (f'<a class="depb-e live{long_}" href="{self.href("destination", d["id"])}" aria-label="{esc_attr(self.ui("board.live_label", name=name))}">\n'
+                    f'<span class="depb-row" aria-hidden="true"><span class="sfl depb-name">{tiles}</span>'
+                    f'<span class="sfl depb-cta">{"".join(word(w) for w in cta)}</span></span>\n</a>\n')
+        if out:
+            out = f'<div class="depb-lives">\n{out}</div>\n'
+        if soon:
+            names = [self.L(d['name']) for d in soon]
+            out += (f'<a class="depb-e next" href="{self.cat.static_link("PM-Cities")}" aria-label="{esc_attr(self.ui("board.soon_label", list=self.f.join(names, self.loc)))}">'
+                    f'<span class="depb-soon"><span class="mono depb-k">{esc(self.ui("status.coming_soon"))}</span>'
+                    f'<span class="depb-c">{esc(" · ".join(names))}</span></span></a>')
+        return out.rstrip('\n')
+
     # ---------------------------------------------------------------------------------------------- phone
     def phone(self, part):
         t = self.demo_tour()
@@ -994,7 +1044,7 @@ class Renderer:
         if name == 'city_cards':
             return self.city_cards()
         if name == 'board':
-            return self.board()
+            return self.board_v2() if args.get('v') == '2' else self.board()
         if name == 'phone':
             return self.phone(args['part'])
         if name == 'facts':
@@ -1046,6 +1096,12 @@ class Renderer:
             return self.js_filters()
         if name == 'js:demo':
             return self.js_demo()
+        if name == 'js:component':     # Task 06: inline a shared script from components/ (one source for every page)
+            root = Path(__file__).resolve().parents[2]
+            for d in (COMPONENTS, root / 'next/components', root / 'src/components'):   # templates copied elsewhere (tests)
+                if d is not None and (d / args['name']).exists():
+                    return (d / args['name']).read_text(encoding='utf-8').rstrip('\n')
+            raise KeyError(f'js:component: no components/{args["name"]}')
         if name.startswith('js:text:'):
             return self.js_text(name[8:])
         if name == 'footer_tours':
@@ -1083,6 +1139,8 @@ class Renderer:
             return not self.condition('demo_qa') and not (self.shown(qa) and qa.get('available') is False)
         if name == 'tours':
             return bool(p['_tours'])
+        if name == 'board':            # Task 06: the departure board only when it has a destination to show
+            return bool(self.board_live() or self.board_soon())
         if name == 'featured':         # Home: at least one featured tour that is on sale and has a page
             return bool(self.featured_tours('home.featured'))
         if name == 'themes':           # Home "Explore by interest": only with enough published inventory

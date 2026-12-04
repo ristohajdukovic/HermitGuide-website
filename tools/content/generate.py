@@ -79,6 +79,8 @@ def generate(content, templates, out, quiet=False, base=None):
             cat.links[(p['kind'], p['id'])] = f'{name}.dc.html'
     cat.static_link = lambda name: f'{name}.dc.html'
     templates = Path(templates)
+    import render as _render
+    _render.COMPONENTS = templates.parent / 'components'   # Task 06: [[hg:js:component name=…]]
     for tpl in sorted(templates.rglob('*.dc.html')):
         problems += check_template(tpl.read_text(encoding='utf-8'), tpl.relative_to(templates).as_posix())
     if report_issues(cat, problems):

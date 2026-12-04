@@ -1,0 +1,479 @@
+{
+ "heights": {
+  "en 1440x900": [
+   2838,
+   8583
+  ],
+  "en 1440x700": [
+   2322,
+   7994
+  ],
+  "en 1180x800": [
+   2576,
+   8524
+  ],
+  "en 980x800": [
+   1516,
+   9060
+  ],
+  "en 768x1024": [
+   1564,
+   9118
+  ],
+  "en 430x932": [
+   1553,
+   9647
+  ],
+  "en 390x844": [
+   1554,
+   10032
+  ],
+  "en 360x640": [
+   1548,
+   10218
+  ],
+  "en 844x390": [
+   1521,
+   9088
+  ],
+  "/de 1440x900": [
+   2868,
+   8904
+  ],
+  "/de 1440x700": [
+   2352,
+   8388
+  ],
+  "/de 1180x800": [
+   2606,
+   8758
+  ],
+  "/de 980x800": [
+   1621,
+   9272
+  ],
+  "/de 768x1024": [
+   1664,
+   9519
+  ],
+  "/de 430x932": [
+   1579,
+   10102
+  ],
+  "/de 390x844": [
+   1608,
+   10607
+  ],
+  "/de 360x640": [
+   1595,
+   10814
+  ],
+  "/de 844x390": [
+   1622,
+   9372
+  ]
+ },
+ "scroll_map": {
+  "1440x900": {
+   "section_top": 2697,
+   "section_h": 2838,
+   "changes": [
+    {
+     "scroll_from_section_top": -900,
+     "active": -1,
+     "target": 0,
+     "stage_top": 1256
+    },
+    {
+     "scroll_from_section_top": -120,
+     "active": 0,
+     "target": 0,
+     "stage_top": 476
+    },
+    {
+     "scroll_from_section_top": 620,
+     "active": 1,
+     "target": 0.294,
+     "stage_top": 93
+    },
+    {
+     "scroll_from_section_top": 1140,
+     "active": 2,
+     "target": 0.493,
+     "stage_top": 93
+    },
+    {
+     "scroll_from_section_top": 1660,
+     "active": 3,
+     "target": 0.791,
+     "stage_top": 93
+    }
+   ]
+  },
+  "768x1024": {
+   "section_top": 4069,
+   "section_h": 1564,
+   "changes": [
+    {
+     "scroll_from_section_top": -1024,
+     "active": -1,
+     "target": 0,
+     "stage_top": 1292
+    },
+    {
+     "scroll_from_section_top": -264,
+     "active": 0,
+     "target": 0.009,
+     "stage_top": 532
+    },
+    {
+     "scroll_from_section_top": -24,
+     "active": 1,
+     "target": 0.294,
+     "stage_top": 292
+    },
+    {
+     "scroll_from_section_top": 296,
+     "active": 2,
+     "target": 0.515,
+     "stage_top": 69
+    },
+    {
+     "scroll_from_section_top": 476,
+     "active": 3,
+     "target": 0.803,
+     "stage_top": 69
+    }
+   ]
+  },
+  "390x844": {
+   "section_top": 3980,
+   "section_h": 1554,
+   "changes": [
+    {
+     "scroll_from_section_top": -844,
+     "active": -1,
+     "target": 0,
+     "stage_top": 1167
+    },
+    {
+     "scroll_from_section_top": -64,
+     "active": 0,
+     "target": 0.022,
+     "stage_top": 387
+    },
+    {
+     "scroll_from_section_top": 176,
+     "active": 1,
+     "target": 0.294,
+     "stage_top": 147
+    },
+    {
+     "scroll_from_section_top": 416,
+     "active": 2,
+     "target": 0.513,
+     "stage_top": 69
+    },
+    {
+     "scroll_from_section_top": 596,
+     "active": 3,
+     "target": 0.794,
+     "stage_top": 69
+    }
+   ]
+  },
+  "844x390": {
+   "section_top": 4110,
+   "section_h": 1521,
+   "changes": [
+    {
+     "scroll_from_section_top": -390,
+     "active": -1,
+     "target": 0,
+     "stage_top": 660
+    },
+    {
+     "scroll_from_section_top": 90,
+     "active": 0,
+     "target": 0,
+     "stage_top": 180
+    },
+    {
+     "scroll_from_section_top": 430,
+     "active": 1,
+     "target": 0.294,
+     "stage_top": 77
+    },
+    {
+     "scroll_from_section_top": 670,
+     "active": 2,
+     "target": 0.492,
+     "stage_top": 77
+    },
+    {
+     "scroll_from_section_top": 930,
+     "active": 3,
+     "target": 0.8,
+     "stage_top": 77
+    }
+   ]
+  }
+ },
+ "runtime": {
+  "1440x900": {
+   "idle_out_of_view_3s": {
+    "LayoutCount": 0,
+    "RecalcStyleCount": 0,
+    "ScriptDuration": 0.0,
+    "TaskDuration": 0.0,
+    "LayoutDuration": 0.0,
+    "RecalcStyleDuration": 0.0,
+    "Nodes": 0,
+    "JSEventListeners": 0,
+    "raf": 0
+   },
+   "idle_in_view_3s": {
+    "LayoutCount": 0,
+    "RecalcStyleCount": 0,
+    "ScriptDuration": 0.0,
+    "TaskDuration": 0.001,
+    "LayoutDuration": 0.0,
+    "RecalcStyleDuration": 0.0,
+    "Nodes": 0,
+    "JSEventListeners": 0,
+    "raf": 0
+   },
+   "scroll_through": {
+    "LayoutCount": 382,
+    "RecalcStyleCount": 517,
+    "ScriptDuration": 0.291,
+    "TaskDuration": 1.589,
+    "LayoutDuration": 0.13,
+    "RecalcStyleDuration": 0.189,
+    "Nodes": -4064,
+    "JSEventListeners": -12,
+    "frames": 207,
+    "p50": 16.69999999999891,
+    "p95": 16.799999999999272,
+    "max": 16.80000000000109,
+    "over33": 0
+   },
+   "rapid_then_reverse": {
+    "mid": {
+     "pos": 0.7349,
+     "target": 0.7349,
+     "active": 2,
+     "stageTop": 93
+    },
+    "back_to_15pct": {
+     "pos": 0.1905,
+     "target": 0.1905,
+     "active": 0,
+     "stageTop": 93
+    },
+    "settled": true
+   },
+   "cls_total": 0,
+   "dom_nodes_light": 727,
+   "dom_nodes_walk_shadow": 1609,
+   "running_animations": 0,
+   "listeners_window": [
+    "pagehide",
+    "pageshow",
+    "resize(passive)",
+    "scroll(passive)"
+   ]
+  },
+  "390x844": {
+   "idle_out_of_view_3s": {
+    "LayoutCount": 0,
+    "RecalcStyleCount": 0,
+    "ScriptDuration": 0.0,
+    "TaskDuration": 0.0,
+    "LayoutDuration": 0.0,
+    "RecalcStyleDuration": 0.0,
+    "Nodes": 0,
+    "JSEventListeners": 0,
+    "raf": 0
+   },
+   "idle_in_view_3s": {
+    "LayoutCount": 2,
+    "RecalcStyleCount": 2,
+    "ScriptDuration": 0.001,
+    "TaskDuration": 0.006,
+    "LayoutDuration": 0.0,
+    "RecalcStyleDuration": 0.0,
+    "Nodes": 0,
+    "JSEventListeners": 0,
+    "raf": 1
+   },
+   "scroll_through": {
+    "LayoutCount": 288,
+    "RecalcStyleCount": 381,
+    "ScriptDuration": 0.234,
+    "TaskDuration": 1.167,
+    "LayoutDuration": 0.116,
+    "RecalcStyleDuration": 0.179,
+    "Nodes": 0,
+    "JSEventListeners": 0,
+    "frames": 133,
+    "p50": 16.69999999999891,
+    "p95": 16.700000000000728,
+    "max": 16.80000000000109,
+    "over33": 0
+   },
+   "rapid_then_reverse": {
+    "mid": {
+     "pos": 1,
+     "target": 1,
+     "active": 3,
+     "stageTop": 69
+    },
+    "back_to_15pct": {
+     "pos": 0.2945,
+     "target": 0.2945,
+     "active": 1,
+     "stageTop": 89
+    },
+    "settled": true
+   },
+   "cls_total": 0,
+   "dom_nodes_light": 727,
+   "dom_nodes_walk_shadow": 1609,
+   "running_animations": 0,
+   "listeners_window": [
+    "pagehide",
+    "pageshow",
+    "resize(passive)",
+    "scroll(passive)"
+   ]
+  }
+ },
+ "load_states": {
+  "reload_inside": {
+   "pos": 0.8073,
+   "target": 0.8073,
+   "active": 3,
+   "stageTop": 93,
+   "scrollY": 4400
+  },
+  "reduced_1440": {
+   "raf_3s_idle_in_view": 0,
+   "running_animations": 0,
+   "state": {
+    "pos": 0.545,
+    "target": 0.545,
+    "active": 2,
+    "stageTop": 93
+   }
+  },
+  "reduced_390": {
+   "raf_3s_idle_in_view": 0,
+   "running_animations": 0,
+   "state": {
+    "pos": 1,
+    "target": 1,
+    "active": 3,
+    "stageTop": 69
+   }
+  },
+  "nojs": {
+   "steps": [
+    "Bring someone along",
+    "Set your pace",
+    "Take a detour",
+    "Ask the city"
+   ],
+   "img": true,
+   "board_links": [
+    "Vienna: explore now. See the walks in Vienna.",
+    "Coming soon: Prague, Bratislava, Budapest, Ljubljana, Zagreb and Krak\u00f3w. See all cities."
+   ]
+  }
+ },
+ "board": {
+  "flip_anims_t0": 0,
+  "flip_iterations": null,
+  "flip_anims_running_after_30s": 0,
+  "live_link": [
+   [
+    "Vienna: explore now. See the walks in Vienna.",
+    "/preview/cities/vienna/",
+    96
+   ]
+  ],
+  "tiles": 16,
+  "nodes": 161
+ },
+ "phone": {
+  "1440": [
+   [
+    "Previous sentence",
+    41,
+    41
+   ],
+   [
+    "Play the story of stop 1, Vienna State Opera",
+    64,
+    64
+   ],
+   [
+    "Next sentence",
+    41,
+    41
+   ]
+  ],
+  "live_regions": [],
+  "390": [
+   [
+    "Previous sentence",
+    38,
+    38
+   ],
+   [
+    "Play the story of stop 1, Vienna State Opera",
+    59,
+    59
+   ],
+   [
+    "Next sentence",
+    38,
+    38
+   ]
+  ]
+ },
+ "network": {
+  "requests": 15,
+  "bytes": 548868,
+  "by_type": {
+   "stylesheet": 102410,
+   "document": 76146,
+   "font": 140268,
+   "image": 4270,
+   "fetch": 121484,
+   "script": 104290
+  },
+  "walk_assets": [
+   [
+    "site.css",
+    98106
+   ],
+   [
+    "hermit-guide-icon.svg",
+    4464
+   ],
+   [
+    "home.js",
+    41680
+   ],
+   [
+    "hermit-walk.svg",
+    -194
+   ],
+   [
+    "hermit-walk.svg",
+    121484
+   ]
+  ]
+ }
+}

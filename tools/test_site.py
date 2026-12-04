@@ -92,7 +92,10 @@ async def main():
         lab0 = await hp.evaluate("document.querySelector('[aria-label*=\"Play\" i],[aria-label*=\"Pause\" i]')?.getAttribute('aria-label')")
         await hp.click('[aria-label*="Play" i]'); await hp.wait_for_timeout(200)
         lab1 = await hp.evaluate("document.querySelector('[aria-label*=\"Play\" i],[aria-label*=\"Pause\" i]')?.getAttribute('aria-label')")
-        check(lab0 != lab1, f'phone player toggles ({lab0!r} -> {lab1!r})')
+        # Task 06: a browser without a working voice (this test browser has none) ends with the fallback message instead
+        # of pretending to play
+        cap = await hp.evaluate("document.querySelector('.np-cap')?.textContent||''")
+        check(lab0 != lab1 or ('cannot read the demo aloud' in cap and lab1 == lab0), f'phone player toggles, or falls back without a voice ({lab0!r} -> {lab1!r}, {cap[:40]!r})')
         dt = await b.new_page(viewport={'width': 1440, 'height': 900}); await dt.goto(B + '/de/tours/'); await dt.wait_for_function('window.__dcReady === true')
         dc = await dt.evaluate("document.querySelector('.all-count')?.innerText||''")
         check('1 jetzt verfügbar' in dc and '5 demnächst' in dc, f'German tours count -> {dc.strip()!r}')

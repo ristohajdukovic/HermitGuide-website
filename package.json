@@ -11,7 +11,8 @@
     "content:report": "python3 tools/content/generate.py report --content src/content > reports/content-verification.md && cat reports/content-verification.md",
     "test:content": "python3 tools/content/tests/run_all.py",
     "i18n:report": "python3 tools/content/i18n_report.py",
-    "canvas:check": "python3 tools/content/generate.py check --content src/content --templates src/templates"
+    "canvas:check": "python3 tools/content/generate.py check --content src/content --templates src/templates",
+    "canvas:assets": "python3 tools/canvas_assets.py check"
   },
   "private": true,
   "devDependencies": {

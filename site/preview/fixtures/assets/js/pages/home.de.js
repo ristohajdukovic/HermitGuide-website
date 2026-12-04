@@ -1,18 +1,27 @@
 import { DCLogic, mount } from '../dc.js';
-/* ---- Hermit Walk component (src/components/hermit-walk/hermit-walk.js) ---- */
-/* Hermit Walk — scroll-driven story walk. Self-contained, no dependencies.
+/* ---- Hermit Walk component (components/hermit-walk/hermit-walk.js) ---- */
+/* Hermit Walk — scroll-linked story walk along an illustrated street. Self-contained, no dependencies.
  *
  * Markup (works without JS: a still illustration plus the steps as plain content):
  *   <section data-hermit-walk>
- *     <div class="walk-art" id="walk-art"><img src="/preview/fixtures/assets/img/hermit-walk.svg" alt="…" width="1100" height="900"></div>
+ *     <div class="walk-stage">
+ *       <div class="walk-art"><img src="/preview/fixtures/assets/img/hermit-walk.svg" alt="…" width="3400" height="600"></div>
+ *       <div class="walk-prog" aria-hidden="true">…</div>          (optional: route-style progress, decorative)
+ *     </div>
  *     <ol class="walk-steps"><li class="walk-step">…</li> ×4</ol>
- *     <span class="walk-l" data-k="short" hidden>Short</span>   (optional: translated labels for texts inside the art)
+ *     <span class="walk-l" data-k="short" hidden>Short</span>      (optional: translated labels for texts inside the art)
  *   </section>
  *
- * With JS the image is replaced (inside a shadow root, so page re-renders never touch it) by the same SVG,
- * inline and animated: the Hermit (and a companion, if the art has one) follows #hw-route as the steps
- * scroll past the reading line. Step n ends at checkpoint n+1 (the art's .hw-cp markers); the last step at the route's end.
- * Native scrolling only: nothing listens to wheel/touch, nothing calls scrollTo.
+ * With JS the image is replaced (inside a shadow root, so page re-renders never touch it) by the same SVG, inline and
+ * animated: the Hermit (and a companion) follows #hw-route as the steps pass the reading line. Step n runs from
+ * checkpoint n to checkpoint n+1 (the art's .hw-cp markers), the last step to the route's end.
+ *
+ * Task 06:
+ * - Native scrolling only: nothing listens to wheel/touch, nothing calls scrollTo, no scroll snapping.
+ * - No layout reads while scrolling: positions are measured on load, on resize and when the page or section changes
+ *   size (ResizeObserver); each frame only reads scrollY.
+ * - Frames run only while something moves; a settled scene costs nothing. Out of view: no frames, no scroll work.
+ * - Reduced motion: no walk cycle, no camera glide; each step shows its moment as a still (.hw-cp[data-still]).
  */
 (function (root) {
   'use strict';
@@ -25,36 +34,26 @@ import { DCLogic, mount } from '../dc.js';
     ':host{display:block;position:relative;width:100%;height:100%;overflow:hidden;contain:layout paint}',
     'svg{display:block;position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}',
     // outline rules repeated here: some hosts strip <style> from uploaded SVG files
-    '.l{stroke:#1B2440;stroke-opacity:.62;stroke-width:1px;stroke-linejoin:round}.t{stroke-width:.6px}',
-    '.hw-cp ellipse:first-child{transition:fill .3s}',
-    '.hw-cp.is-done ellipse:first-child{fill:#C13F29}.hw-cp.is-done text{fill:#FBF6EC}',
+    '.l{stroke:#1B2440;stroke-opacity:.62;stroke-width:1px;stroke-linejoin:round}',
+    '.hw-cp ellipse{transition:fill .3s}.hw-cp text{transition:fill .3s}',
+    '.hw-cp.is-done ellipse{fill:#C13F29}.hw-cp.is-done text{fill:#FBF6EC}',
     'text[data-label]{font-family:"Courier Prime","Courier New",monospace}',
     // the page's one-font version reaches into the art too
     '.one-font text{font-family:"Plus Jakarta Sans",ui-sans-serif,system-ui,sans-serif!important}',
-    '.hw-poi .hw-pop{opacity:0;transform:translateY(6px) scale(.85);transform-box:fill-box;transform-origin:50% 100%;transition:opacity .35s ease,transform .45s cubic-bezier(.2,1.4,.4,1)}',
+    '.hw-poi .hw-pop{opacity:0;transform:translateY(8px) scale(.9);transform-box:fill-box;transform-origin:50% 100%;transition:opacity .3s ease,transform .4s cubic-bezier(.2,1.3,.4,1)}',
     '.hw-poi.is-near .hw-pop{opacity:1;transform:none}',
-    '.hw-poi.is-past .hw-pop{opacity:.42;transform:none}',
-    // ground overlays fade rather than pop; the three walks clear away once chosen, the planned line stays as the road not taken
-    '.hw-poi-pace .hw-pop,.hw-poi-planned .hw-pop{transform:none;transition:opacity .5s ease}',
-    '.hw-poi-pace.is-past .hw-pop,.hw-poi-pace-tags.is-past .hw-pop{opacity:0}',
-    '.hw-poi-planned.is-past .hw-pop{opacity:.3}',
-    '.hw-poi-join.is-past .hw-pop{opacity:0}',
+    '.hw-poi.is-past .hw-pop{opacity:0;transform:none}',
+    // the planned line stays faint as the road not taken
+    '.hw-poi-planned .hw-pop{transform:none;transition:opacity .5s ease}',
+    '.hw-poi-planned.is-past .hw-pop{opacity:.35}',
+    // headphone waves: still while standing, a gentle pulse only while walking
     '.hw-waves path{opacity:0}',
-    '.is-listening .hw-waves path{animation:hw-wave 1.6s ease-out infinite}',
-    '.is-listening .hw-waves .w2{animation-delay:.25s}.is-listening .hw-waves .w3{animation-delay:.5s}',
+    '.is-listening .hw-waves path{opacity:.8}',
+    '.is-walking .is-listening .hw-waves path{animation:hw-wave 1.6s ease-out infinite}',
+    '.is-walking .is-listening .hw-waves .w2{animation-delay:.25s}.is-walking .is-listening .hw-waves .w3{animation-delay:.5s}',
     '@keyframes hw-wave{0%{opacity:0}25%{opacity:.95}100%{opacity:0}}',
-    '.hw-passer{animation:hw-pass 11s linear infinite;animation-play-state:paused}',
-    '.hw-passer.p2{animation-delay:-5.5s}',
-    '.hw-pb{transform:scale(-1,1)}',
-    '.is-on .hw-passer,.is-on .hw-pl{animation-play-state:running}',
-    '@keyframes hw-pass{from{transform:translate(var(--pa-x),var(--pa-y))}to{transform:translate(var(--pb-x),var(--pb-y))}}',
-    '.hw-pl{animation:hw-step .7s ease-in-out infinite alternate;animation-play-state:paused;transform-origin:0 -12px}',
-    '.hw-pl.b{animation-direction:alternate-reverse}',
-    '@keyframes hw-step{from{transform:rotate(-16deg)}to{transform:rotate(16deg)}}',
-    '.hw-water{animation:hw-water 2.4s ease-in-out infinite;animation-play-state:paused}',
-    '.is-on .hw-water{animation-play-state:running}',
-    '@keyframes hw-water{50%{opacity:.55}}',
-    '@media (prefers-reduced-motion:reduce){.hw-passer,.hw-pl,.hw-water,.is-listening .hw-waves path{animation:none}.is-listening .hw-waves path{opacity:.8}.hw-poi .hw-pop{transition:none}.hw-passer.p1{transform:translate(calc((var(--pa-x) + var(--pb-x))/2),calc((var(--pa-y) + var(--pb-y))/2))}.hw-passer.p2{display:none}}'
+    '.hw-cup{transition:opacity .3s}',
+    '@media (prefers-reduced-motion:reduce){.is-walking .is-listening .hw-waves path{animation:none}.hw-poi .hw-pop,.hw-cp ellipse,.hw-cp text,.hw-cup{transition:none}}'
   ].join('\n');
 
   function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
@@ -63,6 +62,7 @@ import { DCLogic, mount } from '../dc.js';
   function rot(a, x, y) { return 'rotate(' + a.toFixed(2) + ' ' + x + ' ' + y + ')'; }
   function setAttr(el, name, val) { if (el && el.getAttribute(name) !== val) el.setAttribute(name, val); }
   function toggle(el, cls, on) { if (el && el.classList.contains(cls) !== on) el.classList.toggle(cls, on); }
+  function docTop(el) { var r = el.getBoundingClientRect(); return r.top + (window.pageYOffset || 0); }
 
   /* one walking figure: the Hermit or the companion. Same skeleton, joints rotated by attribute. */
   function Actor(g, scale) {
@@ -79,12 +79,13 @@ import { DCLogic, mount } from '../dc.js';
     g.removeAttribute('transform');
   }
 
-  /* pose: a = walk amplitude, p = gestures {up, point, back, wave, put, phones, nod, t} */
-  Actor.prototype.draw = function (pt, p, a) {
+  /* pose: a = walk amplitude, p = gestures {up, point, back, wave, put, phones, cup, t}; k = perspective scale */
+  Actor.prototype.draw = function (pt, p, a, k) {
     var s = Math.sin(this.phase);
     var fs = Math.abs(this.faceShown) < 0.12 ? 0.12 * (this.faceShown < 0 ? -1 : 1) : this.faceShown;
     var bob = -Math.abs(Math.cos(this.phase)) * 1.4 * a + 0.7 * a;
-    setAttr(this.g, 'transform', 'translate(' + pt.x.toFixed(1) + ' ' + pt.y.toFixed(1) + ') scale(' + (this.scale * fs).toFixed(3) + ' ' + this.scale + ')');
+    var sc = this.scale * (k || 1);
+    setAttr(this.g, 'transform', 'translate(' + pt.x.toFixed(1) + ' ' + pt.y.toFixed(1) + ') scale(' + (sc * fs).toFixed(3) + ' ' + sc.toFixed(3) + ')');
     setAttr(this.body, 'transform', 'translate(0 ' + bob.toFixed(2) + ') ' + rot(4 * a, 0, 0));
     var kneeF = (s < 0 ? 34 * -s : 6 * s) * a, kneeB = (s > 0 ? 34 * s : 6 * -s) * a;
     setAttr(this.legF, 'transform', rot(-26 * s * a, 0, -26));
@@ -99,7 +100,7 @@ import { DCLogic, mount } from '../dc.js';
     setAttr(this.armB, 'transform', rot(shB, 0, -45));
     setAttr(this.foreF, 'transform', rot(elF, 0, -35.5));
     setAttr(this.foreB, 'transform', rot(elB, 0, -35.5));
-    var tilt = -13 * (p.up || 0) + 5 * Math.sin((p.t || 0) * 9) * (p.nod || 0);
+    var tilt = -13 * (p.up || 0);
     var headT = rot(tilt, 0, -48.5);
     if ((p.back || 0) > 0.5) headT = 'translate(1.6 0) scale(-1 1) ' + headT;
     setAttr(this.head, 'transform', headT);
@@ -107,6 +108,7 @@ import { DCLogic, mount } from '../dc.js';
       var ph = 1 - p.phones;
       setAttr(this.phones, 'transform', 'translate(' + (-1.2 * ph).toFixed(2) + ' ' + (11.5 * ph).toFixed(2) + ') ' + rot(-18 * ph, 1, -58));
     }
+    if (this.cup) setAttr(this.cup, 'opacity', (p.cup || 0) > 0.5 && a < 0.2 ? '1' : '0');
     toggle(this.g, 'is-listening', p.phones === undefined || p.phones > 0.95);
   };
 
@@ -122,32 +124,36 @@ import { DCLogic, mount } from '../dc.js';
     var moving = !reduce && Math.abs(dist) > 0.05;
     this.phase += Math.abs(dist) / STRIDE * Math.PI * 2;
     this.amp = reduce ? 0 : lerp(this.amp, moving ? 1 : 0, Math.min(1, dt * (moving ? 8 : 6)));
+    if (this.amp < 0.002) this.amp = 0;
     var L = this.pos * w.len;
     var pt = w.route.getPointAtLength(L);
     var a = w.route.getPointAtLength(Math.min(w.len, L + 2)), b = w.route.getPointAtLength(Math.max(0, L - 2));
     var dx = a.x - b.x;
     if (moving && Math.abs(dx) > 0.2) this.face = (dx * (dPos > 0 ? 1 : -1)) > 0 ? 1 : -1;
     this.moving = moving;
-    this.tx = a.x - b.x; this.ty = a.y - b.y;
     return pt;
   };
 
   Actor.prototype.turn = function (dt, reduce) {
     this.faceShown = reduce ? this.face : lerp(this.faceShown, this.face, Math.min(1, dt * 12));
+    if (Math.abs(this.faceShown - this.face) < 0.002) this.faceShown = this.face;
   };
 
   function HermitWalk(section) {
     this.section = section;
     this.host = section.querySelector('.walk-art');
+    this.stageEl = this.host && this.host.parentNode;
+    this.prog = section.querySelector('.walk-prog');
+    this.progCps = this.prog ? Array.prototype.slice.call(this.prog.querySelectorAll('.walk-prog-c')) : [];
     this.steps = Array.prototype.slice.call(section.querySelectorAll('.walk-step'));
     this.mq = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
-    this.target = 0; this.prep = 0; this.prepShown = 0;
-    this.cam = null; this.idle = 0; this.idleNext = 2.5; this.idleKind = null; this.idleT = 0; this.clock = 0;
+    this.target = 0; this.prep = 0; this.prepShown = 0; this.activeStep = -1;
+    this.cam = null; this.clock = 0;
     this.visible = false; this.raf = 0; this.last = 0; this.ready = false;
-    this.gest = { up: 0, point: 0, back: 0, nod: 0, put: 0, phones: 0 };
+    this.gest = { up: 0, point: 0, back: 0, put: 0, phones: 0, cup: 0 };
     var self = this;
     this.tick = function (t) { self.frame(t); };
-    this.onScroll = function () { self.wake(); };
+    this.onScroll = function () { if (self.visible) self.wake(); };
     this.build();
   }
 
@@ -181,10 +187,11 @@ import { DCLogic, mount } from '../dc.js';
     var q = function (s) { return svg.querySelector(s); };
     this.svg = svg;
     this.W = +svg.getAttribute('data-w'); this.H = +svg.getAttribute('data-h');
+    this.ground = +svg.getAttribute('data-ground') || 0; this.persp = +svg.getAttribute('data-persp') || 0;
     this.route = q('#hw-route');
     this.len = this.route.getTotalLength();
-    this.prog = q('.hw-progress');
-    this.prog.style.strokeDasharray = this.len + ' ' + (this.len + 10);
+    this.progLine = q('.hw-progress');
+    this.progLine.style.strokeDasharray = this.len + ' ' + (this.len + 10);
     this.objects = q('.hw-objects');
     this.hermit = new Actor(q('.hw-hermit'), 1.12);
     var cg = q('.hw-companion');
@@ -192,10 +199,13 @@ import { DCLogic, mount } from '../dc.js';
     this.joinAt = cg ? +cg.getAttribute('data-join') || 0 : 0;
     if (this.mate) { this.mate.pos = this.joinAt; this.mate.face = -1; this.mate.faceShown = -1; }
     this.actors = this.mate ? [this.hermit, this.mate] : [this.hermit];
-    this.cps = Array.prototype.slice.call(svg.querySelectorAll('.hw-cp'));
-    this.stages = this.cps.map(function (c) { return +c.getAttribute('data-at'); }).sort(function (a, b) { return a - b; });
-    while (this.stages.length < this.steps.length) this.stages.push(this.stages.length / this.steps.length);
-    this.stages = this.stages.slice(0, this.steps.length).concat([1]);
+    this.cps = Array.prototype.slice.call(svg.querySelectorAll('.hw-cp')).sort(function (a, b) { return +a.getAttribute('data-at') - +b.getAttribute('data-at'); });
+    var n = this.steps.length;
+    this.stages = this.cps.map(function (c) { return +c.getAttribute('data-at'); });
+    this.stills = this.cps.map(function (c) { return c.hasAttribute('data-still') ? +c.getAttribute('data-still') : +c.getAttribute('data-at'); });
+    this.holds = this.cps.map(function (c) { return +c.getAttribute('data-hold') || 0; });
+    while (this.stages.length < n) { this.stages.push(this.stages.length / n); this.stills.push(this.stages[this.stages.length - 1]); this.holds.push(0); }
+    this.stages = this.stages.slice(0, n).concat([1]);
     this.pois = Array.prototype.slice.call(svg.querySelectorAll('.hw-poi')).map(function (el) {
       return { el: el, at: +el.getAttribute('data-at'), span: +el.getAttribute('data-span'), act: (el.getAttribute('data-act') || '').split(' ') };
     });
@@ -207,8 +217,8 @@ import { DCLogic, mount } from '../dc.js';
     }
     // depth list of everything the walkers can stand behind or in front of
     var movers = this.actors.map(function (a) { return a.g; });
-    this.depthKids = Array.prototype.slice.call(this.objects.children).filter(function (n) { return movers.indexOf(n) < 0; });
-    this.depths = this.depthKids.map(function (n) { return +n.getAttribute('data-d') || 0; });
+    this.depthKids = Array.prototype.slice.call(this.objects.children).filter(function (nd) { return movers.indexOf(nd) < 0; });
+    this.depths = this.depthKids.map(function (nd) { return +nd.getAttribute('data-d') || 0; });
     this.ready = true;
     document.documentElement.classList.add('walk-js');
     this.measure();
@@ -224,76 +234,117 @@ import { DCLogic, mount } from '../dc.js';
     var self = this;
     if ('IntersectionObserver' in window) {
       this.io = new IntersectionObserver(function (es) {
-        self.visible = es[0].isIntersecting;
-        toggle(self.svg, 'is-on', self.visible && !self.mq.matches);
-        if (self.visible) self.wake();
+        self.visible = es[es.length - 1].isIntersecting;
+        if (self.visible) { self.measure(); self.wake(); }
       }, { rootMargin: '120px 0px' });
       this.io.observe(this.section);
     } else { this.visible = true; }
     window.addEventListener('scroll', this.onScroll, { passive: true });
     this.onResize = function () { self.measure(); self.wake(); };
     window.addEventListener('resize', this.onResize, { passive: true });
+    if ('ResizeObserver' in window) {   // content above or inside the section changed size: positions moved
+      var pending = 0;
+      this.ro = new ResizeObserver(function () { if (pending) return; pending = requestAnimationFrame(function () { pending = 0; self.measure(); self.wake(); }); });
+      this.ro.observe(this.section); this.ro.observe(document.documentElement);
+    }
+    // the page runtime re-renders the section from its template (state classes go): put them back, once per frame
+    if ('MutationObserver' in window) {
+      var again = 0;
+      this.mo = new MutationObserver(function () {
+        if (again) return;
+        again = requestAnimationFrame(function () { again = 0; self._pf = null; self.story(); });
+      });
+      this.steps.concat(this.prog ? [this.prog] : []).concat(this.progCps).forEach(function (el) { self.mo.observe(el, { attributes: true, attributeFilter: ['class', 'style', 'aria-current'] }); });
+    }
+    // reduced motion can change while the page is open
+    this.onMotion = function () { self.cam = null; self.measure(); self.wake(); };
+    if (this.mq.addEventListener) this.mq.addEventListener('change', this.onMotion);
+    else if (this.mq.addListener) this.mq.addListener(this.onMotion);
   };
 
+  /* layout is read here only: on load, resize, size changes and when the section comes into view */
   HermitWalk.prototype.measure = function () {
     var r = this.host.getBoundingClientRect();
     this.cw = Math.max(1, r.width); this.ch = Math.max(1, r.height);
-    // zoom: keep the walkers readable; show the whole town only when it already fits that scale
-    var fit = Math.min(this.cw / this.W, this.ch / this.H);
-    var min = this.cw < 600 ? 0.78 : 0.86;
-    this.zoom = this.mq.matches ? fit : Math.max(fit, min);
+    // the street fills the stage height on large stages; small stages zoom in so the walkers stay readable
+    var fill = this.ch / this.H;
+    var min = this.cw < 600 ? 0.66 : 0.8;
+    this.zoom = Math.max(fill, min);
     this.vw = this.cw / this.zoom; this.vh = this.ch / this.zoom;
-    // the SVG keeps its full size; the camera is a composited transform (no re-raster of the whole town per frame)
     if (this.svg) {
       this.svg.setAttribute('viewBox', '0 0 ' + this.W + ' ' + this.H);
       this.svg.setAttribute('preserveAspectRatio', 'none');
       this.svg.style.width = (this.W * this.zoom).toFixed(1) + 'px';
       this.svg.style.height = (this.H * this.zoom).toFixed(1) + 'px';
     }
+    var cs = getComputedStyle(this.stageEl);
+    var y0 = window.pageYOffset || 0;
+    this.m = {
+      sticky: cs.position === 'sticky',
+      phone: cs.position === 'sticky' && r.width > (window.innerWidth * 0.8),   // art pinned above the steps
+      stickyTop: parseFloat(cs.top) || 0,
+      stageH: this.stageEl.offsetHeight,
+      stageTop: this.stageEl.getBoundingClientRect().top + y0,
+      // where the stage rests in the flow: the top of its grid (sticky elements report their stuck position instead)
+      flowTop: this.stageEl.parentNode.getBoundingClientRect().top + y0,
+      gridBottom: this.stageEl.parentNode.getBoundingClientRect().bottom + y0,
+      steps: this.steps.map(function (s) { var b = s.getBoundingClientRect(); return { top: b.top + y0, h: b.height }; }),
+      listBottom: this.steps.length ? this.steps[0].parentNode.getBoundingClientRect().bottom + y0 : 0
+    };
     this.camKey = '';
   };
 
-  /* scroll -> route progress. Knots: each step's centre (checkpoints 01..04), then the route's end. */
+  /* scroll -> route progress from cached positions and scrollY only. Knots: each step (checkpoints 01..04), then the end. */
   HermitWalk.prototype.readScroll = function () {
-    var vh = window.innerHeight || 800;
-    var stage = this.host.getBoundingClientRect();
-    var stageEl = this.host.parentNode;
-    var sticky = getComputedStyle(stageEl).position === 'sticky' && stage.width > (window.innerWidth * 0.8);
-    var line = sticky ? stage.bottom + (vh - stage.bottom) * 0.5 : vh * 0.5;
-    // desktop: a scene starts when its step is centred. Phones (little room under the art): it starts as the step comes
-    // into view below the art, so the text you can read always belongs to the scene that is playing
-    var knots = this.steps.map(function (s) { var b = s.getBoundingClientRect(); return sticky ? b.top + b.height * 0.15 : b.top + b.height / 2; });
-    if (!knots.length) return 0;
-    // the end is reached while the art is still pinned: before the list's end lifts the sticky stage
-    var pinBottom = (parseFloat(getComputedStyle(stageEl).top) || 0) + stageEl.offsetHeight;
-    var listBottom = this.steps[0].parentNode.getBoundingClientRect().bottom;
-    knots.push(Math.max(knots[knots.length - 1] + 40, listBottom - Math.max(0, pinBottom - line) - 24));
+    var m = this.m, vh = window.innerHeight || 800, y = window.pageYOffset || 0;
+    if (!m || !m.steps.length) return 0;
+    // the stage's bottom edge on screen (pinned or not)
+    var top = m.sticky ? Math.min(Math.max(m.flowTop - y, m.stickyTop), m.gridBottom - m.stageH - y) : m.stageTop - y;
+    var stageBottom = top + m.stageH;
+    // phones: the middle of the room under the art, never below the bottom of the window (before the art is pinned)
+    var line = m.phone ? Math.min(stageBottom + (vh - stageBottom) * 0.5, vh * 0.85) : vh * 0.5;
+    // desktop: a scene starts when its step reaches the middle; phones: as the step comes into view under the art
+    var knots = m.steps.map(function (s) { return (m.phone ? s.top + s.h * 0.15 : s.top + s.h * 0.35) - y; });
+    var pinBottom = m.stickyTop + m.stageH;
+    var listBottom = m.listBottom - y;
+    knots.push(Math.max(knots[knots.length - 1] + 40, listBottom - (m.phone ? Math.max(0, pinBottom - line) : 0) - 24));
     this.prep = clamp((line - (knots[0] - vh * 0.35)) / (vh * 0.35), 0, 1);
     var k = -1;
     for (var i = 0; i < knots.length; i++) if (line >= knots[i]) k = i;
-    this.activeStep = k < 0 ? (this.prep > 0.3 ? 0 : -1) : Math.min(k, this.steps.length - 1);
+    var n = this.steps.length;
+    // desktop highlights the first step a little early; phones wait until its heading is in the reading room
+    this.activeStep = k < 0 ? (!m.phone && this.prep > 0.3 ? 0 : -1) : Math.min(k, n - 1);
+    this.stepT = 0;
     if (k < 0) return 0;
-    if (k >= knots.length - 1) return 1;
+    if (k >= knots.length - 1) { this.stepT = 1; return this.mq.matches ? this.stills[n - 1] : 1; }
     var t = clamp((line - knots[k]) / Math.max(1, knots[k + 1] - knots[k]), 0, 1);
-    if (this.mq.matches) t = 0;   // reduced motion: jump between checkpoints only
+    this.stepT = t;
+    if (this.mq.matches) return this.stills[k];       // reduced motion: each step shows its moment, still
+    var h = this.holds[k] || 0;                        // a stop: stand at the checkpoint for the first part of the step
+    t = h > 0 ? (t < h ? 0 : (t - h) / (1 - h)) : t;
     return lerp(this.stages[k], this.stages[k + 1], t);
   };
 
   /* the companion waits at her spot until the Hermit reaches her, then walks a little behind him */
   HermitWalk.prototype.mateTarget = function (p) {
-    var lag = 30 / this.len;
+    var lag = 34 / this.len;
     return p < this.joinAt ? this.joinAt : Math.max(this.joinAt, p - lag);
   };
 
   HermitWalk.prototype.stop = function () {
     if (this.io) this.io.disconnect();
+    if (this.ro) this.ro.disconnect();
+    if (this.mo) this.mo.disconnect();
+    if (this.raf) cancelAnimationFrame(this.raf);
+    this.raf = 0;
     window.removeEventListener('scroll', this.onScroll);
     window.removeEventListener('resize', this.onResize);
+    if (this.mq.removeEventListener) this.mq.removeEventListener('change', this.onMotion);
+    else if (this.mq.removeListener) this.mq.removeListener(this.onMotion);
     var i = live.indexOf(this); if (i >= 0) live.splice(i, 1);
   };
 
   HermitWalk.prototype.wake = function () {
-    clearTimeout(this.poll);
     if (!this.ready || this.raf) return;
     this.last = 0;
     this.raf = requestAnimationFrame(this.tick);
@@ -310,6 +361,7 @@ import { DCLogic, mount } from '../dc.js';
     toggle(this.svg, 'one-font', !!this.host.closest('.one-font'));
     this.target = this.readScroll();
     this.prepShown = reduce ? this.prep : lerp(this.prepShown, this.prep, Math.min(1, dt * 6));
+    if (Math.abs(this.prepShown - this.prep) < 0.002) this.prepShown = this.prep;
 
     var H = this.hermit, M = this.mate;
     var pt = H.walk(this, this.target, dt, reduce, 5.5);
@@ -321,36 +373,35 @@ import { DCLogic, mount } from '../dc.js';
       mp = M.walk(this, this.mateTarget(H.pos), dt, reduce, 6.5);
       if (waiting && !M.moving) M.face = pt.x >= mp.x ? 1 : -1;   // turn to face the Hermit while waiting
       M.turn(dt, reduce);
-      // walk beside him, not in single file: half a step towards the viewer
-      if (!waiting) mp = { x: mp.x, y: mp.y + 7 };
+      if (!waiting) mp = { x: mp.x, y: mp.y + 6 };                // beside him, half a step towards the viewer
       this.mateWaiting = waiting;
     }
-    if (H.moving || (M && M.moving)) { this.idle = 0; this.idleKind = null; } else this.idle += dt;
 
     this.gestures(dt, reduce);
     var g = this.gest;
-    H.draw(pt, { up: g.up, point: g.point, back: g.back, put: g.put, phones: g.phones, nod: g.nod, t: this.idleT }, H.amp);
+    H.draw(pt, { up: g.up, point: g.point, back: g.back, put: g.put, phones: g.phones, cup: g.cup }, H.amp, this.k(pt.y));
     if (M) {
-      var wave = this.mateWaiting ? clamp(1 - (this.joinAt - H.pos) / 0.12, 0, 1) : 0;
-      M.draw(mp, { up: g.up, back: g.back * 0, wave: reduce ? 0 : wave, nod: g.nod, t: this.clock }, M.amp);
+      // she waves while he walks up to her; nothing moves once the visitor stops scrolling
+      var wave = this.mateWaiting && !reduce ? clamp(1 - (this.joinAt - H.pos) / 0.08, 0, 1) * H.amp : 0;
+      M.draw(mp, { up: g.up, wave: wave, t: this.clock }, M.amp, this.k(mp.y));
       M.y = mp.y;
     }
     H.y = pt.y;
+    toggle(this.svg, 'is-walking', !reduce && (H.amp > 0.05 || (M && M.amp > 0.05)));
     this.depth();
     this.story();
     this.camera(pt, dt, reduce);
 
-    var settled = H.pos === this.target && H.amp < 0.002 && Math.abs(H.faceShown - H.face) < 0.002 && this.camSettled &&
-      Math.abs(this.prepShown - this.prep) < 0.002 && (!M || (M.amp < 0.002 && Math.abs(M.faceShown - M.face) < 0.002));
-    // keep ticking while visible (idle gestures, waving), at full rate only when something moves
-    if (this.visible && !document.hidden) {
-      if (settled && reduce) { var self = this; this.poll = setTimeout(function () { self.wake(); }, 250); return; }
-      this.raf = requestAnimationFrame(this.tick);
-    }
+    var settled = H.pos === this.target && H.amp === 0 && H.faceShown === H.face && this.camSettled && this.prepShown === this.prep && this.gestSettled &&
+      (!M || (M.amp === 0 && M.faceShown === M.face && M.pos === this.mateTarget(H.pos)));
+    if (!settled && this.visible && !document.hidden) this.raf = requestAnimationFrame(this.tick);
   };
 
+  /* perspective: walkers further up the picture (the park path) are a little smaller */
+  HermitWalk.prototype.k = function (y) { return this.persp ? 1 - (this.ground - y) * this.persp : 1; };
+
   HermitWalk.prototype.gestures = function (dt, reduce) {
-    var near = { up: 0, point: 0, back: 0 };
+    var near = { up: 0, point: 0, back: 0, cup: 0 };
     var p = this.hermit.pos;
     this.pois.forEach(function (o) {
       var d = Math.abs(p - o.at), w = clamp(1 - d / o.span, 0, 1);
@@ -360,25 +411,20 @@ import { DCLogic, mount } from '../dc.js';
         if (a === 'look-up') near.up = Math.max(near.up, w);
         if (a === 'point') near.point = Math.max(near.point, w);
         if (a === 'look-back') near.back = Math.max(near.back, w);
+        if (a === 'cup') near.cup = Math.max(near.cup, w > 0.6 ? 1 : 0);
       });
     });
-    // idle: an occasional look around or a nod to the story, only while standing still
-    var nod = 0;
-    if (!reduce && this.idle > this.idleNext && near.up < 0.5) {
-      if (!this.idleKind) { this.idleKind = Math.random() < 0.5 ? 'back' : 'nod'; this.idleT = 0; }
-      this.idleT += dt;
-      var w2 = clamp(Math.sin(Math.PI * clamp(this.idleT / 1.8, 0, 1)), 0, 1);
-      if (this.idleKind === 'back') near.back = Math.max(near.back, w2 > 0.35 ? 1 : 0);
-      else nod = w2;
-      if (this.idleT > 1.8) { this.idleKind = null; this.idle = 0; this.idleNext = 3 + Math.random() * 3; }
-    }
     var k = reduce ? 1 : Math.min(1, dt * 7), g = this.gest;
+    var before = g.up + g.point + g.back;
     g.up = lerp(g.up, near.up, k); g.point = lerp(g.point, near.point, k);
     g.back = reduce ? near.back : lerp(g.back, near.back, Math.min(1, dt * 10));
-    g.nod = nod;
+    ['up', 'point', 'back'].forEach(function (x) { if (Math.abs(g[x] - near[x]) < 0.002) g[x] = near[x]; });
+    g.cup = near.cup;
     var put = this.prepShown;      // 0 = headphones round the neck, 1 = on the ears
     g.put = (put > 0.02 && put < 0.98) ? Math.sin(Math.PI * put) : 0;
     g.phones = put;
+    this.gestSettled = g.up === near.up && g.point === near.point && g.back === near.back;
+    return before;
   };
 
   /* painter's order: each walker sits between the objects whose ground line is behind / in front of its feet */
@@ -393,12 +439,11 @@ import { DCLogic, mount } from '../dc.js';
     }, this).join(',');
     if (key === this.depthKey) return;
     this.depthKey = key;
-    // inserting back-to-front before the same neighbour keeps the walkers in the right order among themselves
     order.forEach(function (a) { objects.insertBefore(a.g, kids[a.slot] || null); });
   };
 
   HermitWalk.prototype.story = function () {
-    var p = this.hermit.pos;
+    var p = this.hermit.pos, n = this.steps.length;
     this.setProgress(p);
     var prep = this.prepShown;
     for (var i = 0; i < this.cps.length; i++) toggle(this.cps[i], 'is-done', p >= +this.cps[i].getAttribute('data-at') - 0.001 && prep > 0.5);
@@ -406,29 +451,41 @@ import { DCLogic, mount } from '../dc.js';
       toggle(o.el, 'is-near', Math.abs(p - o.at) < o.span);
       toggle(o.el, 'is-past', p >= o.at + o.span);
     });
-    for (var j = 0; j < this.steps.length; j++) {
+    for (var j = 0; j < n; j++) {
       toggle(this.steps[j], 'is-active', j === this.activeStep);
       toggle(this.steps[j], 'is-done', j < this.activeStep);
+      if (j === this.activeStep) setAttr(this.steps[j], 'aria-current', 'step');
+      else if (this.steps[j].hasAttribute('aria-current')) this.steps[j].removeAttribute('aria-current');
+    }
+    // route-style progress under the art: where the Hermit is between the four stops and the end
+    if (this.prog) {
+      var idx = 0;
+      for (var s = 0; s < n; s++) if (p >= this.stages[s] - 0.0005) idx = s + clamp((p - this.stages[s]) / Math.max(1e-6, this.stages[s + 1] - this.stages[s]), 0, 1);
+      var f = (prep > 0.3 ? idx / n : 0).toFixed(3);
+      // nothing is written while the line is empty and unset (keeps prerendered HTML free of runtime state)
+      if (this._pf !== f && !(f === '0.000' && !this.prog.style.getPropertyValue('--p'))) { this._pf = f; this.prog.style.setProperty('--p', f); }
+      for (var c = 0; c < this.progCps.length; c++) {
+        toggle(this.progCps[c], 'is-on', c === this.activeStep);
+        toggle(this.progCps[c], 'is-done', c < this.activeStep);
+      }
     }
   };
 
   HermitWalk.prototype.setProgress = function (p) {
     var off = (this.len * (1 - p)).toFixed(1);
-    if (this._off !== off) { this._off = off; this.prog.style.strokeDashoffset = off; }
+    if (this._off !== off) { this._off = off; this.progLine.style.strokeDashoffset = off; }
   };
 
   HermitWalk.prototype.camera = function (pt, dt, reduce) {
     var vw = this.vw, vh = this.vh, W = this.W, H = this.H;
-    var tx, ty;
-    if (vw >= W && vh >= H) { tx = W / 2; ty = H / 2; }
-    else {
-      tx = pt.x + 40 * this.hermit.face; ty = pt.y - 40;
-      tx = vw >= W ? W / 2 : clamp(tx, vw / 2, W - vw / 2);
-      ty = vh >= H ? H / 2 : clamp(ty, vh / 2, H - vh / 2);
-    }
+    // look a little ahead in the walking direction; keep the street level in view on small stages
+    var tx = pt.x + vw * 0.06 * this.hermit.face, ty = pt.y - vh * 0.18;
+    tx = vw >= W ? W / 2 : clamp(tx, vw / 2, W - vw / 2);
+    ty = vh >= H ? H / 2 : clamp(ty, vh / 2, H - vh / 2);
     if (!this.cam || reduce) this.cam = { x: tx, y: ty };
     else { var k = Math.min(1, dt * 4); this.cam.x += (tx - this.cam.x) * k; this.cam.y += (ty - this.cam.y) * k; }
-    this.camSettled = Math.abs(tx - this.cam.x) < 0.3 && Math.abs(ty - this.cam.y) < 0.3;
+    if (Math.abs(tx - this.cam.x) < 0.3 && Math.abs(ty - this.cam.y) < 0.3) { this.cam.x = tx; this.cam.y = ty; }
+    this.camSettled = this.cam.x === tx && this.cam.y === ty;
     var z = this.zoom;
     var key = 'translate3d(' + (this.cw / 2 - this.cam.x * z).toFixed(1) + 'px,' + (this.ch / 2 - this.cam.y * z).toFixed(1) + 'px,0)';
     if (key !== this.camKey) { this.camKey = key; this.svg.style.transform = key; }
@@ -488,10 +545,96 @@ const HG_SEARCH = {
   },
 };
 const SENT = ["Dies ist eine fiktive Demonstrationsstation.", "Nichts hier beschreibt einen echten Ort."];
-const STARTS = []; (function () { let n = 0; SENT.forEach((s) => { STARTS.push(n); n += s.length + 1; }); })();
-const TOTAL = SENT.join(' ').length;
-const DUR = 38;
-const fmt = (s) => Math.floor(s / 60) + ':' + String(Math.round(s % 60)).padStart(2, '0');
+/* ---- Demo player (src/components/demo-player/demo-player.js): the phone demos on Home, How it works and tour pages ----
+ * Reads the demo sentences (SENT, rendered from the demo tour record) with the device's voice. One implementation for every phone:
+ * - starts only on request (play button or "Try the audio demo"), never on load or scroll;
+ * - one voice at a time: starting a demo stops any other demo, and a playing <audio>/<video> stops the demo;
+ * - leaving the page (a link, the language switch, closing the tab) stops the voice (pagehide);
+ * - a missing or failing voice ends with a message and the How it works link (noVoice);
+ * - a polite status line announces play / pause / end / failure only; the caption itself is not a live region,
+ *   so screen readers do not read each sentence over the device voice.
+ * Usage in a page component: constructor → HG_DEMO.init(this); renderVals → ...HG_DEMO.vals(this, {play: '…', end: '…'}).
+ */
+const HG_DEMO = (function () {
+  const live = [];
+  const STARTS = []; (function () { let n = 0; SENT.forEach((s) => { STARTS.push(n); n += s.length + 1; }); })();
+  const TOTAL = Math.max(1, SENT.join(' ').length);
+  const DUR = 38;
+  const fmt = (s) => Math.floor(s / 60) + ':' + String(Math.round(s % 60)).padStart(2, '0');
+  const synthOf = () => { try { return (typeof window !== 'undefined' && window.speechSynthesis) || null; } catch (e) { return null; } };
+  function halt(c, status) { c._u = null; if (c.state.playing) c.setState({ playing: false, status: status || 'paused' }); }
+  function stopAll(except) {
+    live.forEach((c) => { if (c !== except) halt(c); });
+    if (!except) { const s = synthOf(); try { if (s) s.cancel(); } catch (e) {} }
+  }
+  if (typeof window !== 'undefined') {
+    window.addEventListener('pagehide', () => stopAll(null));
+    // another sound on the page (a sample, a video) takes over: the demo pauses
+    document.addEventListener('play', (e) => { if (e.target && /^(AUDIO|VIDEO)$/.test(e.target.tagName)) stopAll(null); }, true);
+  }
+  function speakFrom(c, idx) {
+    const synth = synthOf();
+    c._u = null;
+    if (!synth || typeof SpeechSynthesisUtterance === 'undefined') { c.setState({ playing: false, noVoice: true, status: 'novoice', sent: idx, prog: STARTS[idx] / TOTAL }); return; }
+    stopAll(c);
+    synth.cancel();
+    const text = SENT.slice(idx).join(' ');
+    const base = STARTS[idx];
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'de-AT'; u.rate = 0.96; u.pitch = 0.95;
+    const voices = synth.getVoices() || [];
+    const v = voices.find((x) => /^de/i.test(x.lang) && /natural|google|daniel|serena|arthur/i.test(x.name)) || voices.find((x) => /^de/i.test(x.lang)) || voices.find((x) => /^de/i.test(x.lang));
+    if (v) u.voice = v;
+    u.onboundary = (e) => {
+      if (c._u !== u) return;
+      const abs = base + (e.charIndex || 0);
+      let si = 0;
+      for (let k = 0; k < STARTS.length; k++) if (abs >= STARTS[k]) si = k;
+      if (si !== c.state.sent || Math.abs(abs / TOTAL - c.state.prog) > 0.004) c.setState({ sent: si, prog: abs / TOTAL });
+    };
+    u.onend = () => { if (c._u !== u) return; c._u = null; c.setState({ playing: false, status: 'ended', sent: -1, prog: 1 }); };
+    // a voice that fails to play (no voices, blocked audio) ends the demo with a way on; a stop by the visitor is no failure
+    u.onerror = (e) => { if (c._u !== u || (e && (e.error === 'interrupted' || e.error === 'canceled'))) return; c._u = null; c.setState({ playing: false, noVoice: true, status: 'novoice' }); };
+    c._u = u;
+    c.setState({ playing: true, status: 'playing', sent: idx, prog: base / TOTAL });
+    synth.speak(u);
+  }
+  function stop(c) {
+    c._u = null;
+    const s = synthOf(); try { if (s) s.cancel(); } catch (e) {}
+    c.setState({ playing: false, status: 'paused' });
+  }
+  return {
+    init(c) {
+      Object.assign(c.state, { playing: false, sent: -1, prog: 0, status: '' });
+      live.push(c);
+    },
+    speakFrom: speakFrom,
+    stop: stop,
+    from(c) { return (c.state.sent < 0 || c.state.prog >= 1) ? 0 : c.state.sent; },
+    vals(c, t) {
+      const s = c.state;
+      const cur = s.sent < 0 ? 0 : s.sent;
+      const prog = Math.min(1, Math.max(0, s.prog || 0));
+      return {
+        playing: s.playing,
+        paused: !s.playing,
+        playLabel: s.playing ? 'Geschichte pausieren' : t.play,
+        togglePlay: () => { if (c.state.playing) stop(c); else speakFrom(c, HG_DEMO.from(c)); },
+        // previous / next sentence: while playing they jump and keep playing; while paused they only move the place
+        back: () => { const i = Math.max(0, cur - 1); if (c.state.playing) speakFrom(c, i); else c.setState({ sent: i, prog: STARTS[i] / TOTAL }); },
+        fwd: () => { const i = Math.min(SENT.length - 1, cur + 1); if (c.state.playing) speakFrom(c, i); else c.setState({ sent: i, prog: STARTS[i] / TOTAL }); },
+        progPct: Math.round(prog * 100),
+        elapsed: fmt(prog * DUR),
+        total: fmt(DUR),
+        noVoice: !!s.noVoice,
+        caption: s.noVoice ? (t.fail || 'Dein Browser kann die Demo nicht vorlesen. Unter „So funktioniert’s“ siehst du, was die App kann.') : s.sent >= 0 ? SENT[s.sent] : (prog >= 1 ? t.end : 'Drück auf Play, um Station 1 zu hören. Diese Vorschau liest die Stimme deines Geräts vor, die App spielt die aufgenommene Erzählung.'),
+        demoStatus: s.status === 'playing' ? 'Die Demo läuft.' : s.status === 'paused' ? 'Demo pausiert.' : s.status === 'ended' ? 'Demo beendet.' : s.status === 'novoice' ? 'Dein Browser kann die Demo nicht vorlesen.' : ''
+      };
+    }
+  };
+})();
+/* ---- end Demo player ---- */
 const HG_NAV = {
   labels: {"menu": "Menü", "close": "Schließen"},
   init(c) {
@@ -521,53 +664,35 @@ const HG_NAV = {
     };
   },
 };
+/* departure board: the flaps turn once, when the board comes into view (a class on <html>, outside the re-rendered
+   page, so neither a re-render nor the prerendered HTML carries it); without JS (or with reduced motion) the names
+   simply stand there. Nothing loops, and the links work from the first moment. */
+(function () {
+  if (typeof document === 'undefined' || !('IntersectionObserver' in window)) return;
+  let n = 0;
+  (function arm() {
+    const b = document.querySelector('.depb-v2');
+    if (!b) { if (n++ < 40) setTimeout(arm, 150); return; }
+    const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { io.disconnect(); document.documentElement.classList.add('depb-go'); } }, { threshold: 0.25 });
+    io.observe(b);
+  })();
+})();
 class Component extends DCLogic {
   constructor(props) {
     super(props);
     HG_NAV.init(this);
-    this.state = { menuOpen: false, q: '', focus: false, playing: false, sent: -1, prog: 0 };
-  }
-  speakFrom(idx) {
-    const synth = (typeof window !== 'undefined') ? window.speechSynthesis : null;
-    this._u = null;
-    if (!synth || typeof SpeechSynthesisUtterance === 'undefined') { this.setState({ playing: false, noVoice: true, sent: idx, prog: STARTS[idx] / TOTAL }); return; }
-    synth.cancel();
-    const text = SENT.slice(idx).join(' ');
-    const base = STARTS[idx];
-    const u = new SpeechSynthesisUtterance(text);
-    u.lang = 'de-AT'; u.rate = 0.96; u.pitch = 0.95;
-    const voices = synth.getVoices() || [];
-    const v = voices.find((x) => /^de/i.test(x.lang) && /natural|google|daniel|serena|arthur/i.test(x.name)) || voices.find((x) => /^de/i.test(x.lang)) || voices.find((x) => /^de/i.test(x.lang));
-    if (v) u.voice = v;
-    u.onboundary = (e) => {
-      if (this._u !== u) return;
-      const abs = base + (e.charIndex || 0);
-      let si = 0;
-      for (let k = 0; k < STARTS.length; k++) if (abs >= STARTS[k]) si = k;
-      this.setState({ sent: si, prog: abs / TOTAL });
-    };
-    u.onend = () => { if (this._u !== u) return; this._u = null; this.setState({ playing: false, sent: -1, prog: 1 }); };
-    // a voice that fails to play (no voices, blocked audio) ends the demo with a way on; a stop by the visitor is no failure
-    u.onerror = (e) => { if (this._u !== u || (e && (e.error === 'interrupted' || e.error === 'canceled'))) return; this._u = null; this.setState({ playing: false, noVoice: true }); };
-    this._u = u;
-    this.setState({ playing: true, sent: idx, prog: base / TOTAL });
-    synth.speak(u);
-  }
-  stopSpeech() {
-    this._u = null;
-    try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) {}
+    this.state = { menuOpen: false, q: '', focus: false };
+    HG_DEMO.init(this);
   }
   renderVals() {
     const s = this.state;
-    const cur = s.sent < 0 ? 0 : s.sent;
-    const prog = Math.min(1, Math.max(0, s.prog || 0));
     return {
       ...HG_NAV.vals(this),
       ...HG_SEARCH.vals(this),
       // "Hear a story": start the phone demo (stop 1, read by the device voice and labelled as such) and bring the phone
       // into view on narrow screens, where it sits below the hero text
       hearStory: () => {   // "Try the audio demo": one press starts the demo once (a press while it plays does not restart it)
-        if (!this.state.playing) this.speakFrom((this.state.sent < 0 || this.state.prog >= 1) ? 0 : this.state.sent);
+        if (!this.state.playing) HG_DEMO.speakFrom(this, HG_DEMO.from(this));
         if (typeof document === 'undefined') return;
         const ph = document.querySelector('.hero-ph'), pl = ph && ph.querySelector('.pl');
         if (!ph) return;
@@ -578,17 +703,7 @@ class Component extends DCLogic {
         }
         if (pl) setTimeout(() => pl.focus({ preventScroll: true }), 60);
       },
-      playing: s.playing,
-      paused: !s.playing,
-      playLabel: s.playing ? 'Geschichte pausieren' : "Geschichte von Station 1 abspielen, Harbour Gate",
-      togglePlay: () => { if (this.state.playing) { this.stopSpeech(); this.setState({ playing: false }); } else { const from = (this.state.sent < 0 || this.state.prog >= 1) ? 0 : this.state.sent; this.speakFrom(from); } },
-      back: () => { const i = Math.max(0, cur - 1); if (this.state.playing) this.speakFrom(i); else this.setState({ sent: i, prog: STARTS[i] / TOTAL }); },
-      fwd: () => { const i = Math.min(SENT.length - 1, cur + 1); if (this.state.playing) this.speakFrom(i); else this.setState({ sent: i, prog: STARTS[i] / TOTAL }); },
-      progPct: Math.round(prog * 100),
-      elapsed: fmt(prog * DUR),
-      total: fmt(DUR),
-      noVoice: !!s.noVoice,
-      caption: s.noVoice ? 'Dein Browser kann die Demo nicht vorlesen. Unter „So funktioniert’s“ siehst du, was die App kann.' : s.sent >= 0 ? SENT[s.sent] : (prog >= 1 ? "Das war Station 1. In der App startet die Geschichte von Station 2, sobald du die Leuchtturmstufen erreichst." : 'Drück auf Play, um Station 1 zu hören. Diese Vorschau liest die Stimme deines Geräts vor, die App spielt die aufgenommene Erzählung.'),
+      ...HG_DEMO.vals(this, { play: "Geschichte von Station 1 abspielen, Harbour Gate", end: "Das war Station 1. In der App startet die Geschichte von Station 2, sobald du die Leuchtturmstufen erreichst." }),
       askPlanned: !!this.props.askPlanned, pmCls: this.props.oneFont ? 'pm one-font' : 'pm',
       showReviews: !!this.props.showReviews
     };

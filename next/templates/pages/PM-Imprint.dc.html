@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Imprint (Impressum) — Hermit Guide</title>
+<meta name="description" content="Imprint and disclosure under the Austrian Media Act for Hermit Guide.">
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/2d6760a5744120b57b552d1958c00a1e">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&amp;family=Caveat:wght@500..700&amp;family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&amp;display=swap">
+<style>
+body{margin:0}
+:where(a){color:inherit}
+</style>
+</helmet>
+<div class="{{pmCls}}">
+[[hg:header]]
+<main id="top" tabindex="-1" inert="{{menuOpen}}">
+<section class="sec tours-top pg-hero lg-hero" aria-labelledby="im-h">
+<div class="wrap">
+[[hg:crumbs]]
+<div class="sbs-head pg-head"><span class="mono">Impressum</span><h1 id="im-h" class="serif d1">Imprint</h1><p class="mono lg-meta">Last updated: <span class="ph">[date]</span></p></div>
+<p class="lg-note"><b>Draft.</b> Text in [brackets] needs your details. Have a lawyer review the final version before launch.</p>
+</div>
+</section>
+<section class="lg-wrap" aria-label="Imprint">
+<div class="wrap lg">
+<details class="lg-toc" open><summary>On this page</summary><ol><li><a href="#company"><span>01</span>Company details</a></li><li><a href="#media"><span>02</span>Disclosure under the Media Act</a></li><li><a href="#credits"><span>03</span>Image credits</a></li></ol></details>
+<div class="lg-body"><section id="company" class="lg-sec" aria-labelledby="company-h"><h2 id="company-h"><span class="mono">01</span>Company details</h2><p class="mono lg-sub">§ 5 ECG · § 14 UGB</p><dl class="kv"><div><dt>Company</dt><dd><span class="ph">[Company name GmbH]</span></dd></div><div><dt>Address</dt><dd><span class="ph">[Street and number]</span>, <span class="ph">[Postcode]</span> Vienna, Austria</dd></div><div><dt>Business purpose</dt><dd><span class="ph">[e.g. development and sale of digital audio tours]</span></dd></div><div><dt>Company register no.</dt><dd><span class="ph">[FN 000000x]</span></dd></div><div><dt>Register court</dt><dd><span class="ph">[Handelsgericht Wien]</span></dd></div><div><dt>VAT ID (UID)</dt><dd><span class="ph">[ATU00000000]</span></dd></div><div><dt>Managing director</dt><dd><span class="ph">[Name]</span></dd></div><div><dt>Email and phone</dt><dd><span class="ph">[email]</span> · <span class="ph">[phone]</span></dd></div><div><dt>Chamber membership</dt><dd><span class="ph">[Wirtschaftskammer Wien, trade group]</span></dd></div><div><dt>Trade regulations</dt><dd>Gewerbeordnung (GewO), <a href="https://www.ris.bka.gv.at">ris.bka.gv.at</a></dd></div><div><dt>Trade authority</dt><dd><span class="ph">[Magistratisches Bezirksamt, district]</span></dd></div></dl></section><section id="media" class="lg-sec" aria-labelledby="media-h"><h2 id="media-h"><span class="mono">02</span>Disclosure under the Media Act</h2><p class="mono lg-sub">§ 25 MedienG</p><dl class="kv"><div><dt>Media owner</dt><dd><span class="ph">[Company name GmbH]</span>, <span class="ph">[address]</span></dd></div><div><dt>Basic direction</dt><dd>Information about Hermit Guide, its self-guided audio walking tours and the cities they cover.</dd></div></dl></section><section id="credits" class="lg-sec" aria-labelledby="credits-h"><h2 id="credits-h"><span class="mono">03</span>Image credits</h2><p><span class="ph">[Photographers and sources, if any]</span></p></section></div>
+</div>
+</section>
+</main>
+[[hg:footer]]
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"askPlanned": {"editor": "boolean", "default": false, "section": "Content"}, "showReviews": {"editor": "boolean", "default": false, "section": "Content"}, "oneFont": {"editor": "boolean", "default": false, "section": "Typography"}, "$preview": {"width": 1440, "height": 2300}}'>
+[[hg:js:nav]]
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    HG_NAV.init(this);
+    this.state = { menuOpen: false };
+  }
+  renderVals() {
+    const s = this.state;
+    return {
+      ...HG_NAV.vals(this),
+      askPlanned: !!this.props.askPlanned, pmCls: this.props.oneFont ? 'pm one-font' : 'pm',
+      showReviews: !!this.props.showReviews
+    };
+  }
+}
+</script>
+</body>
+</html>

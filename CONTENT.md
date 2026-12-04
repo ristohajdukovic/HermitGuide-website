@@ -586,6 +586,7 @@ The homepage has no product facts of its own. What it shows comes from:
 | Part | Source |
 |---|---|
 | Featured tours | `placements.json` → `home.featured` (order = order shown; only tours on sale with a page; at most `site.json` → `homepage.featured_max`, default 6) |
+| Departure board (Task 06 preview) | `placements.json` → `board.live` (available destinations with a page, in order; at most `site.json` → `homepage.board.live_max`, default 4) plus every published upcoming destination in one “coming soon” link; no board when both are empty |
 | Stories | `home.stories` (any destination) |
 | FAQ | `home.faq` → records in `faqs/help.json` (the same records appear on the Help page) |
 | Explore by interest | theme records + tours on sale; shown only when `homepage.interest.min_themes` themes qualify; `tours_per_theme` links each |
