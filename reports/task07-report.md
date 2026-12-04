@@ -98,3 +98,11 @@ Not tested: Safari/WebKit and Firefox (not installable here), real screen reader
 3. **Hidden single-option families** (Country, City today): they appear automatically with a second destination.
 4. **Destination pages** keep “See all tours” to the whole catalogue (Task 08).
 5. **Promotion steps:** copy `next/` into `src/`, upload `next/css/site.css` to the canvas and record it, republish, `canvas:check`, `canvas:assets` with served versions. Rollback: `3663e95`.
+
+## Deployment check (GitHub Pages, commit `e5fc827`, workflow run 47359711939: success)
+
+| Check | Result |
+|---|---|
+| `/HermitGuide-website/preview/tours/` | new catalogue: sections, 5 filter families, theme links `?theme=…`, no Featured block |
+| `/HermitGuide-website/tours/` (default) | unchanged: Featured tour, 7 filter groups (approved version) |
+| Deployed preview in Chrome: `?theme=history&city=atlantis&font=one` | invalid city dropped from the URL, `font=one` kept and applied, 2 cards; chip removal → 6 cards; Back → 2 cards; card links and search form keep the `/HermitGuide-website/` prefix |
