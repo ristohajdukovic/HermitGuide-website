@@ -17,6 +17,13 @@ def page(rel):
     if rel not in _cache:
         _cache[rel] = BeautifulSoup((SITE / rel / 'index.html').read_text(encoding='utf-8'), 'html.parser')
     return _cache[rel]
+def pick_any(*cands):
+    """the first candidate (rel, selector[, index]) present: Task 07 reworked the Tours page in the review preview"""
+    for c in cands:
+        rel, sel, i = (c + (0,))[:3]
+        if len(page(rel).select(sel)) > i:
+            return pick(rel, sel, i)
+    raise SystemExit(f'showcase: none of {cands} found')
 def pick(rel, sel, i=0, n=None):
     found = page(rel).select(sel)
     if not found: raise SystemExit(f'showcase: {sel} not found on {rel}')
@@ -117,7 +124,7 @@ section('forms', 'Form controls', 'Every field has a visible label; placeholders
 # ---------------------------------------------------------------- filters, pills
 section('filters', 'Filter group and options', 'Faceted filters: one group per facet, counts after the label, unavailable options say why in text.',
         'Option (checkbox role), selected, unavailable (coming soon), no results (count 0).',
-        grid(ex('Filter group (production)', pick('tours', 'details.fg', 0)), ex('Filter group, German', pick('de/tours', 'details.fg', 1))))
+        grid(ex('Filter group (production)', pick_any(('tours', 'details.fg', 0), ('tours', '.cx-fg', 0))), ex('Filter group, German', pick_any(('de/tours', 'details.fg', 1), ('de/tours', '.cx-fg', 1)))))
 pills = [('Featured tour · .pill.pill-solid (13px)', '<span class="pill pill-solid">Featured tour</span> <span class="pill pill-solid">Empfohlene Tour</span>'),
          ('Outline pill · .pill (13px)', '<span class="pill">Ask the city: planned · online only</span>'),
          ('Availability · .pmc-soon (12px)', '<span class="pmc-soon">Coming soon</span> <span class="pmc-soon">Demnächst</span>'),
@@ -144,9 +151,9 @@ section('price', 'Price display', 'Current price strongest; the previous price i
 # ---------------------------------------------------------------- cards
 section('tour-cards', 'Tour cards', 'Product order: destination · category, name, description, duration, distance and stops, languages, preview, price and purchase unit, action.',
         'Featured (40px padding, wide), standard (28px). The whole card is clickable through the title link.',
-        grid(ex('Featured tour (production)', pick('', '.tourcard.feat-tour'), wide=True), ex('Featured tour, German (production)', pick('de', '.tourcard.feat-tour'), wide=True), ex('Standard tour card (production)', pick('tours', '.tourcard'), wide=True)))
+        grid(ex('Featured tour (production)', pick('', '.tourcard.feat-tour'), wide=True), ex('Featured tour, German (production)', pick('de', '.tourcard.feat-tour'), wide=True), ex('Standard tour card (production)', pick_any(('tours', '.tourcard'), ('cities/vienna', '.tourcard')), wide=True)))
 # catalogue stamp cards: production cards plus demo variants in one grid, to check alignment with uneven content
-avail = soup(pick('tours', '.tl-grid > li', 0)); soon = pick('tours', '.tl-grid > li', 1)
+avail = soup(pick_any(('tours', '.tl-grid > li', 0), ('tours', '.cx-grid > li', 0))); soon = pick_any(('tours', '.tl-grid > li', 1), ('tours', '.cx-grid > li', 1))
 def variant(title, desc, length, price, tags, no_art=False):
     v = copy.copy(avail)
     v.select_one('.lc-t').string = title; v.select_one('.lc-p').string = desc; v.select_one('.lc-len').string = length; v.select_one('.lc-tags').string = tags
@@ -254,7 +261,7 @@ def card_lc(title, tags, desc=None, length=None, price=None, soon=False, art=Tru
     else: p_.string = desc
     foot = li.select_one('.lc-foot')
     if not soon:
-        ln, pr = foot.select_one('.lc-len'), foot.select_one('.price')
+        ln, pr = li.select_one('.lc-len'), foot.select_one('.price')
         if length is None: ln.decompose()
         else: ln.string = length
         if price is None: pr.decompose()
@@ -267,7 +274,7 @@ def card_lc(title, tags, desc=None, length=None, price=None, soon=False, art=Tru
     if not art:
         for svg in li.select('.stamp-art svg'): svg.decompose()
     return str(li)
-soon_html = pick('tours', '.tl-grid > li', 1)
+soon_html = pick_any(('tours', '.tl-grid > li', 1), ('tours', '.cx-grid > li', 1))
 P = lambda now, was=None, unit=None: f'<b>{now}</b>' + (f'<s><span class="sr">Previous price: </span>{was}</s>' if was else '') + (f'<span class="tiny">{unit}</span>' if unit else '')
 cards = ''.join([
     card_lc('Wien Mitte', 'Vienna · History', 'Short.', '45 min · 4 stops', P('€3.99')),
@@ -284,7 +291,7 @@ cards = ''.join([
     card_lc('Zagreb Upper Town', 'Zagreb · History', 'Coming-soon state.', soon=True),
 ])
 def tourcard(title, kick, desc, facts, price, cta='Explore this walk'):
-    t = copy.copy(soup(pick('tours', '.tourcard')))
+    t = copy.copy(soup(pick_any(('tours', '.tourcard'), ('cities/vienna', '.tourcard'))))
     a = t.select_one('.tc-link'); a.string = title; a['href'] = '#'
     nm = t.select_one('.stamp-name')
     if nm: nm.string = 'Demo'
@@ -337,7 +344,7 @@ def story(title, tag, soon=True, tagged=True):
 stories = ''.join([story('Ghosts', 'Vienna', soon=False), story('The baker’s apprentice who heard the Turkish sappers digging under the city walls in 1683', 'Vienna · Leopoldstadt · Second district'),
                    story('A story without a tag', '', tagged=False), story('Kavárna Slavia', 'Prague', soon=False)])
 faq_long = '<div class="faq"><details open><summary><span class="qn">Q.99</span><span class="qt">Can I pause a tour on one day, continue it on another day in a different order, and still hear every story between the stops I have not walked yet?</span><span class="pm-i" aria-hidden="true"></span></summary><p>Yes. Your progress is saved on your phone. When you come back, the app shows which stops and stories you have not heard yet, and you can start from any of them; the stories between stops play when you walk the section they belong to, in either direction, so changing the order does not lose anything. This answer is deliberately long to check how answer text wraps and keeps its indentation.</p></details></div>'
-fg_tpl = soup(pick('tours', 'details.fg', 0))
+fg_tpl = soup(pick_any(('tours', 'details.fg', 0), ('tours', '.cx-fg', 0)))
 opt = fg_tpl.select_one('button.fo')
 fo_list = fg_tpl.select_one('.fo-list'); fo_list.clear()
 for label, n, on in [('Bosnia and Herzegovina', '1,284', True), ('United Kingdom of Great Britain and Northern Ireland', '37', True), ('Österreich', '12', False), ('Czechia', '0', False)]:
@@ -346,7 +353,7 @@ for label, n, on in [('Bosnia and Herzegovina', '1,284', True), ('United Kingdom
     fs = o.select_one('.fo-s')
     if fs: fs.decompose()
     li = fg_tpl.new_tag('li'); li.append(o); fo_list.append(li)
-fg_tpl.select_one('summary').string = 'Country (2 selected)'
+(fg_tpl.select_one('summary') or fg_tpl.select_one('.fg-t > span')).string = 'Country (2 selected)'
 valid = '<div class="cform ds-form"><div class="cf-f"><label for="ds-v">Postcode / Postleitzahl</label><input id="ds-v" value="10115 Berlin" aria-invalid="true" aria-describedby="ds-v-m"><p class="field-msg is-error" id="ds-v-m">Enter only the postcode, without the city name: for Austria four digits (1010), for Germany five digits (10115). Bitte nur die Postleitzahl eingeben.</p></div></div>'
 meta = '<dl class="tc-facts"><div><dt>Duration</dt><dd>1 h 30 – 4 h 45, depending on detours</dd></div><div><dt>Audio</dt><dd>English, German, Italian, French, Spanish</dd></div><div><dt>Start</dt><dd>Staatsoper, Opernring 2, at the corner of Kärntner Straße (U1, U2, U4 Karlsplatz)</dd></div></dl>'
 section('stress', 'Stress test: variable content', 'Mixed real-world lengths in the production components, side by side in the same grids. Nothing here is a product: every card below is ' + DEMO + ' and exists only on this page.',

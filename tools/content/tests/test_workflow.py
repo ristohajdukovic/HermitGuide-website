@@ -7,6 +7,7 @@ Works on a temporary copy of the fixture dataset; it never touches the real cont
 the three builds (before / after adding / after changes) are left in DIR for inspection.
 """
 import json, re, shutil, subprocess, sys, tempfile
+import catalogue_engine
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -49,6 +50,8 @@ def page(src, name, loc='en'):
 
 def index(src, name, const, loc='en'):
     s = page(src, name, loc)
+    if const == 'TOUR_F' and catalogue_engine.has_engine(s):   # Task 07: the catalogue rows are HG_CATDATA
+        return [{**t, 'name': t['title'], 'la': t['langs'], 'live': t['av'] == 'available'} for t in catalogue_engine.data(s)['tours']]
     m = re.search(r'const %s = (.*?);\n' % const, s, re.S)
     return json.loads(m.group(1))
 
@@ -56,6 +59,8 @@ def index(src, name, const, loc='en'):
 def opt(src, label, loc='en'):
     """count shown on a filter option of the catalogue (available, coming soon)"""
     s = page(src, 'PM-Tours', loc)
+    if catalogue_engine.has_engine(s):      # Task 07: counts come from the catalogue engine, not the markup
+        return catalogue_engine.options(s).get(label)
     m = re.search(r'<span class="fo-l">%s</span><span class="fo-n">(\d+)</span>(?:<span class="fo-s"><b>(\d+)</b>)?' % re.escape(label), s)
     return (int(m.group(1)), int(m.group(2) or 0)) if m else None
 
@@ -180,7 +185,10 @@ def main():
     check('archived: not in catalogue or filter data', 'Kiyora Temple Steps' not in a3)
     check('archived: not in search', all(r['title'] != 'Kiyora Temple Steps' for r in index(src3, 'PM-Home', 'HG_INDEX')))
     check('archived: destination count updated', opt(src3, 'Kiyora')[0] == opt(src2, 'Kiyora')[0] - 1, f'{opt(src2, "Kiyora")} → {opt(src3, "Kiyora")}')
-    check('archived: removed from the featured selection', page(src3, 'PM-Tours').count('class="tourcard"') == page(src2, 'PM-Tours').count('class="tourcard"') - 1)
+    if catalogue_engine.has_engine(page(src3, 'PM-Tours')):   # Task 07: Tours has no featured block; the catalogue rows shrink
+        check('archived: removed from the catalogue rows', len(index(src3, 'PM-Tours', 'TOUR_F')) == len(index(src2, 'PM-Tours', 'TOUR_F')) - 1)
+    else:
+        check('archived: removed from the featured selection', page(src3, 'PM-Tours').count('class="tourcard"') == page(src2, 'PM-Tours').count('class="tourcard"') - 1)
     check('archived: story no longer links to it', 'PM-Tour-Kiyora-Temple-Steps' not in page(src3, 'PM-Home'))
     sm3 = (site3 / 'sitemap.xml').read_text()
     check('archived: removed from the sitemap', '/tours/kiyora-temple-steps/' not in sm3 and '/tours/kiyora-temple-steps/' in (site2 / 'sitemap.xml').read_text())

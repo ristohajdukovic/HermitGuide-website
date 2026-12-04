@@ -34,7 +34,18 @@ def used(canvas):
 
 
 COMPONENTS = {'function HermitWalk(section)': 'src/components/hermit-walk/hermit-walk.js',
-              'const HG_DEMO = (function ()': 'src/components/demo-player/demo-player.js'}
+              'const HG_DEMO = (function ()': 'src/components/demo-player/demo-player.js',
+              'const HG_TEXT = {': 'src/components/catalogue/text.js',              # Task 07
+              'const HG_CAT = (function ()': 'src/components/catalogue/catalogue.js',
+              'const HG_TOURS = (function ()': 'src/components/catalogue/tours-page.js'}
+REVIEW = False
+
+
+def repo(f):
+    """the repository file an asset stands for; with --review, the review copy in next/ when there is one"""
+    if REVIEW and f.startswith('src/') and (ROOT / 'next' / f[4:]).exists():
+        return ROOT / 'next' / f[4:]
+    return ROOT / f
 
 
 def check(canvas, manifest, served=None):
@@ -49,9 +60,12 @@ def check(canvas, manifest, served=None):
         rec = man['assets'].get(bid)
         if not rec:
             print(f'UNKNOWN  /_blob/{bid} (used by {len(pages)} pages): not in {manifest}'); bad += 1; continue
-        cur = sha(ROOT / rec['file'])
-        state = 'ok      ' if cur == rec['sha256'] else 'STALE   '
-        bad += cur != rec['sha256']
+        cur = sha(repo(rec['file']))
+        pending = REVIEW and cur != rec['sha256'] and repo(rec['file']) != ROOT / rec['file']
+        state = 'ok      ' if cur == rec['sha256'] else ('PENDING ' if pending else 'STALE   ')
+        bad += cur != rec['sha256'] and not pending
+        if pending:
+            print(f'         review copy {repo(rec["file"]).relative_to(ROOT)} differs from the upload: upload it and record it at promotion')
         line = f'{state} /_blob/{bid}  {rec["file"]}  uploaded {rec["sha256"][:12]}  repository {cur[:12]}  ({len(pages)} pages)'
         if served:
             s_ = srv.get(bid)
@@ -62,13 +76,13 @@ def check(canvas, manifest, served=None):
         print(line)
     # inlined shared components: every page that runs one carries the current file
     for marker, f in COMPONENTS.items():
-        code = (ROOT / f).read_text(encoding='utf-8').rstrip('\n') if (ROOT / f).exists() else None
+        code = repo(f).read_text(encoding='utf-8').rstrip('\n') if repo(f).exists() else None
         pages = [p for p in sorted(Path(canvas).rglob('*.dc.html')) if marker in p.read_text(encoding='utf-8')]
         if not pages:
             continue
         stale = [p.relative_to(canvas).as_posix() for p in pages if code is None or code not in p.read_text(encoding='utf-8')]
         bad += len(stale)
-        print(f'{"ok      " if not stale else "STALE   "} inline {f} ({sha(ROOT / f)[:12] if code else "missing"})  in {len(pages)} pages' + (f'  stale: {stale[:4]}' if stale else ''))
+        print(f'{"ok      " if not stale else "STALE   "} inline {repo(f).relative_to(ROOT)} ({sha(repo(f))[:12] if code else "missing"})  in {len(pages)} pages' + (f'  stale: {stale[:4]}' if stale else ''))
     print(f'canvas assets: {len(used(canvas))} uploads used, {bad} problem(s)')
     return bad == 0
 
@@ -91,7 +105,9 @@ if __name__ == '__main__':
     ap.add_argument('--manifest', default=str(ROOT / 'tools/canvas-assets.json'))
     ap.add_argument('--root', action='append')
     ap.add_argument('--served')
+    ap.add_argument('--review', action='store_true', help='check review sources (src/ overlaid with next/) against the uploads')
     a = ap.parse_args()
+    REVIEW = a.review
     if a.cmd == 'check':
         sys.exit(0 if check(a.canvas, a.manifest, a.served) else 1)
     if a.cmd == 'table':

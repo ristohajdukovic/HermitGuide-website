@@ -4,6 +4,7 @@ Templates call renderers with directives:  [[hg:NAME key=value ...]]
 A directive must be the whole text node (or attribute value, or script expression) it sits in, so a German page never
 mixes German data with an English sentence around it. Renderers return escaped HTML, or JavaScript for js:* directives.
 """
+from urllib.parse import quote
 import html, json, random, re
 from pathlib import Path
 
@@ -259,16 +260,20 @@ class Renderer:
         out = [(th, ts) for th, ts in out if ts]
         return out if len(out) >= cfg.get('min_themes', 3) else []
 
-    def interest_cards(self):
+    def interest_cards(self, args=None):
         cfg = self.home_cfg('interest', {})
         per = cfg.get('tours_per_theme', 3)
         items = []
         for th, ts in self.interest_themes():
             links = ''.join(f'<li><a href="{self.href("tour", t["id"])}">{esc(self.tour_view(t, "title"))}</a>'
                             f'<span class="mono">{esc(self.tour_view(t, "destination"))}</span></li>' for t in ts[:per])
+            more = ''
+            if args and args.get('link') == 'filter':      # Task 07: the theme opens the Tours catalogue filtered by it
+                more = (f'<a class="int-all" href="{self.cat.static_link("PM-Tours")}?theme={th["id"]}">'
+                        f'{esc(self.ui("cat.theme_all", theme=self.L(th["name"])))}<span aria-hidden="true"> →</span></a>')
             items.append(f'<li class="int-card"><h3 class="serif int-t">{esc(self.L(th["name"]))}</h3>'
                          f'<p class="mono int-n">{esc(self.ui("home.interest.count", n=len(ts)))}</p>'
-                         f'<ul class="int-tours">{links}</ul></li>')
+                         f'<ul class="int-tours">{links}</ul>{more}</li>')
         return '<ul class="int-grid">' + ''.join(items) + '</ul>'
 
     # ------------------------------------------------------------------------------------------------ search
@@ -318,6 +323,96 @@ class Renderer:
                 "      popLabel: t ? HG_SEARCH.labels[raw.length === 1 ? 'one' : 'other'].replace('{n}', raw.length) : HG_SEARCH.labels.popular,\n"
                 '      results: raw.map((r) => ({ ...r, go: close })),\n'
                 '      noResults: !!t && raw.length === 0,\n'
+                '    };\n'
+                '  },\n'
+                '};')
+
+    # Task 07 search (v2): the same field, now a form that submits to the Tours catalogue (?q=), so the term also works
+    # without JavaScript. Suggestions use HG_TEXT (accent-, case- and whitespace-insensitive) and include coming-soon
+    # tours, which lead to the catalogue filtered by their title (they have no page). Enter submits: on Tours the
+    # catalogue filters in place (the page's onSearch), elsewhere the browser opens the Tours catalogue.
+    def search_v2(self, args):
+        ui = self.ui
+        cls = 'tsearch' + (' ' + args['class'] if args.get('class') else '')
+        tours = self.cat.static_link('PM-Tours')
+        return (f'<form class="{cls}" role="search" action="{tours}" method="get" onKeyDown="{{{{onFormKey}}}}">\n'
+                f'<label class="sr" for="q">{esc(ui("search.label"))}</label>\n'
+                f'<input id="q" name="q" type="search" autocomplete="off" enterkeyhint="search" placeholder="{esc_attr(ui(args.get("placeholder", "search.placeholder")))}" role="combobox" '
+                f'aria-autocomplete="list" aria-controls="q-pop" aria-expanded="{{{{showPopStr}}}}" value="{{{{q}}}}" onChange="{{{{onQ}}}}" '
+                f'onFocus="{{{{onFocus}}}}" onBlur="{{{{onBlur}}}}" onKeyDown="{{{{onKey}}}}">\n'
+                f'<button type="submit" class="go" aria-label="{esc_attr(ui("search.button"))}" onClick="{{{{onGo}}}}" onBlur="{{{{onBlur}}}}">{self.SEARCH_ICON}</button>\n'
+                f'<sc-if value="{{{{showPop}}}}" hint-placeholder-val="{{{{ false }}}}">\n'
+                f'<div id="q-pop" class="tpop" role="listbox" aria-label="{esc_attr(ui("search.results"))}">\n<span class="tpop-l">{{{{popLabel}}}}</span>\n'
+                f'<sc-for list="{{{{results}}}}" as="r" hint-placeholder-count="3">\n'
+                f'<a class="tres" role="option" href="{{{{r.href}}}}" onClick="{{{{r.go}}}}" onBlur="{{{{onBlur}}}}"><span class="tres-b">{{{{r.badge}}}}</span>'
+                f'<span class="tres-txt"><span class="tres-t">{{{{r.title}}}}</span><span class="mono tres-s">{{{{r.sub}}}}</span></span></a>\n</sc-for>\n'
+                f'<sc-if value="{{{{noResults}}}}" hint-placeholder-val="{{{{ false }}}}"><p class="tpop-empty">{self.directive("t:search.empty", {})}</p></sc-if>\n'
+                f'<sc-if value="{{{{hasTerm}}}}" hint-placeholder-val="{{{{ false }}}}"><a class="tpop-all" href="{{{{allHref}}}}" onClick="{{{{onAll}}}}" onBlur="{{{{onBlur}}}}">{{{{allLabel}}}}</a></sc-if>\n'
+                f'</div>\n</sc-if>\n</form>')
+
+    def search_index_v2(self):
+        f, items = self.f, []
+        tours_href = self.cat.static_link('PM-Tours')
+        for i, t in enumerate(self.cat_tours()):
+            if not t['_page'] and t['availability'] != 'coming_soon':
+                continue
+            parts = [self.ui('search.kind.tour'), self.tour_view(t, 'destination')]
+            if t['availability'] == 'coming_soon':
+                parts.append(self.ui('status.coming_soon'))
+            elif t['availability'] == 'temporarily_unavailable':
+                parts.append(self.ui('status.temporarily_unavailable'))
+            else:
+                if self.known(t, 'durations'):
+                    parts.append(self.tour_view(t, 'duration_range'))
+                if t['commercial'].get('price_status') == 'announced':
+                    parts.append(self.tour_view(t, 'price'))
+            href = self.href('tour', t['id']) if t['_page'] else f'{tours_href}?q={quote(self.L(t["title"]))}#tour-{t["slug"]}'
+            items.append({'badge': t.get('code') or t['_dest']['code'], 'title': self.L(t['title']), 'sub': ' · '.join(parts), 'href': href,
+                          'keys': self.cat_row(t, i)['text'], 'soon': t['availability'] == 'coming_soon'})
+        for d in self.cat.destinations:
+            if d['publication'] != 'published':
+                continue
+            status = self.ui('search.status.available' if d['_status'] == 'available' else 'search.status.coming_soon')
+            href = self.href('destination', d['id']) if d['_page'] else self.cat.static_link('PM-Cities') + '#' + d['slug']
+            names = ' '.join(sorted({v for v in d['name'].values() if isinstance(v, str)}))
+            country = self.cat.get('country', d['country'])
+            cn = ' '.join(sorted({v for v in country['name'].values() if isinstance(v, str)}))
+            items.append({'badge': d['code'], 'title': self.L(d['name']),
+                          'sub': ' · '.join([self.ui('search.kind.city'), self.dest_view(d, 'country'), status]),
+                          'href': href, 'keys': ' '.join([names, d.get('local_name') or '', cn, self.L(d['search_keywords'])])})
+        return f'const HG_INDEX = {js(items)};'
+
+    def js_search_v2(self, args):
+        labels = {'popular': self.ui('search.popular'), 'one': self.ui('search.n_results', n=1).replace('1', '{n}', 1),
+                  'other': self.ui('search.n_results', n=2).replace('2', '{n}', 1), 'all': self.ui('cat.search_for')}
+        return ('const HG_SEARCH = {\n'
+                f'  labels: {js(labels)},\n'
+                f'  tours: {js(self.cat.static_link("PM-Tours"))},\n'
+                '  index: HG_INDEX.map((it) => ({ it: it, n: HG_TEXT.norm(it.title + \' \' + it.sub + \' \' + it.keys) })),\n'
+                '  vals(c) {\n'
+                "    const s = c.state, q = s.q || '', t = HG_TEXT.norm(q);\n"
+                '    const raw = t ? HG_SEARCH.index.filter((x) => HG_TEXT.match(x.n, t)).map((x) => x.it) : HG_INDEX.filter((x) => !x.soon).slice(0, 3);\n'
+                '    const close = () => { clearTimeout(c._bt); c.setState({ focus: false }); };\n'
+                "    const term = q.replace(/\\s+/g, ' ').trim();\n"
+                "    const allHref = HG_SEARCH.tours + (term ? '?q=' + encodeURIComponent(term) : '') + (location.search.indexOf('font=one') !== -1 ? (term ? '&' : '?') + 'font=one' : '');\n"
+                '    // submit: the Tours page filters its catalogue in place (onSearch); any other page opens the catalogue\n'
+                '    const submit = () => { close(); if (typeof c.onSearch === \'function\') c.onSearch(term); else location.href = allHref; };\n'
+                '    return {\n'
+                '      q: q,\n'
+                '      onQ: (e) => c.setState({ q: e.target.value, focus: true }),\n'
+                '      onFocus: () => { clearTimeout(c._bt); c.setState({ focus: true }); },\n'
+                "      onBlur: (e) => { const n = e && e.relatedTarget; if (n && n.closest && n.closest('.tsearch')) return; clearTimeout(c._bt); c._bt = setTimeout(() => c.setState({ focus: false }), 180); },\n"
+                "      onKey: (e) => { if (e.key === 'Escape' && c.state.focus) { e.preventDefault(); close(); } },\n"
+                "      onFormKey: (e) => { if (e.key === 'Enter' && e.target && e.target.id === 'q') { e.preventDefault(); submit(); } },\n"
+                '      onGo: (e) => { e.preventDefault(); submit(); },\n'
+                '      onAll: (e) => { if (typeof c.onSearch === \'function\') { e.preventDefault(); submit(); } else close(); },\n'
+                '      closePop: close,\n'
+                '      showPop: s.focus,\n'
+                "      showPopStr: s.focus ? 'true' : 'false',\n"
+                "      popLabel: t ? HG_SEARCH.labels[raw.length === 1 ? 'one' : 'other'].replace('{n}', raw.length) : HG_SEARCH.labels.popular,\n"
+                '      results: raw.slice(0, 8).map((r) => ({ ...r, go: close })),\n'
+                '      noResults: !!t && raw.length === 0,\n'
+                '      hasTerm: !!t, allHref: allHref, allLabel: HG_TEXT.fill(HG_SEARCH.labels.all, { q: term }),\n'
                 '    };\n'
                 '  },\n'
                 '};')
@@ -652,6 +747,140 @@ class Renderer:
                 r[g] = [v for v in r[g] if v in fg[g]]
         keys = {g: {v: self.key(g, v) for v in vs} for g, vs in fg.items()}
         return f'const TOUR_F = {js(rows)};\nconst F_GROUPS = {js(fg)};\nconst F_KEYS = {js(keys)};'
+
+    # ------------------------------------------------------------------------------------ catalogue v2 (Task 07)
+    # One data set for the Tours page: every listed tour (published; available, coming soon or temporarily unavailable)
+    # with the fields the catalogue filters, sorts and searches on, plus the option lists. All matching, counting and
+    # sorting happens in components/catalogue/catalogue.js (one engine for results, facet counts and search).
+    # CONTENT.md "Catalogue" documents the contract.
+    def cat_cfg(self):
+        return self.cat.site.get('catalogue') or {}
+
+    def cat_buckets(self):
+        return [b for b in self.cat.site['duration_buckets']]
+
+    def cat_bands(self, cur):
+        """price bands of one currency from site.json catalogue.price_bands (thresholds in minor units, ascending)"""
+        th = (self.cat_cfg().get('price_bands') or {}).get(cur) or []
+        f, loc, digits = self.f, self.loc, self.f.currencies[cur]['minor_digits']
+        major = lambda m: (str(m // 10 ** digits) if m % 10 ** digits == 0 else str(m / 10 ** digits).replace('.', '_'))
+        money = lambda m: f.money(m, cur, loc, trim=True)
+        out, lo = [], 0
+        for i, hi in enumerate(th):
+            if i == 0:
+                out.append({'id': f'{cur.lower()}-lt{major(hi)}', 'lo': 0, 'hi': hi, 'label': self.ui('filter.price.under', amount=money(hi))})
+            else:
+                out.append({'id': f'{cur.lower()}-{major(lo)}-{major(hi)}', 'lo': lo, 'hi': hi,
+                            'label': self.ui('filter.price.between', a=money(lo), b=f.money(hi - 1, cur, loc))})
+            lo = hi
+        if th:
+            out.append({'id': f'{cur.lower()}-gte{major(lo)}', 'lo': lo, 'hi': None, 'label': self.ui('filter.price.from', amount=money(lo))})
+        return out
+
+    def cat_tours(self):
+        return [t for t in self.cat.listed_tours if t['_dest']['publication'] == 'published']
+
+    def cat_row(self, t, i):
+        L, cat = self.L, self.cat
+        names = lambda rec, key='name': ' '.join(sorted({v for v in (rec.get(key) or {}).values() if isinstance(v, str)}))
+        d, c = t['_dest'], cat.get('country', t['_dest']['country'])
+        com = t['commercial']
+        if com.get('price_status') == 'announced' and com.get('free'):
+            price = {'k': 'free', 'cur': com.get('currency'), 'minor': 0}
+        elif com.get('price_status') == 'announced':
+            price = {'k': 'announced', 'cur': com['currency'], 'minor': com['price']['amount_minor']}
+        else:
+            price = {'k': 'unannounced'}
+        text = ' '.join(x for x in [
+            L(t['title']), L(t['subtitle']) if t.get('subtitle') else '', L(t['summary']), L(t['description']) if t.get('description') else '',
+            names(d), d.get('local_name') or '', names(c), ' '.join(names(cat.get('theme', th)) for th in t['themes']),
+            L(t['search_keywords']) if t.get('search_keywords') else '', L(d['search_keywords']) if d.get('search_keywords') else ''] if x)
+        return {'id': t['id'], 'slug': t['slug'], 'i': i, 'av': t['availability'], 'ord': i, 'title': L(t['title']),
+                'country': d['country'], 'city': d['slug'], 'themes': list(t['themes']),
+                'modes': [[m['id'], m['experience_minutes']] for m in t['durations']['modes']] if self.known(t, 'durations') else [],
+                'langs': list(t['narration']['languages']) if self.shown(t['narration']) else [],
+                'price': price, 'preview': bool(self.has_preview(t)), 'page': bool(t['_page']), 'text': text}
+
+    def js_catalogue(self):
+        cat, f, loc = self.cat, self.f, self.loc
+        tours = self.cat_tours()
+        rows = [self.cat_row(t, i) for i, t in enumerate(tours)]
+        used = lambda key: {v for r in rows for v in (r[key] if isinstance(r[key], list) else [r[key]])}
+        fam = {}
+        fam['country'] = [{'id': c['id'], 'label': self.L(c['name'])} for c in cat.countries if c['id'] in used('country')]
+        fam['city'] = [{'id': d['slug'], 'label': self.L(d['name']), 'country': d['country']} for d in cat.destinations
+                       if d['publication'] == 'published' and d['slug'] in used('city')]
+        fam['theme'] = [{'id': th['id'], 'label': self.L(th['name'])} for th in cat.themes if th['id'] in used('themes')]
+        fam['duration'] = [{'id': b.get('slug', b['id']), 'label': self.ui(b['label']), 'min': b.get('min', 0), 'max': b.get('max')} for b in self.cat_buckets()]
+        fam['language'] = [{'id': l, 'label': f.language(l, loc)} for l in cat.languages if l in used('langs')]
+        kinds = {r['price']['k'] for r in rows}
+        fam['price'] = ([{'id': 'free', 'label': self.ui('filter.price.free'), 'kind': 'free'}] if 'free' in kinds else []) + \
+                       ([{'id': 'preview', 'label': self.ui('filter.price.preview'), 'kind': 'preview'}] if any(r['preview'] for r in rows) else []) + \
+                       ([{'id': 'unannounced', 'label': self.ui('filter.price.unannounced'), 'kind': 'unannounced'}] if 'unannounced' in kinds else [])
+        fam['availability'] = [{'id': 'available', 'label': self.ui('filter.available_now')},
+                               {'id': 'coming-soon', 'label': self.ui('status.coming_soon')},
+                               {'id': 'unavailable', 'label': self.ui('status.temporarily_unavailable')}]
+        currencies = sorted({r['price']['cur'] for r in rows if r['price']['k'] == 'announced'}, key=lambda c: list(cat.currencies).index(c) if c in cat.currencies else 99)
+        cur = {c: {'label': self.ui('filter.currency.option', code=c, symbol=f.currencies[c]['symbol']), 'digits': f.currencies[c]['minor_digits'],
+                   'bands': self.cat_bands(c)} for c in currencies}
+        mode_names = {m: self.ui('mode.' + m) for m in sorted({m for r in rows for m, _ in r['modes']}) if 'mode.' + m in cat.ui}
+        labels = {k: self.ui('cat.' + k) for k in (
+            'results.one', 'results.other', 'available', 'soon', 'paused', 'none', 'search_for', 'chip.remove', 'chip.search', 'chip.sort',
+            'clear_all', 'clear_family', 'empty.catalogue', 'empty.search', 'empty.filters', 'invalid', 'conflict',
+            'remove', 'more', 'match', 'match.join', 'sort.needs_currency', 'apply.one', 'apply.other', 'apply.none', 'summary.only_soon',
+            'active', 'cancel', 'sort.cur_first', 'themes_label', 'clear_search', 'clear_filters', 'dismiss', 'clear_family_aria', 'cur_hint')}
+        fams = {k: self.ui('cat.fam.' + k) for k in ('country', 'city', 'theme', 'duration', 'language', 'price', 'availability', 'currency')}
+        sorts = {k: self.ui('cat.sort.' + k) for k in ('rec', 'price-asc', 'price-desc', 'short', 'long')}
+        data = {'tours': rows, 'fam': fam, 'cur': cur, 'modes': mode_names, 'labels': labels, 'fams': fams, 'sorts': sorts,
+                'minutes': {str(m): f.minutes(m, loc) for m in sorted({x for r in rows for _, x in r['modes']})},
+                'page': int(self.cat_cfg().get('page_size', 12)), 'soonPage': int(self.cat_cfg().get('soon_page_size', 6)),
+                'tours_href': cat.static_link('PM-Tours'), 'cities_href': cat.static_link('PM-Cities')}
+        return f'const HG_CATDATA = {js(data)};'
+
+    def lc_card_v2(self, t, i):
+        """Catalogue stamp card (Task 07): destination · themes, title, summary, duration, languages, availability, price,
+        free preview; the whole stamp is one link (no nested controls). Coming soon: no link, no price, no invented facts."""
+        L = self.L
+        tags = esc(self.ui('card.tags', destination=self.tour_view(t, 'destination'), themes=self.tour_view(t, 'themes')))
+        art = self.stamp_art(self.art(t))
+        title, summ = esc(L(t['title'])), esc(L(t['summary']))
+        li = f'<li class="{{{{c{i}}}}}" style="{{{{o{i}}}}}" id="tour-{t["slug"]}">'
+        meta = []
+        if self.known(t, 'durations'):
+            meta.append(self.tour_view(t, 'duration_range'))
+        if t['_page'] and t['_counts'].get('stops'):
+            meta.append(self.ui('count.stops', n=t['_counts']['stops']))
+        lines = f'<span class="mono lc-len">{esc(" · ".join(meta))}</span>' if meta else ''
+        if self.shown(t['narration']):
+            lines += f'<span class="cx-lang">{esc(self.ui("cat.card.audio", langs=self.tour_view(t, "languages")))}</span>'
+        match = f'<span class="cx-match">{{{{m{i}}}}}</span>'
+        if t['availability'] == 'coming_soon' or not t['_page']:
+            soon = esc(self.ui('status.coming_soon'))
+            return (f'{li}<div class="stamp lc cx-card lc-soon-card" aria-label="{esc_attr(self.ui("card.soon_label", name=L(t["title"])))}">'
+                    f'<div class="stamp-in"><div class="stamp-art">{art}<span class="stamp-badge soonb">{soon}</span></div>'
+                    f'<span class="mono lc-tags">{tags}</span><h3 class="lc-t">{title}</h3><p class="lc-p">{summ}</p>'
+                    f'<div class="cx-lines">{lines}{match}</div>'
+                    f'<div class="lc-foot"><span class="mono lc-soon">{soon}</span></div></div></div></li>')
+        paused = t['availability'] == 'temporarily_unavailable'
+        badge = f'<span class="stamp-badge soonb">{esc(self.ui("status.temporarily_unavailable"))}</span>' if paused else ''
+        if self.has_preview(t) and not paused:
+            lines += f'<span class="cx-prev">{esc(self.tour_view(t, "preview"))}</span>'
+        # temporarily unavailable: the page stays (and its price, for reference); the card says why nothing can be bought
+        go = (f'<span class="mono lc-soon">{esc(self.ui("status.temporarily_unavailable"))}</span>' if paused else
+              f'<span class="cx-go">{esc(self.ui("cat.card.view"))}<span aria-hidden="true"> →</span></span>')
+        return (f'{li}<a class="stamp lc cx-card" href="{self.href("tour", t["id"])}"><div class="stamp-in"><div class="stamp-art">{art}{badge}</div>'
+                f'<span class="mono lc-tags">{tags}</span><h3 class="lc-t">{title}</h3><p class="lc-p">{summ}</p>'
+                f'<div class="cx-lines">{lines}{match}</div>'
+                f'<div class="lc-foot">{self.price(t)}{go}</div></div></a></li>')
+
+    def catalogue_v2(self, section):
+        want = {'available': ('available',), 'paused': ('temporarily_unavailable',), 'soon': ('coming_soon',)}[section]
+        return ''.join(self.lc_card_v2(t, i) for i, t in enumerate(self.cat_tours())
+                       if t['availability'] in want and (t['_page'] or t['availability'] == 'coming_soon'))
+
+    def cat_has(self, section):
+        want = {'available': 'available', 'paused': 'temporarily_unavailable', 'soon': 'coming_soon'}[section]
+        return any(t['availability'] == want for t in self.cat_tours())
 
     # --------------------------------------------------------------------------------------------- search
     def search_index(self):
@@ -1018,11 +1247,11 @@ class Renderer:
             tours = self.placement(args['list']) if 'list' in args else p['_tours']
             return self.tour_cards(tours, variant)
         if name == 'themes':
-            return self.interest_cards()
+            return self.interest_cards(args)
         if name == 'search':
-            return self.search(args)
+            return self.search_v2(args) if args.get('v') == '2' else self.search(args)
         if name == 'js:search':
-            return self.js_search()
+            return self.js_search_v2(args) if args.get('v') == '2' else self.js_search()
         if name == 'stories':
             if 'list' in args:
                 return self.story_cards(self.placement(args['list']))
@@ -1062,7 +1291,9 @@ class Renderer:
             t = self.placement(args['tour'][1:])[0]
             return esc(self.ui('how.samples', n=len(t.get('samples', [])), tour=t))
         if name == 'catalogue':
-            return self.catalogue()
+            return self.catalogue_v2(args['section']) if args.get('section') else self.catalogue()
+        if name == 'js:catalogue':
+            return self.js_catalogue()
         if name == 'filter':
             return self.filter_options(args['group'])
         if name == 'city_cards':
@@ -1115,7 +1346,7 @@ class Renderer:
             t, a, b = s['_tours'][0]
             return esc(self.ui('story.position', tour=self.L(t['title']), a=f'{a:02d}', b=f'{b:02d}'))
         if name == 'js:search_index':
-            return self.search_index()
+            return self.search_index_v2() if args.get('v') == '2' else self.search_index()
         if name == 'js:filters':
             return self.js_filters()
         if name == 'js:demo':
@@ -1163,6 +1394,10 @@ class Renderer:
             return not self.condition('demo_qa') and not (self.shown(qa) and qa.get('available') is False)
         if name == 'tours':
             return bool(p['_tours'])
+        if name in ('cat_available', 'cat_paused', 'cat_soon'):   # Task 07: catalogue sections that have records
+            return self.cat_has(name[4:])
+        if name == 'cat_any':
+            return bool(self.cat_tours())
         if name == 'board':            # Task 06: the departure board only when it has a destination to show
             return bool(self.board_live() or self.board_soon())
         if name == 'featured':         # Home: at least one featured tour that is on sale and has a page

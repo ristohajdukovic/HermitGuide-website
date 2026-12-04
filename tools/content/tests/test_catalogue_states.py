@@ -12,6 +12,7 @@ E. Destination pages (fixture data): available, upcoming only, paused only, edit
    tour keeps the page, a destination without page content stays a directory entry.
 """
 import copy, json, re, shutil, sys, tempfile
+import catalogue_engine
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -114,8 +115,13 @@ check('A mixed: tour without preview: no "Before you buy" row, CTA "Get the app"
       'Before you buy' not in P['PM-Tour-No-Preview-Walk'] and '>Get the app</a></div>' in P['PM-Tour-No-Preview-Walk']
       and '>App herunterladen</a></div>' in P['de/PM-Tour-No-Preview-Walk'])
 check('A mixed: tour with a detour lists it; others do not', '<h3>1 detour</h3>' in P['PM-Tour-No-Preview-Walk'] and 'detour</h3>' not in P['PM-Tour-Solo-Walk'])
-check('A mixed: catalogue price filter label becomes generic', '<span class="fo-l">Free preview</span>' in P['PM-Tours']
-      and '<span class="fo-l">Kostenlose Vorschau</span>' in P['de/PM-Tours'])
+if catalogue_engine.has_engine(P['PM-Tours']):   # Task 07: the price family offers "free preview" as its own option
+    check('A mixed: catalogue price filter offers the free preview (paid tours with a preview)',
+          catalogue_engine.options(P['PM-Tours']).get(UI['filter.price.preview']['en'], (0, 0))[0] > 0
+          and UI['filter.price.preview']['de'] in catalogue_engine.options(P['de/PM-Tours']))
+else:
+    check('A mixed: catalogue price filter label becomes generic', '<span class="fo-l">Free preview</span>' in P['PM-Tours']
+          and '<span class="fo-l">Kostenlose Vorschau</span>' in P['de/PM-Tours'])
 
 # ------------------------------------------------------------------------------------------------- B. all have companion
 cat, errors, P = scenario('all', lambda c: add(c, tour_like(iv, 'group-walk', **{'commercial.entitlement': {'devices': 3}})))

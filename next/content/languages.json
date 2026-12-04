@@ -1,0 +1,32 @@
+{
+  "en": {
+    "name": {
+      "en": "English",
+      "de": "Englisch"
+    }
+  },
+  "de": {
+    "name": {
+      "en": "German",
+      "de": "Deutsch"
+    }
+  },
+  "fr": {
+    "name": {
+      "en": "French",
+      "de": "Französisch"
+    }
+  },
+  "it": {
+    "name": {
+      "en": "Italian",
+      "de": "Italienisch"
+    }
+  },
+  "es": {
+    "name": {
+      "en": "Spanish",
+      "de": "Spanisch"
+    }
+  }
+}

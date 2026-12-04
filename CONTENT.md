@@ -596,3 +596,78 @@ The homepage has no product facts of its own. What it shows comes from:
 
 **Adding a tour** needs no homepage change: add it to `home.featured` to feature it; its themes count toward Explore by interest automatically.
 
+
+## 17. Catalogue: search, filters, sorting, URLs (Task 07, review preview)
+
+Status: implemented in `next/` and shown at `/preview/tours/`; the default site still uses the Task 05.1 catalogue until promotion.
+**One engine:** `components/catalogue/catalogue.js` (`HG_CAT`) computes results, facet counts, sorting, chips, conflicts and the URL; `components/catalogue/text.js` (`HG_TEXT`) normalises every search (catalogue and suggestions). `tours-page.js` only holds the page's interaction. No other file matches, counts or sorts tours.
+
+### 17.1 Data the page carries (`[[hg:js:catalogue]]` → `HG_CATDATA`)
+
+| Field | From | Notes |
+|---|---|---|
+| tours | published tours of published destinations (`listed_tours`): available, coming soon, temporarily unavailable | drafts and archived never; order = record `order`, then id (= Recommended) |
+| `country`, `city` | destination `country` id, destination `slug` | URL values |
+| `themes` | tour `themes` | a tour with several themes is still one result |
+| `modes` | `durations.modes` → `[mode id, experience_minutes]` | only when durations are confirmed or provisional; otherwise `[]` |
+| `langs` | `narration.languages` | only when narration is confirmed or provisional; planned or unknown → `[]` (never matches) |
+| `price` | `commercial` | `announced` (currency + minor units), `free` (`commercial.free: true`), `unannounced` |
+| `preview` | `preview.stops > 0` (shown) | a paid tour with a free preview is not a free tour |
+| `text` (search) | title, subtitle, summary, description, keywords in the page language; destination, local name, country and theme names in **every** website language | normalised in the browser |
+| option lists | countries, destinations, themes, buckets, languages that listed tours have | labels in the page language; ids identical in every language |
+| `cur` | currencies of announced prices, with their bands | from `site.json` → `catalogue.price_bands` |
+
+### 17.2 Search
+
+`HG_TEXT.norm`: Unicode NFD, accents removed, `ß`→`ss`, `ł`→`l`, `ø`→`o`, `đ`→`d`, `æ`→`ae`, `œ`→`oe`, lower case, punctuation and runs of spaces → one space. Every word of the term must occur in the tour's text (word order free, substrings allowed). Suggestions (Home, Tours) use the same function; they list tours with a page, coming-soon tours (they link to `/tours/?q=<title>#tour-<slug>`, never to a page that does not exist) and destinations, at most 8, plus “Show tours matching …”. Submitting (Enter, the search button, that link) filters the catalogue on Tours and opens `/tours/?q=…` elsewhere; without JavaScript the field is a GET form to `/tours/`.
+
+### 17.3 Filter rules
+
+| Family | URL | Values | Match |
+|---|---|---|---|
+| Country | `country` | country ids | destination's country |
+| City | `city` | destination slugs | destination |
+| Theme | `theme` | theme ids | any of the tour's themes |
+| Duration | `duration` | `under-60` (≤59 min), `60-120` (60–120 inclusive), `over-120` (≥121) | **any** experience mode in the range; unknown durations never match |
+| Narration language | `language` | language ids (`languages.json`) | any announced narration language; independent of the website language |
+| Price | `price` | `free`, `preview`, `unannounced`, currency bands (`eur-lt10`, `eur-10-20`, `eur-gte20`, `jpy-lt1000`, …) | bands compare minor units in **their own** currency only; no conversion, no live rates |
+| Availability | `availability` | `available`, `coming-soon`, `unavailable` | none selected = all three |
+
+Several values in one family: **OR**. Different families: **AND**. A submitted search term: **AND**. A tour is counted and shown once whatever matches.
+**Facet counts** are contextual: an option's count = tours that match every *other* family, the search term and that option (the same `matches` function as the results). Unselected options with 0 are shown disabled; selected options always stay visible. A family is hidden when it cannot change the results (one option that every tour has), unless it holds a selection.
+**Currency:** with one currency it is the scope automatically. With several, Price shows a currency choice (`currency=EUR`); the chosen currency's bands appear, and bands already selected in another currency stay as chips. Price sorting needs that scope.
+**Conflicts:** a selected city outside every selected country gives a notice with “Remove <city>” and “Remove <country>”; nothing is dropped silently.
+
+### 17.4 Sorting (`sort`)
+
+| Value | Order | Unknown values |
+|---|---|---|
+| `rec` (default) | editorial: `order`, then id | — |
+| `price-asc` / `price-desc` | free = 0; announced prices in the currency scope | other currencies and unannounced after, in editorial order; disabled (with the reason in the option) without a scope |
+| `short` | shortest experience mode, ascending | no durations last |
+| `long` | longest experience mode, descending | no durations last |
+
+Ties keep the editorial order. There is no “Newest”: records carry no reliable publication date. Sorting applies inside each availability section; cards are moved in the document so reading and Tab order follow the screen.
+
+### 17.5 Availability sections
+
+Available (first) → Temporarily unavailable (page kept, price for reference, no purchase) → Coming soon (no link, no price, no invented duration or language; reachable by search). Each section shows its own count. “No tour is available now with these choices; N coming soon” appears when only upcoming tours match. An empty catalogue shows a link to the cities instead of filters.
+
+### 17.6 URL contract
+
+`/tours/?q=…&country=…&city=…&theme=…&duration=…&language=…&price=…&currency=…&availability=…&sort=…`
+
+- Values are ids (never translated names), several comma-separated (`?theme=history,food`), duplicates dropped, order kept.
+- Defaults are omitted (`sort=rec`, no currency with one currency). Other parameters (`font=one`, tracking) are kept.
+- Unknown values (`city=atlantis`, `duration=over-2h`, `sort=newest`) are reported in a notice and removed with `replaceState`.
+- Each committed action (option on desktop, Apply in the sheet, search submit, chip, sort, shortcut) adds **one** history entry; typing does not. Back/Forward re-read the URL. “Show more” is stored in `history.state` (`cxLim`, `cxSoon`), so returning from a tour page shows the same list.
+- Language links keep the query, so a filtered view survives a language change. Canonical and sitemap keep the bare `/tours/`.
+- Examples: `/tours/?city=vienna`, `/tours/?theme=history`, `/tours/?city=vienna&language=en`, `/tours/?currency=EUR&sort=price-asc`.
+
+### 17.7 Pagination
+
+`site.json` → `catalogue.page_size` (available, 12) and `soon_page_size` (6); temporarily unavailable tours all show. Beyond that an accessible “Show N more” button (no infinite scroll); focus moves to the first new card. Cards are generated once and only change class and order; small catalogues never show the button.
+
+### 17.8 Homepage and other links
+
+Explore by interest (shown only when `homepage.interest.min_themes` themes have tours on sale) ends each theme with “All <theme> tours” → `/tours/?theme=<id>`. Destination pages keep their “See all tours” link to the whole catalogue (Task 08 redesigns them).

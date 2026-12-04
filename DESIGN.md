@@ -687,3 +687,32 @@ Text in every cell (`.cmpt-text .cv`; Hermit Guide column navy bold, others mute
 ### 18.3 Phone demo
 
 One player for Home, How it works and tour pages (`components/demo-player/demo-player.js`, `HG_DEMO`). Starts only on a press; one voice at a time (starting a demo stops any other, a playing `<audio>`/`<video>` pauses it); leaving the page or switching language stops the voice (`pagehide`); previous/next jump while playing and only move the place while paused; pause returns to the start of the sentence (the device voice cannot reliably resume mid-sentence) and says so: the button reads “Continue from the start of sentence n” and the status line “Demo paused. Play continues from the start of this sentence.”; under the bar “Sentence n of N” and “Device voice” instead of an estimated clock; a missing or failing voice ends with a message (and How it works where that is another page). The phone is a named group (“Audio demo”), the status bar is hidden from screen readers, the caption is no longer a live region (screen readers would read each sentence over the device voice); a polite status line announces playing, paused, finished and failure. Controls: 41/64/41px on desktop, 38/59/38px at 390px plus a 4px invisible margin each (≥44px targets).
+
+## 19. Catalogue (Task 07, review preview)
+
+### 19.1 Order on the page
+
+| # | Part | Notes |
+|---|---|---|
+| 1 | Title, lead, search | search keeps its Task 05.1 look; now a form |
+| 2 | Theme shortcuts | the theme filter as pill links with counts; only with 2+ themes; selected = navy |
+| 3 | Toolbar | “All tours”, result summary (`role=status`), Filters button (below 981px), Sort |
+| 4 | Chips, notices | chip per value (family label + value + ×), Clear all; invalid-link and conflict notices with actions |
+| 5 | Results | Available now → Temporarily unavailable → Coming soon, each with a mono heading and count |
+| 6 | Show more, empty states | button per section; empty states say what happened and offer only real actions |
+
+The Featured block is gone from Tours (it pushed results ~1,300px down); featured tours stay on Home.
+
+### 19.2 Filter panel
+
+Desktop (≥981px): a 232px column beside the results; groups are buttons with `aria-expanded` (state kept across renders; the first five open, any group with a selection open). Options are `role=checkbox` buttons with count; 0-result options are `aria-disabled` (#7A7262, 5.2:1). Changes apply at once.
+Below 981px: “Filters (n)” opens a full-screen sheet (`role=dialog`, `aria-modal`), heading focused, everything else `inert`, page scroll locked, safe-area padding, header and footer sticky (static header in short landscape). The sheet edits a pending copy; “Show N tours” applies it (one history entry), Cancel, × and Escape discard it; focus returns to the Filters button. Widening past 980px closes it without applying.
+
+### 19.3 Catalogue stamp card
+
+Image (2:1; 5:2 on phones) · destination · themes · title (wraps, never truncated) · summary · duration range · stops · “Audio: <languages>” · free preview (red) · matching modes while a duration filter is on (“Fits: Short 1 h 30 · Balanced 2 h”) · price + “View tour →”. The whole stamp is one link; no nested controls. Coming soon: no link, no price, badge + “Coming soon”. Temporarily unavailable: badge, price for reference, status instead of the action.
+Grid: 3 columns ≥1181px, 2 at 621–1180px, 1 below.
+
+### 19.4 Targets and text
+
+Chips, shortcuts, group toggles, Show more and notice buttons ≥44px tall, filter options 40px on desktop and 44px below 981px; no text below 13px in cards, counts or options; tested 320–2560px, 844×390, EN/DE, default and `?font=one`.
