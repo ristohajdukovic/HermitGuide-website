@@ -6,8 +6,11 @@ than the repository file it stands for (Task 05.1 found a stylesheet from before
 tools/canvas-assets.json records, for every upload the canvas pages use, which repository file it is and the sha256 of
 that file when it was uploaded. Run `check` before and after a canvas promotion:
 
-  python3 tools/canvas_assets.py check  [--canvas src/canvas] [--manifest tools/canvas-assets.json]
-      exit 1 when a page uses an upload the manifest does not know, or when a repository file changed since its upload
+  python3 tools/canvas_assets.py check  [--canvas src/canvas] [--manifest tools/canvas-assets.json] [--served FILE]
+      exit 1 when a page uses an upload the manifest does not know, when a repository file changed since its upload,
+      when a page that runs a shared component does not carry the current component code (Task 06.1: the walk and the
+      demo player are inlined into the page scripts), or (--served: the canvas's own asset list, list_assets JSON) when
+      the canvas serves different bytes than the manifest records
   python3 tools/canvas_assets.py table  [--root DIR ...]
       the sha256 of the stylesheet, page scripts and walk illustration in a built site (for review records)
   python3 tools/canvas_assets.py record BLOB_ID REPO_FILE   (after uploading REPO_FILE as BLOB_ID)
@@ -30,8 +33,17 @@ def used(canvas):
     return ids
 
 
-def check(canvas, manifest):
+COMPONENTS = {'function HermitWalk(section)': 'src/components/hermit-walk/hermit-walk.js',
+              'const HG_DEMO = (function ()': 'src/components/demo-player/demo-player.js'}
+
+
+def check(canvas, manifest, served=None):
     man = json.loads(Path(manifest).read_text()) if Path(manifest).exists() else {'assets': {}}
+    srv = {}
+    if served:
+        data = json.loads(Path(served).read_text())
+        for a in data.get('assets', data if isinstance(data, list) else []):
+            srv[a['opaque_id']] = a.get('source_sha256') or a.get('sha256')
     bad = 0
     for bid, pages in sorted(used(canvas).items()):
         rec = man['assets'].get(bid)
@@ -40,7 +52,23 @@ def check(canvas, manifest):
         cur = sha(ROOT / rec['file'])
         state = 'ok      ' if cur == rec['sha256'] else 'STALE   '
         bad += cur != rec['sha256']
-        print(f'{state} /_blob/{bid}  {rec["file"]}  uploaded {rec["sha256"][:12]}  repository {cur[:12]}  ({len(pages)} pages)')
+        line = f'{state} /_blob/{bid}  {rec["file"]}  uploaded {rec["sha256"][:12]}  repository {cur[:12]}  ({len(pages)} pages)'
+        if served:
+            s_ = srv.get(bid)
+            if s_ != rec['sha256']:
+                bad += 1; line += f'  SERVED {str(s_)[:12]} (differs)'
+            else:
+                line += '  served = uploaded'
+        print(line)
+    # inlined shared components: every page that runs one carries the current file
+    for marker, f in COMPONENTS.items():
+        code = (ROOT / f).read_text(encoding='utf-8').rstrip('\n') if (ROOT / f).exists() else None
+        pages = [p for p in sorted(Path(canvas).rglob('*.dc.html')) if marker in p.read_text(encoding='utf-8')]
+        if not pages:
+            continue
+        stale = [p.relative_to(canvas).as_posix() for p in pages if code is None or code not in p.read_text(encoding='utf-8')]
+        bad += len(stale)
+        print(f'{"ok      " if not stale else "STALE   "} inline {f} ({sha(ROOT / f)[:12] if code else "missing"})  in {len(pages)} pages' + (f'  stale: {stale[:4]}' if stale else ''))
     print(f'canvas assets: {len(used(canvas))} uploads used, {bad} problem(s)')
     return bad == 0
 
@@ -62,9 +90,10 @@ if __name__ == '__main__':
     ap.add_argument('--canvas', default=str(ROOT / 'src/canvas'))
     ap.add_argument('--manifest', default=str(ROOT / 'tools/canvas-assets.json'))
     ap.add_argument('--root', action='append')
+    ap.add_argument('--served')
     a = ap.parse_args()
     if a.cmd == 'check':
-        sys.exit(0 if check(a.canvas, a.manifest) else 1)
+        sys.exit(0 if check(a.canvas, a.manifest, a.served) else 1)
     if a.cmd == 'table':
         table(a.root or [ROOT / 'site', ROOT / 'site/preview'])
         sys.exit(0)

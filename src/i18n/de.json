@@ -683,7 +683,12 @@
   "Listening together": "Gemeinsam hören",
   "A companion on their own phone": "Begleitung auf dem eigenen Handy",
   "On tours with companion listening": "Bei Touren mit Begleitfunktion",
-  "The whole group listens": "Die ganze Gruppe hört zu"
+  "The whole group listens": "Die ganze Gruppe hört zu",
+  "Illustration: the Hermit, wearing headphones, walks along an old European street. A companion joins him with her own headphones, they stop at a café, take a detour through a park past a bandstand, and ask about a domed building at the end of the street.": "Illustration: Der Hermit geht mit Kopfhörern eine alte europäische Straße entlang. Eine Begleiterin mit eigenen Kopfhörern schließt sich ihm an, sie halten an einem Café, machen einen Abstecher durch einen Park mit Musikpavillon und fragen am Ende der Straße nach einem Kuppelbau.",
+  "Audio demo": "Audio-Demo",
+  "Narration lengths vary by tour: supported tours range from the essentials to the complete experience.": "Die Erzähllängen sind je nach Tour verschieden: Unterstützte Touren reichen vom Wesentlichen bis zum ganzen Erlebnis.",
+  "Every walk is yours to shape. What you can change depends on the tour, and each tour page shows its options. Scroll on and follow the Hermit down an example street.": "Jeden Spaziergang gestaltest du selbst. Was du anpassen kannst, hängt von der Tour ab; jede Tourseite zeigt ihre Möglichkeiten. Scroll weiter und folge dem Eremiten durch eine Beispielstraße.",
+  "Device voice": "Gerätestimme"
  },
  "js": {
   " result": " Ergebnis",
@@ -698,6 +703,13 @@
   "No tours": "Keine Touren",
   "Menu": "Menü",
   "Close": "Schließen",
-  "Your browser cannot read the demo aloud. How it works shows what the app does.": "Dein Browser kann die Demo nicht vorlesen. Unter „So funktioniert’s“ siehst du, was die App kann."
+  "Your browser cannot read the demo aloud. How it works shows what the app does.": "Dein Browser kann die Demo nicht vorlesen. Unter „So funktioniert’s“ siehst du, was die App kann.",
+  "Playing the demo.": "Die Demo läuft.",
+  "Demo finished.": "Demo beendet.",
+  "Your browser cannot read the demo aloud.": "Dein Browser kann die Demo nicht vorlesen.",
+  "Your browser cannot read the demo aloud. The steps on this page show what the app does.": "Dein Browser kann die Demo nicht vorlesen. Die Schritte auf dieser Seite zeigen, was die App kann.",
+  "Sentence {i} of {n}": "Satz {i} von {n}",
+  "Continue from the start of sentence {i}": "Ab dem Anfang von Satz {i} weiterhören",
+  "Demo paused. Play continues from the start of this sentence.": "Demo pausiert. Weiter geht es am Anfang dieses Satzes."
  }
 }

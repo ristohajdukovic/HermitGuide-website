@@ -5,7 +5,7 @@ from playwright.sync_api import sync_playwright
 
 BASE, OUT = sys.argv[1], sys.argv[2]
 ONLY = sys.argv[3] if len(sys.argv) > 3 else 'ABCDE'
-FX = BASE + '/fixtures'
+FX = BASE + ('/fixtures' if BASE.endswith('/preview') else '/preview/fixtures')
 res = []
 
 
@@ -167,11 +167,11 @@ with sync_playwright() as p:
             pg.wait_for_selector('.depb-v2')
             if name == 'real' and w == 390:   # below the fold on phones: nothing flips until it is seen
                 pg.wait_for_timeout(1200)
-                check('D1 phone: the board does not flip before it is in view', not pg.evaluate("document.querySelector('.depb-v2').classList.contains('is-go')"))
+                check('D1 phone: the board does not flip before it is in view', not pg.evaluate("document.documentElement.classList.contains('depb-go')"))
                 pg.evaluate("document.querySelector('.depb-v2').scrollIntoView({block: 'center'})")
             pg.evaluate("document.querySelector('.depb-v2').scrollIntoView({block: 'center'})")
             pg.wait_for_timeout(250)
-            go = pg.evaluate("document.querySelector('.depb-v2').classList.contains('is-go')")
+            go = pg.evaluate("document.documentElement.classList.contains('depb-go')")
             t0 = pg.evaluate('performance.now()')
             pg.wait_for_function("document.getAnimations().filter(a => a.animationName && a.animationName.startsWith('sf1') && a.playState === 'running').length === 0", timeout=5000)
             dur = pg.evaluate('performance.now()') - t0
@@ -179,7 +179,7 @@ with sync_playwright() as p:
             check(f'D2 {name} {w}: the flip runs once in view and settles within 1.5 s', go and dur < 1500, [go, round(dur)])
             pg.wait_for_timeout(3000)
             check(f'D3 {name} {w}: nothing repeats afterwards', pg.evaluate("document.getAnimations().filter(a => a.playState === 'running').length") == 0)
-            info = pg.evaluate("""() => [...document.querySelectorAll('.depb-v2 a.depb-e')].map(a => { const r = a.getBoundingClientRect(), n = a.querySelector('.depb-name');
+            info = pg.evaluate("""() => [...document.querySelectorAll('.depb-v2 a.depb-e')].filter(a => getComputedStyle(a).display !== 'none').map(a => { const r = a.getBoundingClientRect(), n = a.querySelector('.depb-name');
                 const tiles = [...a.querySelectorAll('.sf')].map(t => t.getBoundingClientRect());
                 return { label: a.getAttribute('aria-label'), live: a.classList.contains('live'), href: a.getAttribute('href'), h: Math.round(r.height),
                          inside: tiles.every(t => t.left >= -1 && t.right <= innerWidth + 1), hidden: !!a.querySelector('[aria-hidden="true"]') || !a.classList.contains('live') }; })""")
@@ -190,11 +190,11 @@ with sync_playwright() as p:
                   all('/cities/' in i['href'] and i['href'].rstrip('/').split('/')[-1] != 'cities' for i in live) and all(i['href'].rstrip('/').endswith('cities') and ('oming soon' in i['label'] or 'emnächst' in i['label'] or 'Bald' in i['label']) for i in info if not i['live']),
                   info)
             if name == 'fixtures':
-                check(f'D6 fixtures {w}: four live destinations (incl. the long accented name)', len(live) == 4 and any('Saint-Aubrelle' in i['label'] for i in live), [i['label'] for i in live])
+                check(f'D6 fixtures {w}: {4 if w > 720 else 2} live destinations shown (incl. the long accented name) and All destinations', len(live) == (4 if w > 720 else 2) and any('Saint-Aubrelle' in i['label'] for i in live) and pg.evaluate("[...document.querySelectorAll('.depb a.depb-all')].some(a => getComputedStyle(a).display !== 'none')"), [i['label'] for i in live])
             ctx.close()
     # activation during the flip
     ctx = br.new_context(viewport={'width': 1440, 'height': 900}); pg = ctx.new_page()
-    pg.goto(BASE + '/', wait_until='domcontentloaded'); pg.wait_for_selector('.depb-v2.is-go', timeout=5000); pg.wait_for_timeout(120)
+    pg.goto(BASE + '/', wait_until='domcontentloaded'); pg.wait_for_selector('html.depb-go', state='attached', timeout=5000); pg.wait_for_timeout(120)
     running = pg.evaluate("document.getAnimations().filter(a => a.animationName && a.animationName.startsWith('sf1') && a.playState === 'running').length")
     with pg.expect_navigation():
         pg.click('.depb-v2 a.live')
@@ -225,7 +225,9 @@ with sync_playwright() as p:
             pg.wait_for_timeout(200)
             check(f'E4 {tag}: rapid previous/next: never more than one utterance in flight', pg.evaluate('window.__inflight') <= 1, pg.evaluate('window.__inflight'))
             pg.click(pl); pg.wait_for_timeout(150)
-            check(f'E5 {tag}: pause stops the voice; status says paused', pg.evaluate('window.__inflight') == 0 and status() in ('Demo paused.', 'Demo pausiert.'), status())
+            check(f'E5 {tag}: pause stops the voice; status says paused and where play continues', pg.evaluate('window.__inflight') == 0 and status() in ('Demo paused. Play continues from the start of this sentence.', 'Demo pausiert. Weiter geht es am Anfang dieses Satzes.'), status())
+            pv = pg.evaluate("[document.querySelector('.hero-ph .pl').getAttribute('aria-label'), document.querySelector('.hero-ph .np-bar').getAttribute('aria-valuetext'), +document.querySelector('.hero-ph .np-bar').getAttribute('aria-valuenow')]")
+            check(f'E5b {tag}: paused mid-story: the button says it continues from the start of the sentence; progress names the sentence', (pv[0].startswith('Continue from the start of sentence') or pv[0].startswith('Ab dem Anfang von Satz')) and (pv[1].startswith('Sentence ') or pv[1].startswith('Satz ')), pv)
             cap0 = pg.evaluate("document.querySelector('.hero-ph .np-cap').textContent")
             pg.click('.hero-ph .sk >> nth=0'); pg.wait_for_timeout(120)
             check(f'E6 {tag}: previous while paused moves the place without speaking', pg.evaluate('window.__inflight') == 0 and pg.evaluate("document.querySelector('.hero-ph .np-cap').textContent") != cap0)

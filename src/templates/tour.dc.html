@@ -5,7 +5,7 @@
 <title>[[hg:t:seo.tour.title]]</title>
 <meta name="description" content="[[hg:text field=seo_description]]">
 <script src="./support.js"></script>
-<link rel="stylesheet" href="/_blob/2d6760a5744120b57b552d1958c00a1e">
+<link rel="stylesheet" href="/_blob/44a27bdb2c677f8bddf8dbd5115fc30e">
 </head>
 <body>
 <x-dc>
@@ -30,9 +30,9 @@ body{margin:0}
 <div class="hero-buy">[[hg:price]][[hg:tour_cta]]</div>
 </div>
 [[hg:if:demo]]
-<div class="hero-media"><div class="phone hero-ph">
+<div class="hero-media"><div class="phone hero-ph" role="group" aria-label="Audio demo">
 <div class="screen light" style="height: 748px;"><span class="notch" aria-hidden="true"></span>
-<div class="sbar"><span>9:41</span><svg width="44" height="14" viewBox="0 0 44 14" aria-hidden="true"><rect x="0" y="9" width="3" height="5" rx="1" fill="currentColor"></rect><rect x="5" y="6" width="3" height="8" rx="1" fill="currentColor"></rect><rect x="10" y="3" width="3" height="11" rx="1" fill="currentColor"></rect><rect x="15" y="0" width="3" height="14" rx="1" fill="currentColor"></rect><rect x="23" y="2" width="20" height="10" rx="3" fill="none" stroke="currentColor" stroke-width="1.5"></rect><rect x="25" y="4" width="14" height="6" rx="1.5" fill="currentColor"></rect></svg></div>
+<div class="sbar" aria-hidden="true"><span>9:41</span><svg width="44" height="14" viewBox="0 0 44 14" aria-hidden="true"><rect x="0" y="9" width="3" height="5" rx="1" fill="currentColor"></rect><rect x="5" y="6" width="3" height="8" rx="1" fill="currentColor"></rect><rect x="10" y="3" width="3" height="11" rx="1" fill="currentColor"></rect><rect x="15" y="0" width="3" height="14" rx="1" fill="currentColor"></rect><rect x="23" y="2" width="20" height="10" rx="3" fill="none" stroke="currentColor" stroke-width="1.5"></rect><rect x="25" y="4" width="14" height="6" rx="1.5" fill="currentColor"></rect></svg></div>
 <div class="np">
 <div style="display: flex; justify-content: space-between; align-items: center;"><span class="mono" style="font-size: 11px;">[[hg:phone part=tour]]</span><span class="pill" style="font-size: 11px; padding: 3px 9px;">[[hg:phone part=stop_of]]</span></div>
 <div class="np-art"><div class="stamp"><div class="stamp-in"><div class="stamp-art">[[hg:phone part=art]]</div><div class="stamp-row"><span class="stamp-name">[[hg:phone part=stamp_name]]</span><span class="stamp-val">N°01</span></div><span class="stamp-iss">[[hg:phone part=stamp_iss]]</span></div></div></div>
@@ -41,15 +41,16 @@ body{margin:0}
 <span class="mono" style="font-size: 10px;">[[hg:phone part=here]]</span>
 </div>
 <div style="display: flex; flex-direction: column; gap: 6px;">
-<div class="np-bar" role="progressbar" aria-label="Story progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{progPct}}" aria-valuetext="{{elapsed}} / {{total}}"><i style="width: {{progPct}}%;"></i></div>
-<div style="display: flex; justify-content: space-between;"><span class="mono" style="font-size: 10px;">{{elapsed}}</span><span class="mono" style="font-size: 10px;">{{total}}</span></div>
+<div class="np-bar" role="progressbar" aria-label="Story progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{progPct}}" aria-valuetext="{{posLabel}}"><i style="width: {{progPct}}%;"></i></div>
+<div style="display: flex; justify-content: space-between;"><span class="mono" style="font-size: 10px;">{{posLabel}}</span><span class="mono" style="font-size: 10px;">Device voice</span></div>
 </div>
 <div class="np-ctrl">
 <button type="button" class="sk" aria-label="Previous sentence" onClick="{{back}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 18l-6-6 6-6M19 18l-6-6 6-6"></path></svg></button>
 <button type="button" class="pl" aria-label="{{playLabel}}" onClick="{{togglePlay}}"><sc-if value="{{playing}}" hint-placeholder-val="{{ false }}"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"></rect><rect x="14" y="5" width="4" height="14" rx="1"></rect></svg></sc-if><sc-if value="{{paused}}" hint-placeholder-val="{{ true }}"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"></path></svg></sc-if></button>
 <button type="button" class="sk" aria-label="Next sentence" onClick="{{fwd}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 6l6 6-6 6M5 6l6 6-6 6"></path></svg></button>
 </div>
-<p class="np-cap" aria-live="polite">{{caption}}</p>
+<p class="np-cap">{{caption}}</p><p class="sr" role="status">{{demoStatus}}</p>
+<sc-if value="{{noVoice}}" hint-placeholder-val="{{ false }}"><a class="np-how" href="PM-How.dc.html">How it works</a></sc-if>
 [[hg:if:demo_qa]]
 <p class="np-ask-cap">In the app, you can ask about this stop.</p>
 [[hg:endif]]
@@ -94,76 +95,21 @@ body{margin:0}
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"askPlanned": {"editor": "boolean", "default": false, "section": "Content"}, "showReviews": {"editor": "boolean", "default": false, "section": "Content"}, "oneFont": {"editor": "boolean", "default": false, "section": "Typography"}, "$preview": {"width": 1440, "height": 4200}}'>
-[[hg:js:search_index]]
 [[hg:js:demo]]
-const STARTS = []; (function () { let n = 0; SENT.forEach((s) => { STARTS.push(n); n += s.length + 1; }); })();
-const TOTAL = SENT.join(' ').length;
-const DUR = 38;
-const fmt = (s) => Math.floor(s / 60) + ':' + String(Math.round(s % 60)).padStart(2, '0');
+[[hg:js:component name=demo-player/demo-player.js]]
 [[hg:js:nav]]
 class Component extends DCLogic {
   constructor(props) {
     super(props);
     HG_NAV.init(this);
-    this.state = { menuOpen: false, q: '', focus: false, playing: false, sent: -1, prog: 0 };
-  }
-  speakFrom(idx) {
-    const synth = (typeof window !== 'undefined') ? window.speechSynthesis : null;
-    this._u = null;
-    if (!synth || typeof SpeechSynthesisUtterance === 'undefined') { this.setState({ playing: true, sent: idx, prog: STARTS[idx] / TOTAL }); return; }
-    synth.cancel();
-    const text = SENT.slice(idx).join(' ');
-    const base = STARTS[idx];
-    const u = new SpeechSynthesisUtterance(text);
-    u.lang = 'en-GB'; u.rate = 0.96; u.pitch = 0.95;
-    const voices = synth.getVoices() || [];
-    const v = voices.find((x) => /en-GB/i.test(x.lang) && /natural|google|daniel|serena|arthur/i.test(x.name)) || voices.find((x) => /en-GB/i.test(x.lang)) || voices.find((x) => /^en/i.test(x.lang));
-    if (v) u.voice = v;
-    u.onboundary = (e) => {
-      if (this._u !== u) return;
-      const abs = base + (e.charIndex || 0);
-      let si = 0;
-      for (let k = 0; k < STARTS.length; k++) if (abs >= STARTS[k]) si = k;
-      this.setState({ sent: si, prog: abs / TOTAL });
-    };
-    u.onend = () => { if (this._u !== u) return; this._u = null; this.setState({ playing: false, sent: -1, prog: 1 }); };
-    this._u = u;
-    this.setState({ playing: true, sent: idx, prog: base / TOTAL });
-    synth.speak(u);
-  }
-  stopSpeech() {
-    this._u = null;
-    try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) {}
+    this.state = { menuOpen: false };
+    HG_DEMO.init(this);
   }
   renderVals() {
     const s = this.state;
-    const q = s.q || '';
-    const t = q.trim().toLowerCase();
-    const raw = t ? HG_INDEX.filter((it) => t.split(/\s+/).every((w) => (it.title + ' ' + it.sub + ' ' + it.keys).toLowerCase().indexOf(w) !== -1)) : HG_INDEX.slice(0, 3);
-    const results = raw.map((r) => ({ ...r, go: () => this.setState({ focus: false }) }));
-    const cur = s.sent < 0 ? 0 : s.sent;
-    const prog = Math.min(1, Math.max(0, s.prog || 0));
     return {
       ...HG_NAV.vals(this),
-      q: q,
-      onQ: (e) => this.setState({ q: e.target.value, focus: true }),
-      onFocus: () => { clearTimeout(this._bt); this.setState({ focus: true }); },
-      onBlur: () => { this._bt = setTimeout(() => this.setState({ focus: false }), 180); },
-      showPop: s.focus,
-      showPopStr: s.focus ? 'true' : 'false',
-      popLabel: t ? (raw.length + (raw.length === 1 ? ' result' : ' results')) : 'Popular right now',
-      results: results,
-      noResults: !!t && raw.length === 0,
-      playing: s.playing,
-      paused: !s.playing,
-      playLabel: s.playing ? 'Pause the story' : [[hg:js:text:phone.play]],
-      togglePlay: () => { if (this.state.playing) { this.stopSpeech(); this.setState({ playing: false }); } else { const from = (this.state.sent < 0 || this.state.prog >= 1) ? 0 : this.state.sent; this.speakFrom(from); } },
-      back: () => { const i = Math.max(0, cur - 1); if (this.state.playing) this.speakFrom(i); else this.setState({ sent: i, prog: STARTS[i] / TOTAL }); },
-      fwd: () => { const i = Math.min(SENT.length - 1, cur + 1); if (this.state.playing) this.speakFrom(i); else this.setState({ sent: i, prog: STARTS[i] / TOTAL }); },
-      progPct: Math.round(prog * 100),
-      elapsed: fmt(prog * DUR),
-      total: fmt(DUR),
-      caption: s.sent >= 0 ? SENT[s.sent] : (prog >= 1 ? [[hg:js:text:phone.caption_end]] : 'Press play to hear stop 1. This preview is read by your device\'s voice; the app plays the recorded narration.'),
+      ...HG_DEMO.vals(this, { play: [[hg:js:text:phone.play]], end: [[hg:js:text:phone.caption_end]] }),
       askPlanned: !!this.props.askPlanned, pmCls: this.props.oneFont ? 'pm one-font' : 'pm',
       showReviews: !!this.props.showReviews
     };

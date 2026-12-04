@@ -967,5 +967,33 @@
       "one": "{n} Tour:",
       "other": "{n} Touren, darunter:"
     }
+  },
+  "board.all": {
+    "en": "All destinations",
+    "de": "Alle Reiseziele"
+  },
+  "board.all_count": {
+    "en": {
+      "one": "{n} available",
+      "other": "{n} available"
+    },
+    "de": {
+      "one": "{n} verfügbar",
+      "other": "{n} verfügbar"
+    }
+  },
+  "board.all_label": {
+    "en": "All destinations: {n} available now. See every city.",
+    "de": "Alle Reiseziele: {n} jetzt verfügbar. Alle Städte ansehen."
+  },
+  "board.soon_more": {
+    "en": {
+      "one": "+{n} more",
+      "other": "+{n} more"
+    },
+    "de": {
+      "one": "+{n} weitere",
+      "other": "+{n} weitere"
+    }
   }
 }

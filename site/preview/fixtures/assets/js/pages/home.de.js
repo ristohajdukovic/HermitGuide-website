@@ -193,9 +193,9 @@ import { DCLogic, mount } from '../dc.js';
     this.progLine = q('.hw-progress');
     this.progLine.style.strokeDasharray = this.len + ' ' + (this.len + 10);
     this.objects = q('.hw-objects');
-    this.hermit = new Actor(q('.hw-hermit'), 1.12);
+    this.hermit = new Actor(q('.hw-hermit'), 1.22);   // Task 06.1: walkers ~9% larger
     var cg = q('.hw-companion');
-    this.mate = cg ? new Actor(cg, 1.06) : null;
+    this.mate = cg ? new Actor(cg, 1.16) : null;
     this.joinAt = cg ? +cg.getAttribute('data-join') || 0 : 0;
     if (this.mate) { this.mate.pos = this.joinAt; this.mate.face = -1; this.mate.faceShown = -1; }
     this.actors = this.mate ? [this.hermit, this.mate] : [this.hermit];
@@ -207,7 +207,8 @@ import { DCLogic, mount } from '../dc.js';
     while (this.stages.length < n) { this.stages.push(this.stages.length / n); this.stills.push(this.stages[this.stages.length - 1]); this.holds.push(0); }
     this.stages = this.stages.slice(0, n).concat([1]);
     this.pois = Array.prototype.slice.call(svg.querySelectorAll('.hw-poi')).map(function (el) {
-      return { el: el, at: +el.getAttribute('data-at'), span: +el.getAttribute('data-span'), act: (el.getAttribute('data-act') || '').split(' ') };
+      return { el: el, at: +el.getAttribute('data-at'), span: +el.getAttribute('data-span'), act: (el.getAttribute('data-act') || '').split(' '),
+               x: el.hasAttribute('data-x') ? +el.getAttribute('data-x') : null };
     });
     // texts inside the art, in the page's language
     var labels = this.section.querySelectorAll('.walk-l[data-k]');
@@ -266,9 +267,10 @@ import { DCLogic, mount } from '../dc.js';
   HermitWalk.prototype.measure = function () {
     var r = this.host.getBoundingClientRect();
     this.cw = Math.max(1, r.width); this.ch = Math.max(1, r.height);
-    // the street fills the stage height on large stages; small stages zoom in so the walkers stay readable
-    var fill = this.ch / this.H;
-    var min = this.cw < 600 ? 0.66 : 0.8;
+    // the street fills the stage height on large stages, less the empty sky the art allows to crop (data-sky);
+    // small stages zoom in so the walkers stay the subject (Task 06.1)
+    var fill = this.ch / (this.H - (+this.svg.getAttribute('data-sky') || 0));
+    var min = this.cw < 600 ? 0.76 : 0.9;
     this.zoom = Math.max(fill, min);
     this.vw = this.cw / this.zoom; this.vh = this.ch / this.zoom;
     if (this.svg) {
@@ -307,7 +309,10 @@ import { DCLogic, mount } from '../dc.js';
     var knots = m.steps.map(function (s) { return (m.phone ? s.top + s.h * 0.15 : s.top + s.h * 0.35) - y; });
     var pinBottom = m.stickyTop + m.stageH;
     var listBottom = m.listBottom - y;
-    knots.push(Math.max(knots[knots.length - 1] + 40, listBottom - (m.phone ? Math.max(0, pinBottom - line) : 0) - 24));
+    var end = listBottom - (m.phone ? Math.max(0, pinBottom - line) : 0) - 24;
+    // Task 06.1: the last scene completes while its text is still in the reading room (then holds), never after
+    end = Math.min(end, knots[knots.length - 1] + (m.phone ? Math.max(130, vh * 0.17) : vh * (vh < 560 ? 0.22 : 0.38)));
+    knots.push(Math.max(knots[knots.length - 1] + 40, end));
     this.prep = clamp((line - (knots[0] - vh * 0.35)) / (vh * 0.35), 0, 1);
     var k = -1;
     for (var i = 0; i < knots.length; i++) if (line >= knots[i]) k = i;
@@ -480,6 +485,14 @@ import { DCLogic, mount } from '../dc.js';
     var vw = this.vw, vh = this.vh, W = this.W, H = this.H;
     // look a little ahead in the walking direction; keep the street level in view on small stages
     var tx = pt.x + vw * 0.06 * this.hermit.face, ty = pt.y - vh * 0.18;
+    // Task 06.1: a story card that is showing stays in the picture with the walkers (halfway between, walkers kept
+    // within the middle 70% of the stage)
+    var p = this.hermit.pos, best = null;
+    for (var i = 0; i < this.pois.length; i++) {
+      var o = this.pois[i];
+      if (o.x !== null && Math.abs(p - o.at) < o.span && Math.abs(o.x - pt.x) < vw && (!best || Math.abs(o.x - pt.x) < Math.abs(best.x - pt.x))) best = o;
+    }
+    if (best) tx = clamp((pt.x + best.x) / 2, pt.x - vw * 0.35, pt.x + vw * 0.35);
     tx = vw >= W ? W / 2 : clamp(tx, vw / 2, W - vw / 2);
     ty = vh >= H ? H / 2 : clamp(ty, vh / 2, H - vh / 2);
     if (!this.cam || reduce) this.cam = { x: tx, y: ty };
@@ -559,8 +572,6 @@ const HG_DEMO = (function () {
   const live = [];
   const STARTS = []; (function () { let n = 0; SENT.forEach((s) => { STARTS.push(n); n += s.length + 1; }); })();
   const TOTAL = Math.max(1, SENT.join(' ').length);
-  const DUR = 38;
-  const fmt = (s) => Math.floor(s / 60) + ':' + String(Math.round(s % 60)).padStart(2, '0');
   const synthOf = () => { try { return (typeof window !== 'undefined' && window.speechSynthesis) || null; } catch (e) { return null; } };
   function halt(c, status) { c._u = null; if (c.state.playing) c.setState({ playing: false, status: status || 'paused' }); }
   function stopAll(except) {
@@ -599,10 +610,13 @@ const HG_DEMO = (function () {
     c.setState({ playing: true, status: 'playing', sent: idx, prog: base / TOTAL });
     synth.speak(u);
   }
+  // Task 06.1: the device voice cannot reliably resume mid-sentence, so a pause goes back to the start of the sentence
+  // and the controls say so (status line, button label); the bar shows that place too
   function stop(c) {
     c._u = null;
     const s = synthOf(); try { if (s) s.cancel(); } catch (e) {}
-    c.setState({ playing: false, status: 'paused' });
+    const i = c.state.sent < 0 ? 0 : c.state.sent;
+    c.setState({ playing: false, status: 'paused', prog: c.state.prog >= 1 ? 1 : STARTS[i] / TOTAL });
   }
   return {
     init(c) {
@@ -619,17 +633,17 @@ const HG_DEMO = (function () {
       return {
         playing: s.playing,
         paused: !s.playing,
-        playLabel: s.playing ? 'Geschichte pausieren' : t.play,
+        playLabel: s.playing ? 'Geschichte pausieren' : (s.sent >= 0 && s.prog < 1 && !s.noVoice ? 'Ab dem Anfang von Satz {i} weiterhören'.replace('{i}', String(cur + 1)) : t.play),
         togglePlay: () => { if (c.state.playing) stop(c); else speakFrom(c, HG_DEMO.from(c)); },
         // previous / next sentence: while playing they jump and keep playing; while paused they only move the place
         back: () => { const i = Math.max(0, cur - 1); if (c.state.playing) speakFrom(c, i); else c.setState({ sent: i, prog: STARTS[i] / TOTAL }); },
         fwd: () => { const i = Math.min(SENT.length - 1, cur + 1); if (c.state.playing) speakFrom(c, i); else c.setState({ sent: i, prog: STARTS[i] / TOTAL }); },
         progPct: Math.round(prog * 100),
-        elapsed: fmt(prog * DUR),
-        total: fmt(DUR),
+        // where the story is: a sentence count, not a clock (the device voice sets the real length)
+        posLabel: 'Satz {i} von {n}'.replace('{i}', String(s.sent < 0 ? (prog >= 1 ? SENT.length : 1) : cur + 1)).replace('{n}', String(SENT.length)),
         noVoice: !!s.noVoice,
         caption: s.noVoice ? (t.fail || 'Dein Browser kann die Demo nicht vorlesen. Unter „So funktioniert’s“ siehst du, was die App kann.') : s.sent >= 0 ? SENT[s.sent] : (prog >= 1 ? t.end : 'Drück auf Play, um Station 1 zu hören. Diese Vorschau liest die Stimme deines Geräts vor, die App spielt die aufgenommene Erzählung.'),
-        demoStatus: s.status === 'playing' ? 'Die Demo läuft.' : s.status === 'paused' ? 'Demo pausiert.' : s.status === 'ended' ? 'Demo beendet.' : s.status === 'novoice' ? 'Dein Browser kann die Demo nicht vorlesen.' : ''
+        demoStatus: s.status === 'playing' ? 'Die Demo läuft.' : s.status === 'paused' ? 'Demo pausiert. Weiter geht es am Anfang dieses Satzes.' : s.status === 'ended' ? 'Demo beendet.' : s.status === 'novoice' ? 'Dein Browser kann die Demo nicht vorlesen.' : ''
       };
     }
   };

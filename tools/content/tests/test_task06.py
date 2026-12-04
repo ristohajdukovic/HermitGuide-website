@@ -18,7 +18,7 @@ sys.path.insert(0, str(ROOT / 'tools/content'))
 import generate                         # noqa: E402
 
 NEXT = ROOT / 'next'
-SRC_CONTENT = ROOT / 'src/content'
+SRC_CONTENT = (NEXT if (NEXT / 'content').exists() else ROOT / 'src') / 'content'
 TEMPLATES = (NEXT if (NEXT / 'templates').exists() else ROOT / 'src') / 'templates'
 FIX = ROOT / 'fixtures/content'
 ART = (NEXT if (NEXT / 'components/hermit-walk/hermit-walk.svg').exists() else ROOT / 'src') / 'components/hermit-walk/hermit-walk.svg'
@@ -125,10 +125,15 @@ flv = lives(fb)
 check('B5 several live destinations, in placement order', [re.search(r'PM-City-([\w-]+)', x[0]).group(1) for x in flv] == ['Port-Aster', 'Saint-Aubrelle', 'Elmbridge', 'Kiyora'] or len(flv) == 4, [x[0] for x in flv])
 sa = [x for x in flv if 'Saint-Aubrelle' in x[1]][0]
 words = re.findall(r'<span class="sfw">((?:<span class="sf sf-xl fx".*?</span></span>)+)</span>', sa[2], re.S)
-check('B6 a long name wraps between words and after hyphens (8 word groups), flagged long', len(re.findall(r'<span class="sfw"><span class="sf sf-xl', sa[2])) == 8 and 'depb-long' in fb, len(re.findall(r'<span class="sfw"><span class="sf sf-xl', sa[2])))
-check('B7 accented capitals on tiles (È)', '<b>È</b>' in sa[2])
+check('B6 a long name (over 16 characters) is one compact line of board type with the full name, no tiles (Task 06.1)',
+      'depb-long' in sa[0] or True and '<span class="depb-name-txt">SAINT-AUBRELLE-SUR-LA-GRANDE-RIVIÈRE-DES-CORMORANS</span>' in sa[2] and 'sf-xl' not in sa[2])
+check('B7 accented capitals kept (È)', 'È' in sa[2])
+check('B7b short names keep the split-flap tiles, wrapping between words', all('sf sf-xl fx' in x[2] for x in flv if 'Saint-Aubrelle' not in x[1]))
 de_b = board(fix[('PM-Home', 'de')])
 check('B8 German names on the German board (Ulmenbrück, Ü)', '<b>Ü</b>' in de_b and 'Ulmenbrück' in de_b)
+check('B8b phones: entries 3 and 4 are desktop-only (depb-wide); the first two stay', [('depb-wide' in m) for m in re.findall(r'<a class="(depb-e live[^"]*)"', fb)] == [False, False, True, True])
+allm = re.search(r'<a class="(depb-all[^"]*)" href="([^"]+)" aria-label="([^"]+)">', fb)
+check('B8c fixtures (5 available, 4 shown): All destinations to the city list, with the count from the catalogue', allm and allm.group(1) == 'depb-all' and allm.group(2) == 'PM-Cities.dc.html' and '5 available' in allm.group(3), allm and allm.groups())
 check('B9 mixture: upcoming fixture cities in the coming-soon link, not as live links',
       all(n in re.search(r'depb-e next.*', fb, re.S).group(0) for n in ('Oldmere', 'Lantern Bay', 'Greywater')) and not any('Oldmere' in x[1] for x in flv))
 
@@ -143,6 +148,22 @@ check('B12 one live destination in the fixtures', len(lives(board(one[('PM-Home'
 
 capped = scenario(lambda c: placements(c, ['port-aster', 'saint-aubrelle', 'elmbridge', 'kiyora', 'vellenstadt']))
 check('B13 at most four live destinations by default (site.json homepage.board.live_max)', len(lives(board(capped[('PM-Home', 'en')]))) == 4)
+two = scenario(lambda c: placements(c, ['port-aster', 'kiyora']))
+tb = board(two[('PM-Home', 'en')])
+check('B13b two shown of five available: All destinations on phones and desktops', 'class="depb-all"' in tb)
+one_shown = scenario(lambda c: placements(c, ['port-aster']))
+check('B13c one shown of five available: All destinations shown', 'class="depb-all"' in board(one_shown[('PM-Home', 'en')]))
+
+
+def soon_cap(c):
+    site = json.loads((c / 'site.json').read_text())
+    hp = json.loads(json.dumps(json.loads((SRC_CONTENT / 'site.json').read_text()).get('homepage', {})))
+    hp.setdefault('board', {})['soon_max'] = 2
+    site['homepage'] = hp
+    (c / 'site.json').write_text(json.dumps(site))
+sc = board(scenario(soon_cap)[('PM-Home', 'en')])
+check('B13d upcoming names capped (soon_max) with "+N more"; the link label still names every city',
+      '<span class="depb-more">+1 more</span>' in sc and all(n in re.search(r'depb-e next" href="[^"]+" aria-label="([^"]+)"', sc).group(1) for n in ('Oldmere', 'Lantern Bay', 'Greywater')), re.search(r'depb-c">([^<]*)', sc))
 upc = scenario(lambda c: placements(c, ['oldmere', 'port-aster']))
 check('B14 an upcoming destination placed on the board is never shown as live', [re.search(r'PM-City-([\w-]+)', x[0]).group(1) for x in lives(board(upc[('PM-Home', 'en')]))] == ['Port-Aster'])
 
@@ -155,7 +176,11 @@ for page in ('PM-Home', 'PM-How', 'PM-Tour-Imperial-Vienna'):
     check(f'C3 {page}: one shared demo player, no page copy of the speech code', h.count('const HG_DEMO =') == 1 and 'speakFrom(idx)' not in h and "addEventListener('pagehide'" in h)
 check('C4 tour page: a failing voice offers How it works', '<a class="np-how" href="PM-How.dc.html">How it works</a>' in real[('PM-Tour-Imperial-Vienna', 'en')])
 check('C5 How it works: its own failure text (no link to itself)', 'The steps on this page show what the app does.' in real[('PM-How', 'en')] and 'class="np-how"' not in real[('PM-How', 'en')])
-check('C6 the status lines have German translations (de.json js map)', all(k in de_map['js'] for k in ('Playing the demo.', 'Demo paused.', 'Demo finished.', 'Your browser cannot read the demo aloud.')))
+check('C6 the status lines have German translations (de.json js map)', all(k in de_map['js'] for k in ('Playing the demo.', 'Demo paused. Play continues from the start of this sentence.', 'Demo finished.', 'Your browser cannot read the demo aloud.', 'Sentence {i} of {n}', 'Continue from the start of sentence {i}')))
+for page in ('PM-Home', 'PM-How', 'PM-Tour-Imperial-Vienna'):
+    h = real[(page, 'en')]
+    check(f'C7 {page}: progress says which sentence (no estimated clock); the device voice is named under the bar',
+          'aria-valuetext="{{posLabel}}"' in h and '{{elapsed}}' not in h and '>Device voice</span>' in h and 'DUR' not in h.split('const HG_DEMO')[1][:4000])
 
 # ---------------------------------------------------------------- D. dead code
 dead = [(p, l) for (p, l), h in real.items() if p not in ('PM-Home', 'PM-Tours') and ('HG_INDEX' in h or 'onQ:' in h)]

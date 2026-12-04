@@ -1072,8 +1072,8 @@ main[tabindex="-1"]:focus{outline:none}   /* skip-link target: focus moves here,
 @media (max-width:560px){.cmpt.cmpt-text tbody tr{padding:10px 8px 8px;gap:2px}.cmpt.cmpt-text tbody th{padding:0 2px 4px}.cmpt.cmpt-text tbody td{padding:5px 8px;border-radius:8px}.cmpt.cmpt-text tbody td::before{flex:0 0 96px}.cmpt-text td .cv{font-size:14px;line-height:18px}}
 /* Task 06: Hermit walk along a street — compact stages on phones, a route-style progress line, departure board v2 */
 .walk-art>img{object-fit:cover;object-position:4% 50%}
-.walk-step{min-height:58svh}
-.walk-steps{padding-bottom:26svh}
+.walk-step{min-height:50svh}
+.walk-steps{padding-bottom:24svh}
 .walk-prog{display:none}
 .walk-js .walk-prog{--p:0;display:block;position:absolute;left:16px;right:16px;bottom:14px;height:36px;border-radius:var(--radius-pill);background:rgba(27,36,64,.86);box-shadow:0 6px 18px rgba(0,0,0,.22);pointer-events:none}
 .walk-prog-l{position:absolute;left:30px;right:42px;top:50%;height:2px;margin-top:-1px;background:rgba(251,246,236,.28);border-radius:2px;overflow:hidden}
@@ -1108,7 +1108,6 @@ main[tabindex="-1"]:focus{outline:none}   /* skip-link target: focus moves here,
 .depb-lives{display:flex;flex-direction:column;min-width:0}
 .depb-lives .depb-e+.depb-e{border-top:1px solid rgba(243,232,212,.1)}
 .depb-v2 .depb-name{column-gap:12px}
-.depb-v2 .depb-long .sf-xl{--w:22px;--h:30px;--fs:18px}
 .depb-v2 .fx .ft,.depb-v2 .fx .fb{animation:none}
 .depb-go .depb-v2 .fx .ft{animation:sf1-top 80ms cubic-bezier(.55,0,1,.45) both}
 .depb-go .depb-v2 .fx .fb{animation:sf1-bot 80ms cubic-bezier(0,.55,.45,1) both}
@@ -1123,4 +1122,19 @@ main[tabindex="-1"]:focus{outline:none}   /* skip-link target: focus moves here,
 @keyframes sf1-top{from{transform:perspective(170px) rotateX(0)}to{transform:perspective(170px) rotateX(-90deg)}}
 @keyframes sf1-bot{from{transform:perspective(170px) rotateX(90deg)}to{transform:perspective(170px) rotateX(0)}}
 @media (prefers-reduced-motion:reduce){.depb-go .depb-v2 .fx .ft,.depb-go .depb-v2 .fx .fb{animation:none;display:none}}
-@media (max-width:720px){.depb-v2 .depb-long .sf-xl{--w:19px;--h:26px;--fs:15px}.depb-v2 .depb-name{column-gap:8px;row-gap:4px}}
+@media (max-width:720px){.depb-v2 .depb-name{column-gap:8px;row-gap:4px}}
+/* Task 06.1: board for larger catalogues: phones show two entries, an All destinations link when more are available,
+   long names as one line of board type, a capped upcoming list */
+.depb-name-txt{font-family:var(--font-sans);font-weight:var(--fw-bold);font-size:21px;line-height:28px;letter-spacing:.14em;color:var(--cream-2);overflow-wrap:anywhere}
+.depb-all{display:flex;align-items:center;gap:12px;min-height:52px;padding:12px 22px;text-decoration:none;color:var(--cream-2);border-top:1px solid rgba(243,232,212,.1);transition:background-color .15s}
+.depb-all:hover,.depb-all:focus-visible{background:#212B4B}
+.depb-all:focus-visible{outline:3px solid var(--mustard);outline-offset:-3px}
+.depb-all-t{font-family:var(--font-sans);font-weight:var(--fw-bold);font-size:16px}
+.depb .depb-all-n{color:var(--amber);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.depb-all-a{margin-left:auto;display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:var(--radius-pill);border:1.5px solid rgba(243,232,212,.4);font-weight:var(--fw-bold)}
+.depb-all-phone{display:none}
+.depb .depb-more{color:var(--amber)}
+@media (min-width:1181px){.depb-lives .depb-all{padding-left:16px;margin-left:-16px}}
+@media (max-width:1180px){.depb-all{margin:0 -16px;padding-left:16px;padding-right:16px}}
+@media (max-width:720px){.depb-v2 .depb-wide{display:none}.depb-all-phone{display:flex}.depb-name-txt{font-size:17px;line-height:24px;letter-spacing:.1em}}
+@media (prefers-reduced-motion:reduce){.depb-all{transition:none}}

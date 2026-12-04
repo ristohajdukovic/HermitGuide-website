@@ -14,7 +14,7 @@ Hooks the component reads (src/components/hermit-walk/hermit-walk.js): #hw-route
 with data-d = ground y, back to front), .hw-hermit, .hw-companion[data-join], .hw-cp[data-at][data-still][data-hold],
 .hw-poi[data-at][data-span][data-act], text[data-label]; svg[data-w data-h data-ground data-persp].
 
-Usage: python3 tools/hermit_street_art.py [--out PATH]   (default: next/components/hermit-walk/hermit-walk.svg)"""
+Usage: python3 tools/hermit_street_art.py [--out PATH]   (default: src/components/hermit-walk/hermit-walk.svg)"""
 import argparse, math, random
 from pathlib import Path
 from hermit_figures import hermit, companion
@@ -295,7 +295,7 @@ def far_skyline():
 
 
 # ------------------------------------------------------------------ the street (x positions of the story)
-X_START, X_JOIN, X_CAFE, X_FORK, X_BAND, X_REJOIN, X_CP4, X_END = 150, 560, 1000, 1560, 1870, 2200, 2400, 3010
+X_START, X_JOIN, X_CAFE, X_FORK, X_BAND, X_REJOIN, X_CP4, X_END = 150, 560, 1000, 1560, 1870, 2200, 2620, 3010
 PARK = (1590, 2170)
 PARK_Y = 396
 
@@ -438,8 +438,9 @@ for bx_ in (120, 860, 1460, 2620, 3140):
 add(FRONT + 38, planter(640, FRONT + 38))
 
 # ------------------------------------------------------------------ story pops
-def poi(kind, at_, span, act=''):
-    return f'class="hw-poi hw-poi-{kind}" data-at="{at_:.4f}" data-span="{span:.4f}" data-act="{act}"'
+def poi(kind, at_, span, act='', x=None):
+    """x: where the card stands, so the camera can keep it in the picture with the walkers (Task 06.1)"""
+    return f'class="hw-poi hw-poi-{kind}" data-at="{at_:.4f}" data-span="{span:.4f}" data-act="{act}"' + (f' data-x="{x:.0f}"' if x is not None else '')
 
 
 def card(x, y, w, h, inner, tail=True):
@@ -455,7 +456,7 @@ def phone_icon(x, y, col):
 
 # 01: listening along — two phones, one story (no numbers, no seat counts)
 jx, jy = at(F_JOIN)
-overlay.append(f'<g {poi("join", F_JOIN, .045)}>' + card(jx + 6, jy - 118, 96, 46,
+overlay.append(f'<g {poi("join", (F_CAFE - .02) / 2, (F_CAFE - .02) / 2 + .001, x=jx + 6)}>' + card(jx + 6, jy - 128, 96, 46,
                phone_icon(-26, 0, TEAL) + phone_icon(26, 0, MUST)
                + f'<path d="M-12 -5q12 -10 24 0M-8 1q8 -6 16 0" fill="none" stroke="{REDINK}" stroke-width="2" stroke-linecap="round"/>') + '</g>')
 # 02: pause, and three narration lengths (labels translated by the page)
@@ -467,21 +468,21 @@ for k, (key, txt, col, w_) in enumerate((('short', 'SHORT', TEAL, 62), ('balance
     chips += (f'<g transform="translate({xx} 12)"><rect x="{-w_ / 2}" y="-10" width="{w_}" height="20" rx="10" fill="{col if on else CREAM}" stroke="{col}" stroke-width="1.6"/>'
               f'<text data-label="{key}" y="3.6" text-anchor="middle" font-family="Courier Prime, monospace" font-weight="700" font-size="9.5" letter-spacing=".5" fill="{CREAM if on else NAVY}">{txt}</text></g>')
 pause = (f'<g transform="translate(0 -14)"><circle r="11" fill="{NAVY}"/><rect x="-4.6" y="-5" width="3.2" height="10" rx="1" fill="{CREAM}"/><rect x="1.4" y="-5" width="3.2" height="10" rx="1" fill="{CREAM}"/></g>')
-overlay.append(f'<g {poi("pace", F_CAFE, .05, "cup")}>' + card(cx_, cy_ - 132, 214, 66, pause + chips) + '</g>')
+overlay.append(f'<g {poi("pace", F_CAFE, .05, "cup", x=cx_)}>' + card(cx_, cy_ - 142, 214, 66, pause + chips) + '</g>')
 # 03: the planned line straight on (fades to "the road not taken"), the detour sign at the gate
 overlay.append(f'<g {poi("planned", (F_FORK + F_REJOIN) / 2, (F_REJOIN - F_FORK) / 2 + .02)}><g class="hw-pop">'
                f'<path d="M{X_FORK + 20} {WY + 2}H{X_REJOIN - 20}" fill="none" stroke="{NAVY}" stroke-width="3" stroke-dasharray="8 8" stroke-linecap="round" opacity=".55"/></g></g>')
 fx, fy = at(F_FORK)
-overlay.append(f'<g {poi("detour", F_FORK + .02, .045)} transform="translate({fx + 24:.1f} {fy - 86:.1f})"><g class="hw-pop">'
+overlay.append(f'<g {poi("detour", (F_FORK - .01 + F_REJOIN) / 2, (F_REJOIN - F_FORK + .01) / 2, x=fx + 24)} transform="translate({fx + 24:.1f} {fy - 86:.1f})"><g class="hw-pop">'
                f'<path d="M0 30v52" stroke="{NAVY}" stroke-width="2.2"/><rect x="-22" y="-14" width="44" height="44" rx="9" fill="{MUST}" stroke="{NAVY}" stroke-width="1.5"/>'
                f'<path d="M-9 20v-12a8 8 0 0 1 8 -8h12M5 -6l7 6 -7 6" fill="none" stroke="{NAVY}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g></g>')
 overlay.append(f'<g {poi("band", F_BAND, .03, "look-up")}></g>')
 # 04: at the dome they look up and ask; the answer comes back as a little waveform and lines
 ex, ey = at(1.0)
-overlay.append(f'<g {poi("ask-q", 1.0, .06, "look-up point")} transform="translate({ex + 34:.1f} {ey - 118:.1f})"><g class="hw-pop">'
+overlay.append(f'<g {poi("ask-q", 1.0, 1.0 - F_CP4 + .005, "look-up point")} transform="translate({ex + 38:.1f} {ey - 128:.1f})"><g class="hw-pop">'
                f'<path d="M-19 -19h38a8 8 0 0 1 8 8v18a8 8 0 0 1 -8 8h-22l-12 10v-10h-4a8 8 0 0 1 -8 -8v-18a8 8 0 0 1 8 -8z" fill="{NAVY}"/>'
                f'<text x="0" y="8" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="24" fill="{CREAM}">?</text></g></g>')
-overlay.append(f'<g {poi("ask-a", 1.0, .025)} transform="translate({ex + 140:.1f} {ey - 190:.1f})"><g class="hw-pop">'
+overlay.append(f'<g {poi("ask-a", 1.0, .06, x=ex + 146)} transform="translate({ex + 146:.1f} {ey - 196:.1f})"><g class="hw-pop">'
                f'<path d="M-62 -28h124a9 9 0 0 1 9 9v38a9 9 0 0 1 -9 9h-82l-22 16 5 -16h-25a9 9 0 0 1 -9 -9v-38a9 9 0 0 1 9 -9z" fill="{CREAM}" stroke="{NAVY}" stroke-width="1.5"/>'
                f'<g fill="{TEAL}">' + ''.join(f'<rect x="{-50 + k * 7}" y="{-hh / 2:.1f}" width="4" height="{hh}" rx="2"/>' for k, hh in enumerate((8, 16, 24, 12, 28, 18, 10))) + '</g>'
                f'<path d="M4 -12h46M4 0h38M4 12h28" stroke="{NAVY}" stroke-opacity=".45" stroke-width="3" stroke-linecap="round"/></g></g>')
@@ -499,18 +500,18 @@ ALT = ('Illustration: the Hermit, wearing headphones, walks along an old Europea
 x0, y0 = at(0.0)
 jx, jy = at(F_JOIN)
 svg = (f'<svg xmlns="http://www.w3.org/2000/svg" class="hw-svg hw-street" viewBox="0 0 {W} {H}" preserveAspectRatio="xMidYMid slice" role="img" aria-labelledby="hw-art-t" '
-       f'data-w="{W}" data-h="{H}" data-ground="{WY}" data-persp="0.0016" data-focus="{x0:.0f}">'
+       f'data-w="{W}" data-h="{H}" data-ground="{WY}" data-persp="0.0016" data-sky="100" data-focus="{x0:.0f}">'
        f'<title id="hw-art-t">{ALT}</title>{defs}'
        f'<rect width="{W}" height="{BY}" fill="url(#hw-sky)"/><g class="hw-far">{"".join(far)}</g>'
        f'<g class="hw-ground">{"".join(ground)}</g>'
        f'<g class="hw-objects">{obj_svg}\n'
-       f'{companion().replace("<g class=\"hw-companion\" data-d=\"0\" transform=\"translate(0 0)\">", f"<g class=\"hw-companion\" data-d=\"{jy:.1f}\" data-join=\"{F_JOIN:.4f}\" transform=\"translate({jx:.1f} {jy:.1f}) scale(-1.06 1.06)\">")}\n'
-       f'{hermit().replace("<g class=\"hw-hermit\" data-d=\"0\" transform=\"translate(0 0)\">", f"<g class=\"hw-hermit\" data-d=\"{y0:.1f}\" transform=\"translate({x0:.1f} {y0:.1f}) scale(1.12)\">")}</g>'
+       f'{companion().replace("<g class=\"hw-companion\" data-d=\"0\" transform=\"translate(0 0)\">", f"<g class=\"hw-companion\" data-d=\"{jy:.1f}\" data-join=\"{F_JOIN:.4f}\" transform=\"translate({jx:.1f} {jy:.1f}) scale(-1.16 1.16)\">")}\n'
+       f'{hermit().replace("<g class=\"hw-hermit\" data-d=\"0\" transform=\"translate(0 0)\">", f"<g class=\"hw-hermit\" data-d=\"{y0:.1f}\" transform=\"translate({x0:.1f} {y0:.1f}) scale(1.22)\">")}</g>'
        f'<g class="hw-overlay">{"".join(overlay)}</g></svg>')
 
 if __name__ == '__main__':
     ap = argparse.ArgumentParser()
-    ap.add_argument('--out', default=str(Path(__file__).resolve().parent.parent / 'next/components/hermit-walk/hermit-walk.svg'))
+    ap.add_argument('--out', default=str(Path(__file__).resolve().parent.parent / 'src/components/hermit-walk/hermit-walk.svg'))
     out = Path(ap.parse_args().out)
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(svg, encoding='utf-8')

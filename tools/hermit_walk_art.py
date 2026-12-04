@@ -2,7 +2,7 @@
 """Generate the Hermit Walk illustration: an isometric, city-independent European old town,
 a winding pedestrian route with four story stages, and an articulated Hermit character.
 
-Output: src/components/hermit-walk/hermit-walk.svg  (an <svg> element, inlined into the page)
+Output: src/components/hermit-walk/town/hermit-walk-town.svg (kept since Task 06.1; the homepage walk uses tools/hermit_street_art.py)
 
 Everything on the ground (streets, route, markers) sits in .hw-ground; every standing object sits
 in .hw-objects sorted back-to-front by data-d (its ground y). The component inserts the Hermit into
@@ -721,7 +721,7 @@ svg = (f'<svg xmlns="http://www.w3.org/2000/svg" class="hw-svg" viewBox="0 0 {W}
 svg = svg.replace('<g class="hw-hermit" data-d="0" transform="translate(0 0)">', f'<g class="hw-hermit" data-d="{y0:.1f}" transform="translate({x0:.1f} {y0:.1f}) scale(1.12)">')
 cx_, cy_ = at(F_JOIN)
 svg = svg.replace('<g class="hw-companion" data-d="0" transform="translate(0 0)">', f'<g class="hw-companion" data-d="{cy_:.1f}" data-join="{F_JOIN:.4f}" transform="translate({cx_:.1f} {cy_:.1f}) scale(-1.06 1.06)">')
-out = Path(__file__).resolve().parent.parent / 'src/components/hermit-walk/hermit-walk.svg'
+out = Path(__file__).resolve().parent.parent / 'src/components/hermit-walk/town/hermit-walk-town.svg'   # Task 06.1: kept as a source; the homepage uses the street
 out.parent.mkdir(parents=True, exist_ok=True)
 out.write_text(svg, encoding='utf-8')
 print(f'{out} {len(svg) // 1024} KB, route {TOTAL:.0f}px, {len(objects)} objects')

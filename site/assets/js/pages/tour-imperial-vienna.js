@@ -1,10 +1,96 @@
 import { DCLogic, mount } from '../dc.js';
-const HG_INDEX = [{"badge": "IV", "title": "Imperial Vienna", "sub": "Tour · Vienna · 1 h 30 – 2 h 30 · €6.99", "href": "/tours/imperial-vienna/", "keys": "imperial history habsburg hofburg opera tour walk"}, {"badge": "VIE", "title": "Vienna", "sub": "City · Austria · available now", "href": "/cities/vienna/", "keys": "wien vienna austria city"}, {"badge": "PRG", "title": "Prague", "sub": "City · Czechia · coming soon", "href": "/cities/#prague", "keys": "prague praha czech"}, {"badge": "BTS", "title": "Bratislava", "sub": "City · Slovakia · coming soon", "href": "/cities/#bratislava", "keys": "bratislava slovakia"}, {"badge": "BUD", "title": "Budapest", "sub": "City · Hungary · coming soon", "href": "/cities/#budapest", "keys": "budapest hungary"}, {"badge": "LJU", "title": "Ljubljana", "sub": "City · Slovenia · coming soon", "href": "/cities/#ljubljana", "keys": "ljubljana slovenia"}, {"badge": "ZAG", "title": "Zagreb", "sub": "City · Croatia · coming soon", "href": "/cities/#zagreb", "keys": "zagreb croatia"}, {"badge": "KRK", "title": "Kraków", "sub": "City · Poland · coming soon", "href": "/cities/#krakow", "keys": "krakow kraków poland"}];
 const SENT = ["Welcome to the Vienna State Opera, the first stop of Imperial Vienna.", "This was the first great building on the new Ringstrasse, and it opened in May 1869 with Mozart's Don Giovanni.", "The Viennese were not impressed.", "The street in front was raised after building began, so the house seemed to sink, and people mocked it as a sunken box.", "Now turn toward the Ring. On the way to the Secession, you'll hear how Mozart actually paid his rent."];
-const STARTS = []; (function () { let n = 0; SENT.forEach((s) => { STARTS.push(n); n += s.length + 1; }); })();
-const TOTAL = SENT.join(' ').length;
-const DUR = 38;
-const fmt = (s) => Math.floor(s / 60) + ':' + String(Math.round(s % 60)).padStart(2, '0');
+/* ---- Demo player (src/components/demo-player/demo-player.js): the phone demos on Home, How it works and tour pages ----
+ * Reads the demo sentences (SENT, rendered from the demo tour record) with the device's voice. One implementation for every phone:
+ * - starts only on request (play button or "Try the audio demo"), never on load or scroll;
+ * - one voice at a time: starting a demo stops any other demo, and a playing <audio>/<video> stops the demo;
+ * - leaving the page (a link, the language switch, closing the tab) stops the voice (pagehide);
+ * - a missing or failing voice ends with a message and the How it works link (noVoice);
+ * - a polite status line announces play / pause / end / failure only; the caption itself is not a live region,
+ *   so screen readers do not read each sentence over the device voice.
+ * Usage in a page component: constructor → HG_DEMO.init(this); renderVals → ...HG_DEMO.vals(this, {play: '…', end: '…'}).
+ */
+const HG_DEMO = (function () {
+  const live = [];
+  const STARTS = []; (function () { let n = 0; SENT.forEach((s) => { STARTS.push(n); n += s.length + 1; }); })();
+  const TOTAL = Math.max(1, SENT.join(' ').length);
+  const synthOf = () => { try { return (typeof window !== 'undefined' && window.speechSynthesis) || null; } catch (e) { return null; } };
+  function halt(c, status) { c._u = null; if (c.state.playing) c.setState({ playing: false, status: status || 'paused' }); }
+  function stopAll(except) {
+    live.forEach((c) => { if (c !== except) halt(c); });
+    if (!except) { const s = synthOf(); try { if (s) s.cancel(); } catch (e) {} }
+  }
+  if (typeof window !== 'undefined') {
+    window.addEventListener('pagehide', () => stopAll(null));
+    // another sound on the page (a sample, a video) takes over: the demo pauses
+    document.addEventListener('play', (e) => { if (e.target && /^(AUDIO|VIDEO)$/.test(e.target.tagName)) stopAll(null); }, true);
+  }
+  function speakFrom(c, idx) {
+    const synth = synthOf();
+    c._u = null;
+    if (!synth || typeof SpeechSynthesisUtterance === 'undefined') { c.setState({ playing: false, noVoice: true, status: 'novoice', sent: idx, prog: STARTS[idx] / TOTAL }); return; }
+    stopAll(c);
+    synth.cancel();
+    const text = SENT.slice(idx).join(' ');
+    const base = STARTS[idx];
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'en-GB'; u.rate = 0.96; u.pitch = 0.95;
+    const voices = synth.getVoices() || [];
+    const v = voices.find((x) => /en-GB/i.test(x.lang) && /natural|google|daniel|serena|arthur/i.test(x.name)) || voices.find((x) => /en-GB/i.test(x.lang)) || voices.find((x) => /^en/i.test(x.lang));
+    if (v) u.voice = v;
+    u.onboundary = (e) => {
+      if (c._u !== u) return;
+      const abs = base + (e.charIndex || 0);
+      let si = 0;
+      for (let k = 0; k < STARTS.length; k++) if (abs >= STARTS[k]) si = k;
+      if (si !== c.state.sent || Math.abs(abs / TOTAL - c.state.prog) > 0.004) c.setState({ sent: si, prog: abs / TOTAL });
+    };
+    u.onend = () => { if (c._u !== u) return; c._u = null; c.setState({ playing: false, status: 'ended', sent: -1, prog: 1 }); };
+    // a voice that fails to play (no voices, blocked audio) ends the demo with a way on; a stop by the visitor is no failure
+    u.onerror = (e) => { if (c._u !== u || (e && (e.error === 'interrupted' || e.error === 'canceled'))) return; c._u = null; c.setState({ playing: false, noVoice: true, status: 'novoice' }); };
+    c._u = u;
+    c.setState({ playing: true, status: 'playing', sent: idx, prog: base / TOTAL });
+    synth.speak(u);
+  }
+  // Task 06.1: the device voice cannot reliably resume mid-sentence, so a pause goes back to the start of the sentence
+  // and the controls say so (status line, button label); the bar shows that place too
+  function stop(c) {
+    c._u = null;
+    const s = synthOf(); try { if (s) s.cancel(); } catch (e) {}
+    const i = c.state.sent < 0 ? 0 : c.state.sent;
+    c.setState({ playing: false, status: 'paused', prog: c.state.prog >= 1 ? 1 : STARTS[i] / TOTAL });
+  }
+  return {
+    init(c) {
+      Object.assign(c.state, { playing: false, sent: -1, prog: 0, status: '' });
+      live.push(c);
+    },
+    speakFrom: speakFrom,
+    stop: stop,
+    from(c) { return (c.state.sent < 0 || c.state.prog >= 1) ? 0 : c.state.sent; },
+    vals(c, t) {
+      const s = c.state;
+      const cur = s.sent < 0 ? 0 : s.sent;
+      const prog = Math.min(1, Math.max(0, s.prog || 0));
+      return {
+        playing: s.playing,
+        paused: !s.playing,
+        playLabel: s.playing ? 'Pause the story' : (s.sent >= 0 && s.prog < 1 && !s.noVoice ? 'Continue from the start of sentence {i}'.replace('{i}', String(cur + 1)) : t.play),
+        togglePlay: () => { if (c.state.playing) stop(c); else speakFrom(c, HG_DEMO.from(c)); },
+        // previous / next sentence: while playing they jump and keep playing; while paused they only move the place
+        back: () => { const i = Math.max(0, cur - 1); if (c.state.playing) speakFrom(c, i); else c.setState({ sent: i, prog: STARTS[i] / TOTAL }); },
+        fwd: () => { const i = Math.min(SENT.length - 1, cur + 1); if (c.state.playing) speakFrom(c, i); else c.setState({ sent: i, prog: STARTS[i] / TOTAL }); },
+        progPct: Math.round(prog * 100),
+        // where the story is: a sentence count, not a clock (the device voice sets the real length)
+        posLabel: 'Sentence {i} of {n}'.replace('{i}', String(s.sent < 0 ? (prog >= 1 ? SENT.length : 1) : cur + 1)).replace('{n}', String(SENT.length)),
+        noVoice: !!s.noVoice,
+        caption: s.noVoice ? (t.fail || 'Your browser cannot read the demo aloud. How it works shows what the app does.') : s.sent >= 0 ? SENT[s.sent] : (prog >= 1 ? t.end : 'Press play to hear stop 1. This preview is read by your device\'s voice; the app plays the recorded narration.'),
+        demoStatus: s.status === 'playing' ? 'Playing the demo.' : s.status === 'paused' ? 'Demo paused. Play continues from the start of this sentence.' : s.status === 'ended' ? 'Demo finished.' : s.status === 'novoice' ? 'Your browser cannot read the demo aloud.' : ''
+      };
+    }
+  };
+})();
+/* ---- end Demo player ---- */
 const HG_NAV = {
   labels: {"menu": "Menu", "close": "Close"},
   init(c) {
@@ -38,65 +124,14 @@ class Component extends DCLogic {
   constructor(props) {
     super(props);
     HG_NAV.init(this);
-    this.state = { menuOpen: false, q: '', focus: false, playing: false, sent: -1, prog: 0 };
-  }
-  speakFrom(idx) {
-    const synth = (typeof window !== 'undefined') ? window.speechSynthesis : null;
-    this._u = null;
-    if (!synth || typeof SpeechSynthesisUtterance === 'undefined') { this.setState({ playing: true, sent: idx, prog: STARTS[idx] / TOTAL }); return; }
-    synth.cancel();
-    const text = SENT.slice(idx).join(' ');
-    const base = STARTS[idx];
-    const u = new SpeechSynthesisUtterance(text);
-    u.lang = 'en-GB'; u.rate = 0.96; u.pitch = 0.95;
-    const voices = synth.getVoices() || [];
-    const v = voices.find((x) => /en-GB/i.test(x.lang) && /natural|google|daniel|serena|arthur/i.test(x.name)) || voices.find((x) => /en-GB/i.test(x.lang)) || voices.find((x) => /^en/i.test(x.lang));
-    if (v) u.voice = v;
-    u.onboundary = (e) => {
-      if (this._u !== u) return;
-      const abs = base + (e.charIndex || 0);
-      let si = 0;
-      for (let k = 0; k < STARTS.length; k++) if (abs >= STARTS[k]) si = k;
-      this.setState({ sent: si, prog: abs / TOTAL });
-    };
-    u.onend = () => { if (this._u !== u) return; this._u = null; this.setState({ playing: false, sent: -1, prog: 1 }); };
-    this._u = u;
-    this.setState({ playing: true, sent: idx, prog: base / TOTAL });
-    synth.speak(u);
-  }
-  stopSpeech() {
-    this._u = null;
-    try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) {}
+    this.state = { menuOpen: false };
+    HG_DEMO.init(this);
   }
   renderVals() {
     const s = this.state;
-    const q = s.q || '';
-    const t = q.trim().toLowerCase();
-    const raw = t ? HG_INDEX.filter((it) => t.split(/\s+/).every((w) => (it.title + ' ' + it.sub + ' ' + it.keys).toLowerCase().indexOf(w) !== -1)) : HG_INDEX.slice(0, 3);
-    const results = raw.map((r) => ({ ...r, go: () => this.setState({ focus: false }) }));
-    const cur = s.sent < 0 ? 0 : s.sent;
-    const prog = Math.min(1, Math.max(0, s.prog || 0));
     return {
       ...HG_NAV.vals(this),
-      q: q,
-      onQ: (e) => this.setState({ q: e.target.value, focus: true }),
-      onFocus: () => { clearTimeout(this._bt); this.setState({ focus: true }); },
-      onBlur: () => { this._bt = setTimeout(() => this.setState({ focus: false }), 180); },
-      showPop: s.focus,
-      showPopStr: s.focus ? 'true' : 'false',
-      popLabel: t ? (raw.length + (raw.length === 1 ? ' result' : ' results')) : 'Popular right now',
-      results: results,
-      noResults: !!t && raw.length === 0,
-      playing: s.playing,
-      paused: !s.playing,
-      playLabel: s.playing ? 'Pause the story' : "Play the story of stop 1, Vienna State Opera",
-      togglePlay: () => { if (this.state.playing) { this.stopSpeech(); this.setState({ playing: false }); } else { const from = (this.state.sent < 0 || this.state.prog >= 1) ? 0 : this.state.sent; this.speakFrom(from); } },
-      back: () => { const i = Math.max(0, cur - 1); if (this.state.playing) this.speakFrom(i); else this.setState({ sent: i, prog: STARTS[i] / TOTAL }); },
-      fwd: () => { const i = Math.min(SENT.length - 1, cur + 1); if (this.state.playing) this.speakFrom(i); else this.setState({ sent: i, prog: STARTS[i] / TOTAL }); },
-      progPct: Math.round(prog * 100),
-      elapsed: fmt(prog * DUR),
-      total: fmt(DUR),
-      caption: s.sent >= 0 ? SENT[s.sent] : (prog >= 1 ? "That was stop 1. In the app, the story of stop 2 starts when you reach the Secession." : 'Press play to hear stop 1. This preview is read by your device\'s voice; the app plays the recorded narration.'),
+      ...HG_DEMO.vals(this, { play: "Play the story of stop 1, Vienna State Opera", end: "That was stop 1. In the app, the story of stop 2 starts when you reach the Secession." }),
       askPlanned: !!this.props.askPlanned, pmCls: this.props.oneFont ? 'pm one-font' : 'pm',
       showReviews: !!this.props.showReviews
     };

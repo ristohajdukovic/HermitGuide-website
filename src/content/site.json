@@ -63,6 +63,12 @@
     "interest": {
       "min_themes": 3,
       "tours_per_theme": 3
+    },
+    "board": {
+      "live_max": 4,
+      "live_max_mobile": 2,
+      "long_name": 16,
+      "soon_max": 6
     }
   }
 }

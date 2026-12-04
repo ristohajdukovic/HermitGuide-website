@@ -1,0 +1,275 @@
+{
+ "1440x900": {
+  "section_h": 2562,
+  "size": {
+   "stage": [
+    677,
+    783
+   ],
+   "hermit_px": 129,
+   "companion_px": 122,
+   "hermit_share": 0.165,
+   "zoom": 1.566,
+   "visible_art_y": [
+    100,
+    600
+   ]
+  },
+  "steps": {
+   "1": {
+    "active_px": 670,
+    "readable_while_active_px": 630,
+    "together_px": 630
+   },
+   "2": {
+    "active_px": 450,
+    "readable_while_active_px": 400,
+    "together_px": 280
+   },
+   "3": {
+    "active_px": 450,
+    "readable_while_active_px": 410,
+    "together_px": 270
+   },
+   "4": {
+    "active_px": 1120,
+    "readable_while_active_px": 410,
+    "together_px": 220
+   }
+  }
+ },
+ "1440x700": {
+  "section_h": 2114,
+  "size": {
+   "stage": [
+    677,
+    583
+   ],
+   "hermit_px": 96,
+   "companion_px": 91,
+   "hermit_share": 0.165,
+   "zoom": 1.166,
+   "visible_art_y": [
+    100,
+    600
+   ]
+  },
+  "steps": {
+   "1": {
+    "active_px": 520,
+    "readable_while_active_px": 470,
+    "together_px": 470
+   },
+   "2": {
+    "active_px": 350,
+    "readable_while_active_px": 290,
+    "together_px": 220
+   },
+   "3": {
+    "active_px": 350,
+    "readable_while_active_px": 300,
+    "together_px": 220
+   },
+   "4": {
+    "active_px": 910,
+    "readable_while_active_px": 300,
+    "together_px": 150
+   }
+  }
+ },
+ "1180x800": {
+  "section_h": 2334,
+  "size": {
+   "stage": [
+    618,
+    683
+   ],
+   "hermit_px": 112,
+   "companion_px": 107,
+   "hermit_share": 0.165,
+   "zoom": 1.366,
+   "visible_art_y": [
+    100,
+    600
+   ]
+  },
+  "steps": {
+   "1": {
+    "active_px": 600,
+    "readable_while_active_px": 550,
+    "together_px": 550
+   },
+   "2": {
+    "active_px": 400,
+    "readable_while_active_px": 340,
+    "together_px": 250
+   },
+   "3": {
+    "active_px": 400,
+    "readable_while_active_px": 350,
+    "together_px": 240
+   },
+   "4": {
+    "active_px": 1010,
+    "readable_while_active_px": 350,
+    "together_px": 180
+   }
+  }
+ },
+ "768x1024": {
+  "section_h": 1593,
+  "size": {
+   "stage": [
+    768,
+    300
+   ],
+   "hermit_px": 74,
+   "companion_px": 70,
+   "hermit_share": 0.247,
+   "zoom": 0.9,
+   "visible_art_y": [
+    231,
+    565
+   ]
+  },
+  "steps": {
+   "1": {
+    "active_px": 240,
+    "readable_while_active_px": 240,
+    "together_px": 210
+   },
+   "2": {
+    "active_px": 310,
+    "readable_while_active_px": 310,
+    "together_px": 240
+   },
+   "3": {
+    "active_px": 180,
+    "readable_while_active_px": 180,
+    "together_px": 110
+   },
+   "4": {
+    "active_px": 1100,
+    "readable_while_active_px": 320,
+    "together_px": 230
+   }
+  }
+ },
+ "390x844": {
+  "section_h": 1582,
+  "size": {
+   "stage": [
+    390,
+    287
+   ],
+   "hermit_px": 63,
+   "companion_px": 59,
+   "hermit_share": 0.218,
+   "zoom": 0.76,
+   "visible_art_y": [
+    201,
+    579
+   ]
+  },
+  "steps": {
+   "1": {
+    "active_px": 240,
+    "readable_while_active_px": 240,
+    "together_px": 220
+   },
+   "2": {
+    "active_px": 240,
+    "readable_while_active_px": 240,
+    "together_px": 170
+   },
+   "3": {
+    "active_px": 190,
+    "readable_while_active_px": 190,
+    "together_px": 110
+   },
+   "4": {
+    "active_px": 960,
+    "readable_while_active_px": 240,
+    "together_px": 160
+   }
+  }
+ },
+ "360x640": {
+  "section_h": 1569,
+  "size": {
+   "stage": [
+    360,
+    218
+   ],
+   "hermit_px": 63,
+   "companion_px": 59,
+   "hermit_share": 0.287,
+   "zoom": 0.76,
+   "visible_art_y": [
+    263,
+    550
+   ]
+  },
+  "steps": {
+   "1": {
+    "active_px": 270,
+    "readable_while_active_px": 210,
+    "together_px": 210
+   },
+   "2": {
+    "active_px": 210,
+    "readable_while_active_px": 170,
+    "together_px": 130
+   },
+   "3": {
+    "active_px": 190,
+    "readable_while_active_px": 170,
+    "together_px": 120
+   },
+   "4": {
+    "active_px": 800,
+    "readable_while_active_px": 180,
+    "together_px": 110
+   }
+  }
+ },
+ "844x390": {
+  "section_h": 1550,
+  "size": {
+   "stage": [
+    378,
+    297
+   ],
+   "hermit_px": 63,
+   "companion_px": 59,
+   "hermit_share": 0.211,
+   "zoom": 0.76,
+   "visible_art_y": [
+    192,
+    583
+   ]
+  },
+  "steps": {
+   "1": {
+    "active_px": 340,
+    "readable_while_active_px": 160,
+    "together_px": 160
+   },
+   "2": {
+    "active_px": 250,
+    "readable_while_active_px": 110,
+    "together_px": 110
+   },
+   "3": {
+    "active_px": 250,
+    "readable_while_active_px": 110,
+    "together_px": 110
+   },
+   "4": {
+    "active_px": 610,
+    "readable_while_active_px": 120,
+    "together_px": 70
+   }
+  }
+ }
+}

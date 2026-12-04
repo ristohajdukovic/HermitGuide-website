@@ -1,8 +1,20 @@
 {
  "about": "Uploads the canvas pages load, with the sha256 the canvas reports for each upload (list_assets source_sha256). Checked by tools/canvas_assets.py check.",
  "assets": {
-  "2d6760a5744120b57b552d1958c00a1e": {"file": "src/css/site.css", "sha256": "7f29e5ed262215c72789af1e2da43ea02f14d355f391b2c3fbd209ec22460833", "uploaded": "2026-12-03 (Task 05.1)"},
-  "5020b519fdf0ad78a6e92fb08615cc73": {"file": "src/components/hermit-walk/hermit-walk.svg", "sha256": "1b26d1acdb3769f74bb1b1d0c9b739cd876895d0a9dd42ab0ed534a05ab4a1ef", "uploaded": "2026-12-02"},
-  "772d5becbd8ed4de3e480e780a5aaabc": {"file": "src/img/hermit-guide-icon.svg", "sha256": "4ff3280bbac617558a3b75ec3245ba731dfe98bee4ea3d015bcb1e78312d9ef5", "uploaded": "2026-12-01"}
+  "772d5becbd8ed4de3e480e780a5aaabc": {
+   "file": "src/img/hermit-guide-icon.svg",
+   "sha256": "4ff3280bbac617558a3b75ec3245ba731dfe98bee4ea3d015bcb1e78312d9ef5",
+   "uploaded": "2026-12-01"
+  },
+  "44a27bdb2c677f8bddf8dbd5115fc30e": {
+   "file": "src/css/site.css",
+   "sha256": "bd111442f22335096a1a4ccf0b955c7ffc55fd14d17738a2baf8afdc08326f00",
+   "uploaded": "2026-12-04 (Task 06.1)"
+  },
+  "7b4611e2b95730090f251eb7a48a4f15": {
+   "file": "src/components/hermit-walk/hermit-walk.svg",
+   "sha256": "ffa119b8bb7c5432318f277e9cbc069fe7cb37acae2413ec68ee7fab9ca7f373",
+   "uploaded": "2026-12-04 (Task 06.1)"
+  }
  }
 }

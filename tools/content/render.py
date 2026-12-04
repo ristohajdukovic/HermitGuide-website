@@ -717,38 +717,62 @@ class Renderer:
     def board_soon(self):
         return [d for d in self.cat.destinations if d['publication'] == 'published' and d['_status'] == 'coming_soon']
 
+    def board_available(self):
+        """every available destination with a page, in catalogue order (the count behind All destinations)"""
+        return [d for d in self.cat.destinations if d['publication'] == 'published' and d['_status'] == 'available' and d['_page']]
+
     def board_v2(self):
-        live, soon = self.board_live(), self.board_soon()
+        """Task 06.1: up to live_max entries on desktop (default 4), the first two on phones (CSS); an All destinations
+        link whenever available destinations are not shown; long names as one line of board type instead of five rows
+        of tiles; at most soon_max upcoming names, then +N more (the link leads to the city list)."""
+        hp = (self.cat.site.get('homepage') or {}).get('board') or {}
+        live, soon, avail = self.board_live(), self.board_soon(), self.board_available()
+        long_at = int(hp.get('long_name', 16))
+        soon_max = int(hp.get('soon_max', 6))
+        mobile_max = int(hp.get('live_max_mobile', 2))
         abc = 'ABCDEFGHIKLMNOPRSTUVWZ'
         out = ''
-        for d in live:
+        for idx, d in enumerate(live):
             name = self.L(d['name'])
             rnd = random.Random(7)
-            words = re.findall(r'[^\s-]+-?', name.upper())        # wrap between words and after hyphens
-            i = 0
-            tiles = ''
-            for w in words:
-                t = ''
-                for ch in w:
-                    a, b, c = rnd.sample([x for x in abc if x != ch], 3)
-                    t += (f'<span class="sf sf-xl fx" style="--i:{min(i, 14)}"><span class="h t"><b>{esc(ch)}</b></span><span class="h u"><b>{esc(ch)}</b></span>'
-                          + ''.join(f'<span class="h t ft ft{k}"><b>{x}</b></span>' for k, x in enumerate([ch, a, b, c]))
-                          + ''.join(f'<span class="h u fb fb{k}"><b>{x}</b></span>' for k, x in enumerate([a, b, c, ch])) + '</span>')
-                    i += 1
-                tiles += f'<span class="sfw">{t}</span>'
             word = lambda w: '<span class="sfw">' + ''.join(f'<span class="sf sf-m"><b>{c}</b></span>' for c in w) + '</span>'
             cta = self.ui('board.cta').split(' ')
-            long_ = ' depb-long' if len(name) > 14 else ''
-            out += (f'<a class="depb-e live{long_}" href="{self.href("destination", d["id"])}" aria-label="{esc_attr(self.ui("board.live_label", name=name))}">\n'
+            cls = 'depb-e live'
+            if idx >= mobile_max:
+                cls += ' depb-wide'                                    # shown from 721px up
+            if len(name) > long_at:                                    # compact: one line of board type, wraps naturally
+                cls += ' depb-long'
+                tiles = f'<span class="depb-name-txt">{esc(name.upper())}</span>'
+            else:
+                words = re.findall(r'[^\s-]+-?', name.upper())       # wrap between words and after hyphens
+                i, tiles = 0, ''
+                for w in words:
+                    t = ''
+                    for ch in w:
+                        a, b, c = rnd.sample([x for x in abc if x != ch], 3)
+                        t += (f'<span class="sf sf-xl fx" style="--i:{min(i, 14)}"><span class="h t"><b>{esc(ch)}</b></span><span class="h u"><b>{esc(ch)}</b></span>'
+                              + ''.join(f'<span class="h t ft ft{k}"><b>{x}</b></span>' for k, x in enumerate([ch, a, b, c]))
+                              + ''.join(f'<span class="h u fb fb{k}"><b>{x}</b></span>' for k, x in enumerate([a, b, c, ch])) + '</span>')
+                        i += 1
+                    tiles += f'<span class="sfw">{t}</span>'
+            out += (f'<a class="{cls}" href="{self.href("destination", d["id"])}" aria-label="{esc_attr(self.ui("board.live_label", name=name))}">\n'
                     f'<span class="depb-row" aria-hidden="true"><span class="sfl depb-name">{tiles}</span>'
                     f'<span class="sfl depb-cta">{"".join(word(w) for w in cta)}</span></span>\n</a>\n')
+        hidden_desk, hidden_phone = len(avail) > len(live), len(avail) > min(len(live), mobile_max)
+        if hidden_phone:
+            n = len(avail)
+            out += (f'<a class="depb-all{"" if hidden_desk else " depb-all-phone"}" href="{self.cat.static_link("PM-Cities")}" aria-label="{esc_attr(self.ui("board.all_label", n=n))}">'
+                    f'<span class="depb-all-t">{esc(self.ui("board.all"))}</span><span class="mono depb-all-n" aria-hidden="true">{esc(self.ui("board.all_count", n=n))}</span>'
+                    f'<span class="depb-all-a" aria-hidden="true">→</span></a>\n')
         if out:
             out = f'<div class="depb-lives">\n{out}</div>\n'
         if soon:
             names = [self.L(d['name']) for d in soon]
+            shown = names[:soon_max]
+            more = f' <span class="depb-more">{esc(self.ui("board.soon_more", n=len(names) - len(shown)))}</span>' if len(names) > len(shown) else ''
             out += (f'<a class="depb-e next" href="{self.cat.static_link("PM-Cities")}" aria-label="{esc_attr(self.ui("board.soon_label", list=self.f.join(names, self.loc)))}">'
                     f'<span class="depb-soon"><span class="mono depb-k">{esc(self.ui("status.coming_soon"))}</span>'
-                    f'<span class="depb-c">{esc(" · ".join(names))}</span></span></a>')
+                    f'<span class="depb-c">{esc(" · ".join(shown))}{more}</span></span></a>')
         return out.rstrip('\n')
 
     # ---------------------------------------------------------------------------------------------- phone

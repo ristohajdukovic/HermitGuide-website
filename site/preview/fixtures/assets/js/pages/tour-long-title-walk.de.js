@@ -14,8 +14,6 @@ const HG_DEMO = (function () {
   const live = [];
   const STARTS = []; (function () { let n = 0; SENT.forEach((s) => { STARTS.push(n); n += s.length + 1; }); })();
   const TOTAL = Math.max(1, SENT.join(' ').length);
-  const DUR = 38;
-  const fmt = (s) => Math.floor(s / 60) + ':' + String(Math.round(s % 60)).padStart(2, '0');
   const synthOf = () => { try { return (typeof window !== 'undefined' && window.speechSynthesis) || null; } catch (e) { return null; } };
   function halt(c, status) { c._u = null; if (c.state.playing) c.setState({ playing: false, status: status || 'paused' }); }
   function stopAll(except) {
@@ -54,10 +52,13 @@ const HG_DEMO = (function () {
     c.setState({ playing: true, status: 'playing', sent: idx, prog: base / TOTAL });
     synth.speak(u);
   }
+  // Task 06.1: the device voice cannot reliably resume mid-sentence, so a pause goes back to the start of the sentence
+  // and the controls say so (status line, button label); the bar shows that place too
   function stop(c) {
     c._u = null;
     const s = synthOf(); try { if (s) s.cancel(); } catch (e) {}
-    c.setState({ playing: false, status: 'paused' });
+    const i = c.state.sent < 0 ? 0 : c.state.sent;
+    c.setState({ playing: false, status: 'paused', prog: c.state.prog >= 1 ? 1 : STARTS[i] / TOTAL });
   }
   return {
     init(c) {
@@ -74,17 +75,17 @@ const HG_DEMO = (function () {
       return {
         playing: s.playing,
         paused: !s.playing,
-        playLabel: s.playing ? 'Geschichte pausieren' : t.play,
+        playLabel: s.playing ? 'Geschichte pausieren' : (s.sent >= 0 && s.prog < 1 && !s.noVoice ? 'Ab dem Anfang von Satz {i} weiterhören'.replace('{i}', String(cur + 1)) : t.play),
         togglePlay: () => { if (c.state.playing) stop(c); else speakFrom(c, HG_DEMO.from(c)); },
         // previous / next sentence: while playing they jump and keep playing; while paused they only move the place
         back: () => { const i = Math.max(0, cur - 1); if (c.state.playing) speakFrom(c, i); else c.setState({ sent: i, prog: STARTS[i] / TOTAL }); },
         fwd: () => { const i = Math.min(SENT.length - 1, cur + 1); if (c.state.playing) speakFrom(c, i); else c.setState({ sent: i, prog: STARTS[i] / TOTAL }); },
         progPct: Math.round(prog * 100),
-        elapsed: fmt(prog * DUR),
-        total: fmt(DUR),
+        // where the story is: a sentence count, not a clock (the device voice sets the real length)
+        posLabel: 'Satz {i} von {n}'.replace('{i}', String(s.sent < 0 ? (prog >= 1 ? SENT.length : 1) : cur + 1)).replace('{n}', String(SENT.length)),
         noVoice: !!s.noVoice,
         caption: s.noVoice ? (t.fail || 'Dein Browser kann die Demo nicht vorlesen. Unter „So funktioniert’s“ siehst du, was die App kann.') : s.sent >= 0 ? SENT[s.sent] : (prog >= 1 ? t.end : 'Drück auf Play, um Station 1 zu hören. Diese Vorschau liest die Stimme deines Geräts vor, die App spielt die aufgenommene Erzählung.'),
-        demoStatus: s.status === 'playing' ? 'Die Demo läuft.' : s.status === 'paused' ? 'Demo pausiert.' : s.status === 'ended' ? 'Demo beendet.' : s.status === 'novoice' ? 'Dein Browser kann die Demo nicht vorlesen.' : ''
+        demoStatus: s.status === 'playing' ? 'Die Demo läuft.' : s.status === 'paused' ? 'Demo pausiert. Weiter geht es am Anfang dieses Satzes.' : s.status === 'ended' ? 'Demo beendet.' : s.status === 'novoice' ? 'Dein Browser kann die Demo nicht vorlesen.' : ''
       };
     }
   };

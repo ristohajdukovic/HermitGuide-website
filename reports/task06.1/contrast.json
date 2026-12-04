@@ -1,0 +1,6784 @@
+[
+ {
+  "font": "default",
+  "lang": "en",
+  "w": 1440,
+  "active_step": 1,
+  "cls": "mono walk-n",
+  "text": "01",
+  "size": 12,
+  "weight": 700,
+  "state": "active",
+  "ratio": 4.86,
+  "bg": [
+   193,
+   63,
+   41
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "default",
+  "lang": "en",
+  "w": 1440,
+  "active_step": 1,
+  "cls": "serif walk-t",
+  "text": "Bring someone along",
+  "size": 36,
+  "weight": 800,
+  "state": "active",
+  "ratio": 14.2,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 3.0,
+  "pass": true
+ },
+ {
+  "font": "default",
+  "lang": "en",
+  "w": 1440,
+  "active_step": 1,
+  "cls": "",
+  "text": "Share the walk, not your hea",
+  "size": 19,
+  "weight": 400,
+  "state": "active",
+  "ratio": 9.55,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "default",
+  "lang": "en",
+  "w": 1440,
+  "active_step": 1,
+  "cls": "walk-av",
+  "text": "Available on tours with comp",
+  "size": 14,
+  "weight": 400,
+  "state": "active",
+  "ratio": 9.17,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "default",
+  "lang": "en",
+  "w": 1440,
+  "active_step": 2,
+  "cls": "walk-prog-c is-done",
+  "text": "01",
+  "size": 10,
+  "weight": 700,
+  "state": "done",
+  "ratio": 6.79,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "default",
+  "lang": "en",
+  "w": 1440,
+  "active_step": 2,
+  "cls": "walk-prog-c is-on",
+  "text": "02",
+  "size": 10,
+  "weight": 700,
+  "state": "on",
+  "ratio": 5.24,
+  "bg": [
+   193,
+   63,
+   41
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "default",
+  "lang": "en",
+  "w": 1440,
+  "active_step": 2,
+  "cls": "walk-prog-c",
+  "text": "03",
+  "size": 10,
+  "weight": 700,
+  "state": "todo",
+  "ratio": 14.2,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "default",
+  "lang": "en",
+  "w": 1440,
+  "active_step": 2,
+  "cls": "walk-prog-c",
+  "text": "04",
+  "size": 10,
+  "weight": 700,
+  "state": "todo",
+  "ratio": 14.2,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "default",
+  "lang": "en",
+  "w": 1440,
+  "active_step": 2,
+  "cls": "walk-av",
+  "text": "Available on tours with comp",
+  "size": 14,
+  "weight": 400,
+  "state": "done",
+  "ratio": 10.85,
+  "bg": [
+   226,
+   216,
+   200
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "default",
+  "lang": "en",
+  "w": 1440,
+  "active_step": 2,
+  "cls": "mono walk-n",
+  "text": "02",
+  "size": 12,
+  "weight": 700,
+  "state": "active",
+  "ratio": 4.86,
+  "bg": [
+   193,
+   63,
+   41
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "default",
+  "lang": "en",
+  "w": 1440,
+  "active_step": 2,
+  "cls": "serif walk-t",
+  "text": "Set your pace",
+  "size": 36,
+  "weight": 800,
+  "state": "active",
+  "ratio": 14.2,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 3.0,
+  "pass": true
+ },
+ {
+  "font": "default",
+  "lang": "en",
+  "w": 1440,
+  "active_step": 2,
+  "cls": "",
+  "text": "Make the walk your own: stop",
+  "size": 19,
+  "weight": 400,
+  "state": "active",
+  "ratio": 9.55,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "default",
+  "lang": "en",
+  "w": 1440,
+  "active_step": 2,
+  "cls": "walk-av",
+  "text": "Narration lengths vary by to",
+  "size": 14,
+  "weight": 400,
+  "state": "active",
+  "ratio": 9.17,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "default",
+  "lang": "en",
+  "w": 1440,
+  "active_step": 2,
+  "cls": "mono walk-n",
+  "text": "03",
+  "size": 12,
+  "weight": 700,
+  "state": "inactive",
+  "ratio": 7.99,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "default",
+  "lang": "en",
+  "w": 1440,
+  "active_step": 2,
+  "cls": "serif walk-t",
+  "text": "Take a detour",
+  "size": 36,
+  "weight": 800,
+  "state": "inactive",
+  "ratio": 7.99,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 3.0,
+  "pass": true
+ },
+ {
+  "font": "default",
+  "lang": "en",
+  "w": 1440,
+  "active_step": 3,
+  "cls": "walk-prog-c is-done",
+  "text": "01",
+  "size": 10,
+  "weight": 700,
+  "state": "done",
+  "ratio": 6.79,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "default",
+  "lang": "en",
+  "w": 1440,
+  "active_step": 3,
+  "cls": "walk-prog-c is-done",
+  "text": "02",
+  "size": 10,
+  "weight": 700,
+  "state": "done",
+  "ratio": 6.79,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "default",
+  "lang": "en",
+  "w": 1440,
+  "active_step": 3,
+  "cls": "walk-prog-c is-on",
+  "text": "03",
+  "size": 10,
+  "weight": 700,
+  "state": "on",
+  "ratio": 5.24,
+  "bg": [
+   193,
+   63,
+   41
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "default",
+  "lang": "en",
+  "w": 1440,
+  "active_step": 3,
+  "cls": "walk-prog-c",
+  "text": "04",
+  "size": 10,
+  "weight": 700,
+  "state": "todo",
+  "ratio": 14.2,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "default",
+  "lang": "en",
+  "w": 1440,
+  "active_step": 3,
+  "cls": "walk-av",
+  "text": "Narration lengths vary by to",
+  "size": 14,
+  "weight": 400,
+  "state": "done",
+  "ratio": 12.13,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "default",
+  "lang": "en",
+  "w": 1440,
+  "active_step": 3,
+  "cls": "mono walk-n",
+  "text": "03",
+  "size": 12,
+  "weight": 700,
+  "state": "active",
+  "ratio": 4.86,
+  "bg": [
+   193,
+   63,
+   41
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "default",
+  "lang": "en",
+  "w": 1440,
+  "active_step": 3,
+  "cls": "serif walk-t",
+  "text": "Take a detour",
+  "size": 36,
+  "weight": 800,
+  "state": "active",
+  "ratio": 14.2,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 3.0,
+  "pass": true
+ },
+ {
+  "font": "default",
+  "lang": "en",
+  "w": 1440,
+  "active_step": 3,
+  "cls": "",
+  "text": "Something catch your eye? Yo",
+  "size": 19,
+  "weight": 400,
+  "state": "active",
+  "ratio": 9.55,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "default",
+  "lang": "en",
+  "w": 1440,
+  "active_step": 3,
+  "cls": "walk-av",
+  "text": "Optional detours on supporte",
+  "size": 14,
+  "weight": 400,
+  "state": "active",
+  "ratio": 9.17,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "default",
+  "lang": "en",
+  "w": 1440,
+  "active_step": 3,
+  "cls": "mono walk-n",
+  "text": "04",
+  "size": 12,
+  "weight": 700,
+  "state": "inactive",
+  "ratio": 7.99,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "default",
+  "lang": "en",
+  "w": 1440,
+  "active_step": 3,
+  "cls": "serif walk-t",
+  "text": "Ask the city",
+  "size": 36,
+  "weight": 800,
+  "state": "inactive",
+  "ratio": 7.99,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 3.0,
+  "pass": true
+ },
+ {
+  "font": "default",
+  "lang": "en",
+  "w": 1440,
+  "active_step": 4,
+  "cls": "walk-prog-c is-done",
+  "text": "01",
+  "size": 10,
+  "weight": 700,
+  "state": "done",
+  "ratio": 6.79,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "default",
+  "lang": "en",
+  "w": 1440,
+  "active_step": 4,
+  "cls": "walk-prog-c is-done",
+  "text": "02",
+  "size": 10,
+  "weight": 700,
+  "state": "done",
+  "ratio": 6.79,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "default",
+  "lang": "en",
+  "w": 1440,
+  "active_step": 4,
+  "cls": "walk-prog-c is-done",
+  "text": "03",
+  "size": 10,
+  "weight": 700,
+  "state": "done",
+  "ratio": 6.79,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "default",
+  "lang": "en",
+  "w": 1440,
+  "active_step": 4,
+  "cls": "walk-prog-c is-on",
+  "text": "04",
+  "size": 10,
+  "weight": 700,
+  "state": "on",
+  "ratio": 5.24,
+  "bg": [
+   193,
+   63,
+   41
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "default",
+  "lang": "en",
+  "w": 1440,
+  "active_step": 4,
+  "cls": "walk-av",
+  "text": "Optional detours on supporte",
+  "size": 14,
+  "weight": 400,
+  "state": "done",
+  "ratio": 10.94,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "default",
+  "lang": "en",
+  "w": 1440,
+  "active_step": 4,
+  "cls": "mono walk-n",
+  "text": "04",
+  "size": 12,
+  "weight": 700,
+  "state": "active",
+  "ratio": 4.86,
+  "bg": [
+   193,
+   63,
+   41
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "default",
+  "lang": "en",
+  "w": 1440,
+  "active_step": 4,
+  "cls": "serif walk-t",
+  "text": "Ask the city",
+  "size": 36,
+  "weight": 800,
+  "state": "active",
+  "ratio": 14.2,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 3.0,
+  "pass": true
+ },
+ {
+  "font": "default",
+  "lang": "en",
+  "w": 1440,
+  "active_step": 4,
+  "cls": "",
+  "text": "Curious about something? Ask",
+  "size": 19,
+  "weight": 400,
+  "state": "active",
+  "ratio": 9.55,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "default",
+  "lang": "en",
+  "w": 1440,
+  "active_step": 4,
+  "cls": "walk-av",
+  "text": "Available on supported tours",
+  "size": 14,
+  "weight": 400,
+  "state": "active",
+  "ratio": 9.17,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "default",
+  "lang": "en",
+  "w": 1440,
+  "cls": ".hero-note",
+  "text": "The demo uses your device\u2019s ",
+  "size": 14,
+  "state": "phone",
+  "ratio": 5.81,
+  "bg": [
+   243,
+   232,
+   212
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "default",
+  "lang": "en",
+  "w": 1440,
+  "cls": ".hero-ph .np-cap",
+  "text": "Press play to hear stop 1. T",
+  "size": 14,
+  "state": "phone",
+  "ratio": 12.6,
+  "bg": [
+   243,
+   232,
+   212
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "default",
+  "lang": "en",
+  "w": 1440,
+  "cls": ".hero-ph .np-bar + div .mono",
+  "text": "Sentence 1 of 5",
+  "size": 10,
+  "state": "phone",
+  "ratio": 6.55,
+  "bg": [
+   251,
+   246,
+   236
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "default",
+  "lang": "en",
+  "w": 1440,
+  "cls": ".hero-ph .np-cap",
+  "text": "Your browser cannot read the",
+  "state": "fallback",
+  "ratio": 12.6,
+  "bg": [
+   243,
+   232,
+   212
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "default",
+  "lang": "en",
+  "w": 1440,
+  "cls": ".hero-ph .np-how",
+  "text": "How it works",
+  "state": "fallback",
+  "ratio": 6.06,
+  "bg": [
+   251,
+   246,
+   236
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "default",
+  "lang": "en",
+  "w": 390,
+  "active_step": 1,
+  "cls": "walk-prog-c is-on",
+  "text": "01",
+  "size": 9,
+  "weight": 700,
+  "state": "on",
+  "ratio": 5.24,
+  "bg": [
+   193,
+   63,
+   41
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "default",
+  "lang": "en",
+  "w": 390,
+  "active_step": 1,
+  "cls": "walk-prog-c",
+  "text": "02",
+  "size": 9,
+  "weight": 700,
+  "state": "todo",
+  "ratio": 14.2,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "default",
+  "lang": "en",
+  "w": 390,
+  "active_step": 1,
+  "cls": "walk-prog-c",
+  "text": "03",
+  "size": 9,
+  "weight": 700,
+  "state": "todo",
+  "ratio": 14.2,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "default",
+  "lang": "en",
+  "w": 390,
+  "active_step": 1,
+  "cls": "walk-prog-c",
+  "text": "04",
+  "size": 9,
+  "weight": 700,
+  "state": "todo",
+  "ratio": 14.2,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "default",
+  "lang": "en",
+  "w": 390,
+  "active_step": 1,
+  "cls": "mono walk-n",
+  "text": "01",
+  "size": 12,
+  "weight": 700,
+  "state": "active",
+  "ratio": 4.82,
+  "bg": [
+   193,
+   63,
+   41
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "default",
+  "lang": "en",
+  "w": 390,
+  "active_step": 1,
+  "cls": "serif walk-t",
+  "text": "Bring someone along",
+  "size": 28,
+  "weight": 800,
+  "state": "active",
+  "ratio": 14.2,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 3.0,
+  "pass": true
+ },
+ {
+  "font": "default",
+  "lang": "en",
+  "w": 390,
+  "active_step": 1,
+  "cls": "",
+  "text": "Share the walk, not your hea",
+  "size": 17,
+  "weight": 400,
+  "state": "active",
+  "ratio": 9.55,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "default",
+  "lang": "en",
+  "w": 390,
+  "active_step": 1,
+  "cls": "walk-av",
+  "text": "Available on tours with comp",
+  "size": 14,
+  "weight": 400,
+  "state": "active",
+  "ratio": 9.17,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "default",
+  "lang": "en",
+  "w": 390,
+  "active_step": 1,
+  "cls": "serif walk-t",
+  "text": "Set your pace",
+  "size": 28,
+  "weight": 800,
+  "state": "inactive",
+  "ratio": 7.99,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 3.0,
+  "pass": true
+ },
+ {
+  "font": "default",
+  "lang": "en",
+  "w": 390,
+  "active_step": 2,
+  "cls": "walk-prog-c is-done",
+  "text": "01",
+  "size": 9,
+  "weight": 700,
+  "state": "done",
+  "ratio": 6.79,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "default",
+  "lang": "en",
+  "w": 390,
+  "active_step": 2,
+  "cls": "walk-prog-c is-on",
+  "text": "02",
+  "size": 9,
+  "weight": 700,
+  "state": "on",
+  "ratio": 5.24,
+  "bg": [
+   193,
+   63,
+   41
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "default",
+  "lang": "en",
+  "w": 390,
+  "active_step": 2,
+  "cls": "walk-prog-c",
+  "text": "03",
+  "size": 9,
+  "weight": 700,
+  "state": "todo",
+  "ratio": 14.2,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "default",
+  "lang": "en",
+  "w": 390,
+  "active_step": 2,
+  "cls": "walk-prog-c",
+  "text": "04",
+  "size": 9,
+  "weight": 700,
+  "state": "todo",
+  "ratio": 14.2,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "default",
+  "lang": "en",
+  "w": 390,
+  "active_step": 2,
+  "cls": "mono walk-n",
+  "text": "01",
+  "size": 12,
+  "weight": 700,
+  "state": "done",
+  "ratio": 5.1,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "default",
+  "lang": "en",
+  "w": 390,
+  "active_step": 2,
+  "cls": "serif walk-t",
+  "text": "Bring someone along",
+  "size": 28,
+  "weight": 800,
+  "state": "done",
+  "ratio": 10.36,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 3.0,
+  "pass": true
+ },
+ {
+  "font": "default",
+  "lang": "en",
+  "w": 390,
+  "active_step": 2,
+  "cls": "",
+  "text": "Share the walk, not your hea",
+  "size": 17,
+  "weight": 400,
+  "state": "done",
+  "ratio": 7.14,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "default",
+  "lang": "en",
+  "w": 390,
+  "active_step": 2,
+  "cls": "walk-av",
+  "text": "Available on tours with comp",
+  "size": 14,
+  "weight": 400,
+  "state": "done",
+  "ratio": 6.83,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "default",
+  "lang": "en",
+  "w": 390,
+  "active_step": 2,
+  "cls": "mono walk-n",
+  "text": "02",
+  "size": 12,
+  "weight": 700,
+  "state": "active",
+  "ratio": 4.86,
+  "bg": [
+   193,
+   63,
+   41
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "default",
+  "lang": "en",
+  "w": 390,
+  "active_step": 2,
+  "cls": "serif walk-t",
+  "text": "Set your pace",
+  "size": 28,
+  "weight": 800,
+  "state": "active",
+  "ratio": 14.2,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 3.0,
+  "pass": true
+ },
+ {
+  "font": "default",
+  "lang": "en",
+  "w": 390,
+  "active_step": 2,
+  "cls": "",
+  "text": "Make the walk your own: stop",
+  "size": 17,
+  "weight": 400,
+  "state": "active",
+  "ratio": 9.55,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "default",
+  "lang": "en",
+  "w": 390,
+  "active_step": 2,
+  "cls": "walk-av",
+  "text": "Narration lengths vary by to",
+  "size": 14,
+  "weight": 400,
+  "state": "active",
+  "ratio": 9.17,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "default",
+  "lang": "en",
+  "w": 390,
+  "active_step": 2,
+  "cls": "mono walk-n",
+  "text": "03",
+  "size": 12,
+  "weight": 700,
+  "state": "inactive",
+  "ratio": 7.99,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "default",
+  "lang": "en",
+  "w": 390,
+  "active_step": 2,
+  "cls": "serif walk-t",
+  "text": "Take a detour",
+  "size": 28,
+  "weight": 800,
+  "state": "inactive",
+  "ratio": 7.99,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 3.0,
+  "pass": true
+ },
+ {
+  "font": "default",
+  "lang": "en",
+  "w": 390,
+  "active_step": 3,
+  "cls": "walk-prog-c is-done",
+  "text": "01",
+  "size": 9,
+  "weight": 700,
+  "state": "done",
+  "ratio": 6.79,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "default",
+  "lang": "en",
+  "w": 390,
+  "active_step": 3,
+  "cls": "walk-prog-c is-done",
+  "text": "02",
+  "size": 9,
+  "weight": 700,
+  "state": "done",
+  "ratio": 6.79,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "default",
+  "lang": "en",
+  "w": 390,
+  "active_step": 3,
+  "cls": "walk-prog-c is-on",
+  "text": "03",
+  "size": 9,
+  "weight": 700,
+  "state": "on",
+  "ratio": 5.24,
+  "bg": [
+   193,
+   63,
+   41
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "default",
+  "lang": "en",
+  "w": 390,
+  "active_step": 3,
+  "cls": "walk-prog-c",
+  "text": "04",
+  "size": 9,
+  "weight": 700,
+  "state": "todo",
+  "ratio": 14.2,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "default",
+  "lang": "en",
+  "w": 390,
+  "active_step": 3,
+  "cls": "",
+  "text": "Make the walk your own: stop",
+  "size": 17,
+  "weight": 400,
+  "state": "done",
+  "ratio": 7.14,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "default",
+  "lang": "en",
+  "w": 390,
+  "active_step": 3,
+  "cls": "walk-av",
+  "text": "Narration lengths vary by to",
+  "size": 14,
+  "weight": 400,
+  "state": "done",
+  "ratio": 6.83,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "default",
+  "lang": "en",
+  "w": 390,
+  "active_step": 3,
+  "cls": "mono walk-n",
+  "text": "03",
+  "size": 12,
+  "weight": 700,
+  "state": "active",
+  "ratio": 4.86,
+  "bg": [
+   193,
+   63,
+   41
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "default",
+  "lang": "en",
+  "w": 390,
+  "active_step": 3,
+  "cls": "serif walk-t",
+  "text": "Take a detour",
+  "size": 28,
+  "weight": 800,
+  "state": "active",
+  "ratio": 14.2,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 3.0,
+  "pass": true
+ },
+ {
+  "font": "default",
+  "lang": "en",
+  "w": 390,
+  "active_step": 3,
+  "cls": "",
+  "text": "Something catch your eye? Yo",
+  "size": 17,
+  "weight": 400,
+  "state": "active",
+  "ratio": 9.55,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "default",
+  "lang": "en",
+  "w": 390,
+  "active_step": 3,
+  "cls": "walk-av",
+  "text": "Optional detours on supporte",
+  "size": 14,
+  "weight": 400,
+  "state": "active",
+  "ratio": 9.17,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "default",
+  "lang": "en",
+  "w": 390,
+  "active_step": 3,
+  "cls": "mono walk-n",
+  "text": "04",
+  "size": 12,
+  "weight": 700,
+  "state": "inactive",
+  "ratio": 7.99,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "default",
+  "lang": "en",
+  "w": 390,
+  "active_step": 3,
+  "cls": "serif walk-t",
+  "text": "Ask the city",
+  "size": 28,
+  "weight": 800,
+  "state": "inactive",
+  "ratio": 7.99,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 3.0,
+  "pass": true
+ },
+ {
+  "font": "default",
+  "lang": "en",
+  "w": 390,
+  "active_step": 3,
+  "cls": "",
+  "text": "Curious about something? Ask",
+  "size": 17,
+  "weight": 400,
+  "state": "inactive",
+  "ratio": 5.66,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "default",
+  "lang": "en",
+  "w": 390,
+  "active_step": 3,
+  "cls": "walk-av",
+  "text": "Available on supported tours",
+  "size": 14,
+  "weight": 400,
+  "state": "inactive",
+  "ratio": 5.45,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "default",
+  "lang": "en",
+  "w": 390,
+  "active_step": 4,
+  "cls": "walk-prog-c is-done",
+  "text": "01",
+  "size": 9,
+  "weight": 700,
+  "state": "done",
+  "ratio": 6.79,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "default",
+  "lang": "en",
+  "w": 390,
+  "active_step": 4,
+  "cls": "walk-prog-c is-done",
+  "text": "02",
+  "size": 9,
+  "weight": 700,
+  "state": "done",
+  "ratio": 6.79,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "default",
+  "lang": "en",
+  "w": 390,
+  "active_step": 4,
+  "cls": "walk-prog-c is-done",
+  "text": "03",
+  "size": 9,
+  "weight": 700,
+  "state": "done",
+  "ratio": 6.79,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "default",
+  "lang": "en",
+  "w": 390,
+  "active_step": 4,
+  "cls": "walk-prog-c is-on",
+  "text": "04",
+  "size": 9,
+  "weight": 700,
+  "state": "on",
+  "ratio": 5.24,
+  "bg": [
+   193,
+   63,
+   41
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "default",
+  "lang": "en",
+  "w": 390,
+  "active_step": 4,
+  "cls": "",
+  "text": "Something catch your eye? Yo",
+  "size": 17,
+  "weight": 400,
+  "state": "done",
+  "ratio": 7.14,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "default",
+  "lang": "en",
+  "w": 390,
+  "active_step": 4,
+  "cls": "walk-av",
+  "text": "Optional detours on supporte",
+  "size": 14,
+  "weight": 400,
+  "state": "done",
+  "ratio": 6.83,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "default",
+  "lang": "en",
+  "w": 390,
+  "active_step": 4,
+  "cls": "mono walk-n",
+  "text": "04",
+  "size": 12,
+  "weight": 700,
+  "state": "active",
+  "ratio": 4.86,
+  "bg": [
+   193,
+   63,
+   41
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "default",
+  "lang": "en",
+  "w": 390,
+  "active_step": 4,
+  "cls": "serif walk-t",
+  "text": "Ask the city",
+  "size": 28,
+  "weight": 800,
+  "state": "active",
+  "ratio": 14.2,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 3.0,
+  "pass": true
+ },
+ {
+  "font": "default",
+  "lang": "en",
+  "w": 390,
+  "active_step": 4,
+  "cls": "",
+  "text": "Curious about something? Ask",
+  "size": 17,
+  "weight": 400,
+  "state": "active",
+  "ratio": 9.55,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "default",
+  "lang": "en",
+  "w": 390,
+  "active_step": 4,
+  "cls": "walk-av",
+  "text": "Available on supported tours",
+  "size": 14,
+  "weight": 400,
+  "state": "active",
+  "ratio": 9.17,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "default",
+  "lang": "en",
+  "w": 390,
+  "cls": ".hero-note",
+  "text": "The demo uses your device\u2019s ",
+  "size": 14,
+  "state": "phone",
+  "ratio": 5.81,
+  "bg": [
+   243,
+   232,
+   212
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "default",
+  "lang": "en",
+  "w": 390,
+  "cls": ".hero-ph .np-cap",
+  "text": "Press play to hear stop 1. T",
+  "size": 14,
+  "state": "phone",
+  "ratio": 12.6,
+  "bg": [
+   243,
+   232,
+   212
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "default",
+  "lang": "en",
+  "w": 390,
+  "cls": ".hero-ph .np-bar + div .mono",
+  "text": "Sentence 1 of 5",
+  "size": 10,
+  "state": "phone",
+  "ratio": 6.55,
+  "bg": [
+   251,
+   246,
+   236
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "default",
+  "lang": "en",
+  "w": 390,
+  "cls": ".hero-ph .np-cap",
+  "text": "Your browser cannot read the",
+  "state": "fallback",
+  "ratio": 12.6,
+  "bg": [
+   243,
+   232,
+   212
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "default",
+  "lang": "en",
+  "w": 390,
+  "cls": ".hero-ph .np-how",
+  "text": "How it works",
+  "state": "fallback",
+  "ratio": 6.06,
+  "bg": [
+   251,
+   246,
+   236
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "default",
+  "lang": "/de",
+  "w": 1440,
+  "active_step": 1,
+  "cls": "mono walk-n",
+  "text": "01",
+  "size": 12,
+  "weight": 700,
+  "state": "active",
+  "ratio": 4.86,
+  "bg": [
+   193,
+   63,
+   41
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "default",
+  "lang": "/de",
+  "w": 1440,
+  "active_step": 1,
+  "cls": "serif walk-t",
+  "text": "Nimm jemanden mit",
+  "size": 36,
+  "weight": 800,
+  "state": "active",
+  "ratio": 14.2,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 3.0,
+  "pass": true
+ },
+ {
+  "font": "default",
+  "lang": "/de",
+  "w": 1440,
+  "active_step": 1,
+  "cls": "",
+  "text": "Teil den Spaziergang, nicht ",
+  "size": 19,
+  "weight": 400,
+  "state": "active",
+  "ratio": 9.55,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "default",
+  "lang": "/de",
+  "w": 1440,
+  "active_step": 1,
+  "cls": "walk-av",
+  "text": "Bei Touren mit Begleitfunkti",
+  "size": 14,
+  "weight": 400,
+  "state": "active",
+  "ratio": 9.17,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "default",
+  "lang": "/de",
+  "w": 1440,
+  "active_step": 2,
+  "cls": "walk-prog-c is-done",
+  "text": "01",
+  "size": 10,
+  "weight": 700,
+  "state": "done",
+  "ratio": 6.79,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "default",
+  "lang": "/de",
+  "w": 1440,
+  "active_step": 2,
+  "cls": "walk-prog-c is-on",
+  "text": "02",
+  "size": 10,
+  "weight": 700,
+  "state": "on",
+  "ratio": 5.24,
+  "bg": [
+   193,
+   63,
+   41
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "default",
+  "lang": "/de",
+  "w": 1440,
+  "active_step": 2,
+  "cls": "walk-prog-c",
+  "text": "03",
+  "size": 10,
+  "weight": 700,
+  "state": "todo",
+  "ratio": 14.2,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "default",
+  "lang": "/de",
+  "w": 1440,
+  "active_step": 2,
+  "cls": "walk-prog-c",
+  "text": "04",
+  "size": 10,
+  "weight": 700,
+  "state": "todo",
+  "ratio": 14.2,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "default",
+  "lang": "/de",
+  "w": 1440,
+  "active_step": 2,
+  "cls": "walk-av",
+  "text": "Bei Touren mit Begleitfunkti",
+  "size": 14,
+  "weight": 400,
+  "state": "done",
+  "ratio": 11.27,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "default",
+  "lang": "/de",
+  "w": 1440,
+  "active_step": 2,
+  "cls": "mono walk-n",
+  "text": "02",
+  "size": 12,
+  "weight": 700,
+  "state": "active",
+  "ratio": 4.86,
+  "bg": [
+   193,
+   63,
+   41
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "default",
+  "lang": "/de",
+  "w": 1440,
+  "active_step": 2,
+  "cls": "serif walk-t",
+  "text": "W\u00e4hle dein Tempo",
+  "size": 36,
+  "weight": 800,
+  "state": "active",
+  "ratio": 14.2,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 3.0,
+  "pass": true
+ },
+ {
+  "font": "default",
+  "lang": "/de",
+  "w": 1440,
+  "active_step": 2,
+  "cls": "",
+  "text": "Mach den Spaziergang zu dein",
+  "size": 19,
+  "weight": 400,
+  "state": "active",
+  "ratio": 9.55,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "default",
+  "lang": "/de",
+  "w": 1440,
+  "active_step": 2,
+  "cls": "walk-av",
+  "text": "Die Erz\u00e4hll\u00e4ngen sind je nac",
+  "size": 14,
+  "weight": 400,
+  "state": "active",
+  "ratio": 9.17,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "default",
+  "lang": "/de",
+  "w": 1440,
+  "active_step": 2,
+  "cls": "mono walk-n",
+  "text": "03",
+  "size": 12,
+  "weight": 700,
+  "state": "inactive",
+  "ratio": 7.99,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "default",
+  "lang": "/de",
+  "w": 1440,
+  "active_step": 2,
+  "cls": "serif walk-t",
+  "text": "Nimm einen Umweg",
+  "size": 36,
+  "weight": 800,
+  "state": "inactive",
+  "ratio": 7.99,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 3.0,
+  "pass": true
+ },
+ {
+  "font": "default",
+  "lang": "/de",
+  "w": 1440,
+  "active_step": 3,
+  "cls": "walk-prog-c is-done",
+  "text": "01",
+  "size": 10,
+  "weight": 700,
+  "state": "done",
+  "ratio": 6.79,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "default",
+  "lang": "/de",
+  "w": 1440,
+  "active_step": 3,
+  "cls": "walk-prog-c is-done",
+  "text": "02",
+  "size": 10,
+  "weight": 700,
+  "state": "done",
+  "ratio": 6.79,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "default",
+  "lang": "/de",
+  "w": 1440,
+  "active_step": 3,
+  "cls": "walk-prog-c is-on",
+  "text": "03",
+  "size": 10,
+  "weight": 700,
+  "state": "on",
+  "ratio": 5.24,
+  "bg": [
+   193,
+   63,
+   41
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "default",
+  "lang": "/de",
+  "w": 1440,
+  "active_step": 3,
+  "cls": "walk-prog-c",
+  "text": "04",
+  "size": 10,
+  "weight": 700,
+  "state": "todo",
+  "ratio": 14.2,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "default",
+  "lang": "/de",
+  "w": 1440,
+  "active_step": 3,
+  "cls": "walk-av",
+  "text": "Die Erz\u00e4hll\u00e4ngen sind je nac",
+  "size": 14,
+  "weight": 400,
+  "state": "done",
+  "ratio": 12.13,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "default",
+  "lang": "/de",
+  "w": 1440,
+  "active_step": 3,
+  "cls": "mono walk-n",
+  "text": "03",
+  "size": 12,
+  "weight": 700,
+  "state": "active",
+  "ratio": 4.86,
+  "bg": [
+   193,
+   63,
+   41
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "default",
+  "lang": "/de",
+  "w": 1440,
+  "active_step": 3,
+  "cls": "serif walk-t",
+  "text": "Nimm einen Umweg",
+  "size": 36,
+  "weight": 800,
+  "state": "active",
+  "ratio": 14.2,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 3.0,
+  "pass": true
+ },
+ {
+  "font": "default",
+  "lang": "/de",
+  "w": 1440,
+  "active_step": 3,
+  "cls": "",
+  "text": "F\u00e4llt dir etwas ins Auge? De",
+  "size": 19,
+  "weight": 400,
+  "state": "active",
+  "ratio": 9.55,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "default",
+  "lang": "/de",
+  "w": 1440,
+  "active_step": 3,
+  "cls": "walk-av",
+  "text": "Optionale Umwege bei unterst",
+  "size": 14,
+  "weight": 400,
+  "state": "active",
+  "ratio": 9.17,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "default",
+  "lang": "/de",
+  "w": 1440,
+  "active_step": 3,
+  "cls": "mono walk-n",
+  "text": "04",
+  "size": 12,
+  "weight": 700,
+  "state": "inactive",
+  "ratio": 7.99,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "default",
+  "lang": "/de",
+  "w": 1440,
+  "active_step": 3,
+  "cls": "serif walk-t",
+  "text": "Frag die Stadt",
+  "size": 36,
+  "weight": 800,
+  "state": "inactive",
+  "ratio": 7.99,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 3.0,
+  "pass": true
+ },
+ {
+  "font": "default",
+  "lang": "/de",
+  "w": 1440,
+  "active_step": 4,
+  "cls": "walk-prog-c is-done",
+  "text": "01",
+  "size": 10,
+  "weight": 700,
+  "state": "done",
+  "ratio": 6.79,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "default",
+  "lang": "/de",
+  "w": 1440,
+  "active_step": 4,
+  "cls": "walk-prog-c is-done",
+  "text": "02",
+  "size": 10,
+  "weight": 700,
+  "state": "done",
+  "ratio": 6.79,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "default",
+  "lang": "/de",
+  "w": 1440,
+  "active_step": 4,
+  "cls": "walk-prog-c is-done",
+  "text": "03",
+  "size": 10,
+  "weight": 700,
+  "state": "done",
+  "ratio": 6.79,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "default",
+  "lang": "/de",
+  "w": 1440,
+  "active_step": 4,
+  "cls": "walk-prog-c is-on",
+  "text": "04",
+  "size": 10,
+  "weight": 700,
+  "state": "on",
+  "ratio": 5.24,
+  "bg": [
+   193,
+   63,
+   41
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "default",
+  "lang": "/de",
+  "w": 1440,
+  "active_step": 4,
+  "cls": "walk-av",
+  "text": "Optionale Umwege bei unterst",
+  "size": 14,
+  "weight": 400,
+  "state": "done",
+  "ratio": 6.83,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "default",
+  "lang": "/de",
+  "w": 1440,
+  "active_step": 4,
+  "cls": "mono walk-n",
+  "text": "04",
+  "size": 12,
+  "weight": 700,
+  "state": "active",
+  "ratio": 4.86,
+  "bg": [
+   193,
+   63,
+   41
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "default",
+  "lang": "/de",
+  "w": 1440,
+  "active_step": 4,
+  "cls": "serif walk-t",
+  "text": "Frag die Stadt",
+  "size": 36,
+  "weight": 800,
+  "state": "active",
+  "ratio": 14.2,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 3.0,
+  "pass": true
+ },
+ {
+  "font": "default",
+  "lang": "/de",
+  "w": 1440,
+  "active_step": 4,
+  "cls": "",
+  "text": "Neugierig geworden? Frag dei",
+  "size": 19,
+  "weight": 400,
+  "state": "active",
+  "ratio": 9.55,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "default",
+  "lang": "/de",
+  "w": 1440,
+  "active_step": 4,
+  "cls": "walk-av",
+  "text": "Bei unterst\u00fctzten Touren ver",
+  "size": 14,
+  "weight": 400,
+  "state": "active",
+  "ratio": 9.17,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "default",
+  "lang": "/de",
+  "w": 1440,
+  "cls": ".hero-note",
+  "text": "Die Demo nutzt die Stimme de",
+  "size": 14,
+  "state": "phone",
+  "ratio": 5.81,
+  "bg": [
+   243,
+   232,
+   212
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "default",
+  "lang": "/de",
+  "w": 1440,
+  "cls": ".hero-ph .np-cap",
+  "text": "Dr\u00fcck auf Play, um Station 1",
+  "size": 14,
+  "state": "phone",
+  "ratio": 12.6,
+  "bg": [
+   243,
+   232,
+   212
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "default",
+  "lang": "/de",
+  "w": 1440,
+  "cls": ".hero-ph .np-bar + div .mono",
+  "text": "Satz 1 von 5",
+  "size": 10,
+  "state": "phone",
+  "ratio": 6.55,
+  "bg": [
+   251,
+   246,
+   236
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "default",
+  "lang": "/de",
+  "w": 1440,
+  "cls": ".hero-ph .np-cap",
+  "text": "Dein Browser kann die Demo n",
+  "state": "fallback",
+  "ratio": 12.6,
+  "bg": [
+   243,
+   232,
+   212
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "default",
+  "lang": "/de",
+  "w": 1440,
+  "cls": ".hero-ph .np-how",
+  "text": "So funktioniert\u2019s",
+  "state": "fallback",
+  "ratio": 6.06,
+  "bg": [
+   251,
+   246,
+   236
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "default",
+  "lang": "/de",
+  "w": 390,
+  "active_step": 1,
+  "cls": "walk-prog-c is-on",
+  "text": "01",
+  "size": 9,
+  "weight": 700,
+  "state": "on",
+  "ratio": 5.24,
+  "bg": [
+   193,
+   63,
+   41
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "default",
+  "lang": "/de",
+  "w": 390,
+  "active_step": 1,
+  "cls": "walk-prog-c",
+  "text": "02",
+  "size": 9,
+  "weight": 700,
+  "state": "todo",
+  "ratio": 14.2,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "default",
+  "lang": "/de",
+  "w": 390,
+  "active_step": 1,
+  "cls": "walk-prog-c",
+  "text": "03",
+  "size": 9,
+  "weight": 700,
+  "state": "todo",
+  "ratio": 14.2,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "default",
+  "lang": "/de",
+  "w": 390,
+  "active_step": 1,
+  "cls": "walk-prog-c",
+  "text": "04",
+  "size": 9,
+  "weight": 700,
+  "state": "todo",
+  "ratio": 14.2,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "default",
+  "lang": "/de",
+  "w": 390,
+  "active_step": 1,
+  "cls": "mono walk-n",
+  "text": "01",
+  "size": 12,
+  "weight": 700,
+  "state": "active",
+  "ratio": 4.82,
+  "bg": [
+   193,
+   63,
+   41
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "default",
+  "lang": "/de",
+  "w": 390,
+  "active_step": 1,
+  "cls": "serif walk-t",
+  "text": "Nimm jemanden mit",
+  "size": 28,
+  "weight": 800,
+  "state": "active",
+  "ratio": 14.2,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 3.0,
+  "pass": true
+ },
+ {
+  "font": "default",
+  "lang": "/de",
+  "w": 390,
+  "active_step": 1,
+  "cls": "",
+  "text": "Teil den Spaziergang, nicht ",
+  "size": 17,
+  "weight": 400,
+  "state": "active",
+  "ratio": 9.55,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "default",
+  "lang": "/de",
+  "w": 390,
+  "active_step": 1,
+  "cls": "walk-av",
+  "text": "Bei Touren mit Begleitfunkti",
+  "size": 14,
+  "weight": 400,
+  "state": "active",
+  "ratio": 9.17,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "default",
+  "lang": "/de",
+  "w": 390,
+  "active_step": 2,
+  "cls": "walk-prog-c is-done",
+  "text": "01",
+  "size": 9,
+  "weight": 700,
+  "state": "done",
+  "ratio": 6.79,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "default",
+  "lang": "/de",
+  "w": 390,
+  "active_step": 2,
+  "cls": "walk-prog-c is-on",
+  "text": "02",
+  "size": 9,
+  "weight": 700,
+  "state": "on",
+  "ratio": 5.24,
+  "bg": [
+   193,
+   63,
+   41
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "default",
+  "lang": "/de",
+  "w": 390,
+  "active_step": 2,
+  "cls": "walk-prog-c",
+  "text": "03",
+  "size": 9,
+  "weight": 700,
+  "state": "todo",
+  "ratio": 14.2,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "default",
+  "lang": "/de",
+  "w": 390,
+  "active_step": 2,
+  "cls": "walk-prog-c",
+  "text": "04",
+  "size": 9,
+  "weight": 700,
+  "state": "todo",
+  "ratio": 14.2,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "default",
+  "lang": "/de",
+  "w": 390,
+  "active_step": 2,
+  "cls": "",
+  "text": "Teil den Spaziergang, nicht ",
+  "size": 17,
+  "weight": 400,
+  "state": "done",
+  "ratio": 7.14,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "default",
+  "lang": "/de",
+  "w": 390,
+  "active_step": 2,
+  "cls": "walk-av",
+  "text": "Bei Touren mit Begleitfunkti",
+  "size": 14,
+  "weight": 400,
+  "state": "done",
+  "ratio": 6.83,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "default",
+  "lang": "/de",
+  "w": 390,
+  "active_step": 2,
+  "cls": "mono walk-n",
+  "text": "02",
+  "size": 12,
+  "weight": 700,
+  "state": "active",
+  "ratio": 4.86,
+  "bg": [
+   193,
+   63,
+   41
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "default",
+  "lang": "/de",
+  "w": 390,
+  "active_step": 2,
+  "cls": "serif walk-t",
+  "text": "W\u00e4hle dein Tempo",
+  "size": 28,
+  "weight": 800,
+  "state": "active",
+  "ratio": 14.2,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 3.0,
+  "pass": true
+ },
+ {
+  "font": "default",
+  "lang": "/de",
+  "w": 390,
+  "active_step": 2,
+  "cls": "",
+  "text": "Mach den Spaziergang zu dein",
+  "size": 17,
+  "weight": 400,
+  "state": "active",
+  "ratio": 9.55,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "default",
+  "lang": "/de",
+  "w": 390,
+  "active_step": 2,
+  "cls": "walk-av",
+  "text": "Die Erz\u00e4hll\u00e4ngen sind je nac",
+  "size": 14,
+  "weight": 400,
+  "state": "active",
+  "ratio": 9.17,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "default",
+  "lang": "/de",
+  "w": 390,
+  "active_step": 2,
+  "cls": "mono walk-n",
+  "text": "03",
+  "size": 12,
+  "weight": 700,
+  "state": "inactive",
+  "ratio": 7.99,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "default",
+  "lang": "/de",
+  "w": 390,
+  "active_step": 2,
+  "cls": "serif walk-t",
+  "text": "Nimm einen Umweg",
+  "size": 28,
+  "weight": 800,
+  "state": "inactive",
+  "ratio": 7.99,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 3.0,
+  "pass": true
+ },
+ {
+  "font": "default",
+  "lang": "/de",
+  "w": 390,
+  "active_step": 3,
+  "cls": "walk-prog-c is-done",
+  "text": "01",
+  "size": 9,
+  "weight": 700,
+  "state": "done",
+  "ratio": 6.79,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "default",
+  "lang": "/de",
+  "w": 390,
+  "active_step": 3,
+  "cls": "walk-prog-c is-done",
+  "text": "02",
+  "size": 9,
+  "weight": 700,
+  "state": "done",
+  "ratio": 6.79,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "default",
+  "lang": "/de",
+  "w": 390,
+  "active_step": 3,
+  "cls": "walk-prog-c is-on",
+  "text": "03",
+  "size": 9,
+  "weight": 700,
+  "state": "on",
+  "ratio": 5.24,
+  "bg": [
+   193,
+   63,
+   41
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "default",
+  "lang": "/de",
+  "w": 390,
+  "active_step": 3,
+  "cls": "walk-prog-c",
+  "text": "04",
+  "size": 9,
+  "weight": 700,
+  "state": "todo",
+  "ratio": 14.2,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "default",
+  "lang": "/de",
+  "w": 390,
+  "active_step": 3,
+  "cls": "",
+  "text": "Mach den Spaziergang zu dein",
+  "size": 17,
+  "weight": 400,
+  "state": "done",
+  "ratio": 7.14,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "default",
+  "lang": "/de",
+  "w": 390,
+  "active_step": 3,
+  "cls": "walk-av",
+  "text": "Die Erz\u00e4hll\u00e4ngen sind je nac",
+  "size": 14,
+  "weight": 400,
+  "state": "done",
+  "ratio": 6.83,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "default",
+  "lang": "/de",
+  "w": 390,
+  "active_step": 3,
+  "cls": "mono walk-n",
+  "text": "03",
+  "size": 12,
+  "weight": 700,
+  "state": "active",
+  "ratio": 4.86,
+  "bg": [
+   193,
+   63,
+   41
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "default",
+  "lang": "/de",
+  "w": 390,
+  "active_step": 3,
+  "cls": "serif walk-t",
+  "text": "Nimm einen Umweg",
+  "size": 28,
+  "weight": 800,
+  "state": "active",
+  "ratio": 14.2,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 3.0,
+  "pass": true
+ },
+ {
+  "font": "default",
+  "lang": "/de",
+  "w": 390,
+  "active_step": 3,
+  "cls": "",
+  "text": "F\u00e4llt dir etwas ins Auge? De",
+  "size": 17,
+  "weight": 400,
+  "state": "active",
+  "ratio": 9.55,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "default",
+  "lang": "/de",
+  "w": 390,
+  "active_step": 3,
+  "cls": "walk-av",
+  "text": "Optionale Umwege bei unterst",
+  "size": 14,
+  "weight": 400,
+  "state": "active",
+  "ratio": 9.17,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "default",
+  "lang": "/de",
+  "w": 390,
+  "active_step": 3,
+  "cls": "mono walk-n",
+  "text": "04",
+  "size": 12,
+  "weight": 700,
+  "state": "inactive",
+  "ratio": 7.99,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "default",
+  "lang": "/de",
+  "w": 390,
+  "active_step": 3,
+  "cls": "serif walk-t",
+  "text": "Frag die Stadt",
+  "size": 28,
+  "weight": 800,
+  "state": "inactive",
+  "ratio": 7.99,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 3.0,
+  "pass": true
+ },
+ {
+  "font": "default",
+  "lang": "/de",
+  "w": 390,
+  "active_step": 3,
+  "cls": "",
+  "text": "Neugierig geworden? Frag dei",
+  "size": 17,
+  "weight": 400,
+  "state": "inactive",
+  "ratio": 5.66,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "default",
+  "lang": "/de",
+  "w": 390,
+  "active_step": 4,
+  "cls": "walk-prog-c is-done",
+  "text": "01",
+  "size": 9,
+  "weight": 700,
+  "state": "done",
+  "ratio": 6.79,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "default",
+  "lang": "/de",
+  "w": 390,
+  "active_step": 4,
+  "cls": "walk-prog-c is-done",
+  "text": "02",
+  "size": 9,
+  "weight": 700,
+  "state": "done",
+  "ratio": 6.79,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "default",
+  "lang": "/de",
+  "w": 390,
+  "active_step": 4,
+  "cls": "walk-prog-c is-done",
+  "text": "03",
+  "size": 9,
+  "weight": 700,
+  "state": "done",
+  "ratio": 6.79,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "default",
+  "lang": "/de",
+  "w": 390,
+  "active_step": 4,
+  "cls": "walk-prog-c is-on",
+  "text": "04",
+  "size": 9,
+  "weight": 700,
+  "state": "on",
+  "ratio": 5.24,
+  "bg": [
+   193,
+   63,
+   41
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "default",
+  "lang": "/de",
+  "w": 390,
+  "active_step": 4,
+  "cls": "walk-av",
+  "text": "Bei Touren mit Begleitfunkti",
+  "size": 14,
+  "weight": 400,
+  "state": "done",
+  "ratio": 10.85,
+  "bg": [
+   226,
+   216,
+   200
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "default",
+  "lang": "/de",
+  "w": 390,
+  "active_step": 4,
+  "cls": "",
+  "text": "F\u00e4llt dir etwas ins Auge? De",
+  "size": 17,
+  "weight": 400,
+  "state": "done",
+  "ratio": 7.14,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "default",
+  "lang": "/de",
+  "w": 390,
+  "active_step": 4,
+  "cls": "walk-av",
+  "text": "Optionale Umwege bei unterst",
+  "size": 14,
+  "weight": 400,
+  "state": "done",
+  "ratio": 6.83,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "default",
+  "lang": "/de",
+  "w": 390,
+  "active_step": 4,
+  "cls": "mono walk-n",
+  "text": "04",
+  "size": 12,
+  "weight": 700,
+  "state": "active",
+  "ratio": 4.86,
+  "bg": [
+   193,
+   63,
+   41
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "default",
+  "lang": "/de",
+  "w": 390,
+  "active_step": 4,
+  "cls": "serif walk-t",
+  "text": "Frag die Stadt",
+  "size": 28,
+  "weight": 800,
+  "state": "active",
+  "ratio": 14.2,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 3.0,
+  "pass": true
+ },
+ {
+  "font": "default",
+  "lang": "/de",
+  "w": 390,
+  "active_step": 4,
+  "cls": "",
+  "text": "Neugierig geworden? Frag dei",
+  "size": 17,
+  "weight": 400,
+  "state": "active",
+  "ratio": 9.55,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "default",
+  "lang": "/de",
+  "w": 390,
+  "active_step": 4,
+  "cls": "walk-av",
+  "text": "Bei unterst\u00fctzten Touren ver",
+  "size": 14,
+  "weight": 400,
+  "state": "active",
+  "ratio": 9.17,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "default",
+  "lang": "/de",
+  "w": 390,
+  "cls": ".hero-note",
+  "text": "Die Demo nutzt die Stimme de",
+  "size": 14,
+  "state": "phone",
+  "ratio": 5.81,
+  "bg": [
+   243,
+   232,
+   212
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "default",
+  "lang": "/de",
+  "w": 390,
+  "cls": ".hero-ph .np-cap",
+  "text": "Dr\u00fcck auf Play, um Station 1",
+  "size": 14,
+  "state": "phone",
+  "ratio": 12.6,
+  "bg": [
+   243,
+   232,
+   212
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "default",
+  "lang": "/de",
+  "w": 390,
+  "cls": ".hero-ph .np-bar + div .mono",
+  "text": "Satz 1 von 5",
+  "size": 10,
+  "state": "phone",
+  "ratio": 6.55,
+  "bg": [
+   251,
+   246,
+   236
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "default",
+  "lang": "/de",
+  "w": 390,
+  "cls": ".hero-ph .np-cap",
+  "text": "Dein Browser kann die Demo n",
+  "state": "fallback",
+  "ratio": 12.6,
+  "bg": [
+   243,
+   232,
+   212
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "default",
+  "lang": "/de",
+  "w": 390,
+  "cls": ".hero-ph .np-how",
+  "text": "So funktioniert\u2019s",
+  "state": "fallback",
+  "ratio": 6.06,
+  "bg": [
+   251,
+   246,
+   236
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "one",
+  "lang": "en",
+  "w": 1440,
+  "active_step": 1,
+  "cls": "mono walk-n",
+  "text": "01",
+  "size": 12,
+  "weight": 700,
+  "state": "active",
+  "ratio": 4.86,
+  "bg": [
+   193,
+   63,
+   41
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "one",
+  "lang": "en",
+  "w": 1440,
+  "active_step": 1,
+  "cls": "serif walk-t",
+  "text": "Bring someone along",
+  "size": 36,
+  "weight": 800,
+  "state": "active",
+  "ratio": 14.2,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 3.0,
+  "pass": true
+ },
+ {
+  "font": "one",
+  "lang": "en",
+  "w": 1440,
+  "active_step": 1,
+  "cls": "",
+  "text": "Share the walk, not your hea",
+  "size": 19,
+  "weight": 400,
+  "state": "active",
+  "ratio": 9.55,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "one",
+  "lang": "en",
+  "w": 1440,
+  "active_step": 1,
+  "cls": "walk-av",
+  "text": "Available on tours with comp",
+  "size": 14,
+  "weight": 400,
+  "state": "active",
+  "ratio": 9.17,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "one",
+  "lang": "en",
+  "w": 1440,
+  "active_step": 2,
+  "cls": "walk-prog-c is-done",
+  "text": "01",
+  "size": 10,
+  "weight": 700,
+  "state": "done",
+  "ratio": 6.79,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "one",
+  "lang": "en",
+  "w": 1440,
+  "active_step": 2,
+  "cls": "walk-prog-c is-on",
+  "text": "02",
+  "size": 10,
+  "weight": 700,
+  "state": "on",
+  "ratio": 5.24,
+  "bg": [
+   193,
+   63,
+   41
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "one",
+  "lang": "en",
+  "w": 1440,
+  "active_step": 2,
+  "cls": "walk-prog-c",
+  "text": "03",
+  "size": 10,
+  "weight": 700,
+  "state": "todo",
+  "ratio": 14.2,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "one",
+  "lang": "en",
+  "w": 1440,
+  "active_step": 2,
+  "cls": "walk-prog-c",
+  "text": "04",
+  "size": 10,
+  "weight": 700,
+  "state": "todo",
+  "ratio": 14.2,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "one",
+  "lang": "en",
+  "w": 1440,
+  "active_step": 2,
+  "cls": "walk-av",
+  "text": "Available on tours with comp",
+  "size": 14,
+  "weight": 400,
+  "state": "done",
+  "ratio": 10.85,
+  "bg": [
+   226,
+   216,
+   200
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "one",
+  "lang": "en",
+  "w": 1440,
+  "active_step": 2,
+  "cls": "mono walk-n",
+  "text": "02",
+  "size": 12,
+  "weight": 700,
+  "state": "active",
+  "ratio": 4.86,
+  "bg": [
+   193,
+   63,
+   41
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "one",
+  "lang": "en",
+  "w": 1440,
+  "active_step": 2,
+  "cls": "serif walk-t",
+  "text": "Set your pace",
+  "size": 36,
+  "weight": 800,
+  "state": "active",
+  "ratio": 14.2,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 3.0,
+  "pass": true
+ },
+ {
+  "font": "one",
+  "lang": "en",
+  "w": 1440,
+  "active_step": 2,
+  "cls": "",
+  "text": "Make the walk your own: stop",
+  "size": 19,
+  "weight": 400,
+  "state": "active",
+  "ratio": 9.55,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "one",
+  "lang": "en",
+  "w": 1440,
+  "active_step": 2,
+  "cls": "walk-av",
+  "text": "Narration lengths vary by to",
+  "size": 14,
+  "weight": 400,
+  "state": "active",
+  "ratio": 9.17,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "one",
+  "lang": "en",
+  "w": 1440,
+  "active_step": 2,
+  "cls": "mono walk-n",
+  "text": "03",
+  "size": 12,
+  "weight": 700,
+  "state": "inactive",
+  "ratio": 7.99,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "one",
+  "lang": "en",
+  "w": 1440,
+  "active_step": 2,
+  "cls": "serif walk-t",
+  "text": "Take a detour",
+  "size": 36,
+  "weight": 800,
+  "state": "inactive",
+  "ratio": 7.99,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 3.0,
+  "pass": true
+ },
+ {
+  "font": "one",
+  "lang": "en",
+  "w": 1440,
+  "active_step": 3,
+  "cls": "walk-prog-c is-done",
+  "text": "01",
+  "size": 10,
+  "weight": 700,
+  "state": "done",
+  "ratio": 6.79,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "one",
+  "lang": "en",
+  "w": 1440,
+  "active_step": 3,
+  "cls": "walk-prog-c is-done",
+  "text": "02",
+  "size": 10,
+  "weight": 700,
+  "state": "done",
+  "ratio": 6.79,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "one",
+  "lang": "en",
+  "w": 1440,
+  "active_step": 3,
+  "cls": "walk-prog-c is-on",
+  "text": "03",
+  "size": 10,
+  "weight": 700,
+  "state": "on",
+  "ratio": 5.24,
+  "bg": [
+   193,
+   63,
+   41
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "one",
+  "lang": "en",
+  "w": 1440,
+  "active_step": 3,
+  "cls": "walk-prog-c",
+  "text": "04",
+  "size": 10,
+  "weight": 700,
+  "state": "todo",
+  "ratio": 14.2,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "one",
+  "lang": "en",
+  "w": 1440,
+  "active_step": 3,
+  "cls": "walk-av",
+  "text": "Narration lengths vary by to",
+  "size": 14,
+  "weight": 400,
+  "state": "done",
+  "ratio": 12.13,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "one",
+  "lang": "en",
+  "w": 1440,
+  "active_step": 3,
+  "cls": "mono walk-n",
+  "text": "03",
+  "size": 12,
+  "weight": 700,
+  "state": "active",
+  "ratio": 4.86,
+  "bg": [
+   193,
+   63,
+   41
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "one",
+  "lang": "en",
+  "w": 1440,
+  "active_step": 3,
+  "cls": "serif walk-t",
+  "text": "Take a detour",
+  "size": 36,
+  "weight": 800,
+  "state": "active",
+  "ratio": 14.2,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 3.0,
+  "pass": true
+ },
+ {
+  "font": "one",
+  "lang": "en",
+  "w": 1440,
+  "active_step": 3,
+  "cls": "",
+  "text": "Something catch your eye? Yo",
+  "size": 19,
+  "weight": 400,
+  "state": "active",
+  "ratio": 9.55,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "one",
+  "lang": "en",
+  "w": 1440,
+  "active_step": 3,
+  "cls": "walk-av",
+  "text": "Optional detours on supporte",
+  "size": 14,
+  "weight": 400,
+  "state": "active",
+  "ratio": 9.17,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "one",
+  "lang": "en",
+  "w": 1440,
+  "active_step": 3,
+  "cls": "mono walk-n",
+  "text": "04",
+  "size": 12,
+  "weight": 700,
+  "state": "inactive",
+  "ratio": 7.99,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "one",
+  "lang": "en",
+  "w": 1440,
+  "active_step": 3,
+  "cls": "serif walk-t",
+  "text": "Ask the city",
+  "size": 36,
+  "weight": 800,
+  "state": "inactive",
+  "ratio": 7.99,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 3.0,
+  "pass": true
+ },
+ {
+  "font": "one",
+  "lang": "en",
+  "w": 1440,
+  "active_step": 4,
+  "cls": "walk-prog-c is-done",
+  "text": "01",
+  "size": 10,
+  "weight": 700,
+  "state": "done",
+  "ratio": 6.79,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "one",
+  "lang": "en",
+  "w": 1440,
+  "active_step": 4,
+  "cls": "walk-prog-c is-done",
+  "text": "02",
+  "size": 10,
+  "weight": 700,
+  "state": "done",
+  "ratio": 6.79,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "one",
+  "lang": "en",
+  "w": 1440,
+  "active_step": 4,
+  "cls": "walk-prog-c is-done",
+  "text": "03",
+  "size": 10,
+  "weight": 700,
+  "state": "done",
+  "ratio": 6.79,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "one",
+  "lang": "en",
+  "w": 1440,
+  "active_step": 4,
+  "cls": "walk-prog-c is-on",
+  "text": "04",
+  "size": 10,
+  "weight": 700,
+  "state": "on",
+  "ratio": 5.24,
+  "bg": [
+   193,
+   63,
+   41
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "one",
+  "lang": "en",
+  "w": 1440,
+  "active_step": 4,
+  "cls": "walk-av",
+  "text": "Optional detours on supporte",
+  "size": 14,
+  "weight": 400,
+  "state": "done",
+  "ratio": 10.94,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "one",
+  "lang": "en",
+  "w": 1440,
+  "active_step": 4,
+  "cls": "mono walk-n",
+  "text": "04",
+  "size": 12,
+  "weight": 700,
+  "state": "active",
+  "ratio": 4.86,
+  "bg": [
+   193,
+   63,
+   41
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "one",
+  "lang": "en",
+  "w": 1440,
+  "active_step": 4,
+  "cls": "serif walk-t",
+  "text": "Ask the city",
+  "size": 36,
+  "weight": 800,
+  "state": "active",
+  "ratio": 14.2,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 3.0,
+  "pass": true
+ },
+ {
+  "font": "one",
+  "lang": "en",
+  "w": 1440,
+  "active_step": 4,
+  "cls": "",
+  "text": "Curious about something? Ask",
+  "size": 19,
+  "weight": 400,
+  "state": "active",
+  "ratio": 9.55,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "one",
+  "lang": "en",
+  "w": 1440,
+  "active_step": 4,
+  "cls": "walk-av",
+  "text": "Available on supported tours",
+  "size": 14,
+  "weight": 400,
+  "state": "active",
+  "ratio": 9.17,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "one",
+  "lang": "en",
+  "w": 1440,
+  "cls": ".hero-note",
+  "text": "The demo uses your device\u2019s ",
+  "size": 14,
+  "state": "phone",
+  "ratio": 5.81,
+  "bg": [
+   243,
+   232,
+   212
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "one",
+  "lang": "en",
+  "w": 1440,
+  "cls": ".hero-ph .np-cap",
+  "text": "Press play to hear stop 1. T",
+  "size": 14,
+  "state": "phone",
+  "ratio": 12.6,
+  "bg": [
+   243,
+   232,
+   212
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "one",
+  "lang": "en",
+  "w": 1440,
+  "cls": ".hero-ph .np-bar + div .mono",
+  "text": "Sentence 1 of 5",
+  "size": 10,
+  "state": "phone",
+  "ratio": 6.55,
+  "bg": [
+   251,
+   246,
+   236
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "one",
+  "lang": "en",
+  "w": 1440,
+  "cls": ".hero-ph .np-cap",
+  "text": "Your browser cannot read the",
+  "state": "fallback",
+  "ratio": 12.6,
+  "bg": [
+   243,
+   232,
+   212
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "one",
+  "lang": "en",
+  "w": 1440,
+  "cls": ".hero-ph .np-how",
+  "text": "How it works",
+  "state": "fallback",
+  "ratio": 6.06,
+  "bg": [
+   251,
+   246,
+   236
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "one",
+  "lang": "en",
+  "w": 390,
+  "active_step": 1,
+  "cls": "walk-prog-c is-on",
+  "text": "01",
+  "size": 9,
+  "weight": 700,
+  "state": "on",
+  "ratio": 5.24,
+  "bg": [
+   193,
+   63,
+   41
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "one",
+  "lang": "en",
+  "w": 390,
+  "active_step": 1,
+  "cls": "walk-prog-c",
+  "text": "02",
+  "size": 9,
+  "weight": 700,
+  "state": "todo",
+  "ratio": 14.2,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "one",
+  "lang": "en",
+  "w": 390,
+  "active_step": 1,
+  "cls": "walk-prog-c",
+  "text": "03",
+  "size": 9,
+  "weight": 700,
+  "state": "todo",
+  "ratio": 14.2,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "one",
+  "lang": "en",
+  "w": 390,
+  "active_step": 1,
+  "cls": "walk-prog-c",
+  "text": "04",
+  "size": 9,
+  "weight": 700,
+  "state": "todo",
+  "ratio": 14.2,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "one",
+  "lang": "en",
+  "w": 390,
+  "active_step": 1,
+  "cls": "mono walk-n",
+  "text": "01",
+  "size": 12,
+  "weight": 700,
+  "state": "active",
+  "ratio": 4.82,
+  "bg": [
+   193,
+   63,
+   41
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "one",
+  "lang": "en",
+  "w": 390,
+  "active_step": 1,
+  "cls": "serif walk-t",
+  "text": "Bring someone along",
+  "size": 28,
+  "weight": 800,
+  "state": "active",
+  "ratio": 14.2,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 3.0,
+  "pass": true
+ },
+ {
+  "font": "one",
+  "lang": "en",
+  "w": 390,
+  "active_step": 1,
+  "cls": "",
+  "text": "Share the walk, not your hea",
+  "size": 17,
+  "weight": 400,
+  "state": "active",
+  "ratio": 9.55,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "one",
+  "lang": "en",
+  "w": 390,
+  "active_step": 1,
+  "cls": "walk-av",
+  "text": "Available on tours with comp",
+  "size": 14,
+  "weight": 400,
+  "state": "active",
+  "ratio": 9.17,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "one",
+  "lang": "en",
+  "w": 390,
+  "active_step": 1,
+  "cls": "serif walk-t",
+  "text": "Set your pace",
+  "size": 28,
+  "weight": 800,
+  "state": "inactive",
+  "ratio": 7.99,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 3.0,
+  "pass": true
+ },
+ {
+  "font": "one",
+  "lang": "en",
+  "w": 390,
+  "active_step": 2,
+  "cls": "walk-prog-c is-done",
+  "text": "01",
+  "size": 9,
+  "weight": 700,
+  "state": "done",
+  "ratio": 6.79,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "one",
+  "lang": "en",
+  "w": 390,
+  "active_step": 2,
+  "cls": "walk-prog-c is-on",
+  "text": "02",
+  "size": 9,
+  "weight": 700,
+  "state": "on",
+  "ratio": 5.24,
+  "bg": [
+   193,
+   63,
+   41
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "one",
+  "lang": "en",
+  "w": 390,
+  "active_step": 2,
+  "cls": "walk-prog-c",
+  "text": "03",
+  "size": 9,
+  "weight": 700,
+  "state": "todo",
+  "ratio": 14.2,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "one",
+  "lang": "en",
+  "w": 390,
+  "active_step": 2,
+  "cls": "walk-prog-c",
+  "text": "04",
+  "size": 9,
+  "weight": 700,
+  "state": "todo",
+  "ratio": 14.2,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "one",
+  "lang": "en",
+  "w": 390,
+  "active_step": 2,
+  "cls": "mono walk-n",
+  "text": "01",
+  "size": 12,
+  "weight": 700,
+  "state": "done",
+  "ratio": 5.1,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "one",
+  "lang": "en",
+  "w": 390,
+  "active_step": 2,
+  "cls": "serif walk-t",
+  "text": "Bring someone along",
+  "size": 28,
+  "weight": 800,
+  "state": "done",
+  "ratio": 10.36,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 3.0,
+  "pass": true
+ },
+ {
+  "font": "one",
+  "lang": "en",
+  "w": 390,
+  "active_step": 2,
+  "cls": "",
+  "text": "Share the walk, not your hea",
+  "size": 17,
+  "weight": 400,
+  "state": "done",
+  "ratio": 7.14,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "one",
+  "lang": "en",
+  "w": 390,
+  "active_step": 2,
+  "cls": "walk-av",
+  "text": "Available on tours with comp",
+  "size": 14,
+  "weight": 400,
+  "state": "done",
+  "ratio": 6.83,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "one",
+  "lang": "en",
+  "w": 390,
+  "active_step": 2,
+  "cls": "mono walk-n",
+  "text": "02",
+  "size": 12,
+  "weight": 700,
+  "state": "active",
+  "ratio": 4.86,
+  "bg": [
+   193,
+   63,
+   41
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "one",
+  "lang": "en",
+  "w": 390,
+  "active_step": 2,
+  "cls": "serif walk-t",
+  "text": "Set your pace",
+  "size": 28,
+  "weight": 800,
+  "state": "active",
+  "ratio": 14.2,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 3.0,
+  "pass": true
+ },
+ {
+  "font": "one",
+  "lang": "en",
+  "w": 390,
+  "active_step": 2,
+  "cls": "",
+  "text": "Make the walk your own: stop",
+  "size": 17,
+  "weight": 400,
+  "state": "active",
+  "ratio": 9.55,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "one",
+  "lang": "en",
+  "w": 390,
+  "active_step": 2,
+  "cls": "walk-av",
+  "text": "Narration lengths vary by to",
+  "size": 14,
+  "weight": 400,
+  "state": "active",
+  "ratio": 9.17,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "one",
+  "lang": "en",
+  "w": 390,
+  "active_step": 2,
+  "cls": "mono walk-n",
+  "text": "03",
+  "size": 12,
+  "weight": 700,
+  "state": "inactive",
+  "ratio": 7.99,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "one",
+  "lang": "en",
+  "w": 390,
+  "active_step": 2,
+  "cls": "serif walk-t",
+  "text": "Take a detour",
+  "size": 28,
+  "weight": 800,
+  "state": "inactive",
+  "ratio": 7.99,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 3.0,
+  "pass": true
+ },
+ {
+  "font": "one",
+  "lang": "en",
+  "w": 390,
+  "active_step": 3,
+  "cls": "walk-prog-c is-done",
+  "text": "01",
+  "size": 9,
+  "weight": 700,
+  "state": "done",
+  "ratio": 6.79,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "one",
+  "lang": "en",
+  "w": 390,
+  "active_step": 3,
+  "cls": "walk-prog-c is-done",
+  "text": "02",
+  "size": 9,
+  "weight": 700,
+  "state": "done",
+  "ratio": 6.79,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "one",
+  "lang": "en",
+  "w": 390,
+  "active_step": 3,
+  "cls": "walk-prog-c is-on",
+  "text": "03",
+  "size": 9,
+  "weight": 700,
+  "state": "on",
+  "ratio": 5.24,
+  "bg": [
+   193,
+   63,
+   41
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "one",
+  "lang": "en",
+  "w": 390,
+  "active_step": 3,
+  "cls": "walk-prog-c",
+  "text": "04",
+  "size": 9,
+  "weight": 700,
+  "state": "todo",
+  "ratio": 14.2,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "one",
+  "lang": "en",
+  "w": 390,
+  "active_step": 3,
+  "cls": "",
+  "text": "Make the walk your own: stop",
+  "size": 17,
+  "weight": 400,
+  "state": "done",
+  "ratio": 7.14,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "one",
+  "lang": "en",
+  "w": 390,
+  "active_step": 3,
+  "cls": "walk-av",
+  "text": "Narration lengths vary by to",
+  "size": 14,
+  "weight": 400,
+  "state": "done",
+  "ratio": 6.83,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "one",
+  "lang": "en",
+  "w": 390,
+  "active_step": 3,
+  "cls": "mono walk-n",
+  "text": "03",
+  "size": 12,
+  "weight": 700,
+  "state": "active",
+  "ratio": 4.86,
+  "bg": [
+   193,
+   63,
+   41
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "one",
+  "lang": "en",
+  "w": 390,
+  "active_step": 3,
+  "cls": "serif walk-t",
+  "text": "Take a detour",
+  "size": 28,
+  "weight": 800,
+  "state": "active",
+  "ratio": 14.2,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 3.0,
+  "pass": true
+ },
+ {
+  "font": "one",
+  "lang": "en",
+  "w": 390,
+  "active_step": 3,
+  "cls": "",
+  "text": "Something catch your eye? Yo",
+  "size": 17,
+  "weight": 400,
+  "state": "active",
+  "ratio": 9.55,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "one",
+  "lang": "en",
+  "w": 390,
+  "active_step": 3,
+  "cls": "walk-av",
+  "text": "Optional detours on supporte",
+  "size": 14,
+  "weight": 400,
+  "state": "active",
+  "ratio": 9.17,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "one",
+  "lang": "en",
+  "w": 390,
+  "active_step": 3,
+  "cls": "mono walk-n",
+  "text": "04",
+  "size": 12,
+  "weight": 700,
+  "state": "inactive",
+  "ratio": 7.99,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "one",
+  "lang": "en",
+  "w": 390,
+  "active_step": 3,
+  "cls": "serif walk-t",
+  "text": "Ask the city",
+  "size": 28,
+  "weight": 800,
+  "state": "inactive",
+  "ratio": 7.99,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 3.0,
+  "pass": true
+ },
+ {
+  "font": "one",
+  "lang": "en",
+  "w": 390,
+  "active_step": 3,
+  "cls": "",
+  "text": "Curious about something? Ask",
+  "size": 17,
+  "weight": 400,
+  "state": "inactive",
+  "ratio": 5.66,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "one",
+  "lang": "en",
+  "w": 390,
+  "active_step": 3,
+  "cls": "walk-av",
+  "text": "Available on supported tours",
+  "size": 14,
+  "weight": 400,
+  "state": "inactive",
+  "ratio": 5.45,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "one",
+  "lang": "en",
+  "w": 390,
+  "active_step": 4,
+  "cls": "walk-prog-c is-done",
+  "text": "01",
+  "size": 9,
+  "weight": 700,
+  "state": "done",
+  "ratio": 6.79,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "one",
+  "lang": "en",
+  "w": 390,
+  "active_step": 4,
+  "cls": "walk-prog-c is-done",
+  "text": "02",
+  "size": 9,
+  "weight": 700,
+  "state": "done",
+  "ratio": 6.79,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "one",
+  "lang": "en",
+  "w": 390,
+  "active_step": 4,
+  "cls": "walk-prog-c is-done",
+  "text": "03",
+  "size": 9,
+  "weight": 700,
+  "state": "done",
+  "ratio": 6.79,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "one",
+  "lang": "en",
+  "w": 390,
+  "active_step": 4,
+  "cls": "walk-prog-c is-on",
+  "text": "04",
+  "size": 9,
+  "weight": 700,
+  "state": "on",
+  "ratio": 5.24,
+  "bg": [
+   193,
+   63,
+   41
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "one",
+  "lang": "en",
+  "w": 390,
+  "active_step": 4,
+  "cls": "",
+  "text": "Something catch your eye? Yo",
+  "size": 17,
+  "weight": 400,
+  "state": "done",
+  "ratio": 7.14,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "one",
+  "lang": "en",
+  "w": 390,
+  "active_step": 4,
+  "cls": "walk-av",
+  "text": "Optional detours on supporte",
+  "size": 14,
+  "weight": 400,
+  "state": "done",
+  "ratio": 6.83,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "one",
+  "lang": "en",
+  "w": 390,
+  "active_step": 4,
+  "cls": "mono walk-n",
+  "text": "04",
+  "size": 12,
+  "weight": 700,
+  "state": "active",
+  "ratio": 4.86,
+  "bg": [
+   193,
+   63,
+   41
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "one",
+  "lang": "en",
+  "w": 390,
+  "active_step": 4,
+  "cls": "serif walk-t",
+  "text": "Ask the city",
+  "size": 28,
+  "weight": 800,
+  "state": "active",
+  "ratio": 14.2,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 3.0,
+  "pass": true
+ },
+ {
+  "font": "one",
+  "lang": "en",
+  "w": 390,
+  "active_step": 4,
+  "cls": "",
+  "text": "Curious about something? Ask",
+  "size": 17,
+  "weight": 400,
+  "state": "active",
+  "ratio": 9.55,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "one",
+  "lang": "en",
+  "w": 390,
+  "active_step": 4,
+  "cls": "walk-av",
+  "text": "Available on supported tours",
+  "size": 14,
+  "weight": 400,
+  "state": "active",
+  "ratio": 9.17,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "one",
+  "lang": "en",
+  "w": 390,
+  "cls": ".hero-note",
+  "text": "The demo uses your device\u2019s ",
+  "size": 14,
+  "state": "phone",
+  "ratio": 5.81,
+  "bg": [
+   243,
+   232,
+   212
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "one",
+  "lang": "en",
+  "w": 390,
+  "cls": ".hero-ph .np-cap",
+  "text": "Press play to hear stop 1. T",
+  "size": 14,
+  "state": "phone",
+  "ratio": 12.6,
+  "bg": [
+   243,
+   232,
+   212
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "one",
+  "lang": "en",
+  "w": 390,
+  "cls": ".hero-ph .np-bar + div .mono",
+  "text": "Sentence 1 of 5",
+  "size": 10,
+  "state": "phone",
+  "ratio": 6.55,
+  "bg": [
+   251,
+   246,
+   236
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "one",
+  "lang": "en",
+  "w": 390,
+  "cls": ".hero-ph .np-cap",
+  "text": "Your browser cannot read the",
+  "state": "fallback",
+  "ratio": 12.6,
+  "bg": [
+   243,
+   232,
+   212
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "one",
+  "lang": "en",
+  "w": 390,
+  "cls": ".hero-ph .np-how",
+  "text": "How it works",
+  "state": "fallback",
+  "ratio": 6.06,
+  "bg": [
+   251,
+   246,
+   236
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "one",
+  "lang": "/de",
+  "w": 1440,
+  "active_step": 1,
+  "cls": "mono walk-n",
+  "text": "01",
+  "size": 12,
+  "weight": 700,
+  "state": "active",
+  "ratio": 4.86,
+  "bg": [
+   193,
+   63,
+   41
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "one",
+  "lang": "/de",
+  "w": 1440,
+  "active_step": 1,
+  "cls": "serif walk-t",
+  "text": "Nimm jemanden mit",
+  "size": 36,
+  "weight": 800,
+  "state": "active",
+  "ratio": 14.2,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 3.0,
+  "pass": true
+ },
+ {
+  "font": "one",
+  "lang": "/de",
+  "w": 1440,
+  "active_step": 1,
+  "cls": "",
+  "text": "Teil den Spaziergang, nicht ",
+  "size": 19,
+  "weight": 400,
+  "state": "active",
+  "ratio": 9.55,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "one",
+  "lang": "/de",
+  "w": 1440,
+  "active_step": 1,
+  "cls": "walk-av",
+  "text": "Bei Touren mit Begleitfunkti",
+  "size": 14,
+  "weight": 400,
+  "state": "active",
+  "ratio": 9.17,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "one",
+  "lang": "/de",
+  "w": 1440,
+  "active_step": 2,
+  "cls": "walk-prog-c is-done",
+  "text": "01",
+  "size": 10,
+  "weight": 700,
+  "state": "done",
+  "ratio": 6.79,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "one",
+  "lang": "/de",
+  "w": 1440,
+  "active_step": 2,
+  "cls": "walk-prog-c is-on",
+  "text": "02",
+  "size": 10,
+  "weight": 700,
+  "state": "on",
+  "ratio": 5.24,
+  "bg": [
+   193,
+   63,
+   41
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "one",
+  "lang": "/de",
+  "w": 1440,
+  "active_step": 2,
+  "cls": "walk-prog-c",
+  "text": "03",
+  "size": 10,
+  "weight": 700,
+  "state": "todo",
+  "ratio": 14.2,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "one",
+  "lang": "/de",
+  "w": 1440,
+  "active_step": 2,
+  "cls": "walk-prog-c",
+  "text": "04",
+  "size": 10,
+  "weight": 700,
+  "state": "todo",
+  "ratio": 14.2,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "one",
+  "lang": "/de",
+  "w": 1440,
+  "active_step": 2,
+  "cls": "walk-av",
+  "text": "Bei Touren mit Begleitfunkti",
+  "size": 14,
+  "weight": 400,
+  "state": "done",
+  "ratio": 11.27,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "one",
+  "lang": "/de",
+  "w": 1440,
+  "active_step": 2,
+  "cls": "mono walk-n",
+  "text": "02",
+  "size": 12,
+  "weight": 700,
+  "state": "active",
+  "ratio": 4.86,
+  "bg": [
+   193,
+   63,
+   41
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "one",
+  "lang": "/de",
+  "w": 1440,
+  "active_step": 2,
+  "cls": "serif walk-t",
+  "text": "W\u00e4hle dein Tempo",
+  "size": 36,
+  "weight": 800,
+  "state": "active",
+  "ratio": 14.2,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 3.0,
+  "pass": true
+ },
+ {
+  "font": "one",
+  "lang": "/de",
+  "w": 1440,
+  "active_step": 2,
+  "cls": "",
+  "text": "Mach den Spaziergang zu dein",
+  "size": 19,
+  "weight": 400,
+  "state": "active",
+  "ratio": 9.55,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "one",
+  "lang": "/de",
+  "w": 1440,
+  "active_step": 2,
+  "cls": "walk-av",
+  "text": "Die Erz\u00e4hll\u00e4ngen sind je nac",
+  "size": 14,
+  "weight": 400,
+  "state": "active",
+  "ratio": 9.17,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "one",
+  "lang": "/de",
+  "w": 1440,
+  "active_step": 2,
+  "cls": "mono walk-n",
+  "text": "03",
+  "size": 12,
+  "weight": 700,
+  "state": "inactive",
+  "ratio": 7.99,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "one",
+  "lang": "/de",
+  "w": 1440,
+  "active_step": 2,
+  "cls": "serif walk-t",
+  "text": "Nimm einen Umweg",
+  "size": 36,
+  "weight": 800,
+  "state": "inactive",
+  "ratio": 7.99,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 3.0,
+  "pass": true
+ },
+ {
+  "font": "one",
+  "lang": "/de",
+  "w": 1440,
+  "active_step": 3,
+  "cls": "walk-prog-c is-done",
+  "text": "01",
+  "size": 10,
+  "weight": 700,
+  "state": "done",
+  "ratio": 6.79,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "one",
+  "lang": "/de",
+  "w": 1440,
+  "active_step": 3,
+  "cls": "walk-prog-c is-done",
+  "text": "02",
+  "size": 10,
+  "weight": 700,
+  "state": "done",
+  "ratio": 6.79,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "one",
+  "lang": "/de",
+  "w": 1440,
+  "active_step": 3,
+  "cls": "walk-prog-c is-on",
+  "text": "03",
+  "size": 10,
+  "weight": 700,
+  "state": "on",
+  "ratio": 5.24,
+  "bg": [
+   193,
+   63,
+   41
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "one",
+  "lang": "/de",
+  "w": 1440,
+  "active_step": 3,
+  "cls": "walk-prog-c",
+  "text": "04",
+  "size": 10,
+  "weight": 700,
+  "state": "todo",
+  "ratio": 14.2,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "one",
+  "lang": "/de",
+  "w": 1440,
+  "active_step": 3,
+  "cls": "walk-av",
+  "text": "Die Erz\u00e4hll\u00e4ngen sind je nac",
+  "size": 14,
+  "weight": 400,
+  "state": "done",
+  "ratio": 12.13,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "one",
+  "lang": "/de",
+  "w": 1440,
+  "active_step": 3,
+  "cls": "mono walk-n",
+  "text": "03",
+  "size": 12,
+  "weight": 700,
+  "state": "active",
+  "ratio": 4.86,
+  "bg": [
+   193,
+   63,
+   41
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "one",
+  "lang": "/de",
+  "w": 1440,
+  "active_step": 3,
+  "cls": "serif walk-t",
+  "text": "Nimm einen Umweg",
+  "size": 36,
+  "weight": 800,
+  "state": "active",
+  "ratio": 14.2,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 3.0,
+  "pass": true
+ },
+ {
+  "font": "one",
+  "lang": "/de",
+  "w": 1440,
+  "active_step": 3,
+  "cls": "",
+  "text": "F\u00e4llt dir etwas ins Auge? De",
+  "size": 19,
+  "weight": 400,
+  "state": "active",
+  "ratio": 9.55,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "one",
+  "lang": "/de",
+  "w": 1440,
+  "active_step": 3,
+  "cls": "walk-av",
+  "text": "Optionale Umwege bei unterst",
+  "size": 14,
+  "weight": 400,
+  "state": "active",
+  "ratio": 9.17,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "one",
+  "lang": "/de",
+  "w": 1440,
+  "active_step": 3,
+  "cls": "mono walk-n",
+  "text": "04",
+  "size": 12,
+  "weight": 700,
+  "state": "inactive",
+  "ratio": 7.99,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "one",
+  "lang": "/de",
+  "w": 1440,
+  "active_step": 3,
+  "cls": "serif walk-t",
+  "text": "Frag die Stadt",
+  "size": 36,
+  "weight": 800,
+  "state": "inactive",
+  "ratio": 7.99,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 3.0,
+  "pass": true
+ },
+ {
+  "font": "one",
+  "lang": "/de",
+  "w": 1440,
+  "active_step": 4,
+  "cls": "walk-prog-c is-done",
+  "text": "01",
+  "size": 10,
+  "weight": 700,
+  "state": "done",
+  "ratio": 6.79,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "one",
+  "lang": "/de",
+  "w": 1440,
+  "active_step": 4,
+  "cls": "walk-prog-c is-done",
+  "text": "02",
+  "size": 10,
+  "weight": 700,
+  "state": "done",
+  "ratio": 6.79,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "one",
+  "lang": "/de",
+  "w": 1440,
+  "active_step": 4,
+  "cls": "walk-prog-c is-done",
+  "text": "03",
+  "size": 10,
+  "weight": 700,
+  "state": "done",
+  "ratio": 6.79,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "one",
+  "lang": "/de",
+  "w": 1440,
+  "active_step": 4,
+  "cls": "walk-prog-c is-on",
+  "text": "04",
+  "size": 10,
+  "weight": 700,
+  "state": "on",
+  "ratio": 5.24,
+  "bg": [
+   193,
+   63,
+   41
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "one",
+  "lang": "/de",
+  "w": 1440,
+  "active_step": 4,
+  "cls": "walk-av",
+  "text": "Optionale Umwege bei unterst",
+  "size": 14,
+  "weight": 400,
+  "state": "done",
+  "ratio": 6.83,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "one",
+  "lang": "/de",
+  "w": 1440,
+  "active_step": 4,
+  "cls": "mono walk-n",
+  "text": "04",
+  "size": 12,
+  "weight": 700,
+  "state": "active",
+  "ratio": 4.86,
+  "bg": [
+   193,
+   63,
+   41
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "one",
+  "lang": "/de",
+  "w": 1440,
+  "active_step": 4,
+  "cls": "serif walk-t",
+  "text": "Frag die Stadt",
+  "size": 36,
+  "weight": 800,
+  "state": "active",
+  "ratio": 14.2,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 3.0,
+  "pass": true
+ },
+ {
+  "font": "one",
+  "lang": "/de",
+  "w": 1440,
+  "active_step": 4,
+  "cls": "",
+  "text": "Neugierig geworden? Frag dei",
+  "size": 19,
+  "weight": 400,
+  "state": "active",
+  "ratio": 9.55,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "one",
+  "lang": "/de",
+  "w": 1440,
+  "active_step": 4,
+  "cls": "walk-av",
+  "text": "Bei unterst\u00fctzten Touren ver",
+  "size": 14,
+  "weight": 400,
+  "state": "active",
+  "ratio": 9.17,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "one",
+  "lang": "/de",
+  "w": 1440,
+  "cls": ".hero-note",
+  "text": "Die Demo nutzt die Stimme de",
+  "size": 14,
+  "state": "phone",
+  "ratio": 5.81,
+  "bg": [
+   243,
+   232,
+   212
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "one",
+  "lang": "/de",
+  "w": 1440,
+  "cls": ".hero-ph .np-cap",
+  "text": "Dr\u00fcck auf Play, um Station 1",
+  "size": 14,
+  "state": "phone",
+  "ratio": 12.6,
+  "bg": [
+   243,
+   232,
+   212
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "one",
+  "lang": "/de",
+  "w": 1440,
+  "cls": ".hero-ph .np-bar + div .mono",
+  "text": "Satz 1 von 5",
+  "size": 10,
+  "state": "phone",
+  "ratio": 6.55,
+  "bg": [
+   251,
+   246,
+   236
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "one",
+  "lang": "/de",
+  "w": 1440,
+  "cls": ".hero-ph .np-cap",
+  "text": "Dein Browser kann die Demo n",
+  "state": "fallback",
+  "ratio": 12.6,
+  "bg": [
+   243,
+   232,
+   212
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "one",
+  "lang": "/de",
+  "w": 1440,
+  "cls": ".hero-ph .np-how",
+  "text": "So funktioniert\u2019s",
+  "state": "fallback",
+  "ratio": 6.06,
+  "bg": [
+   251,
+   246,
+   236
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "one",
+  "lang": "/de",
+  "w": 390,
+  "active_step": 1,
+  "cls": "walk-prog-c is-on",
+  "text": "01",
+  "size": 9,
+  "weight": 700,
+  "state": "on",
+  "ratio": 5.24,
+  "bg": [
+   193,
+   63,
+   41
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "one",
+  "lang": "/de",
+  "w": 390,
+  "active_step": 1,
+  "cls": "walk-prog-c",
+  "text": "02",
+  "size": 9,
+  "weight": 700,
+  "state": "todo",
+  "ratio": 14.2,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "one",
+  "lang": "/de",
+  "w": 390,
+  "active_step": 1,
+  "cls": "walk-prog-c",
+  "text": "03",
+  "size": 9,
+  "weight": 700,
+  "state": "todo",
+  "ratio": 14.2,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "one",
+  "lang": "/de",
+  "w": 390,
+  "active_step": 1,
+  "cls": "walk-prog-c",
+  "text": "04",
+  "size": 9,
+  "weight": 700,
+  "state": "todo",
+  "ratio": 14.2,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "one",
+  "lang": "/de",
+  "w": 390,
+  "active_step": 1,
+  "cls": "mono walk-n",
+  "text": "01",
+  "size": 12,
+  "weight": 700,
+  "state": "active",
+  "ratio": 4.82,
+  "bg": [
+   193,
+   63,
+   41
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "one",
+  "lang": "/de",
+  "w": 390,
+  "active_step": 1,
+  "cls": "serif walk-t",
+  "text": "Nimm jemanden mit",
+  "size": 28,
+  "weight": 800,
+  "state": "active",
+  "ratio": 14.2,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 3.0,
+  "pass": true
+ },
+ {
+  "font": "one",
+  "lang": "/de",
+  "w": 390,
+  "active_step": 1,
+  "cls": "",
+  "text": "Teil den Spaziergang, nicht ",
+  "size": 17,
+  "weight": 400,
+  "state": "active",
+  "ratio": 9.55,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "one",
+  "lang": "/de",
+  "w": 390,
+  "active_step": 1,
+  "cls": "walk-av",
+  "text": "Bei Touren mit Begleitfunkti",
+  "size": 14,
+  "weight": 400,
+  "state": "active",
+  "ratio": 9.17,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "one",
+  "lang": "/de",
+  "w": 390,
+  "active_step": 2,
+  "cls": "walk-prog-c is-done",
+  "text": "01",
+  "size": 9,
+  "weight": 700,
+  "state": "done",
+  "ratio": 6.79,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "one",
+  "lang": "/de",
+  "w": 390,
+  "active_step": 2,
+  "cls": "walk-prog-c is-on",
+  "text": "02",
+  "size": 9,
+  "weight": 700,
+  "state": "on",
+  "ratio": 5.24,
+  "bg": [
+   193,
+   63,
+   41
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "one",
+  "lang": "/de",
+  "w": 390,
+  "active_step": 2,
+  "cls": "walk-prog-c",
+  "text": "03",
+  "size": 9,
+  "weight": 700,
+  "state": "todo",
+  "ratio": 14.2,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "one",
+  "lang": "/de",
+  "w": 390,
+  "active_step": 2,
+  "cls": "walk-prog-c",
+  "text": "04",
+  "size": 9,
+  "weight": 700,
+  "state": "todo",
+  "ratio": 14.2,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "one",
+  "lang": "/de",
+  "w": 390,
+  "active_step": 2,
+  "cls": "",
+  "text": "Teil den Spaziergang, nicht ",
+  "size": 17,
+  "weight": 400,
+  "state": "done",
+  "ratio": 7.14,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "one",
+  "lang": "/de",
+  "w": 390,
+  "active_step": 2,
+  "cls": "walk-av",
+  "text": "Bei Touren mit Begleitfunkti",
+  "size": 14,
+  "weight": 400,
+  "state": "done",
+  "ratio": 6.83,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "one",
+  "lang": "/de",
+  "w": 390,
+  "active_step": 2,
+  "cls": "mono walk-n",
+  "text": "02",
+  "size": 12,
+  "weight": 700,
+  "state": "active",
+  "ratio": 4.86,
+  "bg": [
+   193,
+   63,
+   41
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "one",
+  "lang": "/de",
+  "w": 390,
+  "active_step": 2,
+  "cls": "serif walk-t",
+  "text": "W\u00e4hle dein Tempo",
+  "size": 28,
+  "weight": 800,
+  "state": "active",
+  "ratio": 14.2,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 3.0,
+  "pass": true
+ },
+ {
+  "font": "one",
+  "lang": "/de",
+  "w": 390,
+  "active_step": 2,
+  "cls": "",
+  "text": "Mach den Spaziergang zu dein",
+  "size": 17,
+  "weight": 400,
+  "state": "active",
+  "ratio": 9.55,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "one",
+  "lang": "/de",
+  "w": 390,
+  "active_step": 2,
+  "cls": "walk-av",
+  "text": "Die Erz\u00e4hll\u00e4ngen sind je nac",
+  "size": 14,
+  "weight": 400,
+  "state": "active",
+  "ratio": 9.17,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "one",
+  "lang": "/de",
+  "w": 390,
+  "active_step": 2,
+  "cls": "mono walk-n",
+  "text": "03",
+  "size": 12,
+  "weight": 700,
+  "state": "inactive",
+  "ratio": 7.99,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "one",
+  "lang": "/de",
+  "w": 390,
+  "active_step": 2,
+  "cls": "serif walk-t",
+  "text": "Nimm einen Umweg",
+  "size": 28,
+  "weight": 800,
+  "state": "inactive",
+  "ratio": 7.99,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 3.0,
+  "pass": true
+ },
+ {
+  "font": "one",
+  "lang": "/de",
+  "w": 390,
+  "active_step": 3,
+  "cls": "walk-prog-c is-done",
+  "text": "01",
+  "size": 9,
+  "weight": 700,
+  "state": "done",
+  "ratio": 6.79,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "one",
+  "lang": "/de",
+  "w": 390,
+  "active_step": 3,
+  "cls": "walk-prog-c is-done",
+  "text": "02",
+  "size": 9,
+  "weight": 700,
+  "state": "done",
+  "ratio": 6.79,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "one",
+  "lang": "/de",
+  "w": 390,
+  "active_step": 3,
+  "cls": "walk-prog-c is-on",
+  "text": "03",
+  "size": 9,
+  "weight": 700,
+  "state": "on",
+  "ratio": 5.24,
+  "bg": [
+   193,
+   63,
+   41
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "one",
+  "lang": "/de",
+  "w": 390,
+  "active_step": 3,
+  "cls": "walk-prog-c",
+  "text": "04",
+  "size": 9,
+  "weight": 700,
+  "state": "todo",
+  "ratio": 14.2,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "one",
+  "lang": "/de",
+  "w": 390,
+  "active_step": 3,
+  "cls": "",
+  "text": "Mach den Spaziergang zu dein",
+  "size": 17,
+  "weight": 400,
+  "state": "done",
+  "ratio": 7.14,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "one",
+  "lang": "/de",
+  "w": 390,
+  "active_step": 3,
+  "cls": "walk-av",
+  "text": "Die Erz\u00e4hll\u00e4ngen sind je nac",
+  "size": 14,
+  "weight": 400,
+  "state": "done",
+  "ratio": 6.83,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "one",
+  "lang": "/de",
+  "w": 390,
+  "active_step": 3,
+  "cls": "mono walk-n",
+  "text": "03",
+  "size": 12,
+  "weight": 700,
+  "state": "active",
+  "ratio": 4.86,
+  "bg": [
+   193,
+   63,
+   41
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "one",
+  "lang": "/de",
+  "w": 390,
+  "active_step": 3,
+  "cls": "serif walk-t",
+  "text": "Nimm einen Umweg",
+  "size": 28,
+  "weight": 800,
+  "state": "active",
+  "ratio": 14.2,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 3.0,
+  "pass": true
+ },
+ {
+  "font": "one",
+  "lang": "/de",
+  "w": 390,
+  "active_step": 3,
+  "cls": "",
+  "text": "F\u00e4llt dir etwas ins Auge? De",
+  "size": 17,
+  "weight": 400,
+  "state": "active",
+  "ratio": 9.55,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "one",
+  "lang": "/de",
+  "w": 390,
+  "active_step": 3,
+  "cls": "walk-av",
+  "text": "Optionale Umwege bei unterst",
+  "size": 14,
+  "weight": 400,
+  "state": "active",
+  "ratio": 9.17,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "one",
+  "lang": "/de",
+  "w": 390,
+  "active_step": 3,
+  "cls": "mono walk-n",
+  "text": "04",
+  "size": 12,
+  "weight": 700,
+  "state": "inactive",
+  "ratio": 7.99,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "one",
+  "lang": "/de",
+  "w": 390,
+  "active_step": 3,
+  "cls": "serif walk-t",
+  "text": "Frag die Stadt",
+  "size": 28,
+  "weight": 800,
+  "state": "inactive",
+  "ratio": 7.99,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 3.0,
+  "pass": true
+ },
+ {
+  "font": "one",
+  "lang": "/de",
+  "w": 390,
+  "active_step": 3,
+  "cls": "",
+  "text": "Neugierig geworden? Frag dei",
+  "size": 17,
+  "weight": 400,
+  "state": "inactive",
+  "ratio": 5.66,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "one",
+  "lang": "/de",
+  "w": 390,
+  "active_step": 4,
+  "cls": "walk-prog-c is-done",
+  "text": "01",
+  "size": 9,
+  "weight": 700,
+  "state": "done",
+  "ratio": 6.79,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "one",
+  "lang": "/de",
+  "w": 390,
+  "active_step": 4,
+  "cls": "walk-prog-c is-done",
+  "text": "02",
+  "size": 9,
+  "weight": 700,
+  "state": "done",
+  "ratio": 6.79,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "one",
+  "lang": "/de",
+  "w": 390,
+  "active_step": 4,
+  "cls": "walk-prog-c is-done",
+  "text": "03",
+  "size": 9,
+  "weight": 700,
+  "state": "done",
+  "ratio": 6.79,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "one",
+  "lang": "/de",
+  "w": 390,
+  "active_step": 4,
+  "cls": "walk-prog-c is-on",
+  "text": "04",
+  "size": 9,
+  "weight": 700,
+  "state": "on",
+  "ratio": 5.24,
+  "bg": [
+   193,
+   63,
+   41
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "one",
+  "lang": "/de",
+  "w": 390,
+  "active_step": 4,
+  "cls": "walk-av",
+  "text": "Bei Touren mit Begleitfunkti",
+  "size": 14,
+  "weight": 400,
+  "state": "done",
+  "ratio": 10.85,
+  "bg": [
+   226,
+   216,
+   200
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "one",
+  "lang": "/de",
+  "w": 390,
+  "active_step": 4,
+  "cls": "",
+  "text": "F\u00e4llt dir etwas ins Auge? De",
+  "size": 17,
+  "weight": 400,
+  "state": "done",
+  "ratio": 7.14,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "one",
+  "lang": "/de",
+  "w": 390,
+  "active_step": 4,
+  "cls": "walk-av",
+  "text": "Optionale Umwege bei unterst",
+  "size": 14,
+  "weight": 400,
+  "state": "done",
+  "ratio": 6.83,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "one",
+  "lang": "/de",
+  "w": 390,
+  "active_step": 4,
+  "cls": "mono walk-n",
+  "text": "04",
+  "size": 12,
+  "weight": 700,
+  "state": "active",
+  "ratio": 4.86,
+  "bg": [
+   193,
+   63,
+   41
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "one",
+  "lang": "/de",
+  "w": 390,
+  "active_step": 4,
+  "cls": "serif walk-t",
+  "text": "Frag die Stadt",
+  "size": 28,
+  "weight": 800,
+  "state": "active",
+  "ratio": 14.2,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 3.0,
+  "pass": true
+ },
+ {
+  "font": "one",
+  "lang": "/de",
+  "w": 390,
+  "active_step": 4,
+  "cls": "",
+  "text": "Neugierig geworden? Frag dei",
+  "size": 17,
+  "weight": 400,
+  "state": "active",
+  "ratio": 9.55,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "one",
+  "lang": "/de",
+  "w": 390,
+  "active_step": 4,
+  "cls": "walk-av",
+  "text": "Bei unterst\u00fctzten Touren ver",
+  "size": 14,
+  "weight": 400,
+  "state": "active",
+  "ratio": 9.17,
+  "bg": [
+   27,
+   36,
+   64
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "one",
+  "lang": "/de",
+  "w": 390,
+  "cls": ".hero-note",
+  "text": "Die Demo nutzt die Stimme de",
+  "size": 14,
+  "state": "phone",
+  "ratio": 5.81,
+  "bg": [
+   243,
+   232,
+   212
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "one",
+  "lang": "/de",
+  "w": 390,
+  "cls": ".hero-ph .np-cap",
+  "text": "Dr\u00fcck auf Play, um Station 1",
+  "size": 14,
+  "state": "phone",
+  "ratio": 12.6,
+  "bg": [
+   243,
+   232,
+   212
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "one",
+  "lang": "/de",
+  "w": 390,
+  "cls": ".hero-ph .np-bar + div .mono",
+  "text": "Satz 1 von 5",
+  "size": 10,
+  "state": "phone",
+  "ratio": 6.55,
+  "bg": [
+   251,
+   246,
+   236
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "one",
+  "lang": "/de",
+  "w": 390,
+  "cls": ".hero-ph .np-cap",
+  "text": "Dein Browser kann die Demo n",
+  "state": "fallback",
+  "ratio": 12.6,
+  "bg": [
+   243,
+   232,
+   212
+  ],
+  "need": 4.5,
+  "pass": true
+ },
+ {
+  "font": "one",
+  "lang": "/de",
+  "w": 390,
+  "cls": ".hero-ph .np-how",
+  "text": "So funktioniert\u2019s",
+  "state": "fallback",
+  "ratio": 6.06,
+  "bg": [
+   251,
+   246,
+   236
+  ],
+  "need": 4.5,
+  "pass": true
+ }
+]
