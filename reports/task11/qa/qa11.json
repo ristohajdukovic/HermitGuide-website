@@ -1,0 +1,87 @@
+[
+ [
+  "EN and DE: all 26 page versions return 200",
+  true,
+  "[]"
+ ],
+ [
+  "no horizontal overflow 320\u20132560 px incl. 559/560, 639/640, 979/980/981, default and one-font (442 views)",
+  true,
+  "[]"
+ ],
+ [
+  "no clipped or off-screen labels, buttons, facts or headings in longer German (442 views)",
+  true,
+  "[]"
+ ],
+ [
+  "DE catalogue, one result: singular from the locale rule (\"1 Tour\")",
+  true,
+  "['1 Tour']"
+ ],
+ [
+  "DE runtime: language, device voice, zero/one/other picks, grouping",
+  true,
+  "['de', 'de-AT', 'z', 'a', 'b', '12.345']"
+ ],
+ [
+  "DE catalogue: invalid filter values handled in German (no English fallback)",
+  true,
+  "[]"
+ ],
+ [
+  "DE search: result count from the plural forms (\"Ergebnis\"/\"Ergebnisse\")",
+  true,
+  "7 Ergebnisse"
+ ],
+ [
+  "DE demo: play and position labels in German",
+  true,
+  "(['Vorheriger Satz', 'Geschichte von Station 1 abspielen, Wiener Staatsoper'], ['Satz 1 von 5'])"
+ ],
+ [
+  "language switch keeps the catalogue filters (?theme=history&language=de)",
+  true,
+  "http://localhost:8772/preview/de/tours/?theme=history&language=de"
+ ],
+ [
+  "Back returns to the English filtered catalogue",
+  true,
+  "http://localhost:8772/preview/tours/?theme=history&language=de"
+ ],
+ [
+  "Forward returns to the German filtered catalogue",
+  true,
+  "http://localhost:8772/preview/de/tours/?theme=history&language=de"
+ ],
+ [
+  "narration-language filter \"de\" is about the tour, not the page (German page, German narration filter shows the tour)",
+  true,
+  "Zum Inhalt springen\nTOUREN\nREISEZIELE\nSO FUNKTIONIERT\u2019S\nGESCHICHTEN\nHILFE\nEN\nDE\nApp herunterladen\nSTART\nTOUREN\nUnsere To"
+ ],
+ [
+  "DE: html lang=\"de\"; switcher links carry their own lang",
+  true,
+  "('de', ['en', 'de', 'en', 'de'])"
+ ],
+ [
+  "DE: menu, language group and FAQ navigation have German accessible names",
+  true,
+  "{'menu': None, 'sw': ['Sprache', 'Sprache'], 'langs': ['en', 'de', 'en', 'de'], 'jump': 'Zu einem Thema springen'}"
+ ],
+ [
+  "DE contact form: status messages in German (no false success)",
+  true,
+  "[]"
+ ],
+ [
+  "DE 404 (served from /de/404.html on Pages) in German",
+  true,
+  "Error response | Error response\n\nError code: 404\n\nMessage: File not found.\n\nError code explanation: 404 - Nothing matche"
+ ],
+ [
+  "no console or page errors on the pages visited",
+  true,
+  "[]"
+ ]
+]
