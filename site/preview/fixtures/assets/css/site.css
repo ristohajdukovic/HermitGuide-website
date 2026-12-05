@@ -1376,7 +1376,6 @@ html.cx-lock{overflow:hidden}
 .tp-map-key i,.it-legend i{display:inline-block;flex:none}
 .tp-k-core{width:22px;height:0;border-top:4px solid var(--navy);border-radius:2px}
 .tp-k-opt{width:22px;height:0;border-top:3px dashed var(--red-ink)}
-.it-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;margin-top:36px}
 .it-toggle{min-height:44px}
 .it-legend{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px 20px;font-size:var(--fs-caption);line-height:var(--lh-caption);color:var(--muted)}
 .it-k-stop{width:16px;height:12px;border-radius:4px;background:var(--card);border:1.5px solid var(--line)}
@@ -1400,7 +1399,6 @@ html.cx-lock{overflow:hidden}
 .it-micro .it-name{font-size:15px;font-weight:var(--fw-semibold)}
 .it-dot{justify-self:center;width:9px;height:9px;border-radius:50%;background:var(--navy-3)}
 .it-story .it-ex{margin:6px 0 0;font-size:var(--fs-body-sm);line-height:var(--lh-body-sm);color:var(--text);max-width:520px}
-.is-compact .it-ex{display:none}
 .it-branch{margin-left:37px;padding:8px 0 8px 26px;border-left:2px dotted rgba(27,36,64,.35)}
 .it-branch a{display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px 10px;min-height:44px;font-weight:var(--fw-bold);color:var(--red-ink);text-underline-offset:3px}
 .it-branch .it-tag{border-color:var(--red-ink);color:var(--red-ink);border-style:dashed}
@@ -1462,3 +1460,24 @@ html.menu-open .tp-bar{visibility:hidden}
 .tp-tr summary{display:list-item;padding:10px 0;min-height:0}
 .tp-price.is-off b{color:var(--muted)}
 @media (max-width:560px){.tp-modes tr{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:16px;align-items:start}.tp-modes th{grid-column:1;grid-row:1 / span 3}.tp-modes td{grid-column:2;display:flex;flex-direction:column;align-items:flex-end;gap:0;margin-top:0;text-align:right}.tp-modes td + td{margin-top:8px}.tp-modes td::before{font-size:10px;line-height:14px}}
+/* Task 09.1: itinerary overview, counted brief stops, compact feature list */
+.it-wrap{margin-top:20px}
+.it-legend{margin-top:28px}
+/* the overview exists only while the script runs (html.tp-js, set by tour-page.js): the baked page shows the whole list */
+.it-more{display:none}
+.tp-js .is-collapsed .it>li:not(.it-rep):not(.it-more){display:none}
+.tp-js .is-collapsed .it.it-long{columns:1}
+.tp-js .is-collapsed .it-more{display:flex;align-items:center;gap:12px;margin:10px 0;padding:10px 16px 10px 14px;border-radius:var(--radius-control);border:1.5px dashed var(--navy-3);color:var(--navy);font-weight:var(--fw-semibold);font-size:15px;line-height:22px;max-width:760px}
+.it-more-d{width:30px;text-align:center;font-weight:var(--fw-heavy);color:var(--navy-3)}
+.tp-js .is-collapsed .it .it-rep + .it-rep{margin-top:10px}
+.it-toggle{margin-top:20px}
+.it-toggle{display:none}
+.tp-js .it-toggle{display:inline-flex}
+.tp-js .it-toggle[hidden]{display:none}
+.it-stop.is-micro .it-name{font-size:15px;font-weight:var(--fw-semibold)}
+.tp-inc{grid-template-columns:repeat(3,minmax(0,1fr))}
+.tp-inc li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:16px;align-items:start;text-align:left}
+.tp-inc li .stico{width:64px;height:64px;margin:0}
+.tp-inc h3{margin:4px 0 4px}
+@media (max-width:980px){.tp-inc{grid-template-columns:minmax(0,1fr)}}
+.tp-js .is-collapsed .it{max-width:760px}

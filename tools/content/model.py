@@ -536,7 +536,7 @@ class Catalog:
             if pub != 'archived':
                 self.err(t, 'redirect_to', 'only on an archived tour', f'the tour is {pub}')
 
-    SUMMARY_KEYS = ('core_stops', 'micro_stops', 'optional_stops', 'total_stops', 'segments', 'stories_unique', 'story_occurrences')
+    SUMMARY_KEYS = ('core_stops', 'micro_stops', 'optional_stops', 'total_stops', 'segments', 'stories_unique', 'recordings_unique', 'story_occurrences')
 
     def _route_extras(self, t, route, ids):
         """Task 09: optional declared route counts (route.summary) and route geometry (route.geometry)."""
@@ -550,8 +550,25 @@ class Catalog:
                         self.err(t, f'route.summary.{k}', ' | '.join(self.SUMMARY_KEYS), f'unknown key {k!r}')
                     elif not isinstance(v, int) or isinstance(v, bool) or v < 0:
                         self.err(t, f'route.summary.{k}', 'a whole number ≥ 0', f'got {v!r}')
-                if isinstance(sm.get('stories_unique'), int) and isinstance(sm.get('story_occurrences'), int) and sm['story_occurrences'] < sm['stories_unique']:
-                    self.err(t, 'route.summary.story_occurrences', 'at least the number of unique stories', f'{sm["story_occurrences"]} < {sm["stories_unique"]}')
+                for k in ('stories_unique', 'recordings_unique'):
+                    if isinstance(sm.get(k), int) and isinstance(sm.get('story_occurrences'), int) and sm['story_occurrences'] < sm[k]:
+                        self.err(t, 'route.summary.story_occurrences', f'at least {k}', f'{sm["story_occurrences"]} < {sm[k]}')
+                # Task 09.1: declared counts must agree with a complete list of entries (never two different "9 stops")
+                ents = route.get('entries') or []
+                if route.get('type') == 'circular' and len(ents) > 1 and ents[-1].get('stop') and ents[-1].get('stop') == ents[0].get('stop'):
+                    ents = ents[:-1]
+                stops_e = [e for e in ents if 'stop' in e]
+                micro_e = [e for e in stops_e if e.get('role') == 'micro']
+                adv = len(stops_e) - (0 if route.get('micro_in_count') else len(micro_e))
+                if isinstance(sm.get('core_stops'), int) and sm['core_stops'] < adv:
+                    self.err(t, 'route.summary.core_stops', f'at least the {adv} stops listed in route.entries', f'got {sm["core_stops"]}')
+                if isinstance(sm.get('core_stops'), int) and sm['core_stops'] == adv and isinstance(sm.get('micro_stops'), int) and sm['micro_stops'] != len(micro_e):
+                    self.err(t, 'route.summary.micro_stops', f'{len(micro_e)} (the brief stops listed in route.entries)', f'got {sm["micro_stops"]}')
+                if isinstance(sm.get('total_stops'), int) and isinstance(sm.get('core_stops'), int) and isinstance(sm.get('optional_stops'), int) \
+                        and sm['total_stops'] != sm['core_stops'] + sm['optional_stops'] + (0 if route.get('micro_in_count') else sm.get('micro_stops', 0)):
+                    self.err(t, 'route.summary.total_stops', 'core_stops + optional_stops (+ brief stops not counted in core_stops)', f'got {sm["total_stops"]}')
+        if route.get('micro_in_count') not in (None, True, False):
+            self.err(t, 'route.micro_in_count', 'true (brief stops are numbered and counted as stops) or false (default)', f'got {route["micro_in_count"]!r}')
         geo = route.get('geometry')
         if geo is not None:
             st = self._state(t, 'route.geometry', geo)
@@ -577,8 +594,10 @@ class Catalog:
         smp = t.get('audio_sample')
         if smp is not None:
             st = self._state(t, 'audio_sample', smp)
-            if smp.get('kind') not in ('recorded', 'representative'):
-                self.err(t, 'audio_sample.kind', 'recorded (from this tour) | representative (recorded, not from this tour)', f'got {smp.get("kind")!r}')
+            if smp.get('kind') not in ('recorded', 'representative', 'test'):
+                self.err(t, 'audio_sample.kind', 'recorded (from this tour) | representative (recorded, not from this tour) | test (fixtures only)', f'got {smp.get("kind")!r}')
+            if smp.get('kind') == 'test' and self.dataset == 'production':
+                self.err(t, 'audio_sample.kind', 'no technical test audio in production content', 'test audio stays in fixtures')
             if st in SHOWN + ('proposed',):
                 self._media(t, 'audio_sample.src', smp.get('src'))
                 d = smp.get('duration_seconds')
@@ -649,7 +668,8 @@ class Catalog:
                 if 'stop' in e:
                     if e.get('role', 'core') == 'micro':
                         micro.append(e['stop'])
-                        continue
+                        if not route.get('micro_in_count'):    # Task 09.1: a tour may count its brief stops as stops
+                            continue
                     pos += 1
                     numbered.append(e)
                 elif 'story' in e:
@@ -666,6 +686,8 @@ class Catalog:
                 'core_stops': sum(1 for e in numbered if e.get('role', 'core') == 'core'),
                 'flexible_stops': sum(1 for e in numbered if e.get('role') == 'flexible'),
                 'micro_stops': len(micro),
+                'micro_counted': sum(1 for e in numbered if e.get('role') == 'micro'),
+                'branch_stops': len(set(branch_stops)),
                 'optional_stops': sum(1 for e in numbered if e.get('role') == 'flexible') + len(set(branch_stops)),
                 'stories_unique': len(set(all_stories)),
                 'story_occurrences': len(all_stories),

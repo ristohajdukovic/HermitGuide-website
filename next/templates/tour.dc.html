@@ -55,14 +55,11 @@ body{margin:0}
 <section id="listen" class="sec band tp-sec" aria-labelledby="listen-h">
 <div class="wrap tp-listen">
 <div class="tp-listen-copy">
-<div class="sbs-head"><span class="mono">[[hg:t:tp.listen.k]]</span><h2 id="listen-h" class="serif d2">[[hg:t:tp.listen.h]]</h2></div>
+<div class="sbs-head"><span class="mono">[[hg:t:tp.listen.k]]</span><h2 id="listen-h" class="serif d2">[[hg:tp:listen_h]]</h2></div>
 <p class="pill tp-kind">[[hg:tp:listen_kind]]</p>
+<p class="lead">[[hg:tp:listen_lead]]</p>
 [[hg:if:tp_sample]]
-<p class="lead">[[hg:t:tp.listen.lead.sample]]</p>
 [[hg:tp:player]]
-[[hg:endif]]
-[[hg:if:tp_device_demo]]
-<p class="lead">[[hg:t:tp.listen.lead.device]]</p>
 [[hg:endif]]
 <p class="tp-note">[[hg:tp:listen_note]]</p>
 </div>
@@ -115,13 +112,11 @@ body{margin:0}
 [[hg:endif]]
 </div>
 [[hg:endif]]
-<div class="it-head"><p class="tp-note">[[hg:t:tp.it.lead]]</p>
-[[hg:if:tp_compact]]
-<button type="button" class="btn btn-line it-toggle" aria-controls="itinerary" aria-expanded="{{notesOpenStr}}" onClick="{{toggleNotes}}">{{notesLabel}}</button>
-[[hg:endif]]
-</div>
 [[hg:tp:legend]]
-<div class="{{itCls}}">[[hg:tp:itinerary]]</div>
+<div class="{{itCls}}" id="it-wrap">[[hg:tp:itinerary]]</div>
+[[hg:if:tp_compact]]
+<button type="button" class="btn btn-line it-toggle" id="it-toggle" aria-controls="itinerary" aria-expanded="{{itOpenStr}}" hidden="{{itBtnHidden}}" onClick="{{toggleIt}}">{{itLabel}}</button>
+[[hg:endif]]
 </div>
 </section>
 [[hg:endif]]

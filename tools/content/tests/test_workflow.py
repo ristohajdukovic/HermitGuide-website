@@ -173,7 +173,7 @@ def main():
     check('German price format (amount before symbol)', '1.100\u00a0¥' in page(src2, 'PM-Tour-Kiyora-Night-Market', 'de'))
     tp2 = page(src2, 'PM-Tour-Kiyora-Night-Market')      # Task 09: the purchase ticket states it, without a purchase action
     check('availability shown on the tour page', 'aria-disabled="true">Temporarily unavailable</span>' in tp2
-          or ('tp-buy-k">Temporarily unavailable</h2>' in tp2 and 'data-tp-cta' not in tp2))
+          or ('tp-buy-k">Temporarily unavailable</h2>' in tp2 and 'data-tp-cta="' not in tp2))
     check('availability counts updated', opt(src1, 'Available now')[0] - 1 == opt(src2, 'Available now')[0])
     de_rows = lambda src: sum('de' in r['la'] for r in index(src, 'PM-Tours', 'TOUR_F'))
     check('German narration filter matches one more tour', de_rows(src2) == de_rows(src1) + 1, f'{de_rows(src1)} → {de_rows(src2)}')

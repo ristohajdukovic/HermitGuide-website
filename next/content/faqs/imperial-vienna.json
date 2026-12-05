@@ -10,11 +10,11 @@
       "de": "Gibt es eine stufenlose Route?"
     },
     "a": {
-      "en": "Yes. Turn it on in the app and the walk between stops avoids steps.",
-      "de": "Ja. Aktiviere sie in der App, dann meidet der Weg zwischen den Stationen Stufen."
+      "en": "Accessibility information varies by tour. Check the practical information on the individual tour page. Where step-free access has not been verified, we cannot guarantee it.",
+      "de": "Die Angaben zur Barrierefreiheit unterscheiden sich von Tour zu Tour. Sieh dir die praktischen Informationen auf der jeweiligen Tourseite an. Wo ein stufenloser Zugang nicht geprüft ist, können wir ihn nicht garantieren."
     },
     "on_tour_page": false,
-    "_task09": "Task 09: kept off the tour page. No tour or route field supports a step-free assurance; product-owner decision (report M)."
+    "_task09": "Task 09.1: unsupported step-free assurance replaced by the general accessibility answer; kept off the tour page (the practical section covers accessibility)."
   },
   {
     "id": "can-two-of-us-walk-it-together",

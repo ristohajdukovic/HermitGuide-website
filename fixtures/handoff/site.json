@@ -73,7 +73,7 @@
   },
   "demonstration": {
     "show_proposed": true,
-    "source": "Task 09 brief §14 (draft app specification supplied by the product owner)",
-    "only_kind": "tour"
+    "only_kind": "tour",
+    "source": "Task 09 brief §14 (draft app specification supplied by the product owner)"
   }
 }

@@ -67,5 +67,96 @@
     "coordinates": {
       "status": "unknown"
     }
+  },
+  {
+    "demonstration": true,
+    "proposed_handoff": true,
+    "id": "hv-albertina",
+    "destination": "vienna",
+    "name": {
+      "en": "Albertina",
+      "de": "Albertina"
+    },
+    "coordinates": {
+      "status": "unknown"
+    }
+  },
+  {
+    "demonstration": true,
+    "proposed_handoff": true,
+    "id": "hv-imperial-crypt",
+    "destination": "vienna",
+    "name": {
+      "en": "Imperial Crypt at Neuer Markt",
+      "de": "Imperial Crypt at Neuer Markt"
+    },
+    "coordinates": {
+      "status": "unknown"
+    }
+  },
+  {
+    "demonstration": true,
+    "proposed_handoff": true,
+    "id": "hv-st-stephens",
+    "destination": "vienna",
+    "name": {
+      "en": "St. Stephen's Cathedral",
+      "de": "St. Stephen's Cathedral"
+    },
+    "coordinates": {
+      "status": "unknown"
+    }
+  },
+  {
+    "demonstration": true,
+    "proposed_handoff": true,
+    "id": "hv-plague-column",
+    "destination": "vienna",
+    "name": {
+      "en": "Plague Column on the Graben",
+      "de": "Plague Column on the Graben"
+    },
+    "coordinates": {
+      "status": "unknown"
+    }
+  },
+  {
+    "demonstration": true,
+    "proposed_handoff": true,
+    "id": "hv-demel",
+    "destination": "vienna",
+    "name": {
+      "en": "Demel on the Kohlmarkt",
+      "de": "Demel on the Kohlmarkt"
+    },
+    "coordinates": {
+      "status": "unknown"
+    }
+  },
+  {
+    "demonstration": true,
+    "proposed_handoff": true,
+    "id": "hv-michaelerplatz",
+    "destination": "vienna",
+    "name": {
+      "en": "Michaelerplatz",
+      "de": "Michaelerplatz"
+    },
+    "coordinates": {
+      "status": "unknown"
+    }
+  },
+  {
+    "demonstration": true,
+    "proposed_handoff": true,
+    "id": "hv-in-der-burg",
+    "destination": "vienna",
+    "name": {
+      "en": "In der Burg",
+      "de": "In der Burg"
+    },
+    "coordinates": {
+      "status": "unknown"
+    }
   }
 ]

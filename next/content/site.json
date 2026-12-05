@@ -106,8 +106,20 @@
     "related_max": 3
   },
   "tour_page": {
-    "_doc": "Task 09 tour page: related_max = at most this many related tours; itinerary_compact_after = above this many numbered stops the story notes start collapsed.",
+    "_doc": "Task 09/09.1 tour page: related_max = at most this many related tours; itinerary_compact_after = above this many numbered stops the itinerary opens as an overview (first 3 stops, a summary row, the last stop) with 'Show complete itinerary'; faq_max = at most this many generated questions (order: faq_order; questions another section answers are skipped).",
     "related_max": 3,
-    "itinerary_compact_after": 14
+    "itinerary_compact_after": 8,
+    "faq_max": 6,
+    "faq_order": [
+      "buy",
+      "try",
+      "tickets",
+      "detours",
+      "time",
+      "start",
+      "end",
+      "languages",
+      "data"
+    ]
   }
 }

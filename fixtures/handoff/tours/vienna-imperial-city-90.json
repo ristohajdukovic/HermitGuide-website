@@ -89,16 +89,52 @@
     "status": "proposed",
     "entries": [
       {
-        "id": "start",
+        "id": "c01",
         "stop": "vienna-state-opera",
         "role": "core"
       },
       {
-        "id": "end",
+        "id": "c02",
+        "stop": "hv-albertina",
+        "role": "core"
+      },
+      {
+        "id": "c03",
+        "stop": "hv-imperial-crypt",
+        "role": "core"
+      },
+      {
+        "id": "c04",
+        "stop": "hv-st-stephens",
+        "role": "core"
+      },
+      {
+        "id": "c05",
+        "stop": "hv-plague-column",
+        "role": "core"
+      },
+      {
+        "id": "c06",
+        "stop": "hv-demel",
+        "role": "micro"
+      },
+      {
+        "id": "c07",
+        "stop": "hv-michaelerplatz",
+        "role": "core"
+      },
+      {
+        "id": "c08",
+        "stop": "hv-in-der-burg",
+        "role": "core"
+      },
+      {
+        "id": "c09",
         "stop": "heldenplatz",
         "role": "core"
       }
     ],
+    "micro_in_count": true,
     "summary": {
       "status": "proposed",
       "core_stops": 9,
@@ -106,7 +142,7 @@
       "optional_stops": 3,
       "total_stops": 12,
       "segments": 14,
-      "stories_unique": 25,
+      "recordings_unique": 25,
       "story_occurrences": 27
     },
     "branches": [
@@ -182,6 +218,6 @@
     ]
   },
   "verify_notes": {
-    "all": "Proposed handoff values only (Task 09 §14). Unknown: price, preview, companion, core stop names 2–8, story titles, branch points, route geometry, German text, audio files. Route-time estimates of detours are not total detour durations."
+    "all": "Proposed handoff values only (Task 09 §14; stop order from the earlier handoff summary, Task 09.1 §7). Unknown: price, preview, companion, story titles, number of distinct editorial stories, branch points, route geometry, German text, audio files. Route-time estimates of detours are not total detour durations."
   }
 }

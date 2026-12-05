@@ -86,12 +86,33 @@ check('real: 12 numbered stops with stable anchors', all(f'id="stop-{i:02d}"' in
 anchors = set(re.findall(r'href="PM-Tour-Imperial-Vienna\.dc\.html#(story-\d\d-\d\d)"', ''.join(P.values())))
 check('real: every story link elsewhere on the site still lands on the tour page', anchors and all(f'id="{a}"' in B for a in anchors), sorted(anchors))
 check('real: walking story excerpt from the story record (no invented text)', 'In 1781 Mozart left the service' in B)
-check('real: unconfirmed detours stay hidden (no optional-routes section, no detour count)', 'id="detours"' not in B and 'detours' not in sec(IV, 'route').lower().replace('optional detour', ''))
+check('real: unconfirmed detours stay hidden (no optional-routes section, no detour count)', 'id="detours"' not in B and 'detour' not in sec(IV, 'route').lower())
+check('real (09.1): route facts do not repeat the hero distance or the stop count', '6.1 km' not in sec(IV, 'route') and re.findall(r'<ul class="tp-meta">(.*?)</ul>', B)[0].count('<li>') == 2)
+IT = re.search(r'<ol class="[^"]*" id="itinerary">.*?</ol>', B, re.S).group(0)
+check('real (09.1): 12-stop itinerary opens as an overview: stops 1–3, a summary row, stop 12; whole list in the page', IT.count(' it-rep"') == 4 and IT.count('class="rt-stop') == 12 and 'id="stop-12"' in B and 'class="rt-stop it-stop it-rep" id="stop-12"' in B
+      and '8 more stops and 8 walking stories' in B and 'id="it-toggle"' in B and 'Show complete itinerary (12 stops)' in IV and '"compact": true' in IV)
+check('real (09.1): German overview and button', '8 weitere Stationen und 8 Geschichten unterwegs' in Bd and 'Vollständige Route zeigen (12 Stationen)' in IVd)
+check('real (09.1): route heading from story positions (8 of 11 gaps: "most")', '12 stops. A story between most of them.' in B)
+check('real (09.1): device-voice demonstration worded as an illustration, not narration (EN, DE)', "An illustration of how the audio tour works, using your device's voice. This is not the finished narration." in B
+      and 'Das ist nicht die fertige Erzählung.' in Bd and 'How the audio tour works' in B)
+BAN = ['Stories at every stop', 'may be left out of shorter modes', 'Prepared side trips', 'map play without data', 'Starts where you are', 'Geschichten an jeder Station',
+       'in kürzeren Modi entfallen', 'Vorbereitete Abstecher', 'Karte laufen ohne', 'Startet dort, wo du bist']
+check('real (09.1): no unsupported generic route or feature claims on tour pages (EN, DE)', not [x for n, h in P.items() if 'PM-Tour-' in n for x in BAN if x in body(h)])
+check('real (09.1): Help answers step-free generally, without the old assurance (EN, DE)', 'Accessibility information varies by tour.' in P['PM-FAQ'] and 'avoids steps' not in ''.join(P.values())
+      and 'Die Angaben zur Barrierefreiheit unterscheiden sich von Tour zu Tour.' in P['de/PM-FAQ'] and 'meidet der Weg' not in ''.join(P.values()))
+check('real (09.1): tour, Help and destination pages agree on accessibility (no step-free claim anywhere)', not [n for n, h in P.items() if re.search(r'step-free route\?</span>.{0,200}Yes', h, re.S)]
+      and 'step-free' not in body(P['PM-City-Vienna']).lower() and "We don't have verified accessibility information" in B)
+check('real (09.1): no evening assurance left on Help or the destination page', 'so the walk also works in the evening' not in ''.join(P.values()) and 'funktioniert der Spaziergang auch am Abend' not in ''.join(P.values()))
 check('real: conversational questions not advertised (Q&A provisional)', 'Ask your guide' not in B and 'feature-qa' not in B)
-check('real: features are the configured ones (stops and stories, pace, offline)', 'Works offline' in B and '12 stops, 8 stories between' in B and 'Starts where you are' not in B)
+check('real: features list only what no other section shows (offline); stops, stories and pace are not repeated', 'Listen offline' in sec(IV, 'included') and 'stories between' not in sec(IV, 'included')
+      and 'Your pace' not in sec(IV, 'included') and sec(IV, 'included').count('<li>') == 1)
 check('real: accessibility unknown stays unknown', "We don't have verified accessibility information" in B and 'step-free' not in B.lower())
-check('real: practical start, access, finish and tickets from the records', all(x in B for x in ('Outside the Vienna State Opera', 'On Opernring, by U-Bahn Karlsplatz', 'Heldenplatz, a short walk back to the Opera.', 'None needed. The walk stays outside.')))
-check('real: generated purchase FAQs in order, then the authored evening question', faq_ids(IV) == ['start', 'end', 'time', 'buy', 'try', 'languages', 'pace', 'tickets'] and 'Can I walk it in the evening?' in B, faq_ids(IV))
+check('real: practical start, access, finish and tickets from the records; no derived internet row', all(x in B for x in ('Outside the Vienna State Opera', 'On Opernring, by U-Bahn Karlsplatz', 'Heldenplatz, a short walk back to the Opera.', 'None needed. The walk stays outside.'))
+      and '>Internet<' not in sec(IV, 'practical'))
+check('real (09.1): generated questions only where nothing else on the page answers them: purchase, try, tickets; then the evening question',
+      faq_ids(IV) == ['buy', 'try', 'tickets'] and 'Can I walk it in the evening?' in B and 4 <= sec(IV, 'faq').count('<details') <= 6, faq_ids(IV))
+check('real (09.1): no FAQ repeats the hero languages, the practical start and finish, or the mode table', all(x not in sec(IV, 'faq') for x in ('Which narration languages', 'Where does the tour start', 'Where does it finish', 'How much time should I allow')))
+check('real (09.1): evening answer no longer promises suitability after dark (EN, DE)', "We haven't checked the route after dark" in B and 'Abends haben wir die Route nicht geprüft' in Bd)
 check('real: FAQ answers agree with the ticket (price, phones, preview)', 'The whole tour for €6.99: 12 stops and 8 walking stories. One purchase covers 2 phones.' in B
       and 'Yes. The first 2 stops are free in the app; you pay only to continue.' in B)
 check('real: authored FAQs covered by generated ones are not repeated', 'Can two of us walk it together?' not in B and 'Do I need tickets for the buildings?' not in B)
@@ -111,7 +132,10 @@ HL, LS = body(F['PM-Tour-Harbour-Lights']), body(F['PM-Tour-Long-Shore-Walk'])
 LSd = body(F['de/PM-Tour-Long-Shore-Walk'])
 check('fixtures: harbour-lights map drawn from coordinates and route geometry', 'class="tp-map"' in HL and HL.count('class="tp-map-br"') == 3 and 'tp-map-core' in HL and 'no street map' in HL)
 check('fixtures: harbour-lights optional routes: 2 detours + 1 alternative, each a card', HL.count('class="tp-br tp-br-detour"') == 2 and HL.count('class="tp-br tp-br-alternative"') == 1)
-check('fixtures: detours not added to the stop count (7 stops; 3 optional stops shown apart)', '7 stops. A story between most of them.' in HL and '>3 optional stops<' in HL and 'not counted in the 7 stops' in HL)
+check('fixtures: detours not added to the stop count (7 stops; 2 optional-route stops shown apart; flexible stop not double-counted)', '>2 optional stops<' in HL and 'not counted in the 7 stops' in HL
+      and '<dt>Stops</dt><dd>7</dd>' in HL)
+check('fixtures (09.1): brief stop not counted is labelled so', 'plus 1 brief stop, not counted' in HL and 'Brief stop, not counted' in HL)
+check('fixtures (09.1): story coverage wording follows the data (2 of 6 gaps: "along the way")', '7 stops, with walking stories along the way.' in HL)
 check('fixtures: route meta counts unique stories, not occurrences', '>2 walking stories<' in HL)
 check('fixtures: branch points by stop number and name', 'Leaves and returns at</dt><dd>02 Lighthouse Steps' in HL and 'Leaves after</dt><dd>05 Fish Market' in HL and 'Rejoins at</dt><dd>06 Clock Tower' in HL)
 check('fixtures: a repeated story is marked as also on the main route', "The lighthouse keeper’s ledger (also on the main route)" in HL or "The lighthouse keeper's ledger (also on the main route)" in HL)
@@ -120,16 +144,18 @@ check('fixtures: micro-stop compact and unnumbered, flexible stop tagged', 'clas
 check('fixtures: detour pointers in the itinerary link to their cards', 'href="#branch-lantern-cellars"' in HL and 'id="branch-lantern-cellars"' in HL)
 check('fixtures: visible reference price and promotion where the record displays them', '<s><span class="sr">Regular price: </span>€11.99</s>' in HL and 'tp-promo' in HL)
 check('fixtures: 30 numbered stops, circular lead', all(f'id="stop-{i:02d}"' in LS for i in range(1, 31)) and 'id="stop-31"' not in LS and 'Starts and ends at Shore Gate.' in LS)
-check('fixtures: 30-stop itinerary in two columns, story notes collapsible', 'class="it it-long"' in LS and 'class="btn btn-line it-toggle"' in LS and '"compact": true' in F['PM-Tour-Long-Shore-Walk'])
+check('fixtures: 30-stop itinerary: two columns when open, overview (1–3, 30) when collapsed', 'class="it it-long"' in LS and 'id="it-toggle"' in LS and re.search(r'<ol class="[^"]*" id="itinerary">.*?</ol>', LS, re.S).group(0).count(' it-rep"') == 4
+      and '"compact": true' in F['PM-Tour-Long-Shore-Walk'] and '26 more stops' in LS)
+check('fixtures: 5-stop itinerary shown whole, no overview button', 'id="it-toggle"' not in body(F['PM-Tour-Elm-Avenue']) and '"compact": false' in F['PM-Tour-Elm-Avenue'])
 check('fixtures: story told twice counted once (7 walking stories)', '>7 walking stories<' in LS)
 check('fixtures: custom mode names, descriptions and measured length in EN and DE', all(x in LS for x in ('<b>Quick look</b>', '<b>Deep dive</b>', '1 h 02 min 05 s', 'Narration length is measured audio')) and '<b>Kurzer Blick</b>' in LSd)
 check('fixtures: CHF price in both languages, 4 phones, 3 free stops', 'CHF 14.90' in LS and '14,90 CHF' in LSd and 'Covers 4 phones' in LS and 'Try 3 stops free in the app' in LS)
-check('fixtures: Q&A confirmed and available: feature shown; GPS feature shown', 'Ask your guide' in LS and 'Starts where you are' in LS)
+check('fixtures: Q&A confirmed and available: feature shown; GPS worded without "start anywhere"', 'Ask your guide' in LS and 'GPS-triggered stories' in LS and "A stop's story starts when you reach the stop." in LS)
 check('fixtures: highlights from the record', 'id="highlights"' in LS and 'Fictional highlight: 30 stops, back to where you started.' in LS)
-check('fixtures: recorded sample player (file, duration, transcript, kind)', 'src="/assets/audio/long-shore-sample.wav"' in LS and 'data-dur="6"' in LS and 'class="tp-tr"' in LS
-      and 'Recorded narration from this tour' in LS and 'role="progressbar"' in LS and 'id="tp-audio"' in LS)
+check('fixtures (09.1): technical test audio presented as such, never as narration', 'src="/assets/audio/long-shore-sample.wav"' in LS and 'data-dur="6"' in LS and 'class="tp-tr"' in LS
+      and 'Technical test audio · not narration' in LS and 'Audio player test' in LS and 'Recorded narration' not in LS and 'Hear a sample' not in LS)
 check('fixtures: recorded sample replaces the device-voice phone', 'class="tp-listen-media"' not in LS and 'class="tp-listen-media"' in HL)
-check('fixtures: device-voice demo labelled as not the narration', 'Device-voice demonstration · not the recorded narration' in HL)
+check('fixtures: device-voice demo labelled as not the narration', 'Device-voice demonstration · not the finished narration' in HL)
 rel = re.findall(r'href="(PM-Tour-[\w-]+)\.dc\.html"', sec(F['PM-Tour-Long-Shore-Walk'], 'related'))
 check('fixtures: editorial related tour first, then same destination, at most 3, never itself', rel[:1] == ['PM-Tour-Merchants-And-Mints'] and len(rel) == 3 and 'PM-Tour-Long-Shore-Walk' not in rel
       and 'PM-Tour-Harbour-Lights' in rel, rel)
@@ -137,13 +163,14 @@ paused = {t['slug'] for t in fcat.tours if t['availability'] != 'available' or t
 allrel = [x for n, h in F.items() if n.startswith('PM-Tour-') for x in re.findall(r'href="PM-Tour-([\w-]+)\.dc\.html"', sec(h, 'related'))]
 check('fixtures: related tours never paused, coming soon, draft or archived', allrel and not ({x.lower() for x in allrel} & {p.replace('-', '-') for p in paused}), set(allrel) & paused)
 GM = body(F['PM-Tour-Greywater-Mills'])
-check('fixtures: paused tour: no purchase action, no bar, price shown inactive, other tours offered', 'data-tp-cta' not in GM and 'id="tp-bar"' not in GM and 'tp-price is-off' in GM
+check('fixtures: paused tour: no purchase action, no bar, price shown inactive, other tours offered', 'data-tp-cta="' not in GM and 'id="tp-bar"' not in GM and 'tp-price is-off' in GM
       and 'Greywater Mills is paused for now' in GM and 'href="PM-Tours.dc.html?city=greywater"' in GM)
 EA = body(F['PM-Tour-Elm-Avenue'])
 check('fixtures: one mode only: no mode table; time from the record', 'class="tp-modes"' not in EA and 'Estimated time' in EA)
 check('fixtures: one phone, one free stop', 'Covers one phone' in EA and 'Try stop 1 free in the app' in EA)
 PA = body(F['PM-Tour-Port-Aster-After-Dark'])
 check('fixtures: no free preview: "Get the app", FAQ says no preview, no "free" stop tag', 'data-tp-cta="hero">Get the app</a>' in PA and 'No. This tour has no free preview.' in PA and 'rt-free' not in PA)
+check('fixtures (09.1): generated questions stay within 6 on every tour page', all(len(faq_ids(h)) <= 6 for n, h in F.items() if 'PM-Tour-' in n))
 check('fixtures: several narration languages', 'English, French, Italian' in PA)
 LT = body(F['PM-Tour-Long-Title-Walk'])
 check('fixtures: no audio sample: no listen section, secondary action to the route', 'id="listen"' not in LT and 'href="#route">See the route</a>' in LT)
@@ -151,7 +178,9 @@ check('fixtures: long titles wrap (no truncation markup)', 'text-overflow' not i
 KG = body(F['PM-Tour-Kiyora-Gardens'])
 check('fixtures: JPY price without minor digits', re.search(r'<p class="tp-price"><b>¥[\d,]+</b>', KG))
 MM = body(F['PM-Tour-Merchants-And-Mints'])
-check('fixtures: Q&A not available: no Q&A feature; circular start and finish FAQ', 'Ask your guide' not in MM and 'data-faq="start"' in MM and 'data-faq="end"' not in MM and 'Where does the tour start and finish?' in MM)
+check('fixtures: Q&A not available: no Q&A feature; start and finish answered by the practical section, not the FAQ', 'Ask your guide' not in MM and 'data-faq="start"' not in MM
+      and 'Back where you started' in MM)
+check('fixtures (09.1): detour question only where detours exist, answer from the record', 'data-faq="detours"' in HL and 'They are not counted in the 7 stops.' in HL and 'data-faq="detours"' not in B)
 check('fixtures: every tour page comes from the one template', all('id="next-step"' in h for n, h in F.items() if n.startswith(('PM-Tour-', 'de/PM-Tour-'))))
 check('fixtures: no unresolved tokens or "None" in tour pages', not any(re.search(r'(?<!\{)\{[a-z][\w.]*\}(?!\})|>None<|\bNone\b(?! needed)', body(h)) for n, h in F.items() if 'PM-Tour-' in n))
 
@@ -160,12 +189,16 @@ hcat, H = gen(HAND, CONTENT)
 HV = body(H['PM-Tour-Vienna-Imperial-City-90'])
 check('handoff: only the tour page is rendered (two languages)', sorted(H) == ['PM-Tour-Vienna-Imperial-City-90', 'de/PM-Tour-Vienna-Imperial-City-90'], sorted(H))
 check('handoff: demonstration note and proposed markers', 'tp-demo-note' in HV and HV.count('class="tp-prop"') >= 12)
-check('handoff: proposed title, no price, no purchase action, no bar', 'Habsburg Vienna, the Family Business' in HV and 'Not announced yet' in HV and 'data-tp-cta' not in HV and 'id="tp-bar"' not in HV)
+check('handoff: proposed title, no price, no purchase action, no bar', 'Habsburg Vienna, the Family Business' in HV and 'Not announced yet' in HV and 'data-tp-cta="' not in HV and 'id="tp-bar"' not in HV)
 check('handoff: 90-minute estimate and measured core-route audio per mode', 'Estimated time for the whole experience: 1 h 30.' in HV and all(x in HV for x in ('48 min 53 s', '54 min 08 s', '58 min')))
-check('handoff: 2.0 km core route, 9 core stops incl. 1 brief stop, 3 optional stops', '2.0 km core route' in HV and '9 core stops.' in HV and 'plus 1 brief stop' in HV and '>3 optional stops<' in HV)
-txt = re.sub(r'<svg.*?</svg>', '', HV, flags=re.S)
-check('handoff: 25 unique stories, never the 27 occurrences', '25 walking stories' in HV and not re.search(r'\b27\b', re.sub(r'<[^>]+>', ' ', txt)))
-check('handoff: stop names not supplied stay unlisted', '7 more stops on the core route; names not listed yet' in HV)
+check('handoff (09.1): 9 core-route stops including 1 brief stop, never "plus" a brief stop', '<dt>Stops</dt><dd>9' in HV and 'Includes 1 brief stop' in HV and 'plus 1 brief stop' not in HV)
+check('handoff (09.1): 3 optional stops, 12 possible stops in total', '>3 optional stops<' in HV and '12 possible stops in total' in HV)
+check('handoff (09.1): 25 unique recordings heard at 27 points; never "25 walking stories"', '25 walking-story recordings, heard at 27 points on the route' in HV and 'walking stories' not in HV)
+check('handoff (09.1): story placement unknown → neutral heading', 'Explore the route' in HV and 'A story between' not in HV)
+names = ['Vienna State Opera', 'Albertina', 'Imperial Crypt at Neuer Markt', "St. Stephen's Cathedral", 'Plague Column on the Graben', 'Demel on the Kohlmarkt', 'Michaelerplatz', 'In der Burg', 'Heldenplatz']
+pos = [HV.find(f'<span class="it-name">{x}</span>') for x in names]
+check('handoff (09.1): the proposed route order, nine numbered entries, Demel a counted brief stop', all(x > 0 for x in pos) and pos == sorted(pos) and 'id="stop-09"' in HV
+      and re.search(r'class="rt-stop it-stop is-micro[^"]*" id="stop-06"><span class="rt-n">06</span><span class="it-name">Demel on the Kohlmarkt', HV), pos)
 check('handoff: three optional detours with route distance and route time only', all(x in HV for x in ('Augustinian Church', "Mozart's Apartment", 'Empress Elisabeth Monument',
       '+241 m walking', 'about +4 min on foot', '+426 m walking', 'about +6 min on foot', '+626 m walking', 'about +10 min on foot')) and HV.count('Not specified yet') == 3)
 check('handoff: Q&A disabled: not advertised; English narration only', 'Ask your guide' not in HV and '<dt>Narration</dt><dd>English<' in HV)
@@ -255,6 +288,87 @@ try:
     check('mutation: a proposed value is never shown outside the handoff demonstration', '10.0 km' not in body(M['PM-Tour-Harbour-Lights']) and 'tp-prop' not in body(M['PM-Tour-Harbour-Lights']))
 except AssertionError:
     check('mutation: a proposed value is never shown outside the handoff demonstration (rejected by validation)', True)
+
+# ---- Task 09.1: count semantics, audio kinds, isolation ---------------------------------------------------------------
+def errs_after(fn, src=HAND):
+    tmp = Path(tempfile.mkdtemp()); c = tmp / 'c'; shutil.copytree(src, c); fn(c)
+    cat_, _ = generate.load(c, base=CONTENT)
+    e = [f'{i.field}' for i in cat_.errors()]
+    shutil.rmtree(tmp)
+    return e
+
+
+def summary_mismatch(c):
+    t = rd(c, 'tours/vienna-imperial-city-90.json'); t['route']['summary']['core_stops'] = 8; wr(c, 'tours/vienna-imperial-city-90.json', t)
+
+
+def micro_twice(c):
+    t = rd(c, 'tours/vienna-imperial-city-90.json'); t['route']['summary']['micro_stops'] = 2; wr(c, 'tours/vienna-imperial-city-90.json', t)
+
+
+def total_wrong(c):
+    t = rd(c, 'tours/vienna-imperial-city-90.json'); t['route']['summary']['total_stops'] = 13; wr(c, 'tours/vienna-imperial-city-90.json', t)
+
+
+def recordings_gt(c):
+    t = rd(c, 'tours/vienna-imperial-city-90.json'); t['route']['summary']['recordings_unique'] = 30; wr(c, 'tours/vienna-imperial-city-90.json', t)
+
+
+check('counts (09.1): declared core stops below the listed stops is rejected', 'route.summary.core_stops' in errs_after(summary_mismatch))
+check('counts (09.1): declared brief stops that disagree with the list are rejected', 'route.summary.micro_stops' in errs_after(micro_twice))
+check('counts (09.1): total = core + optional (+ uncounted brief stops), otherwise rejected', 'route.summary.total_stops' in errs_after(total_wrong))
+check('counts (09.1): occurrences below unique recordings are rejected', 'route.summary.story_occurrences' in errs_after(recordings_gt))
+
+
+def micro_counted(c):
+    t = rd(c, 'tours/harbour-lights.json'); t['route']['micro_in_count'] = True; wr(c, 'tours/harbour-lights.json', t)
+
+
+_, M = mutate(micro_counted)
+MH = body(M['PM-Tour-Harbour-Lights'])
+check('counts (09.1): the same tour with its brief stop counted: 8 stops, numbered brief stop, "Includes 1 brief stop"', '<dt>Stops</dt><dd>8</dd>' in MH and 'Includes 1 brief stop' in MH
+      and 'brief stop, not counted' not in MH and re.search(r'is-micro[^"]*" id="stop-\d\d"><span class="rt-n">\d\d</span><span class="it-name">Old Mint', MH))
+
+
+def test_audio_in_production(c):
+    t = rd(c, 'tours/imperial-vienna.json')
+    t['audio_sample'] = {'status': 'provisional', 'kind': 'test', 'src': 'fallback/destination.svg', 'language': 'en'}
+    wr(c, 'tours/imperial-vienna.json', t)
+
+
+check('isolation (09.1): technical test audio is rejected in production content', 'audio_sample.kind' in errs_after(test_audio_in_production, CONTENT))
+
+
+def recorded(c):
+    t = rd(c, 'tours/long-shore-walk.json'); t['audio_sample']['kind'] = 'recorded'; t['audio_sample'].pop('duration_seconds'); t['audio_sample'].pop('transcript')
+    wr(c, 'tours/long-shore-walk.json', t)
+
+
+_, M = mutate(recorded)
+ML = body(M['PM-Tour-Long-Shore-Walk'])
+check('audio (09.1): recorded kind labelled from the record; no duration or transcript claimed without media data', 'Recorded narration from this tour' in ML and 'Hear a sample' in ML
+      and 'data-dur="0"' in ML and 'class="tp-tr"' not in ML)
+
+
+def representative(c):
+    t = rd(c, 'tours/long-shore-walk.json'); t['audio_sample']['kind'] = 'representative'; wr(c, 'tours/long-shore-walk.json', t)
+
+
+_, M = mutate(representative)
+check('audio (09.1): representative recording says it is not from this tour', 'Representative recording, not from this tour' in body(M['PM-Tour-Long-Shore-Walk']))
+
+SITE = ROOT / 'site'
+if (SITE / 'sitemap.xml').exists():
+    sm = (SITE / 'sitemap.xml').read_text()
+    check('isolation (09.1): production sitemap has no preview, fixture or handoff URL', '/preview/' not in sm and 'vienna-imperial-city-90' not in sm and 'long-shore' not in sm)
+    prod = [f for f in SITE.rglob('*.html') if '/preview/' not in str(f)]
+    blob = ''.join(f.read_text(errors='ignore') for f in prod)
+    check('isolation (09.1): no proposed or fictional tour, test audio or demo coordinates in the default site (pages, search, placements)',
+          not any(x in blob for x in ('Habsburg Vienna', 'vienna-imperial-city-90', 'Long Shore', 'long-shore-sample', 'Harbour Lights', '-48.49')) and not (SITE / 'assets/audio').exists())
+    pv = [f for f in (SITE / 'preview').rglob('index.html')]
+    check('isolation (09.1): every preview page (real, fixtures, handoff) is noindex', pv and all('noindex' in f.read_text(errors='ignore') for f in pv), len(pv))
+    dest = (SITE / 'cities/vienna/index.html').read_text() if (SITE / 'cities/vienna/index.html').exists() else ''
+    check('isolation (09.1): Vienna destination counts unaffected by the handoff tour', 'Habsburg' not in dest)
 
 # ================================================================================================ report
 w = max(len(n) for n, _, _ in res)

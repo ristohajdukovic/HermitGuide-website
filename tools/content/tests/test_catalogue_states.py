@@ -114,7 +114,9 @@ check('A mixed: 1-person tour shows its own entitlement and preview', ('1 phone 
 check('A mixed: tour without preview: no "Before you buy" row, CTA "Get the app" / "App herunterladen"',
       'Before you buy' not in P['PM-Tour-No-Preview-Walk'] and '>Get the app</a></div>' in P['PM-Tour-No-Preview-Walk']
       and '>App herunterladen</a></div>' in P['de/PM-Tour-No-Preview-Walk'])
-check('A mixed: tour with a detour lists it; others do not', '<h3>1 detour</h3>' in P['PM-Tour-No-Preview-Walk'] and 'detour</h3>' not in P['PM-Tour-Solo-Walk'])
+# Task 09.1: the tour page presents detours in its optional-routes section (no longer repeated as a feature card)
+check('A mixed: tour with a detour lists it; others do not', ('<h3>1 detour</h3>' in P['PM-Tour-No-Preview-Walk'] or (P['PM-Tour-No-Preview-Walk'].count('class="tp-br tp-br-detour"') == 1 and '1 optional detour' in P['PM-Tour-No-Preview-Walk']))
+      and 'detour</h3>' not in P['PM-Tour-Solo-Walk'] and 'tp-br-detour' not in P['PM-Tour-Solo-Walk'])
 if catalogue_engine.has_engine(P['PM-Tours']):   # Task 07: the price family offers "free preview" as its own option
     check('A mixed: catalogue price filter offers the free preview (paid tours with a preview)',
           catalogue_engine.options(P['PM-Tours']).get(UI['filter.price.preview']['en'], (0, 0))[0] > 0
@@ -145,7 +147,7 @@ check('C none available: search says no city is available yet', 'No tour for “
 # Task 09: the tour page states the availability in its purchase ticket and has no purchase action (no data-tp-cta link)
 check('C none available: tour page has no purchase action', ('aria-disabled="true">Temporarily unavailable</span>' in P['PM-Tour-Imperial-Vienna']
        or 'class="mono tp-buy-k">Temporarily unavailable</h2>' in P['PM-Tour-Imperial-Vienna'])
-      and 'href="PM-GetApp.dc.html">First 2 stops free' not in P['PM-Tour-Imperial-Vienna'] and 'data-tp-cta' not in P['PM-Tour-Imperial-Vienna'])
+      and 'href="PM-GetApp.dc.html">First 2 stops free' not in P['PM-Tour-Imperial-Vienna'] and 'data-tp-cta="' not in P['PM-Tour-Imperial-Vienna'])
 V8 = 'class="dt"' in P['PM-City-Vienna']      # Task 08 destination template: availability sections
 check('C none available: Vienna page counts only upcoming tours, keeps the paused tour card', 'Five tours on the way.' in P['PM-City-Vienna']
       and ('class="dt-sec dt-paused"' in P['PM-City-Vienna'] if V8 else 'class="tourcard"' in P['PM-City-Vienna']))
@@ -178,7 +180,7 @@ check('E upcoming-only destination has a page with its upcoming tours', 'PM-City
 check('E paused-only destination has a page, tour card without purchase action', 'PM-City-Greywater' in P
       and ('class="dt-sec dt-paused"' in P['PM-City-Greywater'] and 'btn btn-red" href="PM-GetApp' not in P['PM-City-Greywater'] if 'class="dt"' in P['PM-City-Greywater'] else 'class="tourcard"' in P['PM-City-Greywater'])
       and 'Its tour is temporarily unavailable.' in P['PM-City-Greywater']
-      and ('aria-disabled="true"' in P['PM-Tour-Greywater-Mills'] or ('tp-buy-k">Temporarily unavailable<' in P['PM-Tour-Greywater-Mills'] and 'data-tp-cta' not in P['PM-Tour-Greywater-Mills'])))
+      and ('aria-disabled="true"' in P['PM-Tour-Greywater-Mills'] or ('tp-buy-k">Temporarily unavailable<' in P['PM-Tour-Greywater-Mills'] and 'data-tp-cta="' not in P['PM-Tour-Greywater-Mills'])))
 lb = P.get('PM-City-Lantern-Bay', '')
 check('E editorial destination without tours has a page, no tours section, CTA to all tours',
       lb and 'id="tours"' not in lb and ('href="PM-Cities.dc.html">Browse all destinations</a>' in lb if 'dest-final' in lb else 'href="PM-Tours.dc.html">See all tours</a></div>' in lb))

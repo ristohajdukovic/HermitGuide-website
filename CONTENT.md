@@ -775,7 +775,7 @@ Destination copy does not promise features that depend on the tour (questions to
 
 Add the destination record (and country if new); give it `page` content for a page; artwork is optional. Cards, counts, grouping, ordering, search, filtered links, themes, related destinations and metadata follow automatically. No page-specific CSS, script or template.
 
-## 19. Tour pages (Task 09, in review at /preview/ until promotion)
+## 19. Tour pages (Tasks 09 and 09.1)
 
 Every new field is optional: a tour that validated before Task 09 still validates and renders. Rendering: `tools/content/tour_page.py`.
 
@@ -786,20 +786,21 @@ Every new field is optional: a tour that validated before Task 09 still validate
 | `durations.experience_minutes` | whole minutes | one estimate for the whole experience; lets modes omit their own `experience_minutes` |
 | `durations.modes[].label`, `.description` | localized | a mode id other than short / balanced / full needs a `label`; description shown under the name |
 | `durations.modes[].audio.seconds` | whole seconds | measured narration length (alternative to `minutes`), shown as `54 min 08 s` |
-| `route.summary` | `{status, core_stops, micro_stops, optional_stops, total_stops, segments, stories_unique, story_occurrences}` | declared counts when the entries are incomplete; `core_stops` includes brief stops; `story_occurrences ≥ stories_unique`; the page counts unique stories only |
+| `route.micro_in_count` | true / false (default) | true: brief stops are numbered and included in the advertised stop count |
+| `route.summary` | `{status, core_stops, micro_stops, optional_stops, total_stops, segments, stories_unique, recordings_unique, story_occurrences}` | declared counts (see 19.5); must agree with a complete entries list; `total_stops = core_stops + optional_stops (+ brief stops not counted)`; occurrences ≥ unique stories / recordings |
 | `route.geometry` | `{status, core: [[lat,lng]…], branches: {branch-id: [[lat,lng]…]}}` | the walked path on the map; never drawn without it |
 | `route.branches[].summary` | localized | "what you discover" on the optional-route card |
 | detour `leaves` / `rejoins` | may both be omitted | card says "Not specified yet"; no pointer in the itinerary |
 | `highlights` | `[{title, text}]` localized; tokens allowed | Highlights section; absent → section hidden (never generated) |
 | `related` | tour ids | editorial related tours, shown first if on sale |
-| `audio_sample` | `{status, kind: recorded \| representative, src: "audio/x.mp3", duration_seconds, language, title?, transcript?}` | recorded sample player; replaces the device-voice demo; file in `content/media/audio/`, copied to `/assets/audio/` |
+| `audio_sample` | `{status, kind: recorded \| representative \| test, src: "audio/x.mp3", duration_seconds?, language, title?, transcript?}` | sample player; replaces the device-voice demo; file in `content/media/audio/`, copied to `/assets/audio/`. `test` is rejected in production content. No duration / transcript shown unless given |
 | `practical.setting`, `.terrain`, `.steps`, `.accessibility`, `.preparation`, `.connectivity` | localized | Practical rows; accessibility shows "no verified information" when absent |
 
 Stop `coordinates` may carry `status: confirmed | provisional`. The map needs coordinates on every numbered stop.
 
 ### 19.2 Settings and shared records
 
-`site.tour_page`: `related_max` (3), `itinerary_compact_after` (14). `features.json`: `gps` (no requirement) and `qa` (`requires: qa`: shown only when `qa.status` is confirmed and `available` is true).
+`site.tour_page`: `related_max` (3), `itinerary_compact_after` (8), `faq_max` (6), `faq_order`. `features.json`: `gps` (no requirement) and `qa` (`requires: qa`: shown only when `qa.status` is confirmed and `available` is true).
 
 ### 19.3 Rules
 
@@ -814,12 +815,30 @@ Stop `coordinates` may carry `status: confirmed | provisional`. The map needs co
 | Detours | only with `detours.status` confirmed or provisional; extra minutes are route time only |
 | Features | configured per tour, status shown, requirement holds; ticket facts (phones, preview) not repeated |
 | Practical | authored values only; unknown accessibility stays unknown |
-| FAQ | generated from the record in this order: start (or start and finish), finish, time, purchase, try first, languages, pace / detours, tickets. Then the tour's authored FAQs with `on_tour_page` not false |
+| FAQ | candidates generated from the record: buy (price + what it includes + phones), try, tickets, detours, time, start, end, languages, data. A page shows those no other section answers (start / end → practical; time, languages → hero; data → offline feature), in `faq_order`, at most `faq_max`; then the tour's authored FAQs with `on_tour_page` not false. Imperial Vienna: buy, try, tickets + the evening question |
+| Accessibility | never asserted without a field; Help: "Accessibility information varies by tour… Where step-free access has not been verified, we cannot guarantee it." Outdoor stops do not establish suitability after dark |
+| Wording | route heading from story positions; no "stories at every stop", no flexible = shorter route, no offline maps, no start-anywhere |
 | Related | editorial → same destination → shared theme → other tours on sale; never itself, paused, coming soon, draft or archived; at most `related_max`; hidden when none |
 | Get-app context | `?tour=` names a tour on sale (validated against the generated list); anything else shows nothing |
 
-Imperial Vienna in review: three authored FAQs have `on_tour_page: false` (`_task09` explains why). The step-free question has no supporting field and waits for a product-owner decision.
+Imperial Vienna: three authored FAQs have `on_tour_page: false` (`_task09` explains why). Task 09.1 replaced the unsupported step-free answers (Help and the tour record) with the general accessibility answer, and the evening answers no longer promise suitability after dark.
+
+### 19.5 Count definitions
+
+| Name | Meaning | Imperial Vienna | Handoff demo |
+|---|---|---|---|
+| core-route entries | stop entries on the core route (core, flexible, micro) | 12 | 9 |
+| advertised stops | core + flexible (+ micro when `micro_in_count`) | 12 | 9 |
+| brief stops included | micro stops inside the advertised count | 0 | 1 (Demel) |
+| brief stops excluded | micro stops on the route, not counted | 0 | 0 |
+| optional stops | distinct stops on shown detours / alternative ways; never in the advertised count | 0 | 3 |
+| possible stops | advertised + excluded brief + optional; shown only when declared | – | 12 |
+| unique editorial stories | distinct story records | 8 | unknown |
+| unique recordings | distinct audio files (declared) | unknown | 25 |
+| occurrences | placements along the routes (a repeat counts again) | 8 | 27 |
+
+Recordings are never shown as "stories". Flexible stops are part of the advertised count and are not also counted as optional.
 
 ### 19.4 Proposed handoff demonstration
 
-`fixtures/handoff/` is a separate dataset (`site.dataset: "handoff"`, every record `demonstration: true`, `proposed_handoff: true`), built to `/preview/handoff/` (tour page only, `site.demonstration.only_kind: "tour"`). Only there may `proposed` values be shown, each marked "Proposed". A `proposed_handoff` record in production content fails validation. Values come only from the Task 09 brief §14; unknown values stay unknown (price, preview, companion, stop names 2–8, story titles, branch points, geometry, German text, audio files).
+`fixtures/handoff/` is a separate dataset (`site.dataset: "handoff"`, every record `demonstration: true`, `proposed_handoff: true`), built to `/preview/handoff/` (tour page only, `site.demonstration.only_kind: "tour"`). Only there may `proposed` values be shown, each marked "Proposed". A `proposed_handoff` record in production content fails validation. Values come only from the Task 09 brief §14 and the stop order in the Task 09.1 brief §7 (from the earlier handoff summary; the original handoff was not available to reconcile). Unknown values stay unknown (price, preview, companion, story titles, number of distinct editorial stories, branch points, geometry, German text, audio files).

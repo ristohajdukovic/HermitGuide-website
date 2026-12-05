@@ -393,13 +393,13 @@
   ],
   "audio_sample": {
     "status": "provisional",
-    "kind": "recorded",
+    "kind": "test",
     "src": "audio/long-shore-sample.wav",
     "duration_seconds": 6,
     "language": "en",
     "title": {
-      "en": "Test signal (fictional sample)",
-      "de": "Testsignal (fiktive Hörprobe)"
+      "en": "Test tone (fictional fixture)",
+      "de": "Testton (fiktive Testdaten)"
     },
     "transcript": {
       "en": "Fictional transcript: this file is a six-second test tone, not narration.",

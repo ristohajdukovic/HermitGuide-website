@@ -85,9 +85,10 @@
       "de": "Wann ist die beste Zeit für einen Stadtspaziergang in Wien?"
     },
     "a": {
-      "en": "Mornings are quieter around the cathedral and the Hofburg. All stops are outdoors, so the walk also works in the evening.",
-      "de": "Morgens ist es rund um den Dom und die Hofburg ruhiger. Alle Stationen sind im Freien, also funktioniert der Spaziergang auch am Abend."
-    }
+      "en": "Mornings are quieter around the cathedral and the Hofburg. The stops are outdoors, but we haven't checked the route after dark.",
+      "de": "Morgens ist es rund um den Dom und die Hofburg ruhiger. Die Stationen liegen im Freien, abends haben wir die Route aber nicht geprüft."
+    },
+    "_task091": "Removed the evening assurance (Task 09.1 §4)."
   },
   {
     "id": "what-is-a-self-guided-audio-walking-tour",
@@ -298,14 +299,15 @@
       "id": "imperial-vienna"
     },
     "q": {
-      "en": "Is the route step-free?",
-      "de": "Ist die Route stufenlos?"
+      "en": "Are the routes step-free?",
+      "de": "Sind die Routen stufenlos?"
     },
     "a": {
-      "en": "Turn on the step-free option in the app and the walk between stops avoids steps.",
-      "de": "Aktiviere in der App die stufenlose Option, dann meidet der Weg zwischen den Stationen Stufen."
+      "en": "Accessibility information varies by tour. Check the practical information on the individual tour page. Where step-free access has not been verified, we cannot guarantee it.",
+      "de": "Die Angaben zur Barrierefreiheit unterscheiden sich von Tour zu Tour. Sieh dir die praktischen Informationen auf der jeweiligen Tourseite an. Wo ein stufenloser Zugang nicht geprüft ist, können wir ihn nicht garantieren."
     },
-    "on_tour_page": false
+    "on_tour_page": false,
+    "_task091": "Unsupported step-free assurance replaced (Task 09.1 §4)."
   },
   {
     "id": "do-i-need-tickets-for-the-sights",
@@ -332,9 +334,10 @@
       "de": "Kann ich ihn auch am Abend machen?"
     },
     "a": {
-      "en": "Yes. All {tour:imperial-vienna.stops|word} stops are outdoors in public squares and streets.",
-      "de": "Ja. Alle {tour:imperial-vienna.stops|word} Stationen liegen im Freien, auf öffentlichen Plätzen und Straßen."
-    }
+      "en": "All {tour:imperial-vienna.stops|word} stops are outdoors, in public squares and streets. We haven't checked the route after dark, so we can't promise how lighting, crowds or access differ in the evening.",
+      "de": "Alle {tour:imperial-vienna.stops|word} Stationen liegen im Freien, auf öffentlichen Plätzen und Straßen. Abends haben wir die Route nicht geprüft; wie Beleuchtung, Andrang oder Zugang dann sind, können wir nicht zusagen."
+    },
+    "_task091": "Outdoor stops do not establish suitability after dark (Task 09.1 §4)."
   },
   {
     "id": "how-long-does-a-walk-take-2",

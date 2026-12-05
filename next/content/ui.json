@@ -1560,10 +1560,6 @@
     "en": "Proposed app-handoff demonstration · not approved · not the Imperial Vienna product · values marked “Proposed” come from the draft app specification · not part of the Hermit Guide catalogue",
     "de": "Demonstration der vorgeschlagenen App-Übergabe · nicht freigegeben · nicht das Produkt Kaiserliches Wien · als „Vorgeschlagen“ markierte Werte stammen aus dem App-Entwurf · nicht Teil des Hermit-Guide-Katalogs"
   },
-  "tp.yes": {
-    "en": "Yes.",
-    "de": "Ja."
-  },
   "tp.kicker.theme": {
     "en": "{themes} walk",
     "de": "Spaziergang: {themes}"
@@ -1720,17 +1716,9 @@
     "en": "Listen",
     "de": "Hören"
   },
-  "tp.listen.h": {
-    "en": "Hear how it starts",
-    "de": "Hör, wie es beginnt"
-  },
   "tp.listen.lead.device": {
-    "en": "A taste of the first stop, read aloud by your device's voice. It shows how a stop begins; it is not the tour's narration.",
-    "de": "Ein erster Eindruck von der ersten Station, vorgelesen von der Stimme deines Geräts. So beginnt eine Station; die Erzählung der Tour ist das nicht."
-  },
-  "tp.listen.lead.sample": {
-    "en": "A sample of the narration, at its real length.",
-    "de": "Eine Hörprobe der Erzählung, in ihrer echten Länge."
+    "en": "An illustration of how the audio tour works, using your device's voice. This is not the finished narration.",
+    "de": "Eine Veranschaulichung, wie die Audiotour funktioniert, mit der Stimme deines Geräts. Das ist nicht die fertige Erzählung."
   },
   "tp.listen.kind.recorded": {
     "en": "Recorded narration from this tour",
@@ -1741,8 +1729,8 @@
     "de": "Beispielaufnahme, nicht aus dieser Tour"
   },
   "tp.listen.kind.device": {
-    "en": "Device-voice demonstration · not the recorded narration",
-    "de": "Demo mit der Stimme deines Geräts · nicht die aufgenommene Erzählung"
+    "en": "Device-voice demonstration · not the finished narration",
+    "de": "Demo mit der Stimme deines Geräts · nicht die fertige Erzählung"
   },
   "tp.listen.transcript": {
     "en": "Transcript",
@@ -1818,10 +1806,6 @@
     "en": "Circular route",
     "de": "Rundweg"
   },
-  "tp.route.core_distance": {
-    "en": "{d} core route",
-    "de": "{d} Hauptroute"
-  },
   "tp.route.stories": {
     "en": {
       "one": "{n} walking story",
@@ -1830,16 +1814,6 @@
     "de": {
       "one": "{n} Geschichte unterwegs",
       "other": "{n} Geschichten unterwegs"
-    }
-  },
-  "tp.route.micro": {
-    "en": {
-      "one": "plus {n} brief stop",
-      "other": "plus {n} brief stops"
-    },
-    "de": {
-      "one": "dazu {n} kurzer Halt",
-      "other": "dazu {n} kurze Halte"
     }
   },
   "tp.route.optional": {
@@ -1860,16 +1834,6 @@
     "de": {
       "one": "{n} optionaler Abstecher",
       "other": "{n} optionale Abstecher"
-    }
-  },
-  "tp.route.heading.declared": {
-    "en": {
-      "one": "{n} core stop.",
-      "other": "{n} core stops."
-    },
-    "de": {
-      "one": "{n} Station auf der Hauptroute.",
-      "other": "{n} Stationen auf der Hauptroute."
     }
   },
   "tp.map.label": {
@@ -1895,10 +1859,6 @@
   "tp.map.caption.points": {
     "en": "Positions to scale. The lines only join the stops in order; they are not the walking path.",
     "de": "Maßstabsgetreue Positionen. Die Linien verbinden nur die Stationen der Reihe nach; sie sind nicht der Gehweg."
-  },
-  "tp.it.lead": {
-    "en": "Stops in walking order, with the stories you hear between them.",
-    "de": "Die Stationen in Gehreihenfolge, mit den Geschichten dazwischen."
   },
   "tp.it.micro": {
     "en": "Brief stop",
@@ -1939,8 +1899,8 @@
     "de": "Station"
   },
   "tp.it.key.flexible": {
-    "en": "Flexible stop: may be left out of shorter modes",
-    "de": "Flexible Station: kann in kürzeren Modi entfallen"
+    "en": "Flexible stop",
+    "de": "Flexible Station"
   },
   "tp.it.key.micro": {
     "en": "Brief stop, not counted",
@@ -1953,10 +1913,6 @@
   "tp.it.key.branch": {
     "en": "An optional way leaves here",
     "de": "Hier zweigt ein optionaler Weg ab"
-  },
-  "tp.it.show_notes": {
-    "en": "Show the story notes",
-    "de": "Notizen zu den Geschichten zeigen"
   },
   "tp.br.k": {
     "en": "Optional",
@@ -2040,37 +1996,21 @@
     "en": "In the app for this tour",
     "de": "In der App für diese Tour"
   },
-  "tp.feature.stops-stories.text": {
-    "en": "Stories at every stop and on the walks in between.",
-    "de": "Geschichten an jeder Station und auf den Wegen dazwischen."
-  },
-  "tp.feature.stops.text": {
-    "en": "A story at every stop.",
-    "de": "Eine Geschichte an jeder Station."
-  },
-  "tp.feature.pace.text": {
-    "en": "Choose in the app: {modes}.",
-    "de": "Wähle in der App: {modes}."
-  },
-  "tp.feature.pace.one": {
-    "en": "Walk at your own pace.",
-    "de": "Geh in deinem eigenen Tempo."
-  },
   "tp.feature.offline.title": {
-    "en": "Works offline",
-    "de": "Funktioniert offline"
+    "en": "Listen offline",
+    "de": "Offline hören"
   },
   "tp.feature.offline.text": {
-    "en": "Download once. Stories and map play without data.",
-    "de": "Einmal herunterladen. Geschichten und Karte laufen ohne Daten."
+    "en": "Download the tour before you go; the audio then plays without a data connection.",
+    "de": "Lade die Tour vor dem Start herunter; der Ton läuft dann ohne Datenverbindung."
   },
   "tp.feature.gps.title": {
-    "en": "Starts where you are",
-    "de": "Startet dort, wo du bist"
+    "en": "GPS-triggered stories",
+    "de": "Geschichten per GPS"
   },
   "tp.feature.gps.text": {
-    "en": "GPS starts each story when you reach the stop.",
-    "de": "GPS startet jede Geschichte, wenn du die Station erreichst."
+    "en": "A stop's story starts when you reach the stop.",
+    "de": "Die Geschichte einer Station startet, wenn du dort ankommst."
   },
   "tp.feature.qa.title": {
     "en": "Ask your guide",
@@ -2135,10 +2075,6 @@
   "tp.pr.connectivity": {
     "en": "Internet",
     "de": "Internet"
-  },
-  "tp.pr.connectivity_offline": {
-    "en": "Download the tour in the app before you go; it then plays without data.",
-    "de": "Lade die Tour vor dem Start in der App herunter; danach läuft sie ohne Daten."
   },
   "tp.faq.k": {
     "en": "FAQ",
@@ -2262,38 +2198,6 @@
     "en": "{langs}.",
     "de": "{langs}."
   },
-  "tp.faq.pace.q": {
-    "en": "Can I change my pace or take a detour?",
-    "de": "Kann ich mein Tempo ändern oder einen Abstecher machen?"
-  },
-  "tp.faq.pace.q_modes": {
-    "en": "Can I choose how long it takes?",
-    "de": "Kann ich wählen, wie lange sie dauert?"
-  },
-  "tp.faq.pace.q_detours": {
-    "en": "Can I take a detour?",
-    "de": "Kann ich einen Abstecher machen?"
-  },
-  "tp.faq.pace.modes": {
-    "en": {
-      "one": "The app has {n} mode: {modes}.",
-      "other": "The app has {n} modes: {modes}."
-    },
-    "de": {
-      "one": "Die App hat {n} Modus: {modes}.",
-      "other": "Die App hat {n} Modi: {modes}."
-    }
-  },
-  "tp.faq.pace.detours": {
-    "en": {
-      "one": "The route has {n} optional detour.",
-      "other": "The route has {n} optional detours."
-    },
-    "de": {
-      "one": "Die Route hat {n} optionalen Abstecher.",
-      "other": "Die Route hat {n} optionale Abstecher."
-    }
-  },
   "tp.faq.tickets.q": {
     "en": "Do I need entrance tickets?",
     "de": "Brauche ich Eintrittskarten?"
@@ -2392,14 +2296,6 @@
     "en": "%a% of %b%",
     "de": "%a% von %b%"
   },
-  "tp.js.show": {
-    "en": "Show the story notes",
-    "de": "Notizen zu den Geschichten zeigen"
-  },
-  "tp.js.hide": {
-    "en": "Hide the story notes",
-    "de": "Notizen zu den Geschichten ausblenden"
-  },
   "tp.ga.context": {
     "en": "You are getting the app for %title%.",
     "de": "Du holst dir die App für %title%."
@@ -2407,5 +2303,197 @@
   "tp.ga.back": {
     "en": "Back to %title%",
     "de": "Zurück zu %title%"
+  },
+  "tp.listen.h.device": {
+    "en": "How the audio tour works",
+    "de": "So funktioniert die Audiotour"
+  },
+  "tp.listen.h.recorded": {
+    "en": "Hear a sample",
+    "de": "Hör eine Probe"
+  },
+  "tp.listen.h.representative": {
+    "en": "Hear a sample",
+    "de": "Hör eine Probe"
+  },
+  "tp.listen.h.test": {
+    "en": "Audio player test",
+    "de": "Test des Audioplayers"
+  },
+  "tp.listen.lead.recorded": {
+    "en": "A recorded excerpt of this tour's narration.",
+    "de": "Ein aufgenommener Ausschnitt der Erzählung dieser Tour."
+  },
+  "tp.listen.lead.representative": {
+    "en": "A recording that shows how the narration sounds. It is not from this tour.",
+    "de": "Eine Aufnahme, die zeigt, wie die Erzählung klingt. Sie stammt nicht aus dieser Tour."
+  },
+  "tp.listen.lead.test": {
+    "en": "A technical test file for the audio player. It is not narration and not part of any tour.",
+    "de": "Eine technische Testdatei für den Audioplayer. Sie ist keine Erzählung und gehört zu keiner Tour."
+  },
+  "tp.listen.kind.test": {
+    "en": "Technical test audio · not narration",
+    "de": "Technisches Testaudio · keine Erzählung"
+  },
+  "tp.route.heading.all": {
+    "en": {
+      "one": "{n} stop.",
+      "other": "{n} stops, with a walking story between each."
+    },
+    "de": {
+      "one": "{n} Station.",
+      "other": "{n} Stationen, zwischen allen eine Geschichte."
+    }
+  },
+  "tp.route.heading.most": {
+    "en": {
+      "one": "{n} stop.",
+      "other": "{n} stops. A story between most of them."
+    },
+    "de": {
+      "one": "{n} Station.",
+      "other": "{n} Stationen. Zwischen den meisten eine Geschichte."
+    }
+  },
+  "tp.route.heading.some": {
+    "en": {
+      "one": "{n} stop.",
+      "other": "{n} stops, with walking stories along the way."
+    },
+    "de": {
+      "one": "{n} Station.",
+      "other": "{n} Stationen, mit Geschichten unterwegs."
+    }
+  },
+  "tp.route.heading.none": {
+    "en": {
+      "one": "{n} stop.",
+      "other": "{n} stops."
+    },
+    "de": {
+      "one": "{n} Station.",
+      "other": "{n} Stationen."
+    }
+  },
+  "tp.route.heading.explore": {
+    "en": "Explore the route",
+    "de": "Die Route entdecken"
+  },
+  "tp.route.micro_in": {
+    "en": {
+      "one": "Includes {n} brief stop",
+      "other": "Includes {n} brief stops"
+    },
+    "de": {
+      "one": "Inklusive {n} kurzem Halt",
+      "other": "Inklusive {n} kurzen Halten"
+    }
+  },
+  "tp.route.micro_out": {
+    "en": {
+      "one": "plus {n} brief stop, not counted",
+      "other": "plus {n} brief stops, not counted"
+    },
+    "de": {
+      "one": "dazu {n} kurzer Halt, nicht mitgezählt",
+      "other": "dazu {n} kurze Halte, nicht mitgezählt"
+    }
+  },
+  "tp.route.recordings": {
+    "en": {
+      "one": "{n} walking-story recording",
+      "other": "{n} walking-story recordings"
+    },
+    "de": {
+      "one": "{n} Aufnahme für unterwegs",
+      "other": "{n} Aufnahmen für unterwegs"
+    }
+  },
+  "tp.route.recordings_at": {
+    "en": {
+      "one": "{n} walking-story recording, heard at {m} points on the route",
+      "other": "{n} walking-story recordings, heard at {m} points on the route"
+    },
+    "de": {
+      "one": "{n} Aufnahme für unterwegs, zu hören an {m} Stellen der Route",
+      "other": "{n} Aufnahmen für unterwegs, zu hören an {m} Stellen der Route"
+    }
+  },
+  "tp.route.total": {
+    "en": {
+      "one": "{n} possible stop in total",
+      "other": "{n} possible stops in total"
+    },
+    "de": {
+      "one": "{n} mögliche Station insgesamt",
+      "other": "{n} mögliche Stationen insgesamt"
+    }
+  },
+  "tp.it.show_all": {
+    "en": {
+      "one": "Show complete itinerary (1 stop)",
+      "other": "Show complete itinerary ({n} stops)"
+    },
+    "de": {
+      "one": "Vollständige Route zeigen (1 Station)",
+      "other": "Vollständige Route zeigen ({n} Stationen)"
+    }
+  },
+  "tp.it.more.stops": {
+    "en": {
+      "one": "{n} more stop",
+      "other": "{n} more stops"
+    },
+    "de": {
+      "one": "{n} weitere Station",
+      "other": "{n} weitere Stationen"
+    }
+  },
+  "tp.it.more.stories": {
+    "en": {
+      "one": "{n} walking story",
+      "other": "{n} walking stories"
+    },
+    "de": {
+      "one": "{n} Geschichte unterwegs",
+      "other": "{n} Geschichten unterwegs"
+    }
+  },
+  "tp.it.more.micro": {
+    "en": {
+      "one": "{n} brief stop",
+      "other": "{n} brief stops"
+    },
+    "de": {
+      "one": "{n} kurzer Halt",
+      "other": "{n} kurze Halte"
+    }
+  },
+  "tp.it.key.micro_in": {
+    "en": "Brief stop, counted as a stop",
+    "de": "Kurzer Halt, als Station gezählt"
+  },
+  "tp.js.it_hide": {
+    "en": "Show the short overview",
+    "de": "Kurzübersicht zeigen"
+  },
+  "tp.faq.detours.q": {
+    "en": "Can I take a detour?",
+    "de": "Kann ich einen Abstecher machen?"
+  },
+  "tp.faq.detours.a": {
+    "en": {
+      "one": "Yes. The route has {n} optional detour. It is not counted in the {stops} stops.",
+      "other": "Yes. The route has {n} optional detours. They are not counted in the {stops} stops."
+    },
+    "de": {
+      "one": "Ja. Die Route hat {n} optionalen Abstecher. Er zählt nicht zu den {stops} Stationen.",
+      "other": "Ja. Die Route hat {n} optionale Abstecher. Sie zählen nicht zu den {stops} Stationen."
+    }
+  },
+  "tp.faq.data.q": {
+    "en": "Do I need a data connection on the walk?",
+    "de": "Brauche ich unterwegs eine Datenverbindung?"
   }
 }

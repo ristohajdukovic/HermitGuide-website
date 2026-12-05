@@ -73,17 +73,38 @@ class TourPage:
         return sm if self.tp_shown(sm) else None
 
     def tp_counts(self, t):
-        c = dict(t['_counts'])
-        sm = self.tp_summary(t)
-        c['incomplete'] = False
+        """Task 09.1 count definitions (CONTENT.md §19.5):
+        stops        advertised main stops: core + flexible, + brief stops when route.micro_in_count
+        micro_in     brief stops included in `stops`;  micro_out: brief stops on the route not counted
+        optional     distinct stops on shown optional routes (detours, alternative ways), never in `stops`
+        total        possible stops (stops + micro_out + optional), only when the record declares it
+        stories      distinct editorial walking stories (story records); recordings: distinct audio files (declared)
+        occurrences  story placements along the routes (a story told twice counts twice)"""
+        k, sm = t['_counts'], self.tp_summary(t)
+        shown_br = {b['id'] for b in self.tp_branches(t)}
+        br_stops = {e['stop'] for b in (t.get('route') or {}).get('branches') or [] if b['id'] in shown_br for e in b.get('entries', []) if 'stop' in e}
+        c = {'stops': k['stops'], 'flexible': k['flexible_stops'], 'micro_in': k['micro_counted'], 'micro_out': k['micro_stops'] - k['micro_counted'],
+             'optional': len(br_stops), 'total': None, 'stories': k['stories_unique'], 'recordings': None,
+             'occurrences': k['story_occurrences'], 'positioned': bool(t['_stories']), 'incomplete': False,
+             'core_stops': k['core_stops'], 'flexible_stops': k['flexible_stops'], 'micro_stops': k['micro_stops']}
         if sm:
-            if sm.get('core_stops', 0) > c['core_stops'] + c['micro_stops']:
-                c['incomplete'] = True
-            for k in ('core_stops', 'micro_stops', 'optional_stops', 'stories_unique', 'story_occurrences'):
-                if k in sm:
-                    c[k] = sm[k]
-            if 'core_stops' in sm:      # declared core stops include their brief (micro) stops (handoff wording)
+            if sm.get('core_stops', 0) > k['stops']:
+                c['incomplete'] = True          # entries list only some of the declared stops
                 c['stops'] = sm['core_stops']
+                c['micro_in'] = sm.get('micro_stops', 0) if (t.get('route') or {}).get('micro_in_count') else 0
+                c['micro_out'] = 0 if (t.get('route') or {}).get('micro_in_count') else sm.get('micro_stops', 0)
+            if 'optional_stops' in sm:
+                c['optional'] = sm['optional_stops']
+            if 'total_stops' in sm:
+                c['total'] = sm['total_stops']
+            if 'stories_unique' in sm:
+                c['stories'] = sm['stories_unique']
+            elif 'recordings_unique' in sm and not k['stories_unique']:
+                c['stories'] = 0                # recordings are not editorial stories: never shown as "N stories"
+            if 'recordings_unique' in sm:
+                c['recordings'] = sm['recordings_unique']
+            if 'story_occurrences' in sm:
+                c['occurrences'] = sm['story_occurrences']
         return c
 
     def tp_branches(self, t, kind=None):
@@ -249,11 +270,13 @@ class TourPage:
         return ''.join(f'<li class="tp-hl"><h3>{_esc(self.L(h["title"]))}</h3><p>{_esc(self.fill(self.L(h["text"]), tour=t))}</p></li>' for h in hs)
 
     # ================================================================================================ LISTEN
-    def tp_listen_kind(self, t):
+    def tp_listen_type(self, t):
+        """device (speech synthesis demo) | recorded (from this tour) | representative (not from this tour) | test (fixtures)."""
         smp = self.tp_sample(t)
-        if smp:
-            return 'tp.listen.kind.' + smp['kind']
-        return 'tp.listen.kind.device'
+        return smp['kind'] if smp else 'device'
+
+    def tp_listen_kind(self, t):
+        return 'tp.listen.kind.' + self.tp_listen_type(t)
 
     def tp_sample_player(self, t):
         smp = self.tp_sample(t)
@@ -261,7 +284,7 @@ class TourPage:
             return ''
         src = '/assets/audio/' + smp['src'].split('/')[-1]
         title = self.L(smp['title']) if smp.get('title') else self.L(t['title'])
-        dur = smp.get('duration_seconds') or 0
+        dur = smp.get('duration_seconds') or 0      # 0: the player shows elapsed time only, unless the file reports its length
         tr = ''
         if smp.get('transcript'):
             tr = (f'<details class="tp-tr"><summary>{_esc(self.ui("tp.listen.transcript"))}</summary>'
@@ -328,26 +351,27 @@ class TourPage:
         return self.ui('tp.route.lead', start=self.L(a['name']), end=self.L(b['name']))
 
     def tp_route_meta(self, t):
-        """One line of route facts: type, core distance, walking stories, optional stops, detours."""
-        c, items = self.tp_counts(t), []
-        items.append(self.ui('tp.route.type.' + t['route']['type']))
-        if self.tp_shown(t.get('distance')):
-            items.append(self.ui('tp.route.core_distance', d=self.tour_view(t, 'distance')) + '\x00' + self.tp_prop(t['distance']))
-        if c['stories_unique']:
-            items.append(self.ui('tp.route.stories', n=c['stories_unique']) + '\x00' + self.tp_prop(self.tp_summary(t)))
-        if c['micro_stops']:
-            items.append(self.ui('tp.route.micro', n=c['micro_stops']) + '\x00' + self.tp_prop(self.tp_summary(t)))
-        opt = c['optional_stops'] if self.tp_branches(t) or c['flexible_stops'] or self.tp_summary(t) else 0
-        if opt:
-            items.append(self.ui('tp.route.optional', n=opt) + '\x00' + self.tp_prop(self.tp_summary(t)))
+        """Route facts not already in the hero or the heading: route type, brief stops, stories or recordings,
+        optional stops, detours, possible stops."""
+        c, sm, items = self.tp_counts(t), self.tp_summary(t), []
+        items.append((self.ui('tp.route.type.' + t['route']['type']), ''))
+        if c['micro_in']:
+            items.append((self.ui('tp.route.micro_in', n=c['micro_in']), self.tp_prop(sm)))
+        if c['micro_out']:
+            items.append((self.ui('tp.route.micro_out', n=c['micro_out']), ''))
+        if c['stories']:
+            items.append((self.ui('tp.route.stories', n=c['stories']), ''))
+        if c['recordings']:
+            key = 'tp.route.recordings_at' if c['occurrences'] and c['occurrences'] != c['recordings'] else 'tp.route.recordings'
+            items.append((self.ui(key, n=c['recordings'], m=c['occurrences']), self.tp_prop(sm)))
+        if c['optional']:
+            items.append((self.ui('tp.route.optional', n=c['optional']), self.tp_prop(sm) if sm and 'optional_stops' in sm else ''))
         det = len(self.tp_branches(t, 'detour'))
         if det:
-            items.append(self.ui('tp.route.detours', n=det) + '\x00' + self.tp_prop(t.get('detours')))
-        out = []
-        for x in items:
-            txt, _, mark = x.partition('\x00')
-            out.append(f'<li>{_esc(txt)}{mark}</li>')
-        return '<ul class="tp-meta">' + ''.join(out) + '</ul>'
+            items.append((self.ui('tp.route.detours', n=det), self.tp_prop(t.get('detours'))))
+        if c['total']:
+            items.append((self.ui('tp.route.total', n=c['total']), self.tp_prop(sm)))
+        return '<ul class="tp-meta">' + ''.join(f'<li>{_esc(x)}{m}</li>' for x, m in items) + '</ul>'
 
     # ---- map (only from coordinates in the records; no tiles, no streets drawn that the data does not hold) ----------
     def tp_geo(self, t):
@@ -413,12 +437,17 @@ class TourPage:
 
     # ---- itinerary --------------------------------------------------------------------------------------------------
     def tp_compact(self, t):
-        return len(t['_stops']) > self.tp_cfg('itinerary_compact_after', 14)
+        """Long itineraries open as a short overview (script only; the whole list stays in the page)."""
+        return len(t['_stops']) > self.tp_cfg('itinerary_compact_after', 8) and not self.tp_counts(t)['incomplete']
+
+    REP_FIRST = 3      # overview: the first three stops, then a summary row, then the final stop
 
     def tp_itinerary(self, t):
-        """The core route in walking order: numbered stops (core, flexible), brief stops, walking stories between them,
-        and a pointer where a detour leaves. Navigation entries are app data and never shown."""
+        """The core route in walking order: numbered stops (core, flexible, and brief stops when counted), brief stops,
+        walking stories between stops, and a pointer where an optional route leaves. Navigation entries are app data
+        and never shown. Overview entries carry .it-rep; the summary row .it-more is shown only in the overview."""
         c = self.tp_counts(t)
+        compact = self.tp_compact(t)
         free = self.tp_preview_n(t) if self.tp_available(t) else 0
         branches_at = {}
         for b in self.tp_branches(t):
@@ -427,31 +456,39 @@ class TourPage:
         entries = t['route']['entries']
         if t['route']['type'] == 'circular' and len(entries) > 1 and entries[-1].get('stop') == entries[0].get('stop'):
             entries = entries[:-1]
+        last = len(t['_stops'])
         out, pos = [], 0
-        for i, e in enumerate(entries):
+        for e in entries:
             if 'navigation' in e:
                 continue
             if 'stop' in e:
                 s = self.tp_stop(e['stop'])
                 role = e.get('role', 'core')
-                if role == 'micro':
+                counted = t['_numbers'].get(e.get('id')) is not None
+                if role == 'micro' and not counted:
                     out.append(f'<li class="it-micro"><span class="it-dot" aria-hidden="true"></span><span class="it-name">{_esc(self.L(s["name"]))}</span>'
                                f'<span class="it-tag">{_esc(self.ui("tp.it.micro"))}</span></li>')
                 else:
                     pos += 1
+                    rep = ' it-rep' if pos <= self.REP_FIRST or pos == last else ''
                     num = f'{pos:02d}' if not c['incomplete'] else ''
                     tags = ''
                     if role == 'flexible':
                         tags += f'<span class="it-tag it-flex">{_esc(self.ui("tp.it.flexible"))}</span>'
+                    if role == 'micro':
+                        tags += f'<span class="it-tag">{_esc(self.ui("tp.it.micro"))}</span>'
                     if pos <= free:
                         tags += f'<span class="rt-free">{_esc(self.ui("route.free"))}</span>'
                     if c['incomplete']:
                         tags += f'<span class="it-tag">{_esc(self.ui("tp.it.start" if pos == 1 else "tp.it.finish"))}</span>'
-                    out.append(f'<li class="rt-stop it-stop{" is-flex" if role == "flexible" else ""}" id="stop-{pos:02d}"><span class="rt-n">{num or "•"}</span>'
+                    cls = 'rt-stop it-stop' + (' is-flex' if role == 'flexible' else '') + (' is-micro' if role == 'micro' else '') + rep
+                    out.append(f'<li class="{cls}" id="stop-{pos:02d}"><span class="rt-n">{num or "•"}</span>'
                                f'<span class="it-name">{_esc(self.L(s["name"]))}</span>{tags}</li>')
                     if c['incomplete'] and pos == 1:
                         more = c['stops'] - len(t['_stops'])
                         out.append(f'<li class="it-gap">{_esc(self.ui("tp.it.gap", n=more))}{self.tp_prop(self.tp_summary(t))}</li>')
+                    if compact and pos == self.REP_FIRST:
+                        out.append(self.tp_it_more(t, c))
                 for b in branches_at.get(e.get('id'), []):
                     key = 'tp.it.detour' if b['kind'] == 'detour' else 'tp.it.alternative'
                     out.append(f'<li class="it-branch"><a href="#branch-{b["id"]}"><span class="it-tag">{_esc(self.ui(key))}</span>'
@@ -464,12 +501,27 @@ class TourPage:
         cls = 'it' + (' it-long' if len(t['_stops']) > 8 else '')
         return f'<ol class="{cls}" id="itinerary">' + ''.join(out) + '</ol>'
 
+    def tp_it_more(self, t, c):
+        """The overview's summary row: what the collapsed part holds (stops between, walking stories, brief stops)."""
+        hidden = len(t['_stops']) - self.REP_FIRST - 1
+        parts = [self.ui('tp.it.more.stops', n=hidden)]
+        if len(t['_stories']):
+            parts.append(self.ui('tp.it.more.stories', n=len({x[0] for x in t['_stories']})))
+        if c['micro_out']:
+            parts.append(self.ui('tp.it.more.micro', n=c['micro_out']))
+        return f'<li class="it-more"><span class="it-more-d" aria-hidden="true">⋮</span><span>{_esc(self.f.join(parts, self.loc))}</span></li>'
+
+    def tp_it_button(self, t):
+        return self.ui('tp.it.show_all', n=len(t['_stops']))
+
     def tp_legend(self, t):
         c, keys = self.tp_counts(t), [('it-k-stop', 'tp.it.key.stop')]
-        if c['flexible_stops']:
+        if c['flexible']:
             keys.append(('it-k-flex', 'tp.it.key.flexible'))
-        if c['micro_stops'] and not c['incomplete']:
+        if c['micro_out'] and not c['incomplete']:
             keys.append(('it-k-micro', 'tp.it.key.micro'))
+        if c['micro_in']:
+            keys.append(('it-k-micro', 'tp.it.key.micro_in'))
         if t['_stories']:
             keys.append(('it-k-story', 'tp.it.key.story'))
         if any(b.get('leaves') for b in self.tp_branches(t)):
@@ -535,42 +587,38 @@ class TourPage:
         return self.ui('tp.br.note', n=c['stops'])
 
     # ================================================================================================ FEATURES
+    # Features the page already shows in their own sections (route + itinerary, modes, optional routes), so they are
+    # not repeated as feature cards (Task 09.1 §2). Their generators stay available for other surfaces.
+    COVERED = ('stops-stories', 'pace', 'detours')
+
+    def tp_feature_ok(self, t, fo):
+        feat = self.cat.get('feature', fo['id'])
+        if not self.tp_shown(fo) or feat.get('included') is False:
+            return False
+        need = feat.get('requires')
+        if need == 'confirmed_detours' and not self.tp_branches(t, 'detour'):
+            return False
+        if need == 'durations' and not self.tp_modes(t):
+            return False
+        if need == 'qa' and not ((t.get('qa') or {}).get('status') == 'confirmed' and t['qa'].get('available') is True):
+            return False          # conversational questions only where confirmed for this tour
+        return True
+
     def tp_features(self, t):
-        """Configured features only (verification states respected); the price ticket already says what one purchase
-        covers and the free preview, so those are not repeated here."""
+        """Configured features (status shown, requirement met) that no other section of the page states. Wording says
+        only what the feature itself establishes: offline = audio without a connection (no map claim); GPS = a stop's
+        story starts on arrival (no "start anywhere")."""
         items = []
         for fo in t.get('features', []):
-            fid = fo['id']
-            feat = self.cat.get('feature', fid)
-            if not self.tp_shown(fo) or feat.get('included') is False:
+            if fo['id'] in self.COVERED or not self.tp_feature_ok(t, fo):
                 continue
-            need = feat.get('requires')
-            if need == 'confirmed_detours' and not self.tp_branches(t, 'detour'):
-                continue
-            if need == 'durations' and not self.tp_modes(t):
-                continue
-            if need == 'qa' and not ((t.get('qa') or {}).get('status') == 'confirmed' and t['qa'].get('available') is True):
-                continue          # conversational questions only where confirmed for this tour
-            if need == 'several_modes' and len(self.tp_modes(t)) < 2:
-                continue
-            icon = self.stamp_art(feat['icon'])
-            c = self.tp_counts(t)
-            if fid == 'stops-stories':
-                if c['stories_unique']:
-                    title = self.ui('feature.stops_stories.title', stops=self.ui('count.stops', n=c['stops']), stories=self.ui('count.stories', n=c['stories_unique']))
-                else:
-                    title = self.ui('count.stops', n=c['stops'])
-                text = self.ui('tp.feature.stops-stories.text' if c['stories_unique'] else 'tp.feature.stops.text')
-            elif fid == 'detours':
-                title, text = self.ui('count.detours', n=len(self.tp_branches(t, 'detour'))), self.ui('feature.detours.text')
-            elif fid == 'pace':
-                names = [self.tp_mode_name(m) for m in self.tp_modes(t)]
-                title = self.ui('feature.pace.title')
-                text = self.ui('tp.feature.pace.text', modes=self.f.join(names, self.loc, 'comma')) if len(names) > 1 else self.ui('tp.feature.pace.one')
-            else:
-                title, text = self.ui(f'tp.feature.{fid}.title'), self.ui(f'tp.feature.{fid}.text')
-            items.append(f'<li>{icon}<h3>{_esc(title)}</h3><p>{_esc(text)}{self.tp_prop(fo)}</p></li>')
-        return '<ul class="inc">' + ''.join(items) + '</ul>' if items else ''
+            feat = self.cat.get('feature', fo['id'])
+            items.append(f'<li>{self.stamp_art(feat["icon"])}<div><h3>{_esc(self.ui(f"tp.feature.{fo['id']}.title"))}</h3>'
+                         f'<p>{_esc(self.ui(f"tp.feature.{fo['id']}.text"))}{self.tp_prop(fo)}</p></div></li>')
+        return '<ul class="inc tp-inc">' + ''.join(items) + '</ul>' if items else ''
+
+    def tp_has_feature(self, t, fid):
+        return any(fo['id'] == fid and self.tp_feature_ok(t, fo) for fo in t.get('features', []))
 
     # ================================================================================================ PRACTICAL
     PRACTICAL = ('tickets', 'setting', 'terrain', 'steps', 'accessibility', 'preparation', 'connectivity')
@@ -596,63 +644,77 @@ class TourPage:
                 rows.append(('tp.pr.' + k, self.fill(self.L(pr[k]), tour=t)))
             elif k == 'accessibility':      # unknown stays unknown: never an assurance
                 rows.append(('tp.pr.accessibility', self.ui('tp.pr.accessibility_unknown')))
-            elif k == 'connectivity' and any(f['id'] == 'offline' and self.tp_shown(f) for f in t.get('features', [])):
-                rows.append(('tp.pr.connectivity', self.ui('tp.pr.connectivity_offline')))
         return '<dl class="know tp-know">' + ''.join(f'<div><dt class="mono">{_esc(self.ui(k))}</dt><dd>{_esc(v)}</dd></div>' for k, v in rows) + '</dl>'
 
     # ================================================================================================ FAQ
-    def tp_faq_items(self, t):
-        """Purchase questions answered from the record (only those that apply), then the tour's own authored FAQs."""
-        q, ui = [], self.ui
-        stops = t['_stops'] or self.tp_counts(t)['incomplete']
-        circ = (t.get('route') or {}).get('type') == 'circular'
-        if stops:
+    FAQ_ORDER = ('buy', 'try', 'tickets', 'detours', 'time', 'start', 'end', 'languages', 'data')
+
+    def tp_faq_candidates(self, t):
+        """Every purchase question the record can answer (id → (question, answer)). Generation stays available for any
+        tour; tp_faq_items decides which ones a page shows."""
+        q, ui, c = {}, self.ui, self.tp_counts(t)
+        if t['_stops'] or c['incomplete']:
             a = self.end_stop(t, False)
             where = self.L(a['location']) if a.get('location') else ui('route.at', name=self.L(a['name']))
             if a.get('access'):
                 where = ui('tp.faq.start.access', where=where, access=self.L(a['access']))
-            if circ:
-                q.append(('start', ui('tp.faq.start_end.q'), ui('tp.faq.start_end.a', where=where)))
+            if (t.get('route') or {}).get('type') == 'circular':
+                q['start'] = (ui('tp.faq.start_end.q'), ui('tp.faq.start_end.a', where=where))
             else:
-                q.append(('start', ui('tp.faq.start.q'), ui('tp.faq.start.a', where=where)))
+                q['start'] = (ui('tp.faq.start.q'), ui('tp.faq.start.a', where=where))
                 b = self.end_stop(t, True)
                 note = (t.get('practical') or {}).get('end_note')
-                q.append(('end', ui('tp.faq.end.q'), ui('tp.faq.end.a_note', name=self.L(b['name']), note=self.L(note)) if note
-                          else ui('tp.faq.end.a', name=self.L(b['name']))))
+                q['end'] = (ui('tp.faq.end.q'), ui('tp.faq.end.a_note', name=self.L(b['name']), note=self.L(note)) if note
+                            else ui('tp.faq.end.a', name=self.L(b['name'])))
         ms = self.tp_modes(t)
         if self.tp_minutes(t):
             if len(ms) > 1 and all(m.get('experience_minutes') for m in ms):
                 times = self.f.join([ui('tp.faq.time.mode', mode=self.tp_mode_name(m), time=self.f.minutes(m['experience_minutes'], self.loc)) for m in ms], self.loc)
-                q.append(('time', ui('tp.faq.time.q'), ui('tp.faq.time.a_modes', times=times)))
+                q['time'] = (ui('tp.faq.time.q'), ui('tp.faq.time.a_modes', times=times))
             else:
-                q.append(('time', ui('tp.faq.time.q'), ui('tp.faq.time.a', time=self.tp_duration(t))))
+                q['time'] = (ui('tp.faq.time.q'), ui('tp.faq.time.a', time=self.tp_duration(t)))
         if self.tp_can_buy(t):
-            c = self.tp_counts(t)
             dev = self.tp_devices(t)
-            stories = ui('tp.faq.buy.stories', n=c['stories_unique']) if c['stories_unique'] else ''
+            stories = ui('tp.faq.buy.stories', n=c['stories']) if c['stories'] else ''
             key = 'tp.faq.buy.a_free' if self.tp_free(t) else 'tp.faq.buy.a'
             a = ui(key, price=self.tour_view(t, 'price') if not self.tp_free(t) else '', stops=ui('count.stops', n=c['stops']), stories=stories)
             if dev:
                 a += ' ' + ui('tp.faq.buy.devices', n=dev)
-            q.append(('buy', ui('tp.faq.buy.q'), a))
+            q['buy'] = (ui('tp.faq.buy.q'), a)
             pv = t.get('preview') or {}
             if self.tp_shown(pv) and not self.tp_free(t):
                 n = pv.get('stops', 0)
-                q.append(('try', ui('tp.faq.try.q'), ui('tp.faq.try.a', n=n) if n else ui('tp.faq.try.none')))
+                q['try'] = (ui('tp.faq.try.q'), ui('tp.faq.try.a', n=n) if n else ui('tp.faq.try.none'))
         if self.tp_shown(t.get('narration')):
-            q.append(('languages', ui('tp.faq.lang.q'), ui('tp.faq.lang.a', langs=self.tour_view(t, 'languages_and'))))
-        pace = []
-        if len(ms) > 1:
-            pace.append(ui('tp.faq.pace.modes', n=len(ms), modes=self.f.join([self.tp_mode_name(m) for m in ms], self.loc)))
+            q['languages'] = (ui('tp.faq.lang.q'), ui('tp.faq.lang.a', langs=self.tour_view(t, 'languages_and')))
         det = len(self.tp_branches(t, 'detour'))
         if det:
-            pace.append(ui('tp.faq.pace.detours', n=det))
-        if pace:
-            qk = 'tp.faq.pace.q' if len(pace) == 2 else ('tp.faq.pace.q_modes' if len(ms) > 1 else 'tp.faq.pace.q_detours')
-            q.append(('pace', ui(qk), ' '.join([ui('tp.yes')] + pace)))
+            q['detours'] = (ui('tp.faq.detours.q'), ui('tp.faq.detours.a', n=det, stops=c['stops']))
         if (t.get('practical') or {}).get('tickets'):
-            q.append(('tickets', ui('tp.faq.tickets.q'), self.L(t['practical']['tickets'])))
+            q['tickets'] = (ui('tp.faq.tickets.q'), self.L(t['practical']['tickets']))
+        if any(fo['id'] == 'offline' and self.tp_shown(fo) for fo in t.get('features', [])):
+            q['data'] = (ui('tp.faq.data.q'), ui('tp.feature.offline.text'))
         return q
+
+    def tp_faq_covered(self, t):
+        """Questions another section of the same page already answers (Task 09.1 §3)."""
+        cov = set()
+        if t['_stops'] or self.tp_counts(t)['incomplete']:
+            cov |= {'start', 'end'}                       # practical section and route lead
+        if self.tp_minutes(t):
+            cov.add('time')                               # hero fact (and the modes table)
+        if self.tp_shown(t.get('narration')):
+            cov.add('languages')                          # hero fact
+        if self.tp_has_feature(t, 'offline'):
+            cov.add('data')                               # included features
+        return cov
+
+    def tp_faq_items(self, t):
+        """The generated questions this page shows: genuine purchase uncertainties not answered elsewhere on the page,
+        in site.tour_page.faq_order, at most site.tour_page.faq_max. The tour's authored questions follow."""
+        cand, cov = self.tp_faq_candidates(t), self.tp_faq_covered(t)
+        order = self.tp_cfg('faq_order', self.FAQ_ORDER)
+        return [(k, *cand[k]) for k in order if k in cand and k not in cov][:self.tp_cfg('faq_max', 6)]
 
     def tp_faq(self, t):
         items = [{'q': {self.loc: qq}, 'a': {self.loc: aa}, '_id': i} for i, qq, aa in self.tp_faq_items(t)]
@@ -714,7 +776,8 @@ class TourPage:
     def tp_js(self, t):
         import json
         smp = self.tp_sample(t)
-        lab = {k: self.ui('tp.js.' + k) for k in ('play', 'pause', 'resume', 'playing', 'paused', 'ended', 'error', 'loading', 'of', 'show', 'hide')}
+        lab = {k: self.ui('tp.js.' + k) for k in ('play', 'pause', 'resume', 'playing', 'paused', 'ended', 'error', 'loading', 'of', 'it_hide')}
+        lab['it_show'] = self.tp_it_button(t)
         lab['name'] = (self.L(smp['title']) if smp.get('title') else self.L(t['title'])) if smp else ''
         data = {'bar': self.tp_can_buy(t), 'sample': bool(smp), 'dur': (smp or {}).get('duration_seconds') or 0,
                 'compact': self.tp_condition('compact', t), 'l': lab}
@@ -736,11 +799,13 @@ class TourPage:
             'seo': lambda: self.fill(self.L(p['seo_description']), tour=p) if p.get('seo_description') else self.L(p['summary']),
             'description': lambda: self.tour_view(p, 'description'),
             'listen_kind': lambda: self.ui(self.tp_listen_kind(p)),
+            'listen_h': lambda: self.ui('tp.listen.h.' + self.tp_listen_type(p)),
+            'listen_lead': lambda: self.ui('tp.listen.lead.' + self.tp_listen_type(p)),
+            'it_button': lambda: self.tp_it_button(p),
             'listen_note': lambda: self.tp_listen_note(p),
             'route_lead': lambda: self.tp_route_lead(p),
             'route_heading': lambda: self.tp_route_heading(p),
             'branch_note': lambda: self.tp_branch_note(p),
-            'compact_label': lambda: self.ui('tp.it.show_notes'),
             'related_heading': lambda: self.ui('tp.rel.h', title=self.L(p['title'])),
         }
         if part in text:
@@ -748,10 +813,18 @@ class TourPage:
         raise KeyError(f'unknown tour-page part {part!r}')
 
     def tp_route_heading(self, t):
+        """Story coverage from the positions in route.entries: between every pair of stops, most, some, none. Unknown
+        placement (only declared recordings) or an incomplete list: the neutral "Explore the route"."""
         c = self.tp_counts(t)
-        if c['incomplete']:
-            return self.ui('tp.route.heading.declared', n=c['stops'])
-        return self.route_heading(t)
+        n = len(t['_stops'])
+        if c['incomplete'] or (not c['positioned'] and (c['recordings'] or c['stories'])):
+            return self.ui('tp.route.heading.explore')
+        if not c['positioned']:
+            return self.ui('tp.route.heading.none', n=c['stops'])
+        gaps = n if t['route']['type'] == 'circular' else n - 1
+        covered = len({(a, b) for _, a, b in t['_stories'] if 0 < a})
+        key = 'all' if covered >= gaps else ('most' if covered * 2 > gaps else 'some')
+        return self.ui('tp.route.heading.' + key, n=c['stops'])
 
     def tp_condition(self, part, p):
         conds = {
@@ -764,7 +837,7 @@ class TourPage:
             'route': lambda: bool(p['_stops']) or self.tp_counts(p)['incomplete'],
             'map': lambda: bool(self.tp_geo(p)),
             'walk': lambda: self.tp_has_modes(p) or bool(self.tp_geo(p)),
-            'compact': lambda: self.tp_compact(p) and any(self.cat.get('story', e['story']).get('excerpt') for e in p['route']['entries'] if 'story' in e),
+            'compact': lambda: self.tp_compact(p),
             'branches': lambda: bool(self.tp_branches(p)),
             'features': lambda: bool(self.tp_features(p)),
             'faq': lambda: self.tp_has_faq(p),
