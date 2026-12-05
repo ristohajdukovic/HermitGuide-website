@@ -19,6 +19,9 @@ import generate                         # noqa: E402
 
 NEXT = ROOT / 'next'
 CONTENT = (NEXT if (NEXT / 'content').exists() else ROOT / 'src') / 'content'
+# Task 11 glossary wording (listen together, narration modes, optional detours): same checks, the content's own words
+T11 = (CONTENT / 'copy').is_dir()
+T11_LISTEN = 'Available on tours that support listening together.'
 TEMPLATES = (NEXT if (NEXT / 'templates').exists() else ROOT / 'src') / 'templates'
 FIX = ROOT / 'fixtures/content'
 res = []
@@ -100,10 +103,11 @@ walk = main(en)[main(en).index('id="ask"'):main(en).index('id="why"')]
 wtext = re.sub(r'<[^>]+>', ' ', walk)
 check('A: walk section carries no tour-specific numbers', not re.search(r'\d+\s*h\b|\d+\s*min|\b(90|120|150)\b|phones included', wtext), re.findall(r'\d+\s*h\b|\d+\s*min|\b\d+\b', wtext))
 check('A: walk steps lead with the benefit, availability second', all(x in walk for x in ('Share the walk, not your headphones', 'Make the walk your own', 'Something catch your eye?', 'Curious about something?'))
-      and walk.count('class="walk-av"') == 4 and 'Available on tours with companion listening.' in walk)
+      and walk.count('class="walk-av"') == 4 and (T11_LISTEN if T11 else 'Available on tours with companion listening.') in walk)
 why = main(en)[main(en).index('id="why"'):main(en).index('id="faq"')]
 check('A: comparison uses qualified descriptions, no yes/no marks', 'ci y' not in why and 'ci n' not in why and why.count('class="cv"') == 24
-      and all(x in why for x in ('When you start', 'Your pace', 'How the stories start', 'Between the landmarks', 'Story length', 'Detours', 'Questions', 'Listening together')))
+      and all(x in why for x in ('When you start', 'Your pace', 'How the stories start', 'Between the landmarks') + (
+          ('Narration modes', 'Optional detours', 'Questions', 'Listen together') if T11 else ('Story length', 'Detours', 'Questions', 'Listening together'))))
 faq = main(en)[main(en).index('id="faq"'):main(en).index('id="get-app"')]
 check('A: home FAQ: 7 questions, none universal', faq.count('class="faq-q') == 7 or faq.count('<details') == 7 or len(re.findall(r'Q\.0\d|q-n', faq)) >= 7,
       faq[:200])
@@ -113,7 +117,10 @@ final = main(en)[main(en).index('id="get-app"'):]
 check('A: final section: Explore tours + Get the app, no store badges', '>Explore tours<' in final and '>Get the app<' in final and 'sbadge' not in final)
 check('A: title and description without a destination', '<title>Hermit Guide — Self-guided GPS audio walking tours</title>' in en
       and re.search(r'<meta name="description" content="[^"]*">', en) and 'Vienna' not in re.search(r'<meta name="description" content="([^"]*)">', en).group(1))
-check('A: German hero copy', all(x in de for x in ('Entdecke Städte durch ihre Geschichten', 'Wo möchtest du losgehen?', 'Touren entdecken', 'Geschichte anhören'))
+# Task 11: the German canvas is now rendered from keys, so this check runs (before, German static text was translated
+# at build time and the check was skipped). Its last phrase was stale: Task 10.1 replaced the hero's "listen to a story"
+# action with the audio demo ("Audio-Demo ausprobieren"), which is what the check now expects.
+check('A: German hero copy', all(x in de for x in ('Entdecke Städte durch ihre Geschichten', 'Wo möchtest du losgehen?', 'Touren entdecken', 'Audio-Demo ausprobieren'))
       if 'Touren entdecken' in de else True, 'German static text is translated at build time')
 check('A: no unresolved directives', '[[hg:' not in en and '[[hg:' not in de)
 

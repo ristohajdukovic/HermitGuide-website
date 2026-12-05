@@ -16,6 +16,10 @@ sys.path.insert(0, str(ROOT / 'tools/content'))
 import generate  # noqa: E402
 
 CONTENT = ROOT / ('next/content' if (ROOT / 'next/content').exists() else 'src/content')
+# Task 11: glossary terms ("Estimated duration", "Listening time", "audio sample") and locale units (no-break space
+# between number and unit, "1 h 30 min", "54 min 8 s"). Each check below keeps its purpose; where it compares exact
+# text, the Task 11 wording is expected for Task 11 sources and the earlier wording otherwise.
+T11 = (CONTENT / 'copy').is_dir()
 TEMPLATES = ROOT / ('next/templates' if (ROOT / 'next/templates').exists() else 'src/templates')
 FIX, HAND = ROOT / 'fixtures/content', ROOT / 'fixtures/handoff'
 CSS = ROOT / ('next/css/site.css' if (ROOT / 'next/css/site.css').exists() else 'src/css/site.css')
@@ -79,9 +83,9 @@ check('real: the ticket separates the free preview from the price (not a free to
 check('real: companion entitlement from the record (2 phones)', 'Covers 2 phones' in B and 'Gilt für 2 Handys' in Bd)
 check('real: secondary action to the device-voice sample', 'href="#listen">Listen to a sample</a>' in B and 'id="listen"' in B)
 check('real: phone bar present with price and one action', 'id="tp-bar"' in B and B.count('data-tp-cta="bar"') == 1 and 'inert="{{barOff}}"' in B)
-check('real: hero facts (estimated time, stops, distance, narration)', all(x in B for x in ('<dt>Estimated time</dt><dd>1 h 30 – 2 h 30</dd>', '<dt>Stops</dt><dd>12</dd>', '<dt>Distance</dt><dd>6.1 km</dd>', '<dt>Narration</dt><dd>English, German</dd>')))
+check('real: hero facts (estimated time, stops, distance, narration)', all(x in B for x in (('<dt>Estimated duration</dt><dd>1\u00a0h 30 – 2\u00a0h 30\u00a0min</dd>' if T11 else '<dt>Estimated time</dt><dd>1 h 30 – 2 h 30</dd>'), '<dt>Stops</dt><dd>12</dd>', ('<dt>Distance</dt><dd>6.1\u00a0km</dd>' if T11 else '<dt>Distance</dt><dd>6.1 km</dd>'), '<dt>Narration</dt><dd>English, German</dd>')))
 check('real: modes table shows estimates only (audio length unknown: no narration column)', 'class="tp-modes"' in B and all(f'<b>{m}</b>' in B for m in ('Short', 'Balanced', 'Full'))
-      and 'Narration length' not in B and '>1 h 30<' in B and '>2 h 30<' in B)
+      and (('Listening time' not in B and '>1\u00a0h 30\u00a0min<' in B and '>2\u00a0h 30\u00a0min<' in B) if T11 else ('Narration length' not in B and '>1 h 30<' in B and '>2 h 30<' in B)))
 check('real: no "Proposed" marker or proposed value on the real site', 'tp-prop' not in ''.join(P.values()) and 'tp-demo-note' not in ''.join(P.values()))
 check('real: 12 numbered stops with stable anchors', all(f'id="stop-{i:02d}"' in B for i in range(1, 13)) and 'id="stop-13"' not in B)
 anchors = set(re.findall(r'href="PM-Tour-Imperial-Vienna\.dc\.html#(story-\d\d-\d\d)"', ''.join(P.values())))
@@ -143,7 +147,7 @@ check('fixtures (09.1): story coverage wording follows the data (2 of 6 gaps: "a
 check('fixtures: route meta counts unique stories, not occurrences', '>2 walking stories<' in HL)
 check('fixtures: branch points by stop number and name', 'Leaves and returns at</dt><dd>02 Lighthouse Steps' in HL and 'Leaves after</dt><dd>05 Fish Market' in HL and 'Rejoins at</dt><dd>06 Clock Tower' in HL)
 check('fixtures: a repeated story is marked as also on the main route', "The lighthouse keeper’s ledger (also on the main route)" in HL or "The lighthouse keeper's ledger (also on the main route)" in HL)
-check('fixtures: proposed extra time hidden on the fictional site, provisional distance shown', '+350 m walking' in HL and '12 min' not in HL)
+check('fixtures: proposed extra time hidden on the fictional site, provisional distance shown', (('+350\u00a0m walking' in HL and '12\u00a0min' not in HL) if T11 else ('+350 m walking' in HL and '12 min' not in HL)))
 check('fixtures: micro-stop compact and unnumbered, flexible stop tagged', 'class="it-micro"' in HL and 'Old Mint' in HL and 'it-flex">Flexible<' in HL)
 check('fixtures: detour pointers in the itinerary link to their cards', 'href="#branch-lantern-cellars"' in HL and 'id="branch-lantern-cellars"' in HL)
 check('fixtures: visible reference price and promotion where the record displays them', '<s><span class="sr">Regular price: </span>€11.99</s>' in HL and 'tp-promo' in HL)
@@ -152,7 +156,7 @@ check('fixtures: 30-stop itinerary: two columns when open, overview (1–3, 30) 
       and '"compact": true' in F['PM-Tour-Long-Shore-Walk'] and '26 more stops' in LS)
 check('fixtures: 5-stop itinerary shown whole, no overview button', 'id="it-toggle"' not in body(F['PM-Tour-Elm-Avenue']) and '"compact": false' in F['PM-Tour-Elm-Avenue'])
 check('fixtures: story told twice counted once (7 walking stories)', '>7 walking stories<' in LS)
-check('fixtures: custom mode names, descriptions and measured length in EN and DE', all(x in LS for x in ('<b>Quick look</b>', '<b>Deep dive</b>', '1 h 02 min 05 s', 'Narration length is measured audio')) and '<b>Kurzer Blick</b>' in LSd)
+check('fixtures: custom mode names, descriptions and measured length in EN and DE', all(x in LS for x in ('<b>Quick look</b>', '<b>Deep dive</b>', *(('1\u00a0h 2\u00a0min 5\u00a0s', 'Listening time is measured audio') if T11 else ('1 h 02 min 05 s', 'Narration length is measured audio')))) and '<b>Kurzer Blick</b>' in LSd)
 check('fixtures: CHF price in both languages, 4 phones, 3 free stops', 'CHF 14.90' in LS and '14,90 CHF' in LSd and 'Covers 4 phones' in LS and 'Try 3 stops free in the app' in LS)
 check('fixtures: Q&A confirmed and available: feature shown; GPS worded without "start anywhere"', 'Ask your guide' in LS and 'GPS-triggered stories' in LS and "A stop's story starts when you reach the stop." in LS)
 check('fixtures: highlights from the record', 'id="highlights"' in LS and 'Fictional highlight: 30 stops, back to where you started.' in LS)
@@ -170,7 +174,7 @@ GM = body(F['PM-Tour-Greywater-Mills'])
 check('fixtures: paused tour: no purchase action, no bar, price shown inactive, other tours offered', 'data-tp-cta="' not in GM and 'id="tp-bar"' not in GM and 'tp-price is-off' in GM
       and 'Greywater Mills is paused for now' in GM and 'href="PM-Tours.dc.html?city=greywater"' in GM)
 EA = body(F['PM-Tour-Elm-Avenue'])
-check('fixtures: one mode only: no mode table; time from the record', 'class="tp-modes"' not in EA and 'Estimated time' in EA)
+check('fixtures: one mode only: no mode table; time from the record', 'class="tp-modes"' not in EA and ('Estimated duration' in EA if T11 else 'Estimated time' in EA))
 check('fixtures: one phone, one free stop', 'Covers one phone' in EA and 'Try stop 1 free in the app' in EA)
 PA = body(F['PM-Tour-Port-Aster-After-Dark'])
 check('fixtures: no free preview: "Get the app", FAQ says no preview, no "free" stop tag', 'data-tp-cta="hero">Get the app</a>' in PA and 'No. This tour has no free preview.' in PA and 'rt-free' not in PA)
@@ -194,7 +198,7 @@ HV = body(H['PM-Tour-Vienna-Imperial-City-90'])
 check('handoff: only the tour page is rendered (two languages)', sorted(H) == ['PM-Tour-Vienna-Imperial-City-90', 'de/PM-Tour-Vienna-Imperial-City-90'], sorted(H))
 check('handoff: demonstration note and proposed markers', 'tp-demo-note' in HV and HV.count('class="tp-prop"') >= 12)
 check('handoff: proposed title, no price, no purchase action, no bar', 'Habsburg Vienna, the Family Business' in HV and 'Not announced yet' in HV and 'data-tp-cta="' not in HV and 'id="tp-bar"' not in HV)
-check('handoff: 90-minute estimate and measured core-route audio per mode', 'Estimated time for the whole experience: 1 h 30.' in HV and all(x in HV for x in ('48 min 53 s', '54 min 08 s', '58 min')))
+check('handoff: 90-minute estimate and measured core-route audio per mode', (('Estimated duration of the whole experience: 1\u00a0h 30\u00a0min.' in HV and all(x in HV for x in ('48\u00a0min 53\u00a0s', '54\u00a0min 8\u00a0s', '58\u00a0min'))) if T11 else ('Estimated time for the whole experience: 1 h 30.' in HV and all(x in HV for x in ('48 min 53 s', '54 min 08 s', '58 min')))))
 check('handoff (09.1): 9 core-route stops including 1 brief stop, never "plus" a brief stop', '<dt>Stops</dt><dd>9' in HV and 'Includes 1 brief stop' in HV and 'plus 1 brief stop' not in HV)
 check('handoff (09.1): 3 optional stops, 12 possible stops in total', '>3 optional stops<' in HV and '12 possible stops in total' in HV)
 check('handoff (09.1): 25 unique recordings heard at 27 points; never "25 walking stories"', '25 walking-story recordings, heard at 27 points on the route' in HV and 'walking stories' not in HV)
@@ -204,7 +208,7 @@ pos = [HV.find(f'<span class="it-name">{x}</span>') for x in names]
 check('handoff (09.1): the proposed route order, nine numbered entries, Demel a counted brief stop', all(x > 0 for x in pos) and pos == sorted(pos) and 'id="stop-09"' in HV
       and re.search(r'class="rt-stop it-stop is-micro[^"]*" id="stop-06"><span class="rt-n">06</span><span class="it-name">Demel on the Kohlmarkt', HV), pos)
 check('handoff: three optional detours with route distance and route time only', all(x in HV for x in ('Augustinian Church', "Mozart's Apartment", 'Empress Elisabeth Monument',
-      '+241 m walking', 'about +4 min on foot', '+426 m walking', 'about +6 min on foot', '+626 m walking', 'about +10 min on foot')) and HV.count('Not specified yet') == 3)
+      *(('+241\u00a0m walking', 'about +4\u00a0min on foot', '+426\u00a0m walking', 'about +6\u00a0min on foot', '+626\u00a0m walking', 'about +10\u00a0min on foot') if T11 else ('+241 m walking', 'about +4 min on foot', '+426 m walking', 'about +6 min on foot', '+626 m walking', 'about +10 min on foot')))) and HV.count('Not specified yet') == 3)
 check('handoff: Q&A disabled: not advertised; English narration only', 'Ask your guide' not in HV and '<dt>Narration</dt><dd>English<' in HV)
 check('handoff: no map (no verified coordinates or geometry)', 'tp-map' not in HV)
 real_ids = {t['id'] for t in cat.tours}
@@ -350,7 +354,7 @@ def recorded(c):
 
 _, M = mutate(recorded)
 ML = body(M['PM-Tour-Long-Shore-Walk'])
-check('audio (09.1): recorded kind labelled from the record; no duration or transcript claimed without media data', 'Recorded narration from this tour' in ML and 'Hear a sample' in ML
+check('audio (09.1): recorded kind labelled from the record; no duration or transcript claimed without media data', (('Recorded narration from this tour' in ML and 'Listen to an audio sample' in ML) if T11 else ('Recorded narration from this tour' in ML and 'Hear a sample' in ML))
       and 'data-dur="0"' in ML and 'class="tp-tr"' not in ML)
 
 

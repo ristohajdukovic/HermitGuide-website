@@ -92,8 +92,10 @@ class Formatter:
         u = self.U(loc)
         if lo == hi:
             return self.minutes(lo, loc)
-        if u and hi < 60:                 # both under an hour: one unit ("45–60 min" / "45–60 Min.")
+        if u and hi <= 60:                # both within the hour: one unit ("45–60 min" / "45–60 Min.")
             return u['min_range'].format(lo=lo, hi=hi)
+        if u and lo % 60 and hi % 60 and lo >= 60 and 'hm_open' in u:    # "1 h 30 – 2 h 30 min": the unit once, at the end
+            return u['range'].format(lo=u['hm_open'].format(h=lo // 60, m=lo % 60), hi=self.minutes(hi, loc))
         return u['range'].format(lo=self.minutes(lo, loc), hi=self.minutes(hi, loc)) if u else f'{self.minutes(lo, loc)} – {self.minutes(hi, loc)}'
 
     def audio(self, seconds, loc):

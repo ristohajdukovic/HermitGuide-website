@@ -119,6 +119,13 @@ def _declared_same(cat):
 def gate(cat, rendered):
     """rendered: {page name: {loc: html}}. Errors for code-made text left in the default language."""
     errs, same = [], _declared_same(cat) | invariants(cat)
+
+    def measure(t, loc):
+        """Only numbers and the locale's own unit words ("1 h 30 min", "6.1 km"): a format, not untranslated text."""
+        units = cat.locales['locales'][loc].get('units') or {}
+        words = {w for pat in units.values() for w in re.sub(r'\{[^}]*\}', ' ', pat).replace('\u00a0', ' ').split()}
+        rest = re.sub(r'[\d.,\s\u00a0–\-…]+', ' ', t).split()
+        return bool(words) and all(w in words for w in rest)
     for name, by_loc in rendered.items():
         base = set(_nodes(by_loc.get(cat.default_loc, '')))
         for loc, page in by_loc.items():
@@ -126,7 +133,10 @@ def gate(cat, rendered):
                 continue
             for t in sorted(set(_nodes(page)) & base):
                 core = re.sub(r'^[\d\W_]+|[\d\W_]+$', '', t)        # "02 Lighthouse Steps": a numbered name
-                if INVARIANT.match(t) or t in same or core in same or not (re.search(r'[A-Za-zÀ-ÿ]{2}', t) or re.match(r'^[A-Za-z]\.\s?\d+$', t)):   # words, or "Q.05"
+                parts = [x for x in re.split(r'\s*[,—–·:|/()]\s*', t) if x.strip()]   # "Kiyora, Asterra — Hermit Guide"
+                if parts and all(x in same or x.upper() in same or not re.search(r'[A-Za-zÀ-ÿ]{2}', x) for x in parts):
+                    continue
+                if INVARIANT.match(t) or t in same or core in same or measure(t, loc) or not (re.search(r'[A-Za-zÀ-ÿ]{2}', t) or re.match(r'^[A-Za-z]\.\s?\d+$', t)):   # words, or "Q.05"
                     continue
                 errs.append(f'[ERROR] {name} ({loc}): {t[:70]!r} is the {cat.default_loc} text: give it a key or a record translation')
     return errs

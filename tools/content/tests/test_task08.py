@@ -18,6 +18,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import generate  # noqa: E402
 
 CONTENT = ROOT / ('next/content' if (ROOT / 'next/content').exists() else 'src/content')
+# Task 11: glossary wording ("Audio-Spaziergänge", "zur Tour", "1 h 30 min"); every check keeps its purpose, only the
+# expected words follow the content's own wording (T11) or the earlier wording (sources before Task 11).
+T11 = (CONTENT / 'copy').is_dir()
 TEMPLATES = ROOT / ('next/templates' if (ROOT / 'next/templates').exists() else 'src/templates')
 FIX = ROOT / 'fixtures/content'
 UI = json.loads((CONTENT / 'ui.json').read_text(encoding='utf-8'))
@@ -93,7 +96,7 @@ check('real: no "N tours" wording for announced tours on any card', not re.searc
 check('real: search data finds Wien and Vienna, Österreich and Austria', all(w in next(x for x in d['dests'] if x['id'] == 'vienna')['text'] for w in ('Wien', 'Vienna', 'Österreich', 'Austria')))
 check('real: Kraków searchable with its German name and country', all(w in next(x for x in data(Cde)['dests'] if x['id'] == 'krakow')['text'] for w in ('Kraków', 'Krakau', 'Polen', 'Poland')))
 check('real: directory metadata lists no cities', 'Prague' not in C.split('<body>')[0] and 'Prag' not in Cde.split('<body>')[0]
-      and '<title>Destinations — Hermit Guide audio walking tours</title>' in C and '<title>Reiseziele — Hermit Guide Audio-Stadtspaziergänge</title>' in Cde)
+      and '<title>Destinations — Hermit Guide audio walking tours</title>' in C and ('<title>Reiseziele — Hermit Guide Audio-Spaziergänge</title>' if T11 else '<title>Reiseziele — Hermit Guide Audio-Stadtspaziergänge</title>') in Cde)
 check('real: destination-independent introduction (EN, DE)', UI['dir.lead']['en'] in C and UI['dir.lead']['de'] in Cde and 'Central Europe' not in C and 'Vienna is our first city' not in C)
 check('real: directory has no departure board (homepage keeps it)', 'depb-grid' not in body(C) and 'depb-grid' in body(P['PM-Home']))
 check('real: one card per published destination', len(re.findall(r'<li class="\{\{d\d+\}\}"', body(C))) == 7)
@@ -107,7 +110,7 @@ foot = re.search(r'<div class="dt-foot">(.*?)</div>', V).group(1)
 check('real Vienna (08.1): "Browse all tours in Vienna" (?city=vienna) and the practical pointer sit with the tours',
       'href="PM-Tours.dc.html?city=vienna">Browse all tours in Vienna</a>' in foot
       and 'href="PM-Tour-Imperial-Vienna.dc.html#route">See the route and practical information for Imperial Vienna.</a>' in foot
-      and 'href="PM-Tour-Imperial-Vienna.dc.html#route">Route und praktische Infos zu ' in Vde, foot)
+      and ('href="PM-Tour-Imperial-Vienna.dc.html#route">Route und praktische Infos zur Tour ' if T11 else 'href="PM-Tour-Imperial-Vienna.dc.html#route">Route und praktische Infos zu ') in Vde, foot)
 check('real Vienna: status line from records', 'Austria · 1 tour available · 5 tours coming soon' in V and 'Österreich · 1 Tour verfügbar · 5 Touren folgen demnächst' in Vde)
 check('real Vienna: available tour (stronger card) and five coming-soon cards without links or prices',
       V.count('class="tourcard"') == 1 and re.search(r'dt-soon">.*?</div>', V, re.S) and len(re.findall(r'lc-soon-card', re.search(r'class="dt-sec dt-soon">(.*?)</ul>', V, re.S).group(1))) == 5
@@ -124,7 +127,7 @@ check('real Vienna (08.1): no tour start, end, duration modes or ticket facts on
 # Task 09: the tour page words the start point in its own components (practical information, FAQ), from the same stop record
 _st = cat.get('stop', IV['_stops'][0])
 check('real Vienna (08.1): those facts remain on the tour page (start point, durations)', (tour_facts[0] in body(P['PM-Tour-Imperial-Vienna'])
-      or (rr.L(_st['location']).lower() in body(P['PM-Tour-Imperial-Vienna']).lower() and rr.L(_st['access']).lower() in body(P['PM-Tour-Imperial-Vienna']).lower())) and '1 h 30' in body(P['PM-Tour-Imperial-Vienna']))
+      or (rr.L(_st['location']).lower() in body(P['PM-Tour-Imperial-Vienna']).lower() and rr.L(_st['access']).lower() in body(P['PM-Tour-Imperial-Vienna']).lower())) and ('1\u00a0h 30' if T11 else '1 h 30') in body(P['PM-Tour-Imperial-Vienna']))
 check('real Vienna: FAQ, final action to the filtered catalogue, no duplicate download band',
       'id="faq"' in V and 'id="get-app"' not in V and 'class="ft3-dl"' in V and V.count('href="PM-Tours.dc.html?city=vienna"') == 2)
 claims = ['ask your guide anything', 'a guide you can ask', 'free audio guide', 'best self-guided', 'start where you like', 'questions to the guide.',
@@ -136,7 +139,7 @@ check('real Vienna (08.1): FAQ answers derive tour facts from records (title, pr
       'Can I try a Vienna tour before buying it?' in faq and 'Yes. Imperial Vienna: First 2 stops free' in faq and ('Imperial Vienna, with 12 stops' in faq or 'Today you can walk Imperial Vienna:' in faq)   # Task 10 §14: data-driven "walk today" answer
       and 'questions to the guide where a tour offers them' in faq, faq[:300])
 check('real Vienna: no related destinations (no other destination with tours or in Austria)', 'id="related"' not in V)
-check('real Vienna: metadata from records', '<title>Vienna audio walking tours — Hermit Guide</title>' in V and '<title>Audio-Stadtspaziergänge in Wien — Hermit Guide</title>' in Vde)
+check('real Vienna: metadata from records', '<title>Vienna audio walking tours — Hermit Guide</title>' in V and ('<title>Audio-Spaziergänge in Wien — Hermit Guide</title>' if T11 else '<title>Audio-Stadtspaziergänge in Wien — Hermit Guide</title>') in Vde)
 check('real Vienna: section order', [s for s in sections(V)] == ['tours', 'stories', 'local', 'faq', 'next-step'], sections(V))
 check('real: Imperial Vienna facts unchanged on the tour page', '€6.99' in P['PM-Tour-Imperial-Vienna'] and '9.99' not in body(P['PM-Tour-Imperial-Vienna'])
       and '6,99 €' in P['de/PM-Tour-Imperial-Vienna'])

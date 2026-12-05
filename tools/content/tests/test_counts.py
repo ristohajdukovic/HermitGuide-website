@@ -22,7 +22,9 @@ KEYS = ('count.stops', 'count.stories', 'count.tours', 'count.coming', 'count.de
         'dest.lead.soon_only', 'dest.stories_lead', 'route.heading.most', 'entitlement.devices_included', 'preview.first_stops')
 expect = {('en', 21, 'dest.lead.soon_only'): '21 tours on the way.', ('de', 21, 'dest.lead.soon_only'): '21 Touren folgen.',
           ('en', 500, 'count.stops'): '500 stops', ('de', 500, 'count.stops'): '500 Stationen',
-          ('en', 20, 'dest.lead.available'): 'Twenty tours today', ('de', 20, 'dest.lead.available'): 'Zwanzig Touren heute',
+          # Task 11 wording: "available now" / "jetzt verfügbar" (glossary); same count word, same check
+          ('en', 20, 'dest.lead.available'): 'Twenty tours available now' if (CONTENT / 'copy').is_dir() else 'Twenty tours today',
+          ('de', 20, 'dest.lead.available'): 'Zwanzig Touren jetzt verfügbar' if (CONTENT / 'copy').is_dir() else 'Zwanzig Touren heute',
           ('en', 100, 'dest.stories_lead'): '100 of the stories you hear on the way, between the landmarks.',
           ('en', 1, 'count.stops'): '1 stop', ('de', 1, 'count.tours'): '1 Tour', ('en', 0, 'count.tours'): '0 tours'}
 for loc in cat.locs:

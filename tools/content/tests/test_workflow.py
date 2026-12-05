@@ -17,6 +17,10 @@ import generate  # noqa: E402
 PROD = ROOT / ('next/content' if (ROOT / 'next/content').exists() else 'src/content')
 TEMPLATES = ROOT / ('next/templates' if (ROOT / 'next/templates').exists() else 'src/templates')
 FIX = ROOT / 'fixtures/content'
+# Task 11: glossary wording ("available now" for the destination lead, "Audio-Spaziergang" for the German category).
+# The checks below still assert the same behaviour (the count sentence names two tours; the German title comes from
+# the record and the category term); only the expected words follow the content's wording.
+T11 = (PROD / 'copy').is_dir()
 results = []
 
 
@@ -140,13 +144,13 @@ def main():
     check('German search entries', any(r['title'] == 'Dächer von Hoshimura' and 'Stadt' not in r['sub'] for r in hi_de))
     dest = page(src1, 'PM-City-Hoshimura')
     if 'class="dt"' in dest:     # Task 08: several available tours use the catalogue card grid
-        check('destination page lists its tours', dest.count('class="stamp lc cx-card"') == 2 and 'Two tours today.' in dest)
+        check('destination page lists its tours', dest.count('class="stamp lc cx-card"') == 2 and ('Two tours available now.' if T11 else 'Two tours today.') in dest)
     else:
-        check('destination page lists its tours', dest.count('class="tourcard"') == 2 and 'Two tours today.' in dest)
+        check('destination page lists its tours', dest.count('class="tourcard"') == 2 and ('Two tours available now.' if T11 else 'Two tours today.') in dest)
     check('stories link to the tour route anchors', 'PM-Tour-Hoshimura-Rooftops.dc.html#story-01-02' in dest and 'PM-Tour-Hoshimura-Rooftops.dc.html#story-03-04' in dest)
     tour = page(src1, 'PM-Tour-Hoshimura-Rooftops')
     check('metadata from the record (EN)', '<title>Hoshimura Rooftops audio walking tour — Hermit Guide</title>' in tour)
-    check('metadata from the record (DE)', '<title>Dächer von Hoshimura Audio-Stadtspaziergang — Hermit Guide</title>' in page(src1, 'PM-Tour-Hoshimura-Rooftops', 'de'))
+    check('metadata from the record (DE)', f'<title>Dächer von Hoshimura {"Audio-Spaziergang" if T11 else "Audio-Stadtspaziergang"} — Hermit Guide</title>' in page(src1, 'PM-Tour-Hoshimura-Rooftops', 'de'))
     names = set(reg1)
     links = set(re.findall(r'(PM-[A-Za-z0-9-]+)\.dc\.html', ''.join(p.read_text() for p in (src1 / 'canvas').rglob('*.dc.html'))))
     check('every internal link resolves to a registered page', links <= names, str(sorted(links - names)))

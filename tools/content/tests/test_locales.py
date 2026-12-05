@@ -26,13 +26,25 @@ def check(name, ok, detail=''):
     res.append((name, bool(ok), detail))
 
 
+def mark(v):
+    """Task 11: the clone is marked ⟦…⟧ so it is not the English text: the generator now refuses a translated page that
+    shows default-language text (no silent English fallback), and that is the point of the gate."""
+    if isinstance(v, str):
+        return '⟦' + v + '⟧' if v.strip() else v
+    if isinstance(v, dict):
+        return {k: mark(x) for k, x in v.items()}
+    if isinstance(v, list):
+        return [mark(x) for x in v]
+    return v
+
+
 def clone_xx(obj):
     """Every localized value {en, de, ...} gets an "xx" copy of its English text."""
     if isinstance(obj, dict):
         for v in obj.values():
             clone_xx(v)
         if 'en' in obj and 'de' in obj and 'xx' not in obj:
-            obj['xx'] = copy.deepcopy(obj['en'])
+            obj['xx'] = mark(copy.deepcopy(obj['en']))
     elif isinstance(obj, list):
         for v in obj:
             clone_xx(v)

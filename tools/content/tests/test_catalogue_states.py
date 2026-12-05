@@ -157,7 +157,8 @@ check('C none available: builds without errors', not errors, '; '.join(errors[:2
 check('C none available: every claim "none"', all(cat.claims[k]['state'] == 'none' for k in ('preview', 'devices', 'qa')))
 check('C none available: "none" texts', text('getapp.lead', 'none') in P['PM-GetApp'] and text('home.bring', 'none') in P['PM-Home'])
 check('C none available: no "explore now" board entry', 'depb-e live' not in P['PM-Home'] and 'depb-e live' not in P['PM-Cities'])
-check('C none available: search says no city is available yet', 'No tour for “{{q}}” yet. More cities are coming soon.' in P['PM-Tours'])
+# Task 11: "destinations" (glossary); still checks the zero-destination form of the empty-search text
+check('C none available: search says no city is available yet', ('No tour for “{{q}}” yet. More destinations are coming soon.' if (CONTENT / 'copy').is_dir() else 'No tour for “{{q}}” yet. More cities are coming soon.') in P['PM-Tours'])
 # Task 09: the tour page states the availability in its purchase ticket and has no purchase action (no data-tp-cta link)
 check('C none available: tour page has no purchase action', ('aria-disabled="true">Temporarily unavailable</span>' in P['PM-Tour-Imperial-Vienna']
        or 'class="mono tp-buy-k">Temporarily unavailable</h2>' in P['PM-Tour-Imperial-Vienna'])

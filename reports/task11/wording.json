@@ -978,5 +978,67 @@
    "loc": "de",
    "text": "Selbstgeführter Audio-Stadtspaziergang durch das kaiserliche Wien: {tour.stops} Stationen von der Staatsoper zum Heldenplatz, {tour.duration_range}. {tour.preview}."
   }
+ ],
+ "german_idiom": [
+  {
+   "file": "next/content/faqs/vienna.json",
+   "before": "Welche Wiener Tour kann ich heute gehen?",
+   "after": "Welche Wien-Tour kann ich heute machen?"
+  },
+  {
+   "file": "next/content/ui.json",
+   "before": "Jede Tour, die es heute gibt: {all.devices_included}.",
+   "after": "Jede derzeit verfügbare Tour: {all.devices_included}."
+  },
+  {
+   "file": "next/content/ui.json",
+   "before": "Jede Tour, die es heute gibt: mindestens {all.devices_min} Handys inklusive.",
+   "after": "Jede derzeit verfügbare Tour: mindestens {all.devices_min} Handys inklusive."
+  },
+  {
+   "file": "next/content/ui.json",
+   "before": "Kostenlos herunterladen. {all.preview} bei jeder Tour, die es heute gibt.",
+   "after": "Kostenlos herunterladen. {all.preview} bei jeder derzeit verfügbaren Tour."
+  },
+  {
+   "file": "next/content/ui.json",
+   "before": "Kostenlos herunterladen. Kostenlose Vorschau bei jeder Tour, die es heute gibt.",
+   "after": "Kostenlos herunterladen. Kostenlose Vorschau bei jeder derzeit verfügbaren Tour."
+  },
+  {
+   "file": "next/content/ui.json",
+   "before": "Lade Hermit Guide für iPhone oder Android: selbstgeführte GPS-Audio-Spaziergänge",
+   "after": "Lade Hermit Guide für iPhone oder Android: selbstgeführte GPS-Audio-Spaziergänge"
+  },
+  {
+   "file": "next/content/ui.json",
+   "before": "Lade Hermit Guide für iPhone oder Android: selbstgeführte GPS-Audio-Spaziergänge",
+   "after": "Lade Hermit Guide für iPhone oder Android: selbstgeführte GPS-Audio-Spaziergänge"
+  },
+  {
+   "file": "next/content/ui.json",
+   "before": "Finde ein Reiseziel mit Touren, die du heute gehen kannst.",
+   "after": "Finde ein Reiseziel mit Touren, die jetzt verfügbar sind."
+  },
+  {
+   "file": "next/content/ui.json",
+   "before": "Diese Geschichte gehört zu keiner Tour, die du heute gehen kannst.",
+   "after": "Diese Geschichte gehört zu keiner derzeit verfügbaren Tour."
+  },
+  {
+   "file": "next/content/ui.json",
+   "before": "Bei jeder Tour, die es heute gibt",
+   "after": "Bei jeder derzeit verfügbaren Tour"
+  },
+  {
+   "file": "next/content/ui.json",
+   "before": "Jede Tour, die es heute gibt, hat kostenlose Vorschau-Stationen. Ihre Tourseite ",
+   "after": "Jede derzeit verfügbare Tour hat kostenlose Vorschau-Stationen. Ihre Tourseite z"
+  },
+  {
+   "file": "next/content/ui.json",
+   "before": "Jede Tour, die es heute gibt, hat kostenlose Vorschau-Stationen. Ihre Tourseite ",
+   "after": "Jede derzeit verfügbare Tour hat kostenlose Vorschau-Stationen. Ihre Tourseite z"
+  }
  ]
 }

@@ -1,5 +1,5 @@
 {
-  "_doc": "Editorial verification register (CONTENT.md “Editorial verification”). One entry per checked claim in destination copy. claim: the wording now published, verbatim in the English text of the field (tests check this); original: the wording that was checked; outcome: Verified | Verified with qualification | Incorrect | Outdated | Unsupported | Unresolved (Task 10 §13); evidence_level: full (at least one source fetched and read in full) | snippet-only (search-result snippets only: limited support, never a fully inspected source) | none; status: unverified | verified | corrected | suppressed (verified = published wording unchanged, corrected = rewritten). sources: what was consulted, with the date accessed and how it was inspected (a page that could not be opened is never reported as read). The German text carries the same correction. Listed in the content report (npm run content:report).",
+  "_doc": "Editorial verification register (CONTENT.md “Editorial verification”). One entry per checked claim in destination copy. claim: the wording now published, verbatim in the English text of the field (tests check this); original: the wording that was checked; outcome: Verified | Verified with qualification | Incorrect | Outdated | Unsupported | Unresolved (Task 10 §13); evidence_level: full (at least one source fetched and read in full) | snippet-only (search-result snippets only: limited support, never a fully inspected source) | none; status: unverified | verified | corrected | suppressed (verified = published wording unchanged, corrected = rewritten). sources: what was consulted, with the date accessed and how it was inspected (a page that could not be opened is never reported as read). The German text carries the same correction. Listed in the content report (npm run content:report). Task 11: \"snippet_only_wording\" lists published wording details whose only support is a source seen as a search snippet (never presented as fully inspected); evidence_level \"none\" marks the two rewritten headings that had no source at all. launch-readiness.json counts both from this file.",
   "entries": [
     {
       "evidence_level": "full",
@@ -134,7 +134,10 @@
         }
       ],
       "review": "Figure from ORF (April 2026, full page) and the city (snippet); it changes over time. The winter note rests on a city page seen as a snippet only, so it says “some”. Recheck yearly.",
-      "source": "https://wien.orf.at/stories/3349606/"
+      "source": "https://wien.orf.at/stories/3349606/",
+      "snippet_only_wording": [
+        "some are turned off in winter"
+      ]
     },
     {
       "evidence_level": "full",
@@ -176,7 +179,10 @@
         }
       ],
       "review": "No independent comparison of cities found; the official sources say “unusual for a big city”. Superlative removed.",
-      "source": "https://www.wien.info/de/lebenswertes-wien/nachhaltiges-wien/stadtlandwirtschaft-425384"
+      "source": "https://www.wien.info/de/lebenswertes-wien/nachhaltiges-wien/stadtlandwirtschaft-425384",
+      "snippet_only_wording": [
+        "Unusually for a big city"
+      ]
     },
     {
       "evidence_level": "full",
@@ -431,7 +437,10 @@
         }
       ],
       "review": "Corpse transport by tram from 1918 (Der Standard: 1918–1928). Dates added.",
-      "source": "https://www.wienzufuss.at/wp-content/uploads/sites/3/2025/11/251030_Geh-Cafe_Zentralfriedhof_Karte.pdf"
+      "source": "https://www.wienzufuss.at/wp-content/uploads/sites/3/2025/11/251030_Geh-Cafe_Zentralfriedhof_Karte.pdf",
+      "snippet_only_wording": [
+        "for some years"
+      ]
     },
     {
       "evidence_level": "full",

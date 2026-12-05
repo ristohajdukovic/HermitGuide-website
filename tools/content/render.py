@@ -142,7 +142,7 @@ class Renderer(TourPage, StoryPage, InfoPages):
                 f'  m: {js(msgs)},\n'
                 "  num(n) { return String(Math.trunc(Number(n) || 0)).replace(/\\B(?=(\\d{3})+(?!\\d))/g, " + js(cfg['group']) + "); },\n"
                 '  plural(n) { return this.rule(Math.abs(Math.trunc(Number(n) || 0))); },\n'
-                "  pick(forms, n) { if (typeof forms === 'string') return forms; const c = this.plural(n); "
+                "  pick(forms, n) { if (typeof forms === 'string') return forms; if (Number(n) === 0 && 'zero' in forms) return forms.zero; const c = this.plural(n); "
                 "if (c in forms) return forms[c]; console.error('[HG_RT] plural form ' + c + ' missing'); return forms.other || Object.values(forms)[0]; },\n"
                 "  t(k, v) { const s = this.m[k]; if (s == null) { console.error('[HG_RT] missing text ' + k); return ''; } "
                 "return String(typeof s === 'object' ? this.pick(s, v && v.n) : s).replace(/\\{(\\w+)\\}/g, (m, x) => (v && x in v ? String(v[x]) : m)); }\n"

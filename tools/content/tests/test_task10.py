@@ -20,6 +20,9 @@ from render import Renderer  # noqa: E402
 
 NEXT = (ROOT / 'next/content').exists()
 CONTENT = ROOT / ('next/content' if NEXT else 'src/content')
+# Task 11: glossary wording ("available now", "Not yet confirmed"); T11_W(new, old) picks the wording of the content
+# under test, so each check keeps asserting the same behaviour on sources before and after Task 11.
+T11_W = lambda new, old: new if (CONTENT / 'copy').is_dir() else old
 TEMPLATES = ROOT / ('next/templates' if NEXT else 'src/templates')
 I18N = ROOT / ('next/i18n/de.json' if NEXT else 'src/i18n/de.json')
 FIX = ROOT / 'fixtures/content'
@@ -107,8 +110,10 @@ check('stories index (real): every available story links to its tour anchor', bo
 check('stories index (real): coming soon is a label, not a link', re.search(r'stc-later.*?<span class="pmc-soon">Coming soon</span>', body(S), re.S))
 check('stories index (real): hero card says "A story on the way" (no "Now playing" without audio)', 'Now playing' not in S and 'A story on the way' in S)
 check('stories index (10.1): lead counts only stories on walkable tours; the coming-soon one is counted separately',
-      'Eight stories on tours you can walk today, from Vienna. One more comes with an upcoming tour.' in S
-      and 'Acht Geschichten auf Touren, die du heute gehen kannst, aus Wien. Eine weitere kommt mit einer kommenden Tour.' in Sd and 'Nine stories' not in S)
+      # Task 11: the German sentence was rewritten (brief §7), English aligned; same counts: 8 listenable + 1 upcoming
+      ((T11_W('Discover eight stories on tours available now in Vienna. One more is waiting on a future tour.', 'Eight stories on tours you can walk today, from Vienna. One more comes with an upcoming tour.') in S)
+      and T11_W('Entdecke acht Geschichten auf verfügbaren Touren in Wien. Eine weitere erwartet dich auf einer zukünftigen Tour.', 'Acht Geschichten auf Touren, die du heute gehen kannst, aus Wien. Eine weitere kommt mit einer kommenden Tour.') in Sd
+      and 'Nine stories' not in S and 'nine stories' not in S))
 check('stories (real): no "every tour we publish" or "Most audio tours" assurance', 'Every Hermit Guide tour has stories' not in S and 'Most audio tours' not in S and 'Every tour we publish' not in S)
 
 # caption everywhere a phone demo appears
@@ -127,7 +132,7 @@ check('how: platform capabilities separate from per-tour features', 'What the ap
 feats = dict(re.findall(r'data-feature="(\w+)".*?<p class="mono hw-feat-on">(.*?)</p>', sec(H, 'per-tour'), re.S))
 check('how: per-tour features name the tour that has them (data-driven)', set(feats) == {'preview', 'companion', 'modes', 'qa', 'detours', 'offline'}
       and 'Imperial Vienna' in feats['companion'] and 'Imperial Vienna' in feats['modes'], feats)
-check('how: unconfirmed detours are not presented as available', 'Not confirmed' in feats.get('detours', ''), feats.get('detours'))
+check('how: unconfirmed detours are not presented as available', T11_W('Not yet confirmed', 'Not confirmed') in feats.get('detours', ''), feats.get('detours'))
 check('how: no "every tour" assurance for phones, free stops, modes or offline maps', not re.search(r'[Ee]very tour: 2 phones|2 phones included with every tour|First 2 stops free on every tour|join anywhere', text(body(H))))
 check('how: the restore placeholder is no longer published', 'Placeholder' not in H and 'restore' not in body(H).lower())
 check('how (10.1): provisional preview is "planned", never confirmed', 'Planned for Imperial Vienna: First 2 stops free.' in H and 'Every tour on sale today' not in H)
@@ -189,9 +194,15 @@ check('contact: no invented email, phone or address placeholders; form labels an
 # claims
 check('claims: one tour on sale, so "single" forms name it (never "every tour")', cat.claims['devices']['single'] and cat.claims['devices']['single']['id'] == 'imperial-vienna')
 import subprocess
-_i18n = subprocess.run([sys.executable, str(ROOT / 'tools/content/i18n_report.py'), '--content', str(CONTENT), '--templates', str(TEMPLATES), '--i18n', str(I18N)],
-                       capture_output=True, text=True).stdout
-check('i18n: no untranslated template text on German pages', _i18n.strip().splitlines()[-1].startswith('0 string'), _i18n[-200:])
+if (CONTENT / 'copy').is_dir():
+    # Task 11: template text is under keys; the generator's localization gate refuses a German page with English text
+    # produced anywhere (template, code, records). Generation succeeding with the gate on is the same guarantee.
+    import l10n as _l10n
+    check('i18n: no untranslated template text on German pages', bool(cat) and _l10n.is_v2(cat) and not _l10n.validate(cat))
+else:
+    _i18n = subprocess.run([sys.executable, str(ROOT / 'tools/content/i18n_report.py'), '--content', str(CONTENT), '--templates', str(TEMPLATES), '--i18n', str(I18N)],
+                           capture_output=True, text=True).stdout
+    check('i18n: no untranslated template text on German pages', _i18n.strip().splitlines()[-1].startswith('0 string'), _i18n[-200:])
 
 # ================================================================================================ verification register
 R = json.loads((CONTENT / 'editorial/verification.json').read_text(encoding='utf-8'))
@@ -243,7 +254,7 @@ NK = FP['PM-Story-Nets-And-Knots']
 check('story page: no author/date on record → no Article data; legend labelled', '"@type": "Article"' not in NK and 'A legend, told as a legend' in NK)
 check('story page: og:type article', '<meta property="og:type" content="article">' in L)
 W = FP['PM-Story-The-Weavers-Strike']
-check('story page without a tour says so', 'This story is not part of a tour you can walk today.' in W)
+check('story page without a tour says so', T11_W('This story is not part of a tour available now.', 'This story is not part of a tour you can walk today.') in W)
 cards = {m.group(1): m.group(0) for m in re.finditer(r'<li data-dest="[^"]*"><article class="stamp stc[^"]*" aria-labelledby="stc-([\w-]+)">.*?</article></li>', FS, re.S)}
 check('cards: listen only with audio (play icon only then)', 'stc-play' in cards.get('an-excerpt-with-sample', '') and all('stc-play' not in v for k, v in cards.items()
       if k not in ('an-excerpt-with-sample', 'the-lighthouse-keepers-ledger', 'nets-and-knots')))
@@ -295,7 +306,7 @@ for n in (0, 1):
         if n == 0:
             check('stories index with 0 stories: empty state, no hero card, no filter', k == 0 and 'No stories to show yet.' in SS and 'st-card' not in body(SS) and 'st-filter' not in body(SS))
         else:
-            check('stories index with 1 story: one card, singular lead, no filter', k == 1 and 'One story on a tour you can walk today, from Port Aster.' in SS and 'st-filter' not in body(SS))
+            check('stories index with 1 story: one card, singular lead, no filter', k == 1 and T11_W('Discover one story on a tour available now in Port Aster.', 'One story on a tour you can walk today, from Port Aster.') in SS and 'st-filter' not in body(SS))
     except AssertionError as e:
         check(f'stories index with {n} stories generates', False, e)
     finally:

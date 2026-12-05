@@ -22,7 +22,7 @@
     },
     "q": {
       "en": "Which Vienna tour can I walk today?",
-      "de": "Welche Wiener Tour kann ich heute gehen?"
+      "de": "Welche Wien-Tour kann ich heute machen?"
     },
     "a": {
       "en": "{destination:vienna.walk_today}",

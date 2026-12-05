@@ -289,13 +289,13 @@
   "search.empty": {
     "count": "all.n_available_destinations",
     "en": {
-      "zero": "No tour for “{{q}}” yet. More cities are coming soon.",
-      "one": "No tour for “{{q}}” yet. {all.available_destinations} is available today; more cities are coming soon.",
-      "other": "No tour for “{{q}}” yet. {all.available_destinations} are available today; more cities are coming soon."
+      "zero": "No tour for “{{q}}” yet. More destinations are coming soon.",
+      "one": "No tour for “{{q}}” yet. {all.available_destinations} is available now; more destinations are coming soon.",
+      "other": "No tour for “{{q}}” yet. {all.available_destinations} are available now; more destinations are coming soon."
     },
     "de": {
-      "zero": "Noch keine Tour für „{{q}}“. Weitere Städte: demnächst.",
-      "other": "Noch keine Tour für „{{q}}“. {all.available_destinations} gibt es schon heute, weitere Städte: demnächst."
+      "zero": "Noch keine Tour für „{{q}}“. Weitere Reiseziele folgen demnächst.",
+      "other": "Noch keine Tour für „{{q}}“. Touren in {all.available_destinations} sind schon verfügbar, weitere Reiseziele folgen demnächst."
     }
   },
   "board.cta": {
@@ -340,12 +340,12 @@
   },
   "dest.lead.available": {
     "en": {
-      "one": "One tour today",
-      "other": "{n|Word} tours today"
+      "one": "One tour available now",
+      "other": "{n|Word} tours available now"
     },
     "de": {
-      "one": "Eine Tour heute",
-      "other": "{n|Word} Touren heute"
+      "one": "Eine Tour jetzt verfügbar",
+      "other": "{n|Word} Touren jetzt verfügbar"
     }
   },
   "dest.lead.soon": {
@@ -410,8 +410,8 @@
   "claim.every_tour_devices": {
     "claim": "devices",
     "en": {
-      "uniform": "Every tour on sale today: {all.devices_included}.",
-      "all": "Every tour on sale today: at least {all.devices_min} phones included.",
+      "uniform": "Every tour available now: {all.devices_included}.",
+      "all": "Every tour available now: at least {all.devices_min} phones included.",
       "some": "Selected tours include a second phone for a companion.",
       "none": "Each tour page shows how many phones one purchase covers.",
       "single": "{all.tour}: {all.devices_included}. Each tour page shows how many phones one purchase covers.",
@@ -419,8 +419,8 @@
       "provisional": "On tours that include a second phone, a companion listens on their own. Each tour page shows how many phones one purchase covers."
     },
     "de": {
-      "uniform": "Jede Tour, die es heute gibt: {all.devices_included}.",
-      "all": "Jede Tour, die es heute gibt: mindestens {all.devices_min} Handys inklusive.",
+      "uniform": "Jede derzeit verfügbare Tour: {all.devices_included}.",
+      "all": "Jede derzeit verfügbare Tour: mindestens {all.devices_min} Handys inklusive.",
       "some": "Ausgewählte Touren enthalten ein zweites Handy für eine Begleitung.",
       "none": "Auf jeder Tourseite steht, für wie viele Handys ein Kauf gilt.",
       "single": "{all.tour}: {all.devices_included}. Jede Tourseite zeigt, für wie viele Handys ein Kauf gilt.",
@@ -487,15 +487,15 @@
       "other": "{n|Word} short samples from {tour.title}."
     },
     "de": {
-      "one": "Eine kurze Hörprobe aus {tour.title}.",
-      "other": "{n|Word} kurze Hörproben aus {tour.title}."
+      "one": "Eine kurze Hörprobe aus der Tour {tour.title}.",
+      "other": "{n|Word} kurze Hörproben aus der Tour {tour.title}."
     }
   },
   "getapp.lead": {
     "claim": "preview",
     "en": {
-      "uniform": "Free to download. {all.preview} on every tour on sale today.",
-      "all": "Free to download. Free preview stops on every tour on sale today.",
+      "uniform": "Free to download. {all.preview} on every tour available now.",
+      "all": "Free to download. Free preview stops on every tour available now.",
       "some": "Free to download. Free preview stops on selected tours.",
       "none": "Free to download.",
       "single": "Free to download. {all.tour}: {all.preview}.",
@@ -503,8 +503,8 @@
       "provisional": "Free to download. Where a tour offers free preview stops, try them before you buy."
     },
     "de": {
-      "uniform": "Kostenlos herunterladen. {all.preview} bei jeder Tour, die es heute gibt.",
-      "all": "Kostenlos herunterladen. Kostenlose Vorschau bei jeder Tour, die es heute gibt.",
+      "uniform": "Kostenlos herunterladen. {all.preview} bei jeder derzeit verfügbaren Tour.",
+      "all": "Kostenlos herunterladen. Kostenlose Vorschau bei jeder derzeit verfügbaren Tour.",
       "some": "Kostenlos herunterladen. Kostenlose Vorschau bei ausgewählten Touren.",
       "none": "Kostenlos herunterladen.",
       "single": "Kostenlos herunterladen. {all.tour}: {all.preview}.",
@@ -544,7 +544,7 @@
   },
   "stories.picked": {
     "en": "Picked from {tour.title} and the tours coming next.",
-    "de": "Ausgewählt aus {tour.title} und den nächsten Touren."
+    "de": "Ausgewählt aus der Tour {tour.title} und den nächsten Touren."
   },
   "press.cities": {
     "count": "all.n_available_destinations",
@@ -596,8 +596,8 @@
   "getapp.meta": {
     "claim": "preview",
     "en": {
-      "uniform": "Download Hermit Guide for iPhone or Android: self-guided GPS audio walking tours. {all.preview} on every tour on sale today.",
-      "all": "Download Hermit Guide for iPhone or Android: self-guided GPS audio walking tours. Free preview stops on every tour on sale today.",
+      "uniform": "Download Hermit Guide for iPhone or Android: self-guided GPS audio walking tours. {all.preview} on every tour available now.",
+      "all": "Download Hermit Guide for iPhone or Android: self-guided GPS audio walking tours. Free preview stops on every tour available now.",
       "some": "Download Hermit Guide for iPhone or Android: self-guided GPS audio walking tours. Free preview stops on selected tours.",
       "none": "Download Hermit Guide for iPhone or Android: self-guided GPS audio walking tours.",
       "single": "Download Hermit Guide for iPhone or Android: self-guided GPS audio walking tours. {all.tour}: {all.preview}.",
@@ -605,8 +605,8 @@
       "provisional": "Download Hermit Guide for iPhone or Android: self-guided GPS audio walking tours. Where a tour offers free preview stops, try them before you buy."
     },
     "de": {
-      "uniform": "Lade Hermit Guide für iPhone oder Android: selbstgeführte GPS-Audio-Spaziergänge. {all.preview} bei jeder Tour, die es heute gibt.",
-      "all": "Lade Hermit Guide für iPhone oder Android: selbstgeführte GPS-Audio-Spaziergänge. Kostenlose Vorschau bei jeder Tour, die es heute gibt.",
+      "uniform": "Lade Hermit Guide für iPhone oder Android: selbstgeführte GPS-Audio-Spaziergänge. {all.preview} bei jeder derzeit verfügbaren Tour.",
+      "all": "Lade Hermit Guide für iPhone oder Android: selbstgeführte GPS-Audio-Spaziergänge. Kostenlose Vorschau bei jeder derzeit verfügbaren Tour.",
       "some": "Lade Hermit Guide für iPhone oder Android: selbstgeführte GPS-Audio-Spaziergänge. Kostenlose Vorschau bei ausgewählten Touren.",
       "none": "Lade Hermit Guide für iPhone oder Android: selbstgeführte GPS-Audio-Spaziergänge.",
       "single": "Lade Hermit Guide für iPhone oder Android: selbstgeführte GPS-Audio-Spaziergänge. {all.tour}: {all.preview}.",
@@ -975,11 +975,13 @@
   "search.n_results": {
     "en": {
       "one": "{n} result",
-      "other": "{n} results"
+      "other": "{n} results",
+      "zero": "No results"
     },
     "de": {
       "one": "{n} Ergebnis",
-      "other": "{n} Ergebnisse"
+      "other": "{n} Ergebnisse",
+      "zero": "Keine Ergebnisse"
     }
   },
   "home.interest.count": {
@@ -1047,11 +1049,13 @@
   "cat.results": {
     "en": {
       "one": "[n] tour",
-      "other": "[n] tours"
+      "other": "[n] tours",
+      "zero": "No tours"
     },
     "de": {
       "one": "[n] Tour",
-      "other": "[n] Touren"
+      "other": "[n] Touren",
+      "zero": "Keine Touren"
     }
   },
   "cat.available": {
@@ -1311,11 +1315,13 @@
   "dir.count": {
     "en": {
       "one": "[n] destination",
-      "other": "[n] destinations"
+      "other": "[n] destinations",
+      "zero": "No destinations"
     },
     "de": {
       "one": "[n] Reiseziel",
-      "other": "[n] Reiseziele"
+      "other": "[n] Reiseziele",
+      "zero": "Keine Reiseziele"
     }
   },
   "dir.none_q": {
@@ -1449,8 +1455,8 @@
     "de": "Noch keine Touren in {name}."
   },
   "dest.final.lead.editorial": {
-    "en": "Find a destination with tours you can walk today.",
-    "de": "Finde ein Reiseziel mit Touren, die du heute gehen kannst."
+    "en": "Find a destination with tours available now.",
+    "de": "Finde ein Reiseziel mit Touren, die jetzt verfügbar sind."
   },
   "dest.final.h.announced": {
     "en": "{name} is on the way.",
@@ -1540,8 +1546,8 @@
       "other": "Show all {n} upcoming tours in {name}"
     },
     "de": {
-      "one": "Die kommende Tour in {name} anzeigen",
-      "other": "Alle {n} kommenden Touren in {name} anzeigen"
+      "one": "Die demnächst verfügbare Tour in {name} anzeigen",
+      "other": "Alle {n} demnächst verfügbaren Touren in {name} anzeigen"
     }
   },
   "dest.more.paused": {
@@ -1556,7 +1562,7 @@
   },
   "dest.practical": {
     "en": "See the route and practical information for {tour}.",
-    "de": "Route und praktische Infos zu {tour} ansehen."
+    "de": "Route und praktische Infos zur Tour {tour} ansehen."
   },
   "dir.filter.unavailable": {
     "en": "Temporarily unavailable",
@@ -1716,8 +1722,8 @@
       "other": "First {n} stops free in the app"
     },
     "de": {
-      "one": "Erste Station kostenlos in der App",
-      "other": "Erste {n} Stationen kostenlos in der App"
+      "one": "Die erste Station kostenlos in der App",
+      "other": "Die ersten {n} Stationen kostenlos in der App"
     }
   },
   "tp.bar.sub_none": {
@@ -2006,11 +2012,11 @@
   },
   "tp.br.note": {
     "en": {
-      "one": "Optional routes are not counted in the {n} stop.",
+      "one": "Optional routes are not counted as stops.",
       "other": "Optional routes are not counted in the {n} stops."
     },
     "de": {
-      "one": "Optionale Wege zählen nicht zu der {n} Station.",
+      "one": "Optionale Wege zählen nicht als Station.",
       "other": "Optionale Wege zählen nicht zu den {n} Stationen."
     }
   },
@@ -2574,21 +2580,23 @@
   },
   "st.count": {
     "en": {
-      "one": "1 story",
+      "zero": "No stories",
+      "one": "{n} story",
       "other": "{n} stories"
     },
     "de": {
-      "one": "1 Geschichte",
+      "zero": "Keine Geschichten",
+      "one": "{n} Geschichte",
       "other": "{n} Geschichten"
     }
   },
   "st.count.in": {
     "en": {
-      "one": "1 story from {name}",
+      "one": "{n} story from {name}",
       "other": "{n} stories from {name}"
     },
     "de": {
-      "one": "1 Geschichte aus {name}",
+      "one": "{n} Geschichte aus {name}",
       "other": "{n} Geschichten aus {name}"
     }
   },
@@ -2643,8 +2651,8 @@
     "de": "Unterwegs"
   },
   "st.where.none": {
-    "en": "This story is not part of a tour you can walk today.",
-    "de": "Diese Geschichte gehört zu keiner Tour, die du heute gehen kannst."
+    "en": "This story is not part of a tour available now.",
+    "de": "Diese Geschichte gehört zu keiner derzeit verfügbaren Tour."
   },
   "st.where.between": {
     "en": "Between stops {a} and {b}",
@@ -2708,8 +2716,8 @@
       "other": "{n|Word} more tours are marked “Coming soon” on this page: they cannot be walked yet."
     },
     "de": {
-      "one": "Eine weitere Tour ist auf dieser Seite mit „Demnächst“ markiert: Sie ist noch nicht verfügbar.",
-      "other": "{n|Word} weitere Touren sind auf dieser Seite mit „Demnächst“ markiert: Sie sind noch nicht verfügbar."
+      "one": "Eine weitere Tour ist auf dieser Seite mit „Demnächst verfügbar“ markiert: Sie ist noch nicht verfügbar.",
+      "other": "{n|Word} weitere Touren sind auf dieser Seite mit „Demnächst verfügbar“ markiert: Sie sind noch nicht verfügbar."
     }
   },
   "dest.today.soon_only": {
@@ -2718,8 +2726,8 @@
       "other": "Not yet. {n|Word} tours are coming soon, without confirmed dates."
     },
     "de": {
-      "one": "Noch keine. Eine Tour kommt bald, ohne festes Datum.",
-      "other": "Noch keine. {n|Word} Touren kommen bald, ohne feste Daten."
+      "one": "Noch keine. Eine Tour ist demnächst verfügbar, ohne festes Datum.",
+      "other": "Noch keine. {n|Word} Touren sind demnächst verfügbar, ohne feste Daten."
     }
   },
   "dest.today.paused": {
@@ -2793,12 +2801,12 @@
     "de": "Bei {tours}"
   },
   "how.f.on_all": {
-    "en": "On every tour on sale today",
-    "de": "Bei jeder Tour, die es heute gibt"
+    "en": "On every tour available now",
+    "de": "Bei jeder derzeit verfügbaren Tour"
   },
   "how.f.off": {
-    "en": "Not confirmed for the tours on sale today",
-    "de": "Für die heute erhältlichen Touren nicht bestätigt"
+    "en": "Not yet confirmed for the tours available now",
+    "de": "Für die derzeit verfügbaren Touren noch nicht bestätigt"
   },
   "how.f.nothing": {
     "en": "Each tour page will show whether it has this.",
@@ -2808,8 +2816,8 @@
     "claim": "preview",
     "en": {
       "single": "{all.tour}: {all.preview}. Every tour page shows whether it has a free preview.",
-      "uniform": "Every tour on sale today has free preview stops. Its tour page shows how many.",
-      "all": "Every tour on sale today has free preview stops. Its tour page shows how many.",
+      "uniform": "Every tour available now has free preview stops. Its tour page shows how many.",
+      "all": "Every tour available now has free preview stops. Its tour page shows how many.",
       "some": "Some tours have free preview stops. Each tour page shows whether it has one.",
       "none": "Each tour page shows whether it has a free preview.",
       "single_provisional": "Where a tour offers a free preview, its first stops play before you buy. Planned for {all.tour}: {all.preview}.",
@@ -2817,8 +2825,8 @@
     },
     "de": {
       "single": "{all.tour}: {all.preview}. Jede Tourseite zeigt, ob es eine kostenlose Vorschau gibt.",
-      "uniform": "Jede Tour, die es heute gibt, hat kostenlose Vorschau-Stationen. Ihre Tourseite zeigt, wie viele.",
-      "all": "Jede Tour, die es heute gibt, hat kostenlose Vorschau-Stationen. Ihre Tourseite zeigt, wie viele.",
+      "uniform": "Jede derzeit verfügbare Tour hat kostenlose Vorschau-Stationen. Ihre Tourseite zeigt, wie viele.",
+      "all": "Jede derzeit verfügbare Tour hat kostenlose Vorschau-Stationen. Ihre Tourseite zeigt, wie viele.",
       "some": "Manche Touren haben kostenlose Vorschau-Stationen. Jede Tourseite zeigt, ob es eine gibt.",
       "none": "Jede Tourseite zeigt, ob es eine kostenlose Vorschau gibt.",
       "single_provisional": "Wo eine Tour eine kostenlose Vorschau hat, hörst du die ersten Stationen vor dem Kauf. Geplant für {all.tour}: {all.preview}.",

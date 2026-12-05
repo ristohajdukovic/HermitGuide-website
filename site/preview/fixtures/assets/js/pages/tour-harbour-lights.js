@@ -231,7 +231,7 @@ const HG_RT = {
   m: {"demo.fail": "Your browser cannot read the demo aloud. How it works shows what the app does.", "demo.fail_how": "Your browser cannot read the demo aloud. The steps on this page show what the app does.", "demo.idle": "Press play to hear stop 1.", "demo.pause": "Pause the story", "demo.position": "Sentence {i} of {n}", "demo.resume": "Continue from the start of sentence {i}", "demo.status.ended": "Demo finished.", "demo.status.novoice": "Your browser cannot read the demo aloud.", "demo.status.paused": "Demo paused. Play continues from the start of this sentence.", "demo.status.playing": "Playing the demo."},
   num(n) { return String(Math.trunc(Number(n) || 0)).replace(/\B(?=(\d{3})+(?!\d))/g, ","); },
   plural(n) { return this.rule(Math.abs(Math.trunc(Number(n) || 0))); },
-  pick(forms, n) { if (typeof forms === 'string') return forms; const c = this.plural(n); if (c in forms) return forms[c]; console.error('[HG_RT] plural form ' + c + ' missing'); return forms.other || Object.values(forms)[0]; },
+  pick(forms, n) { if (typeof forms === 'string') return forms; if (Number(n) === 0 && 'zero' in forms) return forms.zero; const c = this.plural(n); if (c in forms) return forms[c]; console.error('[HG_RT] plural form ' + c + ' missing'); return forms.other || Object.values(forms)[0]; },
   t(k, v) { const s = this.m[k]; if (s == null) { console.error('[HG_RT] missing text ' + k); return ''; } return String(typeof s === 'object' ? this.pick(s, v && v.n) : s).replace(/\{(\w+)\}/g, (m, x) => (v && x in v ? String(v[x]) : m)); }
 };
 const HG_NAV = {

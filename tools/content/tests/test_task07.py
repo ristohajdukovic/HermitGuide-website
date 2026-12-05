@@ -266,7 +266,9 @@ console.log(JSON.stringify({ d1: ids('?duration=under-60'), d2: ids('?duration=6
     check('real: one card per catalogue row, in the right section', len(cs) == len(en['tours']) and [int(i) for i, _, _ in cs] == list(range(len(en['tours']))), len(cs))
     ivc = next(b for _, s, b in cs if s == 'imperial-vienna')
     check('real card: €6.99, no struck reference price, preview line, languages, durations',
-          '<b>€6.99</b>' in ivc and '<s>' not in ivc and 'First 2 stops free' in ivc and 'Audio: English, German' in ivc and '1 h 30 – 2 h 30' in ivc, ivc[-600:])
+          '<b>€6.99</b>' in ivc and '<s>' not in ivc and 'First 2 stops free' in ivc and 'Audio: English, German' in ivc and (
+          # Task 11: locale units ("1 h 30 – 2 h 30 min", no-break spaces); same range, now with its unit
+          '1\u00a0h 30 – 2\u00a0h 30\u00a0min' if (CONTENT / 'copy').is_dir() else '1 h 30 – 2 h 30') in ivc, ivc[-600:])
     ivd = next(b for _, s, b in cards(P['de/PM-Tours']) if s == 'imperial-vienna')
     check('real card DE: 6,99 €, no €9.99', '6,99 €' in ivd and '9,99' not in ivd and '9.99' not in ivd)
     soonc = [b for _, s, b in cs if s != 'imperial-vienna']

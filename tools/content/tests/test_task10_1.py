@@ -18,6 +18,8 @@ from model import Catalog  # noqa: E402
 NEXT = (ROOT / 'next/content').exists()
 BASE = ROOT / ('next' if NEXT else 'src')
 CONTENT, TEMPLATES = BASE / 'content', BASE / 'templates'
+# Task 11 glossary wording (see test_task10.py): T11_W(new, old) follows the content under test
+T11_W = lambda new, old: new if (CONTENT / 'copy').is_dir() else old
 FIX = ROOT / 'fixtures/content'
 res = []
 
@@ -69,7 +71,7 @@ feats = dict(re.findall(r'data-feature="(\w+)".*?<p class="mono hw-feat-on">(.*?
 check('states: How it works says "Planned for Imperial Vienna · not yet confirmed" for every provisional feature',
       all('Planned for' in feats[k] and 'not yet confirmed' in feats[k] for k in ('preview', 'companion', 'modes', 'qa', 'offline')), feats)
 check('states: Q&A is never presented as confirmed (the proposed handoff disables it)', 'On <a' not in feats['qa'] and 'Planned for' in feats['qa'])
-check('states: unknown detours stay "not confirmed"', 'Not confirmed' in feats['detours'])
+check('states: unknown detours stay "not confirmed"', T11_W('Not yet confirmed', 'Not confirmed') in feats['detours'])
 check('states: no "every tour on sale today" while the records are provisional', 'every tour on sale today' not in (text(H) + text(G)).lower())
 check('states: Get the app lead is conditional, benefit first', 'Free to download. Where a tour offers free preview stops, try them before you buy.' in G)
 check('states: provisional prices and commercial presentation preserved on the tour page (€6.99 / 6,99 €, no struck price)',
@@ -186,11 +188,11 @@ check('length: the guideline is configuration (site.json story_page), not code',
 
 up = re.search(r'aria-labelledby="stc-a-story-on-an-upcoming-tour">.*?</article>', FS, re.S)
 check('upcoming: a story told only on a coming-soon tour is labelled and links to no tour',
-      up and 'Coming with an upcoming tour' in up.group(0) and 'href=' not in up.group(0), up.group(0)[:200] if up else 'missing')
+      up and T11_W('On a future tour', 'Coming with an upcoming tour') in up.group(0) and 'href=' not in up.group(0), up.group(0)[:200] if up else 'missing')
 check('upcoming: no page links a story to a coming-soon tour', not any(re.search(r'href="PM-Tour-Oldmere-Gardens\.dc\.html#story', v) for v in FP.values()))
-lead = re.search(r'<p class="lead">([^<]*stories on tours you can walk today[^<]*)</p>', FS)
+lead = re.search(r'<p class="lead">([^<]*stories on tours ' + T11_W('available now', 'you can walk today') + r'[^<]*)</p>', FS)
 check('stories lead (fixtures): listenable, upcoming and other stories counted separately',
-      lead and 'come with upcoming tours' in lead.group(1) and 'not part of a tour you can walk today' in lead.group(1), lead.group(1) if lead else '')
+      lead and T11_W('are waiting on future tours', 'come with upcoming tours') in lead.group(1) and T11_W('not yet on a tour available now', 'not part of a tour you can walk today') in lead.group(1), lead.group(1) if lead else '')
 r = __import__('render').Renderer(fcat, generate.load(FIX, CONTENT)[1], 'en', {})
 L, U_, O = r.st_groups()
 check('stories counts: listenable stories are available and on a walkable tour; upcoming ones never counted as listenable',
@@ -202,8 +204,13 @@ check('market tip: verification date and official link', 'Checked 5 December 202
       and 'Geprüft am 5. Dezember 2026' in Vd)
 HO = P['PM-Home']
 check('homepage: corrected hero line (EN) and no "most visitors"', 'From famous landmarks to the little things you might otherwise walk past.' in HO and 'most visitors' not in body(HO))
-de_map = json.loads((BASE / 'i18n/de.json').read_text(encoding='utf-8'))['html']
-check('homepage: natural German equivalent recorded', any('an denen du sonst vielleicht vorbeigehst' in v for v in de_map.values()))
+# Task 11: German template text lives under keys in content/copy (the exact-English map i18n/de.json is retired there);
+# the check still asserts that the natural German line is recorded, now in the rendered German homepage itself.
+if (BASE / 'i18n/de.json').exists() and not (CONTENT / 'copy').is_dir():
+    de_map = json.loads((BASE / 'i18n/de.json').read_text(encoding='utf-8'))['html']
+    check('homepage: natural German equivalent recorded', any('an denen du sonst vielleicht vorbeigehst' in v for v in de_map.values()))
+else:
+    check('homepage: natural German equivalent recorded', 'an denen du sonst vielleicht vorbeigehst' in P['de/PM-Home'])
 check('homepage: Ask the city wording is conditional, section kept', 'On tours that offer it, ask your guide about the place in front of you.' in HO and 'id="ask"' in HO)
 R = json.loads((CONTENT / 'editorial/verification.json').read_text(encoding='utf-8'))
 check('verification: 14 original claims, 16 entries, each with an outcome', len(R['entries']) == 16 and all(e.get('outcome') for e in R['entries']))

@@ -64,7 +64,8 @@
         "hm": "{h} h {m} min",
         "s": "{s} s",
         "min_range": "{lo}–{hi} min",
-        "range": "{lo} – {hi}"
+        "range": "{lo} – {hi}",
+        "hm_open": "{h} h {m}"
       }
     },
     "de": {
@@ -125,7 +126,8 @@
         "hm": "{h} Std. {m} Min.",
         "s": "{s} Sek.",
         "min_range": "{lo}–{hi} Min.",
-        "range": "{lo} – {hi}"
+        "range": "{lo} – {hi}",
+        "hm_open": "{h} Std. {m}"
       }
     }
   }
