@@ -23,6 +23,7 @@
   <url><loc>/preview/fixtures/cities/lantern-bay/</loc></url>
   <url><loc>/preview/fixtures/cities/greywater/</loc></url>
   <url><loc>/preview/fixtures/tours/harbour-lights/</loc></url>
+  <url><loc>/preview/fixtures/tours/long-shore-walk/</loc></url>
   <url><loc>/preview/fixtures/tours/merchants-and-mints/</loc></url>
   <url><loc>/preview/fixtures/tours/port-aster-after-dark/</loc></url>
   <url><loc>/preview/fixtures/tours/long-title-walk/</loc></url>
@@ -60,6 +61,7 @@
   <url><loc>/preview/fixtures/de/cities/lantern-bay/</loc></url>
   <url><loc>/preview/fixtures/de/cities/greywater/</loc></url>
   <url><loc>/preview/fixtures/de/tours/harbour-lights/</loc></url>
+  <url><loc>/preview/fixtures/de/tours/long-shore-walk/</loc></url>
   <url><loc>/preview/fixtures/de/tours/merchants-and-mints/</loc></url>
   <url><loc>/preview/fixtures/de/tours/port-aster-after-dark/</loc></url>
   <url><loc>/preview/fixtures/de/tours/long-title-walk/</loc></url>

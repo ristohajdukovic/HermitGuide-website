@@ -1,0 +1,419 @@
+{
+  "fixture": true,
+  "id": "long-shore-walk",
+  "slug": "long-shore-walk",
+  "code": "LSW",
+  "order": 15,
+  "publication": "published",
+  "availability": "available",
+  "destination": "port-aster",
+  "themes": [
+    "nature"
+  ],
+  "issued": 2027,
+  "title": {
+    "en": "The Long Shore Walk",
+    "de": "Der lange Uferweg (DE)"
+  },
+  "summary": {
+    "en": "Fictional thirty-stop circular walk in Port Aster.",
+    "de": "Fiktiver Rundweg mit dreißig Stationen in Port Aster."
+  },
+  "description": {
+    "en": "A fictional loop along the whole shore, built to test a long itinerary, custom modes and a recorded sample.",
+    "de": "Eine fiktive Runde am ganzen Ufer, gebaut zum Testen einer langen Route, eigener Modi und einer Hörprobe."
+  },
+  "commercial": {
+    "status": "provisional",
+    "price_status": "announced",
+    "currency": "CHF",
+    "purchase_unit": "tour",
+    "price": {
+      "amount_minor": 1490
+    },
+    "entitlement": {
+      "devices": 4
+    }
+  },
+  "preview": {
+    "status": "confirmed",
+    "stops": 3
+  },
+  "narration": {
+    "status": "provisional",
+    "languages": [
+      "en",
+      "de",
+      "fr",
+      "it"
+    ]
+  },
+  "qa": {
+    "status": "confirmed",
+    "available": true
+  },
+  "durations": {
+    "status": "provisional",
+    "modes": [
+      {
+        "id": "quick-look",
+        "label": {
+          "en": "Quick look",
+          "de": "Kurzer Blick"
+        },
+        "description": {
+          "en": "Fictional: the stops only, no walking stories.",
+          "de": "Fiktiv: nur die Stationen, ohne Geschichten unterwegs."
+        },
+        "experience_minutes": 150,
+        "audio": {
+          "status": "provisional",
+          "seconds": 3725
+        }
+      },
+      {
+        "id": "deep-dive",
+        "label": {
+          "en": "Deep dive",
+          "de": "Ausführlich"
+        },
+        "description": {
+          "en": "Fictional: every stop and every story.",
+          "de": "Fiktiv: jede Station und jede Geschichte."
+        },
+        "experience_minutes": 240,
+        "audio": {
+          "status": "unknown"
+        }
+      }
+    ]
+  },
+  "distance": {
+    "status": "provisional",
+    "metres": 11800
+  },
+  "detours": {
+    "status": "unknown"
+  },
+  "features": [
+    {
+      "id": "stops-stories",
+      "status": "provisional"
+    },
+    {
+      "id": "pace",
+      "status": "provisional"
+    },
+    {
+      "id": "offline",
+      "status": "provisional"
+    },
+    {
+      "id": "gps",
+      "status": "provisional"
+    },
+    {
+      "id": "qa",
+      "status": "confirmed"
+    }
+  ],
+  "route": {
+    "type": "circular",
+    "status": "provisional",
+    "entries": [
+      {
+        "id": "ls01",
+        "stop": "ls-shore-gate",
+        "role": "core"
+      },
+      {
+        "id": "lsw01",
+        "story": "the-long-shore-ledger"
+      },
+      {
+        "id": "ls02",
+        "stop": "ls-tide-clock",
+        "role": "core"
+      },
+      {
+        "id": "ls03",
+        "stop": "ls-kelp-steps",
+        "role": "core"
+      },
+      {
+        "id": "ls04",
+        "stop": "ls-ferry-ramp",
+        "role": "core"
+      },
+      {
+        "id": "lsw04",
+        "story": "nets-and-knots"
+      },
+      {
+        "id": "ls05",
+        "stop": "ls-gull-rock",
+        "role": "core"
+      },
+      {
+        "id": "ls06",
+        "stop": "ls-net-menders-row",
+        "role": "core"
+      },
+      {
+        "id": "ls07",
+        "stop": "ls-tar-house",
+        "role": "core"
+      },
+      {
+        "id": "lsw07",
+        "story": "the-bell-in-the-storm"
+      },
+      {
+        "id": "ls08",
+        "stop": "ls-sand-chapel",
+        "role": "flexible"
+      },
+      {
+        "id": "ls09",
+        "stop": "ls-driftwood-hall",
+        "role": "core"
+      },
+      {
+        "id": "ls10",
+        "stop": "ls-salt-pans",
+        "role": "core"
+      },
+      {
+        "id": "lsw10",
+        "story": "oysters-for-the-mayor"
+      },
+      {
+        "id": "ls11",
+        "stop": "ls-weigh-bridge",
+        "role": "core"
+      },
+      {
+        "id": "lsm1",
+        "stop": "ls-low-tide-marker",
+        "role": "micro"
+      },
+      {
+        "id": "ls12",
+        "stop": "ls-oyster-beds",
+        "role": "core"
+      },
+      {
+        "id": "ls13",
+        "stop": "ls-rope-store",
+        "role": "core"
+      },
+      {
+        "id": "lsw13",
+        "story": "the-lamp-that-moved"
+      },
+      {
+        "id": "ls14",
+        "stop": "ls-pilot-house",
+        "role": "flexible"
+      },
+      {
+        "id": "ls15",
+        "stop": "ls-shell-garden",
+        "role": "core"
+      },
+      {
+        "id": "ls16",
+        "stop": "ls-old-breakwater",
+        "role": "core"
+      },
+      {
+        "id": "lsw16",
+        "story": "herring-season"
+      },
+      {
+        "id": "ls17",
+        "stop": "ls-mussel-quay",
+        "role": "core"
+      },
+      {
+        "id": "lsw-repeat",
+        "story": "the-long-shore-ledger"
+      },
+      {
+        "id": "ls18",
+        "stop": "ls-storm-bell",
+        "role": "core"
+      },
+      {
+        "id": "ls19",
+        "stop": "ls-lamp-room",
+        "role": "core"
+      },
+      {
+        "id": "lsw19",
+        "story": "salt-and-silver"
+      },
+      {
+        "id": "ls20",
+        "stop": "ls-boat-shed",
+        "role": "flexible"
+      },
+      {
+        "id": "ls21",
+        "stop": "ls-sail-loft-lane",
+        "role": "core"
+      },
+      {
+        "id": "ls22",
+        "stop": "ls-herring-yard",
+        "role": "core"
+      },
+      {
+        "id": "lsm2",
+        "stop": "ls-crab-ladder",
+        "role": "micro"
+      },
+      {
+        "id": "lsw22",
+        "story": "the-long-shore-ledger"
+      },
+      {
+        "id": "ls23",
+        "stop": "ls-signal-post",
+        "role": "core"
+      },
+      {
+        "id": "ls24",
+        "stop": "ls-watch-tower",
+        "role": "core"
+      },
+      {
+        "id": "ls25",
+        "stop": "ls-dune-path",
+        "role": "core"
+      },
+      {
+        "id": "lsw25",
+        "story": "nets-and-knots"
+      },
+      {
+        "id": "ls26",
+        "stop": "ls-coastguard-hut",
+        "role": "flexible"
+      },
+      {
+        "id": "ls27",
+        "stop": "ls-smoke-house",
+        "role": "core"
+      },
+      {
+        "id": "ls28",
+        "stop": "ls-anchor-square",
+        "role": "core"
+      },
+      {
+        "id": "lsw28",
+        "story": "the-bell-in-the-storm"
+      },
+      {
+        "id": "ls29",
+        "stop": "ls-long-pier",
+        "role": "core"
+      },
+      {
+        "id": "ls30",
+        "stop": "ls-harbour-steps",
+        "role": "core"
+      },
+      {
+        "id": "ls-end",
+        "stop": "ls-shore-gate",
+        "role": "core"
+      }
+    ],
+    "branches": []
+  },
+  "practical": {
+    "tickets": {
+      "en": "None needed for this fictional walk.",
+      "de": "Für diesen fiktiven Weg sind keine nötig."
+    },
+    "setting": {
+      "en": "Outdoors, along a fictional shore.",
+      "de": "Draußen, an einem fiktiven Ufer."
+    },
+    "terrain": {
+      "en": "Fictional: boardwalk, sand and cobbles.",
+      "de": "Fiktiv: Holzsteg, Sand und Kopfsteinpflaster."
+    },
+    "steps": {
+      "en": "Fictional: two short flights of steps.",
+      "de": "Fiktiv: zwei kurze Treppen."
+    },
+    "accessibility": {
+      "en": "Fictional statement for testing: not suitable for wheelchairs.",
+      "de": "Fiktive Testangabe: nicht für Rollstühle geeignet."
+    },
+    "preparation": {
+      "en": "Fictional: bring water; there is little shade.",
+      "de": "Fiktiv: Wasser mitnehmen; es gibt wenig Schatten."
+    }
+  },
+  "highlights": [
+    {
+      "title": {
+        "en": "Thirty stops, one loop",
+        "de": "Dreißig Stationen, eine Runde"
+      },
+      "text": {
+        "en": "Fictional highlight: {tour.stops} stops, back to where you started.",
+        "de": "Fiktives Highlight: {tour.stops} Stationen, zurück zum Start."
+      }
+    },
+    {
+      "title": {
+        "en": "A story told twice",
+        "de": "Eine Geschichte, zweimal erzählt"
+      },
+      "text": {
+        "en": "Fictional highlight: one story returns later on the route.",
+        "de": "Fiktives Highlight: eine Geschichte kehrt später auf der Route zurück."
+      }
+    },
+    {
+      "title": {
+        "en": "Two ways to listen",
+        "de": "Zwei Arten zu hören"
+      },
+      "text": {
+        "en": "Fictional highlight: a quick look or a deep dive.",
+        "de": "Fiktives Highlight: kurzer Blick oder ausführlich."
+      }
+    }
+  ],
+  "audio_sample": {
+    "status": "provisional",
+    "kind": "recorded",
+    "src": "audio/long-shore-sample.wav",
+    "duration_seconds": 6,
+    "language": "en",
+    "title": {
+      "en": "Test signal (fictional sample)",
+      "de": "Testsignal (fiktive Hörprobe)"
+    },
+    "transcript": {
+      "en": "Fictional transcript: this file is a six-second test tone, not narration.",
+      "de": "Fiktives Transkript: Diese Datei ist ein sechs Sekunden langer Testton, keine Erzählung."
+    }
+  },
+  "related": [
+    "merchants-and-mints"
+  ],
+  "seo_description": {
+    "en": "Fictional thirty-stop demonstration tour.",
+    "de": "Fiktive Demonstrationstour mit dreißig Stationen."
+  },
+  "verify_notes": {
+    "all": "Fictional Task 09 fixture: long circular itinerary, custom modes, recorded sample, Q&A confirmed."
+  }
+}

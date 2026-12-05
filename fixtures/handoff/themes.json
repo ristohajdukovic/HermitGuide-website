@@ -1,0 +1,11 @@
+[
+  {
+    "id": "history",
+    "name": {
+      "en": "History",
+      "de": "Geschichte"
+    },
+    "demonstration": true,
+    "proposed_handoff": true
+  }
+]

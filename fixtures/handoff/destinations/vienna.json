@@ -1,0 +1,19 @@
+{
+  "demonstration": true,
+  "proposed_handoff": true,
+  "id": "vienna",
+  "slug": "vienna",
+  "code": "VIE",
+  "country": "austria",
+  "publication": "published",
+  "order": 10,
+  "name": {
+    "en": "Vienna",
+    "de": "Wien"
+  },
+  "card_art": "cards/vienna.svg",
+  "search_keywords": {
+    "en": "wien vienna austria city",
+    "de": "wien vienna österreich austria stadt city"
+  }
+}

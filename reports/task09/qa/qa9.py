@@ -1,0 +1,211 @@
+"""Task 09 browser QA (Chromium only). Usage: python3 qa9.py BASE [PREFIX]
+BASE = http://localhost:8772, PREFIX = /preview (or /HermitGuide-website/preview on 8773)."""
+import asyncio, json, sys
+from playwright.async_api import async_playwright
+BASE = sys.argv[1]; PX = sys.argv[2] if len(sys.argv) > 2 else '/preview'
+IV, IVD = PX + '/tours/imperial-vienna/', PX + '/de/tours/imperial-vienna/'
+FX = PX + '/fixtures/tours/'
+res = []
+def check(n, ok, d=''):
+    res.append((n, bool(ok), str(d)[:160]))
+
+BAR = "(() => { const b = document.getElementById('tp-bar'); if (!b) return null; const cs = getComputedStyle(b); return {on: b.classList.contains('is-on'), vis: cs.visibility, disp: cs.display, inert: b.inert, hidden: b.getAttribute('aria-hidden'), h: b.getBoundingClientRect().height, top: b.getBoundingClientRect().top, pb: parseFloat(cs.paddingBottom)}; })()"
+
+async def scroll_to(pg, js):
+    await pg.evaluate(js); await pg.wait_for_timeout(450)
+
+async def main():
+    async with async_playwright() as p:
+        b = await p.chromium.launch()
+        errors = []
+        async def page(w, h, **kw):
+            ctx = await b.new_context(viewport={'width': w, 'height': h}, **kw)
+            pg = await ctx.new_page()
+            pg.on('console', lambda m: errors.append(m.text) if m.type == 'error' else None)
+            pg.on('pageerror', lambda e: errors.append(str(e)))
+            return pg
+        # ---------------------------------------------------------------- phone conversion bar
+        for url, lang in ((IV, 'en'), (IVD, 'de')):
+            pg = await page(390, 844)
+            await pg.goto(BASE + url); await pg.wait_for_timeout(500)
+            s0 = await pg.evaluate(BAR)
+            check(f'bar {lang}: hidden, inert and aria-hidden at the top (purchase ticket in view)', s0 and not s0['on'] and s0['vis'] == 'hidden' and s0['inert'] and s0['hidden'] == 'true', s0)
+            await scroll_to(pg, "window.scrollTo(0, document.getElementById('buy').getBoundingClientRect().bottom + scrollY - 200)")
+            s1 = await pg.evaluate(BAR)
+            check(f'bar {lang}: still hidden while part of the ticket is visible', s1 and not s1['on'], s1)
+            await scroll_to(pg, "window.scrollTo(0, document.getElementById('buy').getBoundingClientRect().bottom + scrollY + 40)")
+            s2 = await pg.evaluate(BAR)
+            check(f'bar {lang}: shown once the ticket has left the viewport', s2 and s2['on'] and s2['vis'] == 'visible' and not s2['inert'] and s2['hidden'] == 'false', s2)
+            check(f'bar {lang}: compact (≤ 90 px) and at the bottom edge', s2['h'] <= 90 and abs(s2['top'] + s2['h'] - 844) < 2, s2)
+            check(f'bar {lang}: safe-area padding rule present', s2['pb'] >= 10 and 'safe-area-inset-bottom' in await pg.evaluate("[...document.styleSheets].flatMap(s=>{try{return [...s.cssRules]}catch(e){return []}}).map(r=>r.cssText).join(' ')"))
+            ov = await pg.evaluate("(() => { const b = document.querySelector('#tp-bar .btn'), r = b.getBoundingClientRect(); return {w: b.scrollWidth, cw: b.clientWidth, right: r.right, vw: innerWidth}; })()")
+            check(f'bar {lang}: label fits (no overflow at 390 px)', ov['w'] <= ov['cw'] + 1 and ov['right'] <= ov['vw'], ov)
+            await scroll_to(pg, "document.getElementById('next-step').scrollIntoView({block: 'center'})")
+            s3 = await pg.evaluate(BAR)
+            check(f'bar {lang}: hidden at the final action (no duplicate)', s3 and not s3['on'], s3)
+            await scroll_to(pg, "window.scrollTo(0, document.documentElement.scrollHeight)")
+            s4 = await pg.evaluate(BAR)
+            check(f'bar {lang}: hidden over the footer (bottom of the page not obscured)', s4 and not s4['on'], s4)
+            await scroll_to(pg, "window.scrollTo(0, document.getElementById('route').offsetTop)")
+            mb = pg.locator('.pm-menu-btn, button[aria-controls="pm-menu"], header button[aria-expanded]').first
+            if await mb.count():
+                await mb.click(); await pg.wait_for_timeout(450)
+                s5 = await pg.evaluate(BAR)
+                check(f'bar {lang}: hidden while the menu is open', s5 and (not s5['on'] or s5['vis'] == 'hidden'), s5)
+                await pg.keyboard.press('Escape'); await pg.wait_for_timeout(300)
+            await pg.context.close()
+        # bar keyboard focus and scroll padding
+        pg = await page(390, 844)
+        await pg.goto(BASE + IV); await pg.wait_for_timeout(400)
+        await scroll_to(pg, "window.scrollTo(0, document.getElementById('route').offsetTop + 300)")
+        await pg.focus('#tp-bar .btn')
+        foc = await pg.evaluate("(() => { const a = document.activeElement, cs = getComputedStyle(a); return {bar: !!a.closest('#tp-bar'), ow: cs.outlineWidth, os: cs.outlineStyle, bs: cs.boxShadow}; })()")
+        check('bar: action reachable by keyboard with a visible focus ring', foc['bar'] and (foc['os'] != 'none' and foc['ow'] != '0px' or foc['bs'] != 'none'), foc)
+        sp = await pg.evaluate("getComputedStyle(document.documentElement).scrollPaddingBottom")
+        check('bar: scroll padding keeps focused content above the bar', sp not in ('auto', '0px'), sp)
+        # focused link behind the bar is scrolled clear
+        await pg.evaluate("document.querySelector('#faq summary').scrollIntoView({block:'end'})")
+        await pg.wait_for_timeout(300)
+        await pg.focus('#faq details:nth-of-type(3) summary'); await pg.wait_for_timeout(300)
+        r = await pg.evaluate("(() => { const s = document.activeElement.getBoundingClientRect(), b = document.getElementById('tp-bar'); return {bottom: s.bottom, barTop: b.classList.contains('is-on') ? b.getBoundingClientRect().top : 99999}; })()")
+        check('bar: a focused element is not hidden under the bar', r['bottom'] <= r['barTop'] + 1, r)
+        await pg.context.close()
+        # landscape and short screens
+        for w, h in ((844, 390), (667, 375), (568, 320)):
+            pg = await page(w, h)
+            await pg.goto(BASE + IV); await pg.wait_for_timeout(400)
+            await scroll_to(pg, "window.scrollTo(0, document.getElementById('buy').getBoundingClientRect().bottom + scrollY + 40)")
+            s = await pg.evaluate(BAR)
+            check(f'bar landscape {w}×{h}: shown, ≤ 25% of the height', s and s['on'] and s['h'] <= h * 0.25, s)
+            await pg.context.close()
+        # desktop: no bar; tablet edge
+        for w, exp in ((981, 'none'), (980, 'block'), (1440, 'none')):
+            pg = await page(w, 900)
+            await pg.goto(BASE + IV); await pg.wait_for_timeout(300)
+            d = await pg.evaluate("getComputedStyle(document.getElementById('tp-bar')).display")
+            check(f'bar at {w}px: display {exp}', d == exp, d)
+            await pg.context.close()
+        # reduced motion
+        pg = await page(390, 844, reduced_motion='reduce')
+        await pg.goto(BASE + IV); await pg.wait_for_timeout(300)
+        tr = await pg.evaluate("getComputedStyle(document.getElementById('tp-bar')).transitionDuration")
+        check('bar: no slide animation with reduced motion', set(tr.replace(' ', '').split(',')) <= {'0s'}, tr)
+        await pg.context.close()
+        # unavailable tour and unpriced demo: no bar
+        for url, name in ((FX + 'greywater-mills/', 'paused fixture'), (PX + '/handoff/tours/vienna-imperial-city-90/', 'handoff (price not announced)')):
+            pg = await page(390, 844)
+            await pg.goto(BASE + url); await pg.wait_for_timeout(300)
+            n = await pg.evaluate("[document.getElementById('tp-bar'), document.querySelectorAll('[data-tp-cta]').length]")
+            check(f'{name}: no bar and no purchase action', n[0] is None and n[1] == 0, n)
+            await pg.context.close()
+        # ---------------------------------------------------------------- recorded sample
+        pg = await page(1280, 900)
+        await pg.goto(BASE + FX + 'long-shore-walk/'); await pg.wait_for_timeout(500)
+        btn = pg.locator('.tp-play')
+        l0 = await btn.get_attribute('aria-label')
+        await btn.click(); await pg.wait_for_timeout(1800)
+        st = await pg.evaluate("[document.querySelector('.tp-player [role=status]').textContent, document.querySelector('.tp-play').getAttribute('aria-label'), document.querySelector('.tp-pl-bar').getAttribute('aria-valuenow'), document.querySelector('.tp-pl-time').textContent, !document.getElementById('tp-audio').paused]")
+        check('sample: plays, status "Playing", button names the next action, progress moves', st[0] == 'Playing' and st[1].startswith('Pause sample') and int(st[2]) > 0 and st[4] and l0.startswith('Play sample'), st)
+        check('sample: time shows the real file length (0:06)', st[3].endswith('/ 0:06'), st[3])
+        await btn.click(); await pg.wait_for_timeout(300)
+        st = await pg.evaluate("[document.querySelector('.tp-player [role=status]').textContent, document.querySelector('.tp-play').getAttribute('aria-label')]")
+        check('sample: pause, status "Paused", button says continue', st[0] == 'Paused' and st[1].startswith('Continue sample'), st)
+        await pg.keyboard.press('Tab'); await pg.focus('.tp-play'); await pg.keyboard.press('Enter'); await pg.wait_for_timeout(5500)
+        st = await pg.evaluate("[document.querySelector('.tp-player [role=status]').textContent, document.querySelector('.tp-pl-bar').getAttribute('aria-valuenow')]")
+        check('sample: keyboard play to the end, status "Finished", progress reset', st[0] == 'Finished' and st[1] == '0', st)
+        await pg.click('.tp-tr summary'); await pg.wait_for_timeout(200)
+        check('sample: transcript opens', await pg.evaluate("document.querySelector('.tp-tr').open"))
+        await pg.context.close()
+        pg = await page(1280, 900)
+        await pg.route('**/long-shore-sample.wav', lambda r: r.fulfill(status=404, body=''))
+        await pg.goto(BASE + FX + 'long-shore-walk/'); await pg.wait_for_timeout(500)
+        await pg.click('.tp-play'); await pg.wait_for_timeout(1200)
+        st = await pg.evaluate("document.querySelector('.tp-player [role=status]').textContent")
+        check('sample: missing file → accessible error message', st == 'The sample could not be played.', st)
+        await pg.context.close()
+        errors_before = len(errors)
+        # ---------------------------------------------------------------- device-voice demo still works
+        pg = await page(1280, 900)
+        await pg.goto(BASE + IV); await pg.wait_for_timeout(500)
+        cap0 = await pg.evaluate("document.querySelector('#listen .phone').innerText.slice(0,400)")
+        play = pg.locator('#listen .np-ctrl .pl').first
+        ok = await play.count()
+        if ok:
+            await play.click(); await pg.wait_for_timeout(1500)
+        cap1 = await pg.evaluate("document.querySelector('#listen .phone').innerText.slice(0,400)")
+        check('device-voice demo: phone present, labelled, play control responds', ok and 'Device-voice demonstration' in await pg.inner_text('#listen') and cap0 != cap1, (ok, cap1[:80]))
+        await pg.context.close()
+        # ---------------------------------------------------------------- itinerary notes, accordions
+        pg = await page(1280, 900)
+        await pg.goto(BASE + FX + 'long-shore-walk/'); await pg.wait_for_timeout(500)
+        v = await pg.evaluate("[getComputedStyle(document.querySelector('.it-ex')).display, document.querySelector('.it-toggle').getAttribute('aria-expanded'), document.querySelector('.it-toggle').textContent]")
+        check('itinerary (30 stops): notes start collapsed, toggle says so', v[0] == 'none' and v[1] == 'false' and v[2].startswith('Show'), v)
+        await pg.focus('.it-toggle'); await pg.keyboard.press('Enter'); await pg.wait_for_timeout(300)
+        v = await pg.evaluate("[getComputedStyle(document.querySelector('.it-ex')).display, document.querySelector('.it-toggle').getAttribute('aria-expanded'), document.querySelector('.it-toggle').textContent]")
+        check('itinerary: keyboard toggle shows the notes', v[0] != 'none' and v[1] == 'true' and v[2].startswith('Hide'), v)
+        names = await pg.evaluate("document.querySelectorAll('.it-stop .it-name').length")
+        check('itinerary: every stop name visible without opening anything', names == 30, names)
+        await pg.context.close()
+        pg = await page(1280, 900)
+        await pg.goto(BASE + IV); await pg.wait_for_timeout(400)
+        await pg.focus('#faq details:nth-of-type(2) summary'); await pg.keyboard.press('Enter'); await pg.wait_for_timeout(200)
+        o = await pg.evaluate("document.querySelector('#faq details:nth-of-type(2)').open")
+        check('FAQ: keyboard opens an answer (details/summary)', o)
+        await pg.goto(BASE + FX + 'harbour-lights/#branch-lantern-cellars'); await pg.wait_for_timeout(500)
+        t = await pg.evaluate("document.getElementById('branch-lantern-cellars').getBoundingClientRect().top")
+        check('detour pointer lands below the sticky header', 60 <= t <= 200, t)
+        await pg.context.close()
+        # ---------------------------------------------------------------- touch targets (phone)
+        for url in (IV, FX + 'harbour-lights/', FX + 'long-shore-walk/'):
+            pg = await page(390, 844)
+            await pg.goto(BASE + url); await pg.wait_for_timeout(400)
+            small = await pg.evaluate("""[...document.querySelectorAll('.tp-hero a, .tp-hero button, #listen button, #route a, #route button, #detours a, #faq summary, #faq a, #related a, #next-step a, #tp-bar a, .tp-tr summary')]
+              .filter(e => e.offsetParent !== null && !e.closest('.crumbs, .phone')).map(e => [e.textContent.trim().slice(0, 30), Math.round(e.getBoundingClientRect().width), Math.round(e.getBoundingClientRect().height)])
+              .filter(([t, w, h]) => h < 44 || w < 44)""")
+            check(f'touch targets ≥ 44×44 ({url.split("/")[-2]})', not small, small[:4])
+            await pg.context.close()
+        # ---------------------------------------------------------------- widths and breakpoints
+        urls = [IV, IVD, FX + 'harbour-lights/', PX + '/fixtures/de/tours/long-shore-walk/', FX + 'long-title-walk/', PX + '/fixtures/de/tours/long-title-walk/',
+                FX + 'greywater-mills/', PX + '/handoff/tours/vienna-imperial-city-90/']
+        widths = [320, 360, 390, 559, 560, 561, 719, 720, 721, 768, 979, 980, 981, 1024, 1179, 1180, 1181, 1440, 1920, 2560]
+        ctx = await b.new_context(viewport={'width': 320, 'height': 800})
+        pg = await ctx.new_page()
+        bad = []
+        for u in urls:
+            await pg.goto(BASE + u); await pg.wait_for_timeout(250)
+            for w in widths:
+                await pg.set_viewport_size({'width': w, 'height': 800}); await pg.wait_for_timeout(60)
+                o = await pg.evaluate("""(() => { const vw = document.documentElement.clientWidth; const off = [...document.querySelectorAll('main *')].filter(e => { const r = e.getBoundingClientRect(); return r.width && (r.right > vw + 1 || r.left < -1) && !e.closest('.ticker, .sr, [aria-hidden=true]') && getComputedStyle(e).position !== 'fixed'; }).slice(0, 2).map(e => e.className || e.tagName);
+                  return {sw: document.documentElement.scrollWidth, vw, off}; })()""")
+                if o['sw'] > o['vw'] or o['off']:
+                    bad.append((u.split('/')[-2], w, o['off']))
+        check(f'no horizontal overflow: {len(urls)} pages × {len(widths)} widths (320–2560, breakpoint edges)', not bad, bad[:6])
+        # one-font and language switch
+        await pg.set_viewport_size({'width': 1280, 'height': 900})
+        await pg.goto(BASE + IV + '?font=one'); await pg.wait_for_timeout(400)
+        of = await pg.evaluate("[document.documentElement.className + ' ' + document.querySelector('.pm').className, getComputedStyle(document.querySelector('.it-story .hand')).fontFamily, getComputedStyle(document.querySelector('.tp-kicker')).fontFamily]")
+        await pg.goto(BASE + IV + '?font=original'); await pg.wait_for_timeout(300)
+        df = await pg.evaluate("[getComputedStyle(document.querySelector('.it-story .hand')).fontFamily, getComputedStyle(document.querySelector('.tp-kicker')).fontFamily]")
+        check('one-font configuration applies on the tour page (hand and mono fonts replaced; default restored)', 'one-font' in of[0] and of[1] != df[0] and of[2] != df[1], (of, df))
+        de = await pg.evaluate("[...document.querySelectorAll('a[hreflang=de], a[lang=de]')].map(a => a.getAttribute('href'))")
+        check('language switch points to the German tour page', any(h and h.rstrip('/').endswith('/de/tours/imperial-vienna') for h in de), de)
+        # get-app context
+        await pg.goto(BASE + PX + '/get-app/?tour=imperial-vienna'); await pg.wait_for_timeout(400)
+        g = await pg.evaluate("[document.querySelector('.ga-ctx') && document.querySelector('.ga-ctx').innerText, document.querySelector('.ga-ctx a') && document.querySelector('.ga-ctx a').getAttribute('href')]")
+        check('get-app: names the tour and links back to it', g[0] and 'Imperial Vienna' in g[0] and g[1] and g[1].endswith('/tours/imperial-vienna/'), g)
+        for q in ('?tour=%3Cimg%20src=x%20onerror=alert(1)%3E', '?tour=harbour-lights', '?tour=constructor', '?tour=__proto__'):
+            await pg.goto(BASE + PX + '/get-app/' + q); await pg.wait_for_timeout(300)
+            n = await pg.evaluate("document.querySelectorAll('.ga-ctx').length")
+            check(f'get-app: unknown or hostile tour id ignored ({q[:22]})', n == 0, n)
+        await pg.goto(BASE + PX + '/de/get-app/?tour=imperial-vienna'); await pg.wait_for_timeout(300)
+        g = await pg.evaluate("document.querySelector('.ga-ctx') && document.querySelector('.ga-ctx').innerText")
+        check('get-app (DE): context in German', g and 'Du holst dir die App für Kaiserliches Wien' in g, g)
+        await ctx.close()
+        check('no console errors on the checked pages (apart from the deliberately missing audio)', not [e for e in errors if 'long-shore-sample' not in e and '404' not in e], errors[:3])
+        await b.close()
+    w = max(len(n) for n, _, _ in res)
+    for n, ok, d in res:
+        print(('PASS  ' if ok else 'FAIL  ') + n.ljust(w) + ('' if ok else '  ' + d))
+    f = sum(1 for _, ok, _ in res if not ok)
+    print(f'{len(res)} checks, {len(res) - f} passed, {f} failed')
+asyncio.run(main())

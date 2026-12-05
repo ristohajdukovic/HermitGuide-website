@@ -774,3 +774,52 @@ Destination copy does not promise features that depend on the tour (questions to
 ### 18.9 Adding a destination
 
 Add the destination record (and country if new); give it `page` content for a page; artwork is optional. Cards, counts, grouping, ordering, search, filtered links, themes, related destinations and metadata follow automatically. No page-specific CSS, script or template.
+
+## 19. Tour pages (Task 09, in review at /preview/ until promotion)
+
+Every new field is optional: a tour that validated before Task 09 still validates and renders. Rendering: `tools/content/tour_page.py`.
+
+### 19.1 New optional tour fields
+
+| Field | Shape | Rendering |
+|---|---|---|
+| `durations.experience_minutes` | whole minutes | one estimate for the whole experience; lets modes omit their own `experience_minutes` |
+| `durations.modes[].label`, `.description` | localized | a mode id other than short / balanced / full needs a `label`; description shown under the name |
+| `durations.modes[].audio.seconds` | whole seconds | measured narration length (alternative to `minutes`), shown as `54 min 08 s` |
+| `route.summary` | `{status, core_stops, micro_stops, optional_stops, total_stops, segments, stories_unique, story_occurrences}` | declared counts when the entries are incomplete; `core_stops` includes brief stops; `story_occurrences ≥ stories_unique`; the page counts unique stories only |
+| `route.geometry` | `{status, core: [[lat,lng]…], branches: {branch-id: [[lat,lng]…]}}` | the walked path on the map; never drawn without it |
+| `route.branches[].summary` | localized | "what you discover" on the optional-route card |
+| detour `leaves` / `rejoins` | may both be omitted | card says "Not specified yet"; no pointer in the itinerary |
+| `highlights` | `[{title, text}]` localized; tokens allowed | Highlights section; absent → section hidden (never generated) |
+| `related` | tour ids | editorial related tours, shown first if on sale |
+| `audio_sample` | `{status, kind: recorded \| representative, src: "audio/x.mp3", duration_seconds, language, title?, transcript?}` | recorded sample player; replaces the device-voice demo; file in `content/media/audio/`, copied to `/assets/audio/` |
+| `practical.setting`, `.terrain`, `.steps`, `.accessibility`, `.preparation`, `.connectivity` | localized | Practical rows; accessibility shows "no verified information" when absent |
+
+Stop `coordinates` may carry `status: confirmed | provisional`. The map needs coordinates on every numbered stop.
+
+### 19.2 Settings and shared records
+
+`site.tour_page`: `related_max` (3), `itinerary_compact_after` (14). `features.json`: `gps` (no requirement) and `qa` (`requires: qa`: shown only when `qa.status` is confirmed and `available` is true).
+
+### 19.3 Rules
+
+| Item | Rule |
+|---|---|
+| Purchase action | only `availability: available` with an announced price (or `free`); label uses `preview.stops`; links to the get-app page with `?tour=<slug>` |
+| Paused / coming soon / unpriced | no purchase action, no phone bar; paused tours keep their price, muted |
+| Companion | from `commercial.entitlement.devices` only |
+| Free preview vs free tour | preview: "the first n stops are free; you pay only to continue"; free tour: `commercial.free` with price 0 |
+| Modes | estimated time ≠ narration length ≠ distance; no claim that modes change the route |
+| Stop counts | numbered = core + flexible; brief stops and optional-route stops are never added |
+| Detours | only with `detours.status` confirmed or provisional; extra minutes are route time only |
+| Features | configured per tour, status shown, requirement holds; ticket facts (phones, preview) not repeated |
+| Practical | authored values only; unknown accessibility stays unknown |
+| FAQ | generated from the record in this order: start (or start and finish), finish, time, purchase, try first, languages, pace / detours, tickets. Then the tour's authored FAQs with `on_tour_page` not false |
+| Related | editorial → same destination → shared theme → other tours on sale; never itself, paused, coming soon, draft or archived; at most `related_max`; hidden when none |
+| Get-app context | `?tour=` names a tour on sale (validated against the generated list); anything else shows nothing |
+
+Imperial Vienna in review: three authored FAQs have `on_tour_page: false` (`_task09` explains why). The step-free question has no supporting field and waits for a product-owner decision.
+
+### 19.4 Proposed handoff demonstration
+
+`fixtures/handoff/` is a separate dataset (`site.dataset: "handoff"`, every record `demonstration: true`, `proposed_handoff: true`), built to `/preview/handoff/` (tour page only, `site.demonstration.only_kind: "tour"`). Only there may `proposed` values be shown, each marked "Proposed". A `proposed_handoff` record in production content fails validation. Values come only from the Task 09 brief §14; unknown values stay unknown (price, preview, companion, stop names 2–8, story titles, branch points, geometry, German text, audio files).

@@ -1,0 +1,12 @@
+[
+  {
+    "id": "austria",
+    "code": "AT",
+    "name": {
+      "en": "Austria",
+      "de": "Österreich"
+    },
+    "demonstration": true,
+    "proposed_handoff": true
+  }
+]

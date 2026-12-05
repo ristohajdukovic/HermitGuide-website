@@ -95,6 +95,9 @@ class Catalog:
         self.locs = self.locales['order']
         self.default_loc = self.locales.get('default', self.locs[0])   # the language at the site root (no URL prefix)
         self.dataset = self.site.get('dataset', 'production')
+        # Task 09: only the handoff demonstration dataset may display proposed values (marked as proposed on the page)
+        self.demo_proposed = self.dataset == 'handoff' and bool((self.site.get('demonstration') or {}).get('show_proposed'))
+        self.shown_states = SHOWN + (('proposed',) if self.demo_proposed else ())
         self.by = {}
         for coll in (self.countries, self.themes, self.features, self.destinations, self.tours, self.stops, self.stories, self.faqs):
             for rec in coll:
@@ -153,6 +156,12 @@ class Catalog:
                 if self.dataset == 'fixture' and not fx:
                     self.err(rec, 'fixture', 'true on every record of the fixture dataset',
                              'a fixture dataset may only hold explicitly marked demonstration records')
+                if self.dataset == 'handoff' and rec.get('demonstration') is not True:     # Task 09: proposed app-handoff demo
+                    self.err(rec, 'demonstration', 'true on every record of the handoff demonstration dataset',
+                             'proposed handoff values may only live in explicitly marked demonstration records')
+                if self.dataset == 'production' and rec.get('proposed_handoff'):
+                    self.err(rec, 'proposed_handoff', 'no proposed handoff records in the production content directory',
+                             'proposed app-handoff demonstrations stay in fixtures/handoff')
                 if rec.get('demonstration') and self.dataset == 'production' and rec.get('publication') == 'published':
                     self.err(rec, 'demonstration', 'demonstration content to stay unpublished', 'it is marked as demonstration content')
                 if 'publication' in rec and rec['publication'] not in PUBLICATION:
@@ -244,9 +253,9 @@ class Catalog:
         if coords is None:
             self.err(s, 'coordinates', '{"lat": number, "lng": number} or {"status": "unknown"}',
                      'missing; unknown coordinates must be stated explicitly, never invented')
-        elif coords.get('status') not in (None, 'unknown') or (coords.get('status') is None and not
+        elif coords.get('status') not in (None, 'unknown', 'confirmed', 'provisional') or (coords.get('status') != 'unknown' and not
                                                                all(isinstance(coords.get(k), (int, float)) for k in ('lat', 'lng'))):
-            self.err(s, 'coordinates', '{"lat": number, "lng": number} or {"status": "unknown"}', f'got {coords!r}')
+            self.err(s, 'coordinates', '{"lat": number, "lng": number[, "status": confirmed | provisional]} or {"status": "unknown"}', f'got {coords!r}')
         for key in ('location', 'access', 'name_in_sentence', 'street'):
             if s.get(key) is not None:
                 self.localized(s, key, s.get(key))
@@ -295,7 +304,8 @@ class Catalog:
         if t.get('art') is not None:          # optional: a tour without its own stamp uses its destination's card art
             self._media(t, 'art', t.get('art'))
         sellable = pub == 'published' and av in ('available', 'temporarily_unavailable')
-        need = lambda field, st: sellable and st not in SHOWN and self.err(
+        SH = self.shown_states
+        need = lambda field, st: sellable and not self.demo_proposed and st not in SH and self.err(
             t, f'{field}.status', 'confirmed or provisional for a published, purchasable tour',
             f'got {st!r}; proposed, planned and unknown values are never shown as facts')
         # commercial ---------------------------------------------------------------------------------------------
@@ -307,7 +317,7 @@ class Catalog:
             ps = com.get('price_status')
             if ps not in ('announced', 'unannounced'):
                 self.err(t, 'commercial.price_status', 'announced | unannounced (an unannounced price is not a free tour)', f'got {ps!r}')
-            if sellable and ps != 'announced':
+            if sellable and ps != 'announced' and not self.demo_proposed:
                 self.err(t, 'commercial.price_status', 'announced for a published, purchasable tour',
                          'a missing price must not silently become a free tour')
             if ps == 'announced':
@@ -347,7 +357,7 @@ class Catalog:
                     if promo.get('label') and promo['label'] not in self.ui.get('price.promotion', {}):
                         self.err(t, 'commercial.promotion.label', f'one of {sorted(self.ui.get("price.promotion", {}))}', f'got {promo["label"]!r}')
             ent = com.get('entitlement')
-            if sellable and (not isinstance(ent, dict) or not isinstance(ent.get('devices'), int) or ent['devices'] < 1):
+            if sellable and not self.demo_proposed and (not isinstance(ent, dict) or not isinstance(ent.get('devices'), int) or ent['devices'] < 1):
                 self.err(t, 'commercial.entitlement.devices', 'the number of phones one purchase covers (integer ≥ 1)', f'got {ent!r}')
             if com.get('purchase_unit', 'tour') != 'tour':
                 self.err(t, 'commercial.purchase_unit', '"tour" (one purchase of one tour)', f'got {com.get("purchase_unit")!r}')
@@ -380,18 +390,33 @@ class Catalog:
         if st in SHOWN + ('proposed',):
             modes = du.get('modes') or []
             ids = [m.get('id') for m in modes]
-            if not modes or any(i not in MODES for i in ids) or len(set(ids)) != len(ids):
-                self.err(t, 'durations.modes', f'one entry per mode, ids from {MODES}', f'got {ids!r}')
+            # Task 09: other mode names are allowed when the mode carries its own localized label
+            bad = [i for i, m in zip(ids, modes) if i not in MODES and not (isinstance(i, str) and ID.match(i) and m.get('label'))]
+            if not modes or bad or len(set(ids)) != len(ids):
+                self.err(t, 'durations.modes', f'one entry per mode, ids from {MODES} or another id with a "label"', f'got {ids!r}')
+            for i, m in enumerate(modes):
+                if m.get('label') is not None:
+                    self.localized(t, f'durations.modes[{i}].label', m['label'])
+                if m.get('description') is not None:
+                    self.localized(t, f'durations.modes[{i}].description', m['description'])
+            total = du.get('experience_minutes')      # Task 09: one estimate for the whole experience (modes without their own)
+            if total is not None and (not isinstance(total, int) or isinstance(total, bool) or total <= 0):
+                self.err(t, 'durations.experience_minutes', 'positive whole minutes (estimated time for the whole experience)', f'got {total!r}')
             mins = [m.get('experience_minutes') for m in modes]
-            if any(not isinstance(m, int) or isinstance(m, bool) or m <= 0 for m in mins):
-                self.err(t, 'durations.modes[].experience_minutes', 'positive whole minutes (estimated time on the walk)', f'got {mins!r}')
-            elif mins != sorted(mins):
+            own = [m for m in mins if m is not None]
+            if any(not isinstance(m, int) or isinstance(m, bool) or m <= 0 for m in own) or (len(own) != len(mins) and total is None):
+                self.err(t, 'durations.modes[].experience_minutes', 'positive whole minutes (estimated time on the walk), or a tour-level '
+                         'durations.experience_minutes for modes without their own', f'got {mins!r}')
+            elif own != sorted(own):
                 self.err(t, 'durations.modes', 'modes in increasing duration (short ≤ balanced ≤ full)', f'got {mins!r}')
             for i, m in enumerate(modes):
                 au = m.get('audio')
                 ast = self._state(t, f'durations.modes[{i}].audio', au)
-                if ast not in (None, 'unknown', 'unannounced', 'planned') and (not isinstance(au.get('minutes'), int) or au['minutes'] <= 0):
-                    self.err(t, f'durations.modes[{i}].audio.minutes', 'measured narration length in whole minutes', f'got {au.get("minutes")!r}')
+                if ast not in (None, 'unknown', 'unannounced', 'planned'):
+                    okm = isinstance(au.get('minutes'), int) and au['minutes'] > 0
+                    oks = isinstance(au.get('seconds'), int) and au['seconds'] > 0      # Task 09: measured length in seconds
+                    if not (okm or oks):
+                        self.err(t, f'durations.modes[{i}].audio.minutes', 'measured narration length: whole minutes or "seconds"', f'got {au!r}')
         dist = t.get('distance')
         st = self._state(t, 'distance', dist)
         if st in SHOWN + ('proposed',) and (not isinstance(dist.get('metres'), int) or dist['metres'] <= 0):
@@ -474,10 +499,13 @@ class Catalog:
                 ids[bid] = f
             if br.get('kind') not in ('detour', 'alternative'):
                 self.err(t, f'{f}.kind', 'detour (optional side trip) | alternative (another way between two points)', f'got {br.get("kind")!r}')
-            for end in ('leaves', 'rejoins'):
+            open_ends = br.get('kind') == 'detour' and br.get('leaves') is None and br.get('rejoins') is None
+            for end in ('leaves', 'rejoins'):           # Task 09: a detour may leave both points unspecified (not yet known)
                 ref = br.get(end)
-                if ref not in order or 'stop' not in core[order[ref]]:
-                    self.err(t, f'{f}.{end}', 'the id of a stop entry on the core route', f'got {ref!r}')
+                if not open_ends and (ref not in order or 'stop' not in core[order[ref]]):
+                    self.err(t, f'{f}.{end}', 'the id of a stop entry on the core route (a detour may omit both)', f'got {ref!r}')
+            if br.get('summary') is not None:
+                self.localized(t, f'{f}.summary', br['summary'])
             if br.get('leaves') in order and br.get('rejoins') in order and order[br['rejoins']] < order[br['leaves']]:
                 self.err(t, f'{f}.rejoins', 'a point at or after the departure point', f'{br["rejoins"]} comes before {br["leaves"]}')
             if not br.get('entries'):
@@ -491,6 +519,7 @@ class Catalog:
             if br.get('kind') == 'detour':
                 detours += 1
                 self.localized(t, f'{f}.title', br.get('title'))
+        self._route_extras(t, route, ids)
         dst = (t.get('detours') or {}).get('status')
         if detours and dst not in SHOWN + ('proposed',):
             self.err(t, 'detours.status', 'confirmed or provisional when the route has detour branches', f'got {dst!r} with {detours} detour branch(es)')
@@ -502,9 +531,64 @@ class Catalog:
                 else:
                     self.localized(t, f'practical.{k}', v)
         self._samples(t, ids)
+        self._tour_page_fields(t)
         if t.get('redirect_to') is not None:
             if pub != 'archived':
                 self.err(t, 'redirect_to', 'only on an archived tour', f'the tour is {pub}')
+
+    SUMMARY_KEYS = ('core_stops', 'micro_stops', 'optional_stops', 'total_stops', 'segments', 'stories_unique', 'story_occurrences')
+
+    def _route_extras(self, t, route, ids):
+        """Task 09: optional declared route counts (route.summary) and route geometry (route.geometry)."""
+        sm = route.get('summary')
+        if sm is not None:
+            if self._state(t, 'route.summary', sm):
+                for k, v in sm.items():
+                    if k == 'status':
+                        continue
+                    if k not in self.SUMMARY_KEYS:
+                        self.err(t, f'route.summary.{k}', ' | '.join(self.SUMMARY_KEYS), f'unknown key {k!r}')
+                    elif not isinstance(v, int) or isinstance(v, bool) or v < 0:
+                        self.err(t, f'route.summary.{k}', 'a whole number ≥ 0', f'got {v!r}')
+                if isinstance(sm.get('stories_unique'), int) and isinstance(sm.get('story_occurrences'), int) and sm['story_occurrences'] < sm['stories_unique']:
+                    self.err(t, 'route.summary.story_occurrences', 'at least the number of unique stories', f'{sm["story_occurrences"]} < {sm["stories_unique"]}')
+        geo = route.get('geometry')
+        if geo is not None:
+            st = self._state(t, 'route.geometry', geo)
+            pt = lambda p: isinstance(p, list) and len(p) == 2 and all(isinstance(x, (int, float)) and not isinstance(x, bool) for x in p)
+            if st in SHOWN + ('proposed',):
+                if not (isinstance(geo.get('core'), list) and len(geo['core']) >= 2 and all(pt(p) for p in geo['core'])):
+                    self.err(t, 'route.geometry.core', 'a list of [lat, lng] points along the walked path (at least 2)', f'got {geo.get("core")!r}')
+                for bid, line in (geo.get('branches') or {}).items():
+                    if bid not in ids:
+                        self.err(t, f'route.geometry.branches.{bid}', 'the id of a branch of this tour', 'no such branch')
+                    elif not (isinstance(line, list) and len(line) >= 2 and all(pt(p) for p in line)):
+                        self.err(t, f'route.geometry.branches.{bid}', 'a list of [lat, lng] points (at least 2)', f'got {line!r}')
+
+    def _tour_page_fields(self, t):
+        """Task 09: optional tour-page content. None of these is required; a simple tour needs none of them."""
+        for i, h in enumerate(t.get('highlights') or []):
+            self.localized(t, f'highlights[{i}].title', h.get('title'))
+            self.localized(t, f'highlights[{i}].text', h.get('text'))
+        for i, rid in enumerate(t.get('related') or []):
+            r = self._ref(t, f'related[{i}]', 'tour', rid)
+            if r is not None and rid == t.get('id'):
+                self.err(t, f'related[{i}]', 'another tour', 'a tour cannot be related to itself')
+        smp = t.get('audio_sample')
+        if smp is not None:
+            st = self._state(t, 'audio_sample', smp)
+            if smp.get('kind') not in ('recorded', 'representative'):
+                self.err(t, 'audio_sample.kind', 'recorded (from this tour) | representative (recorded, not from this tour)', f'got {smp.get("kind")!r}')
+            if st in SHOWN + ('proposed',):
+                self._media(t, 'audio_sample.src', smp.get('src'))
+                d = smp.get('duration_seconds')
+                if d is not None and (not isinstance(d, int) or isinstance(d, bool) or d <= 0):
+                    self.err(t, 'audio_sample.duration_seconds', 'whole seconds > 0 (the measured file length)', f'got {d!r}')
+                if smp.get('language') not in self.languages:
+                    self.err(t, 'audio_sample.language', f'a language id ({", ".join(self.languages)})', f'got {smp.get("language")!r}')
+                for k in ('title', 'transcript'):
+                    if smp.get(k) is not None:
+                        self.localized(t, f'audio_sample.{k}', smp[k])
 
     def _samples(self, t, ids):
         for i, s in enumerate(t.get('samples') or []):

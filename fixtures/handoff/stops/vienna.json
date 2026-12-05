@@ -1,0 +1,71 @@
+[
+  {
+    "id": "vienna-state-opera",
+    "destination": "vienna",
+    "name": {
+      "en": "Vienna State Opera",
+      "de": "Wiener Staatsoper"
+    },
+    "coordinates": {
+      "status": "unknown"
+    },
+    "name_in_sentence": {
+      "en": "the State Opera",
+      "de": "die Staatsoper"
+    },
+    "demonstration": true,
+    "proposed_handoff": true
+  },
+  {
+    "id": "heldenplatz",
+    "destination": "vienna",
+    "name": {
+      "en": "Heldenplatz",
+      "de": "Heldenplatz"
+    },
+    "coordinates": {
+      "status": "unknown"
+    },
+    "demonstration": true,
+    "proposed_handoff": true
+  },
+  {
+    "demonstration": true,
+    "proposed_handoff": true,
+    "id": "hv-augustinian-church",
+    "destination": "vienna",
+    "name": {
+      "en": "Augustinian Church",
+      "de": "Augustinian Church"
+    },
+    "coordinates": {
+      "status": "unknown"
+    }
+  },
+  {
+    "demonstration": true,
+    "proposed_handoff": true,
+    "id": "hv-mozarts-apartment",
+    "destination": "vienna",
+    "name": {
+      "en": "Mozart's Apartment",
+      "de": "Mozart's Apartment"
+    },
+    "coordinates": {
+      "status": "unknown"
+    }
+  },
+  {
+    "demonstration": true,
+    "proposed_handoff": true,
+    "id": "hv-empress-elisabeth-monument",
+    "destination": "vienna",
+    "name": {
+      "en": "Empress Elisabeth Monument",
+      "de": "Empress Elisabeth Monument"
+    },
+    "coordinates": {
+      "status": "unknown"
+    }
+  }
+]

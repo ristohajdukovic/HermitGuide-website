@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Audio walking tours — Hermit Guide</title>
+<meta name="description" content="All Hermit Guide self-guided audio walking tours. Filter by city, theme and availability.">
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/82b1bbab806f35bbbdf08b49f22f2403">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&amp;family=Caveat:wght@500..700&amp;family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&amp;display=swap">
+<style>
+body{margin:0}
+:where(a){color:inherit}
+</style>
+</helmet>
+<div class="{{pmCls}}">
+<div class="cx-inert" inert="{{bgInert}}">[[hg:header]]</div>
+<main id="top" tabindex="-1" inert="{{menuOpen}}">
+<section class="sec tours-top cx-top" aria-labelledby="tours-h" inert="{{bgInert}}">
+<div class="wrap">
+[[hg:crumbs]]
+<div class="tours-head cx-head" style="margin-top: 14px;">
+<div class="head-stack"><h1 id="tours-h" class="serif d1">Our tours</h1><p class="lead">Self-guided audio walking tours. Pick a city, pick a story.</p></div>
+[[hg:search v=2]]
+</div>
+<sc-if value="{{hasThemes}}" hint-placeholder-val="{{ true }}"><nav class="cx-themes" aria-label="{{lbl.themes_label}}"><ul><sc-for list="{{themes}}" as="r" hint-placeholder-count="4"><li><a class="{{r.cls}}" href="{{r.href}}" aria-current="{{r.cur}}" aria-label="{{r.aria}}" onClick="{{r.go}}"><span class="cx-theme-l">{{r.label}}</span><span class="cx-theme-n">{{r.n}}</span></a></li></sc-for></ul></nav></sc-if>
+</div>
+</section>
+
+<section id="all" class="sec band cx" aria-labelledby="all-h">
+<div class="wrap">
+<div class="cx-bar" inert="{{bgInert}}">
+<h2 id="all-h" class="serif cx-h" tabindex="-1">All tours</h2>
+<p class="cx-count" role="status" aria-live="polite" aria-atomic="true">{{countLabel}}</p>
+<div class="cx-tools"><button type="button" class="btn btn-line fp-open" aria-controls="filters" aria-expanded="{{fOpenStr}}" aria-haspopup="dialog" onClick="{{openF}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"></path></svg>Filters<span class="cx-badge">{{fBadge}}</span></button><label class="sortl"><span class="mono">Sort</span><select class="sorts" onChange="{{onSort}}" aria-describedby="{{sortDesc}}"><sc-for list="{{sortOpts}}" as="o" hint-placeholder-count="5"><option value="{{o.id}}" selected="{{o.on}}" disabled="{{o.off}}">{{o.label}}</option></sc-for></select></label></div>
+<sc-if value="{{sortNote}}" hint-placeholder-val="{{ false }}"><p id="cx-sort-note" class="cx-hint">{{lbl.sort_needs_currency}}</p></sc-if>
+<sc-if value="{{hasChips}}" hint-placeholder-val="{{ false }}"><div class="cx-chips" role="group" aria-label="{{lbl.active}}"><ul><sc-for list="{{chips}}" as="r"><li><button type="button" class="cx-chip" aria-label="{{r.aria}}" onClick="{{r.rm}}"><span class="cx-chip-f">{{r.fam}}</span><span class="cx-chip-l">{{r.label}}</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></li></sc-for><li><button type="button" class="linkbtn cx-clear" onClick="{{clearAll}}">{{lbl.clear_all}}</button></li></ul></div></sc-if>
+<sc-if value="{{invalidText}}" hint-placeholder-val="{{ false }}"><p class="cx-note" role="status"><span>{{invalidText}}</span><button type="button" class="linkbtn" onClick="{{dismissInvalid}}">{{lbl.dismiss}}</button></p></sc-if>
+<sc-for list="{{conflicts}}" as="r"><p class="cx-note"><span>{{r.text}}</span><button type="button" class="linkbtn" onClick="{{r.rmCity}}">{{r.rmCityL}}</button><button type="button" class="linkbtn" onClick="{{r.rmCountry}}">{{r.rmCountryL}}</button></p></sc-for>
+</div>
+<div class="tl cx-l">
+<aside class="{{fpCls}}" id="filters" aria-labelledby="fp-h" role="{{fpRole}}" aria-modal="{{fpModal}}" onKeyDown="{{fpKey}}">
+<div class="fp-head"><h3 id="fp-h" tabindex="-1">Filters</h3><sc-if value="{{pendActive}}" hint-placeholder-val="{{ false }}"><button type="button" class="linkbtn" onClick="{{clearPanel}}">Clear all</button></sc-if><button type="button" class="fp-close" aria-label="Close filters" onClick="{{cancelF}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div>
+<p class="cx-or">{{lbl.or_hint}}</p>
+<div class="fp-body">
+<sc-for list="{{groups}}" as="g" hint-placeholder-count="5"><div class="fg cx-fg"><h4 class="fg-h"><button type="button" class="fg-t" aria-expanded="{{g.openStr}}" aria-controls="{{g.pid}}" onClick="{{g.tog}}"><span>{{g.label}}</span><span class="fg-on">{{g.nOn}}</span><svg class="fg-chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button></h4>
+<div id="{{g.pid}}" class="fg-b" hidden="{{g.shut}}">
+<sc-if value="{{g.hasCur}}" hint-placeholder-val="{{ false }}"><div class="cx-cur" role="radiogroup" aria-label="{{fams.currency}}"><p class="mono cx-cur-h">{{fams.currency}}</p><sc-for list="{{g.cur}}" as="o"><button type="button" role="radio" class="{{o.cls}}" aria-checked="{{o.onStr}}" onClick="{{o.tog}}"><span class="fo-box" aria-hidden="true"></span><span class="fo-l">{{o.label}}</span><span class="fo-n">{{o.n}}</span></button></sc-for><sc-if value="{{g.curHint}}" hint-placeholder-val="{{ false }}"><p class="cx-hint">{{lbl.cur_hint}}</p></sc-if></div></sc-if>
+<ul class="fo-list" role="group" aria-label="{{g.label}}"><sc-for list="{{g.opts}}" as="o"><li><button type="button" role="checkbox" class="{{o.cls}}" aria-checked="{{o.onStr}}" aria-disabled="{{o.off}}" aria-label="{{o.aria}}" onClick="{{o.tog}}"><span class="fo-box" aria-hidden="true"></span><span class="fo-l">{{o.label}}</span><span class="fo-n">{{o.n}}</span></button></li></sc-for></ul>
+<sc-if value="{{g.hasOn}}" hint-placeholder-val="{{ false }}"><button type="button" class="linkbtn fg-clear" aria-label="{{g.clearAria}}" onClick="{{g.clear}}">{{lbl.clear_family}}</button></sc-if>
+</div></div></sc-for>
+</div>
+<div class="fp-foot"><button type="button" class="btn btn-line" onClick="{{cancelF}}">{{lbl.cancel}}</button><button type="button" class="btn btn-red" aria-disabled="{{applyOff}}" onClick="{{applyF}}">{{applyLabel}}</button></div>
+</aside>
+<div class="tl-main" inert="{{bgInert}}">
+[[hg:if:not-cat_any]]<div class="cx-empty"><p class="cx-empty-t">[[hg:t:cat.empty.catalogue]]</p><div class="cx-empty-a"><a class="btn btn-line" href="PM-Cities.dc.html">[[hg:t:cat.see_cities]]</a></div></div>[[hg:endif]]
+<sc-if value="{{showEmpty}}" hint-placeholder-val="{{ false }}"><div class="cx-empty"><p class="cx-empty-t">{{emptyText}}</p><div class="cx-empty-a"><sc-for list="{{emptyActs}}" as="r"><button type="button" class="btn btn-line" onClick="{{r.go}}">{{r.label}}</button></sc-for></div></div></sc-if>
+<sc-if value="{{soonOnly}}" hint-placeholder-val="{{ false }}"><p class="cx-note cx-note-soft">{{soonOnlyText}}</p></sc-if>
+[[hg:if:cat_available]]<div class="cx-sec" hidden="{{hideAv}}"><h3 class="cx-sec-h"><span>[[hg:t:filter.available_now]]</span><span class="cx-sec-n">{{nAv}}</span></h3>
+<ul class="lc-grid cx-grid">[[hg:catalogue section=available]]</ul>
+<sc-if value="{{moreAv}}" hint-placeholder-val="{{ false }}"><button type="button" class="btn btn-line cx-more" onClick="{{showMoreAv}}">{{moreAvLabel}}</button></sc-if></div>[[hg:endif]]
+[[hg:if:cat_paused]]<div class="cx-sec" hidden="{{hidePaused}}"><h3 class="cx-sec-h"><span>[[hg:t:status.temporarily_unavailable]]</span><span class="cx-sec-n">{{nPaused}}</span></h3>
+<ul class="lc-grid cx-grid">[[hg:catalogue section=paused]]</ul>
+<sc-if value="{{morePaused}}" hint-placeholder-val="{{ false }}"><button type="button" class="btn btn-line cx-more" onClick="{{showMorePaused}}">{{morePausedLabel}}</button></sc-if></div>[[hg:endif]]
+[[hg:if:cat_soon]]<div class="cx-sec cx-sec-soon" hidden="{{hideSoon}}"><h3 class="cx-sec-h"><span>[[hg:t:status.coming_soon]]</span><span class="cx-sec-n">{{nSoon}}</span></h3>
+<ul class="lc-grid cx-grid">[[hg:catalogue section=soon]]</ul>
+<sc-if value="{{moreSoon}}" hint-placeholder-val="{{ false }}"><button type="button" class="btn btn-line cx-more" onClick="{{showMoreSoon}}">{{moreSoonLabel}}</button></sc-if></div>[[hg:endif]]
+</div>
+</div>
+</div>
+</section>
+
+<section id="get-app" class="getapp" inert="{{bgInert}}" aria-labelledby="dl-h">
+<div class="wrap getapp-in">
+<span class="getapp-icon"><img src="/_blob/772d5becbd8ed4de3e480e780a5aaabc" alt=""></span>
+<h2 id="dl-h" class="serif getapp-h">Download the Hermit Guide app</h2>
+<div class="getapp-btns"><a class="sbadge" href="#app-store"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"></rect><path d="M10.5 18.5h3"></path></svg><span><small>Download on the</small><b>App Store</b></span></a><a class="sbadge" href="#google-play"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 3v18l14.5-9z"></path></svg><span><small>GET IT ON</small><b>Google Play</b></span></a></div>
+</div>
+</section>
+</main>
+<div class="cx-inert" inert="{{bgInert}}">[[hg:footer]]</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"askPlanned": {"editor": "boolean", "default": false, "section": "Content"}, "showReviews": {"editor": "boolean", "default": false, "section": "Content"}, "oneFont": {"editor": "boolean", "default": false, "section": "Typography"}, "$preview": {"width": 1440, "height": 3400}}'>
+[[hg:js:component name=catalogue/text.js]]
+[[hg:js:catalogue]]
+[[hg:js:component name=catalogue/catalogue.js]]
+[[hg:js:search_index v=2]]
+[[hg:js:search v=2]]
+[[hg:js:component name=catalogue/tours-page.js]]
+[[hg:js:nav]]
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    HG_NAV.init(this);
+    this.state = { menuOpen: false, q: '', focus: false };
+    HG_TOURS.init(this);
+  }
+  renderVals() {
+    return {
+      ...HG_NAV.vals(this),
+      ...HG_SEARCH.vals(this),
+      ...HG_TOURS.vals(this),
+      askPlanned: !!this.props.askPlanned, pmCls: this.props.oneFont ? 'pm one-font' : 'pm',
+      showReviews: !!this.props.showReviews
+    };
+  }
+}
+</script>
+</body>
+</html>

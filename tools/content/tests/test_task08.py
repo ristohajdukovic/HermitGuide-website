@@ -121,7 +121,10 @@ rr = Renderer(cat, _fmt.Formatter(cat.locales['locales'], cat.currencies, cat.la
 tour_facts = [rr.tour_view(IV, 'start'), rr.tour_view(IV, 'end'), rr.tour_view(IV, 'duration_modes')] + ([rr.L(IV['practical']['tickets'])] if (IV.get('practical') or {}).get('tickets') else [])
 check('real Vienna (08.1): no tour start, end, duration modes or ticket facts on the destination page; no plan section',
       not any(x and x in body(V) for x in tour_facts) and 'id="plan-tour"' not in V and 'id="plan"' not in V, [x for x in tour_facts if x in body(V)])
-check('real Vienna (08.1): those facts remain on the tour page (start point, durations)', tour_facts[0] in body(P['PM-Tour-Imperial-Vienna']) and '1 h 30' in body(P['PM-Tour-Imperial-Vienna']))
+# Task 09: the tour page words the start point in its own components (practical information, FAQ), from the same stop record
+_st = cat.get('stop', IV['_stops'][0])
+check('real Vienna (08.1): those facts remain on the tour page (start point, durations)', (tour_facts[0] in body(P['PM-Tour-Imperial-Vienna'])
+      or (rr.L(_st['location']) in body(P['PM-Tour-Imperial-Vienna']) and rr.L(_st['access']) in body(P['PM-Tour-Imperial-Vienna']))) and '1 h 30' in body(P['PM-Tour-Imperial-Vienna']))
 check('real Vienna: FAQ, final action to the filtered catalogue, no duplicate download band',
       'id="faq"' in V and 'id="get-app"' not in V and 'class="ft3-dl"' in V and V.count('href="PM-Tours.dc.html?city=vienna"') == 2)
 claims = ['ask your guide anything', 'a guide you can ask', 'free audio guide', 'best self-guided', 'start where you like', 'questions to the guide.',

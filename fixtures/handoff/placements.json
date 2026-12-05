@@ -1,0 +1,7 @@
+{
+  "_doc": "Handoff demonstration: only the tour page is rendered; no placements.",
+  "footer.tours": {
+    "kind": "tour",
+    "ids": []
+  }
+}

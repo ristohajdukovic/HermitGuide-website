@@ -8,7 +8,9 @@
       "de": "Harbour Gate"
     },
     "coordinates": {
-      "status": "unknown"
+      "status": "provisional",
+      "lat": -48.5,
+      "lng": -38.2
     },
     "street": {
       "en": "Harbour Gate Square",
@@ -36,7 +38,9 @@
       "de": "Lighthouse Steps"
     },
     "coordinates": {
-      "status": "unknown"
+      "status": "provisional",
+      "lat": -48.4985,
+      "lng": -38.1972
     },
     "name_in_sentence": {
       "en": "the Lighthouse Steps",
@@ -52,7 +56,9 @@
       "de": "Rope Walk"
     },
     "coordinates": {
-      "status": "unknown"
+      "status": "provisional",
+      "lat": -48.4968,
+      "lng": -38.195
     }
   },
   {
@@ -64,7 +70,9 @@
       "de": "Customs House"
     },
     "coordinates": {
-      "status": "unknown"
+      "status": "provisional",
+      "lat": -48.496,
+      "lng": -38.1918
     }
   },
   {
@@ -76,7 +84,9 @@
       "de": "Fish Market"
     },
     "coordinates": {
-      "status": "unknown"
+      "status": "provisional",
+      "lat": -48.4975,
+      "lng": -38.1892
     }
   },
   {
@@ -88,7 +98,9 @@
       "de": "Old Mint"
     },
     "coordinates": {
-      "status": "unknown"
+      "status": "provisional",
+      "lat": -48.4986,
+      "lng": -38.188
     }
   },
   {
@@ -100,7 +112,9 @@
       "de": "Clock Tower"
     },
     "coordinates": {
-      "status": "unknown"
+      "status": "provisional",
+      "lat": -48.4996,
+      "lng": -38.1866
     }
   },
   {
@@ -112,7 +126,9 @@
       "de": "Lantern Lane"
     },
     "coordinates": {
-      "status": "unknown"
+      "status": "provisional",
+      "lat": -48.5012,
+      "lng": -38.185
     },
     "location": {
       "en": "in Lantern Lane",
@@ -152,7 +168,9 @@
       "de": "Net Lofts"
     },
     "coordinates": {
-      "status": "unknown"
+      "status": "provisional",
+      "lat": -48.4972,
+      "lng": -38.199
     }
   },
   {
@@ -162,6 +180,400 @@
     "name": {
       "en": "Signal Hill",
       "de": "Signal Hill"
+    },
+    "coordinates": {
+      "status": "provisional",
+      "lat": -48.4948,
+      "lng": -38.193
+    }
+  },
+  {
+    "fixture": true,
+    "id": "ls-shore-gate",
+    "destination": "port-aster",
+    "name": {
+      "en": "Shore Gate",
+      "de": "Shore Gate (DE)"
+    },
+    "coordinates": {
+      "status": "unknown"
+    },
+    "location": {
+      "en": "at the fictional Shore Gate",
+      "de": "am fiktiven Shore Gate"
+    },
+    "access": {
+      "en": "next to the fictional tram stop",
+      "de": "neben der fiktiven Tramhaltestelle"
+    }
+  },
+  {
+    "fixture": true,
+    "id": "ls-tide-clock",
+    "destination": "port-aster",
+    "name": {
+      "en": "Tide Clock",
+      "de": "Tide Clock (DE)"
+    },
+    "coordinates": {
+      "status": "unknown"
+    }
+  },
+  {
+    "fixture": true,
+    "id": "ls-kelp-steps",
+    "destination": "port-aster",
+    "name": {
+      "en": "Kelp Steps",
+      "de": "Kelp Steps (DE)"
+    },
+    "coordinates": {
+      "status": "unknown"
+    }
+  },
+  {
+    "fixture": true,
+    "id": "ls-ferry-ramp",
+    "destination": "port-aster",
+    "name": {
+      "en": "Ferry Ramp",
+      "de": "Ferry Ramp (DE)"
+    },
+    "coordinates": {
+      "status": "unknown"
+    }
+  },
+  {
+    "fixture": true,
+    "id": "ls-gull-rock",
+    "destination": "port-aster",
+    "name": {
+      "en": "Gull Rock",
+      "de": "Gull Rock (DE)"
+    },
+    "coordinates": {
+      "status": "unknown"
+    }
+  },
+  {
+    "fixture": true,
+    "id": "ls-net-menders-row",
+    "destination": "port-aster",
+    "name": {
+      "en": "Net Menders Row",
+      "de": "Net Menders Row (DE)"
+    },
+    "coordinates": {
+      "status": "unknown"
+    }
+  },
+  {
+    "fixture": true,
+    "id": "ls-tar-house",
+    "destination": "port-aster",
+    "name": {
+      "en": "Tar House",
+      "de": "Tar House (DE)"
+    },
+    "coordinates": {
+      "status": "unknown"
+    }
+  },
+  {
+    "fixture": true,
+    "id": "ls-sand-chapel",
+    "destination": "port-aster",
+    "name": {
+      "en": "Sand Chapel",
+      "de": "Sand Chapel (DE)"
+    },
+    "coordinates": {
+      "status": "unknown"
+    }
+  },
+  {
+    "fixture": true,
+    "id": "ls-driftwood-hall",
+    "destination": "port-aster",
+    "name": {
+      "en": "Driftwood Hall",
+      "de": "Driftwood Hall (DE)"
+    },
+    "coordinates": {
+      "status": "unknown"
+    }
+  },
+  {
+    "fixture": true,
+    "id": "ls-salt-pans",
+    "destination": "port-aster",
+    "name": {
+      "en": "Salt Pans",
+      "de": "Salt Pans (DE)"
+    },
+    "coordinates": {
+      "status": "unknown"
+    }
+  },
+  {
+    "fixture": true,
+    "id": "ls-weigh-bridge",
+    "destination": "port-aster",
+    "name": {
+      "en": "Weigh Bridge",
+      "de": "Weigh Bridge (DE)"
+    },
+    "coordinates": {
+      "status": "unknown"
+    }
+  },
+  {
+    "fixture": true,
+    "id": "ls-oyster-beds",
+    "destination": "port-aster",
+    "name": {
+      "en": "Oyster Beds",
+      "de": "Oyster Beds (DE)"
+    },
+    "coordinates": {
+      "status": "unknown"
+    }
+  },
+  {
+    "fixture": true,
+    "id": "ls-rope-store",
+    "destination": "port-aster",
+    "name": {
+      "en": "Rope Store",
+      "de": "Rope Store (DE)"
+    },
+    "coordinates": {
+      "status": "unknown"
+    }
+  },
+  {
+    "fixture": true,
+    "id": "ls-pilot-house",
+    "destination": "port-aster",
+    "name": {
+      "en": "Pilot House",
+      "de": "Pilot House (DE)"
+    },
+    "coordinates": {
+      "status": "unknown"
+    }
+  },
+  {
+    "fixture": true,
+    "id": "ls-shell-garden",
+    "destination": "port-aster",
+    "name": {
+      "en": "Shell Garden",
+      "de": "Shell Garden (DE)"
+    },
+    "coordinates": {
+      "status": "unknown"
+    }
+  },
+  {
+    "fixture": true,
+    "id": "ls-old-breakwater",
+    "destination": "port-aster",
+    "name": {
+      "en": "Old Breakwater",
+      "de": "Old Breakwater (DE)"
+    },
+    "coordinates": {
+      "status": "unknown"
+    }
+  },
+  {
+    "fixture": true,
+    "id": "ls-mussel-quay",
+    "destination": "port-aster",
+    "name": {
+      "en": "Mussel Quay",
+      "de": "Mussel Quay (DE)"
+    },
+    "coordinates": {
+      "status": "unknown"
+    }
+  },
+  {
+    "fixture": true,
+    "id": "ls-storm-bell",
+    "destination": "port-aster",
+    "name": {
+      "en": "Storm Bell",
+      "de": "Storm Bell (DE)"
+    },
+    "coordinates": {
+      "status": "unknown"
+    }
+  },
+  {
+    "fixture": true,
+    "id": "ls-lamp-room",
+    "destination": "port-aster",
+    "name": {
+      "en": "Lamp Room",
+      "de": "Lamp Room (DE)"
+    },
+    "coordinates": {
+      "status": "unknown"
+    }
+  },
+  {
+    "fixture": true,
+    "id": "ls-boat-shed",
+    "destination": "port-aster",
+    "name": {
+      "en": "Boat Shed",
+      "de": "Boat Shed (DE)"
+    },
+    "coordinates": {
+      "status": "unknown"
+    }
+  },
+  {
+    "fixture": true,
+    "id": "ls-sail-loft-lane",
+    "destination": "port-aster",
+    "name": {
+      "en": "Sail Loft Lane",
+      "de": "Sail Loft Lane (DE)"
+    },
+    "coordinates": {
+      "status": "unknown"
+    }
+  },
+  {
+    "fixture": true,
+    "id": "ls-herring-yard",
+    "destination": "port-aster",
+    "name": {
+      "en": "Herring Yard",
+      "de": "Herring Yard (DE)"
+    },
+    "coordinates": {
+      "status": "unknown"
+    }
+  },
+  {
+    "fixture": true,
+    "id": "ls-signal-post",
+    "destination": "port-aster",
+    "name": {
+      "en": "Signal Post",
+      "de": "Signal Post (DE)"
+    },
+    "coordinates": {
+      "status": "unknown"
+    }
+  },
+  {
+    "fixture": true,
+    "id": "ls-watch-tower",
+    "destination": "port-aster",
+    "name": {
+      "en": "Watch Tower",
+      "de": "Watch Tower (DE)"
+    },
+    "coordinates": {
+      "status": "unknown"
+    }
+  },
+  {
+    "fixture": true,
+    "id": "ls-dune-path",
+    "destination": "port-aster",
+    "name": {
+      "en": "Dune Path",
+      "de": "Dune Path (DE)"
+    },
+    "coordinates": {
+      "status": "unknown"
+    }
+  },
+  {
+    "fixture": true,
+    "id": "ls-coastguard-hut",
+    "destination": "port-aster",
+    "name": {
+      "en": "Coastguard Hut",
+      "de": "Coastguard Hut (DE)"
+    },
+    "coordinates": {
+      "status": "unknown"
+    }
+  },
+  {
+    "fixture": true,
+    "id": "ls-smoke-house",
+    "destination": "port-aster",
+    "name": {
+      "en": "Smoke House",
+      "de": "Smoke House (DE)"
+    },
+    "coordinates": {
+      "status": "unknown"
+    }
+  },
+  {
+    "fixture": true,
+    "id": "ls-anchor-square",
+    "destination": "port-aster",
+    "name": {
+      "en": "Anchor Square",
+      "de": "Anchor Square (DE)"
+    },
+    "coordinates": {
+      "status": "unknown"
+    }
+  },
+  {
+    "fixture": true,
+    "id": "ls-long-pier",
+    "destination": "port-aster",
+    "name": {
+      "en": "Long Pier",
+      "de": "Long Pier (DE)"
+    },
+    "coordinates": {
+      "status": "unknown"
+    }
+  },
+  {
+    "fixture": true,
+    "id": "ls-harbour-steps",
+    "destination": "port-aster",
+    "name": {
+      "en": "Harbour Steps",
+      "de": "Harbour Steps (DE)"
+    },
+    "coordinates": {
+      "status": "unknown"
+    }
+  },
+  {
+    "fixture": true,
+    "id": "ls-low-tide-marker",
+    "destination": "port-aster",
+    "name": {
+      "en": "Low Tide Marker",
+      "de": "Low Tide Marker (DE)"
+    },
+    "coordinates": {
+      "status": "unknown"
+    }
+  },
+  {
+    "fixture": true,
+    "id": "ls-crab-ladder",
+    "destination": "port-aster",
+    "name": {
+      "en": "Crab Ladder",
+      "de": "Crab Ladder (DE)"
     },
     "coordinates": {
       "status": "unknown"

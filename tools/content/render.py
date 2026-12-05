@@ -8,6 +8,8 @@ from urllib.parse import quote
 import html, json, random, re
 from pathlib import Path
 
+from tour_page import TourPage
+
 DIRECTIVE = re.compile(r'\[\[hg:([\w.:-]+)((?:\s+[\w-]+=[^\s\]]+)*)\s*\]\]')
 TOKEN = re.compile(r'(?<!\{)\{([a-z][\w.:|-]*)\}(?!\})')
 
@@ -43,7 +45,7 @@ CANCEL = ('<svg class="cancel" width="96" height="96" viewBox="0 0 100 100" aria
 COMPONENTS = None   # src/components (or the preview's overlay): set by generate.py next to the templates
 
 
-class Renderer:
+class Renderer(TourPage):
     def __init__(self, cat, fmt, loc, page=None):
         self.cat, self.f, self.loc = cat, fmt, loc
         self.page = page or {}          # {'kind': 'tour'|'destination'|'static', 'rec': record, 'name': canvas name}
@@ -155,10 +157,12 @@ class Renderer:
         if field == 'stops_label':
             return self.ui('count.stops', n=t['_counts']['stops'])
         if field == 'duration_range':
-            m = [x['experience_minutes'] for x in t['durations']['modes']]
+            m = self.tp_minutes(t)
             return f.minutes_range(min(m), max(m), loc)
         if field == 'duration_modes':
-            return ' · '.join(f'{self.ui("mode." + x["id"])} {f.minutes(x["experience_minutes"], loc)}' for x in t['durations']['modes'])
+            if not all(x.get('experience_minutes') for x in t['durations']['modes']):
+                return f.minutes(t['durations']['experience_minutes'], loc)
+            return ' · '.join(f'{self.tp_mode_name(x)} {f.minutes(x["experience_minutes"], loc)}' for x in t['durations']['modes'])
         if field == 'distance':
             return f.distance(t['distance']['metres'], loc)
         com = t['commercial']
@@ -224,14 +228,14 @@ class Renderer:
         return self.cat.get('stop', (entries[-1] if last else entries[0])['stop'])
 
     def shown(self, v):
-        return isinstance(v, dict) and v.get('status') in ('confirmed', 'provisional')
+        return isinstance(v, dict) and v.get('status') in self.cat.shown_states     # + proposed in the handoff demo only
 
     def has_preview(self, t):
         return self.shown(t.get('preview')) and t['preview'].get('stops', 0) > 0
 
     def known(self, t, key):
         v = t.get(key) or {}
-        return v.get('status') in ('confirmed', 'provisional')
+        return v.get('status') in self.cat.shown_states
 
     def href(self, kind, rid, anchor=''):
         return self.links[(kind, rid)] + anchor
@@ -909,7 +913,7 @@ class Renderer:
         def balanced(t):
             if not self.known(t, 'durations'):
                 return None
-            modes = {m['id']: m['experience_minutes'] for m in t['durations']['modes']}
+            modes = {m['id']: m.get('experience_minutes') or t['durations']['experience_minutes'] for m in t['durations']['modes']}
             return modes.get('balanced', list(modes.values())[len(modes) // 2])
 
         def in_bucket(m, b):
@@ -944,7 +948,7 @@ class Renderer:
         used = {th for r in rows for th in r['th']}
         opts['th'] = [(th['id'], self.L(th['name']), True) for th in cat.themes if th['id'] in used]
         opts['av'] = [('now', self.ui('filter.available_now'), True), ('soon', self.ui('status.coming_soon'), True)]
-        any_mode = lambda b: any(in_bucket(m['experience_minutes'], b) for t in tours if self.known(t, 'durations') for m in t['durations']['modes'])
+        any_mode = lambda b: any(in_bucket(m.get('experience_minutes') or t['durations']['experience_minutes'], b) for t in tours if self.known(t, 'durations') for m in t['durations']['modes'])
         opts['du'] = [(b['id'], self.ui(b['label']), any_mode(b)) for b in buckets]
         pr_opts = []
         for p in prices:
@@ -1050,7 +1054,7 @@ class Renderer:
             L(t['search_keywords']) if t.get('search_keywords') else '', L(d['search_keywords']) if d.get('search_keywords') else ''] if x)
         return {'id': t['id'], 'slug': t['slug'], 'i': i, 'av': t['availability'], 'ord': i, 'title': L(t['title']),
                 'country': d['country'], 'city': d['slug'], 'themes': list(t['themes']),
-                'modes': [[m['id'], m['experience_minutes']] for m in t['durations']['modes']] if self.known(t, 'durations') else [],
+                'modes': [[m['id'], m.get('experience_minutes') or t['durations']['experience_minutes']] for m in t['durations']['modes']] if self.known(t, 'durations') else [],
                 'langs': list(t['narration']['languages']) if self.shown(t['narration']) else [],
                 'price': price, 'preview': bool(self.has_preview(t)), 'page': bool(t['_page']), 'text': text}
 
@@ -1078,6 +1082,10 @@ class Renderer:
                    'digits': f.currencies[c]['minor_digits'],
                    'bands': self.cat_bands(c)} for c in currencies}
         mode_names = {m: self.ui('mode.' + m) for m in sorted({m for r in rows for m, _ in r['modes']}) if 'mode.' + m in cat.ui}
+        for t in self.cat_tours():         # Task 09: a mode with its own name (not short / balanced / full)
+            for m in ((t.get('durations') or {}).get('modes') or []) if self.known(t, 'durations') else []:
+                if m.get('label'):
+                    mode_names.setdefault(m['id'], self.tp_mode_name(m))
         labels = {k: self.ui('cat.' + k) for k in (
             'results.one', 'results.other', 'available', 'soon', 'paused', 'none', 'search_for', 'chip.remove', 'chip.search', 'chip.sort',
             'clear_all', 'clear_family', 'empty.catalogue', 'empty.search', 'empty.filters', 'invalid', 'conflict',
@@ -1286,6 +1294,12 @@ class Renderer:
         t = self.demo_tour()
         demo = (t.get('demo') or {}).get('sentences')     # a tour without a narration sample shows no phone preview
         return f'const SENT = {js(self.L(demo) if demo else [])};'
+
+    def js_tour_context(self):
+        """Task 09: the get-app page names the tour a visitor came from (?tour=<website slug>), from this list only."""
+        tours = {t['slug']: {'title': self.L(t['title']), 'href': self.href('tour', t['id'])}
+                 for t in self.cat.tours if t.get('_page') and t['availability'] == 'available'}
+        return 'const TOUR_CTX = ' + js({'tours': tours, 'l': {'context': self.ui('tp.ga.context'), 'back': self.ui('tp.ga.back')}}) + ';'
 
     def js_text(self, key):
         t = self.demo_tour()
@@ -1587,6 +1601,10 @@ class Renderer:
             if part == 'tours_lead':
                 return self.directive('tours_lead', {})
             raise KeyError(f'unknown destination part {part!r}')
+        if name.startswith('tp:'):                        # Task 09 tour page parts (tour_page.py)
+            return self.tp_directive(name[3:], args, p)
+        if name == 'js:tour_context':                    # Task 09: get-app page context from ?tour=<website slug>
+            return self.js_tour_context()
         if name == 'board':
             return self.board_v2() if args.get('v') == '2' else self.board()
         if name == 'phone':
@@ -1693,6 +1711,8 @@ class Renderer:
             return bool(self.featured_tours('home.featured'))
         if name == 'themes':           # Home "Explore by interest": only with enough published inventory
             return bool(self.interest_themes())
+        if name.startswith('tp_'):                      # Task 09 tour page sections
+            return self.tp_condition(name[3:], p)
         if name.startswith('dest_'):                    # Task 08 destination page sections
             part = name[5:]
             if part == 'tours':

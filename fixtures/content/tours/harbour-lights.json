@@ -206,6 +206,10 @@
         "extra_minutes": {
           "status": "proposed",
           "value": 12
+        },
+        "summary": {
+          "en": "Fictional: a loop down to the net lofts and back.",
+          "de": "Fiktiv: eine Runde zu den Netzböden und zurück."
         }
       },
       {
@@ -254,12 +258,125 @@
           "status": "unknown"
         }
       }
-    ]
+    ],
+    "geometry": {
+      "status": "provisional",
+      "core": [
+        [
+          -48.5,
+          -38.2
+        ],
+        [
+          -48.4993,
+          -38.199
+        ],
+        [
+          -48.4985,
+          -38.1972
+        ],
+        [
+          -48.4975,
+          -38.1965
+        ],
+        [
+          -48.4968,
+          -38.195
+        ],
+        [
+          -48.496,
+          -38.1918
+        ],
+        [
+          -48.4966,
+          -38.1905
+        ],
+        [
+          -48.4975,
+          -38.1892
+        ],
+        [
+          -48.4986,
+          -38.188
+        ],
+        [
+          -48.4996,
+          -38.1866
+        ],
+        [
+          -48.5004,
+          -38.186
+        ],
+        [
+          -48.5012,
+          -38.185
+        ]
+      ],
+      "branches": {
+        "lantern-cellars": [
+          [
+            -48.4985,
+            -38.1972
+          ],
+          [
+            -48.4978,
+            -38.1985
+          ],
+          [
+            -48.4972,
+            -38.199
+          ],
+          [
+            -48.4982,
+            -38.1978
+          ],
+          [
+            -48.4985,
+            -38.1972
+          ]
+        ],
+        "sail-loft": [
+          [
+            -48.4975,
+            -38.1892
+          ],
+          [
+            -48.497,
+            -38.1872
+          ],
+          [
+            -48.4996,
+            -38.1866
+          ]
+        ],
+        "signal-hill": [
+          [
+            -48.4968,
+            -38.195
+          ],
+          [
+            -48.4948,
+            -38.193
+          ],
+          [
+            -48.4975,
+            -38.1892
+          ]
+        ]
+      }
+    }
   },
   "practical": {
     "end_note": {
       "en": "the last fictional stop",
       "de": "die letzte fiktive Station"
+    },
+    "setting": {
+      "en": "Outdoors (fictional).",
+      "de": "Draußen (fiktiv)."
+    },
+    "steps": {
+      "en": "Fictional: the Lighthouse Steps have 40 steps.",
+      "de": "Fiktiv: Die Leuchtturmtreppe hat 40 Stufen."
     }
   },
   "seo_description": {

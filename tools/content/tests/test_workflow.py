@@ -171,7 +171,9 @@ def main():
     check('new title in catalogue, search, tour page, filters', a2.count('Kiyora Lantern Market') >= 4 and any(r['name'] == 'Kiyora Lantern Market' for r in index(src2, 'PM-Tours', 'TOUR_F')))
     check('old price gone, new price everywhere', '¥980' not in a2 and '¥1,100' in page(src2, 'PM-Tour-Kiyora-Night-Market') and '¥1,100' in page(src2, 'PM-Tours'))
     check('German price format (amount before symbol)', '1.100\u00a0¥' in page(src2, 'PM-Tour-Kiyora-Night-Market', 'de'))
-    check('availability shown on the tour page', 'aria-disabled="true">Temporarily unavailable</span>' in page(src2, 'PM-Tour-Kiyora-Night-Market'))
+    tp2 = page(src2, 'PM-Tour-Kiyora-Night-Market')      # Task 09: the purchase ticket states it, without a purchase action
+    check('availability shown on the tour page', 'aria-disabled="true">Temporarily unavailable</span>' in tp2
+          or ('tp-buy-k">Temporarily unavailable</h2>' in tp2 and 'data-tp-cta' not in tp2))
     check('availability counts updated', opt(src1, 'Available now')[0] - 1 == opt(src2, 'Available now')[0])
     de_rows = lambda src: sum('de' in r['la'] for r in index(src, 'PM-Tours', 'TOUR_F'))
     check('German narration filter matches one more tour', de_rows(src2) == de_rows(src1) + 1, f'{de_rows(src1)} → {de_rows(src2)}')
@@ -204,7 +206,11 @@ def main():
           '/tours/elmbridge-retired-walk/ /tours/elm-avenue/ 301' in (site3 / '_redirects').read_text()
           and '/de/tours/elmbridge-retired-walk/ /de/tours/elm-avenue/ 301' in (site3 / '_redirects').read_text())
     check('destination page kept after its only available tour is archived', page(src3, 'PM-City-Kiyora') is not None)
-    check('related content: no related-tours component exists yet (nothing to update)', 'related' not in TEMPLATES.joinpath('tour.dc.html').read_text())
+    if 'tp:related' in TEMPLATES.joinpath('tour.dc.html').read_text():    # Task 09: related tours follow the records
+        rel = [p for p in (page(src2, n) for n in ('PM-Tour-Kiyora-Gardens', 'PM-Tour-Kiyora-Temple-Steps')) if p]
+        check('related content: the paused tour is no longer offered as a related tour', rel and all('Kiyora Lantern Market' not in (re.search(r'id="related".*?</section>', x, re.S) or [''])[0] for x in rel))
+    else:
+        check('related content: no related-tours component exists yet (nothing to update)', 'related' not in TEMPLATES.joinpath('tour.dc.html').read_text())
 
     if keep:
         shutil.rmtree(keep, ignore_errors=True)

@@ -1,0 +1,363 @@
+PASS A1 en 320x640: steps activate in order 1-4 while scrolling forward
+PASS A2 en 320x640: an activated step's heading is visible, not under the pinned art
+PASS A3 en 320x640: route progress marks the active step
+PASS A4 en 320x640: reverse scrolling runs the steps back 4-1
+PASS A5 en 320x640: rapid scrolling past and back settles on the scroll position
+PASS A6 en 320x640: a settled scene costs no frames
+PASS A7 en 320x640: no horizontal overflow; no layout shift
+PASS A1 en 360x640: steps activate in order 1-4 while scrolling forward
+PASS A2 en 360x640: an activated step's heading is visible, not under the pinned art
+PASS A3 en 360x640: route progress marks the active step
+PASS A4 en 360x640: reverse scrolling runs the steps back 4-1
+PASS A5 en 360x640: rapid scrolling past and back settles on the scroll position
+PASS A6 en 360x640: a settled scene costs no frames
+PASS A7 en 360x640: no horizontal overflow; no layout shift
+PASS A1 en 390x844: steps activate in order 1-4 while scrolling forward
+PASS A2 en 390x844: an activated step's heading is visible, not under the pinned art
+PASS A3 en 390x844: route progress marks the active step
+PASS A4 en 390x844: reverse scrolling runs the steps back 4-1
+PASS A5 en 390x844: rapid scrolling past and back settles on the scroll position
+PASS A6 en 390x844: a settled scene costs no frames
+PASS A7 en 390x844: no horizontal overflow; no layout shift
+PASS A1 en 430x932: steps activate in order 1-4 while scrolling forward
+PASS A2 en 430x932: an activated step's heading is visible, not under the pinned art
+PASS A3 en 430x932: route progress marks the active step
+PASS A4 en 430x932: reverse scrolling runs the steps back 4-1
+PASS A5 en 430x932: rapid scrolling past and back settles on the scroll position
+PASS A6 en 430x932: a settled scene costs no frames
+PASS A7 en 430x932: no horizontal overflow; no layout shift
+PASS A1 en 560x900: steps activate in order 1-4 while scrolling forward
+PASS A2 en 560x900: an activated step's heading is visible, not under the pinned art
+PASS A3 en 560x900: route progress marks the active step
+PASS A4 en 560x900: reverse scrolling runs the steps back 4-1
+PASS A5 en 560x900: rapid scrolling past and back settles on the scroll position
+PASS A6 en 560x900: a settled scene costs no frames
+PASS A7 en 560x900: no horizontal overflow; no layout shift
+PASS A1 en 561x900: steps activate in order 1-4 while scrolling forward
+PASS A2 en 561x900: an activated step's heading is visible, not under the pinned art
+PASS A3 en 561x900: route progress marks the active step
+PASS A4 en 561x900: reverse scrolling runs the steps back 4-1
+PASS A5 en 561x900: rapid scrolling past and back settles on the scroll position
+PASS A6 en 561x900: a settled scene costs no frames
+PASS A7 en 561x900: no horizontal overflow; no layout shift
+PASS A1 en 720x900: steps activate in order 1-4 while scrolling forward
+PASS A2 en 720x900: an activated step's heading is visible, not under the pinned art
+PASS A3 en 720x900: route progress marks the active step
+PASS A4 en 720x900: reverse scrolling runs the steps back 4-1
+PASS A5 en 720x900: rapid scrolling past and back settles on the scroll position
+PASS A6 en 720x900: a settled scene costs no frames
+PASS A7 en 720x900: no horizontal overflow; no layout shift
+PASS A1 en 721x900: steps activate in order 1-4 while scrolling forward
+PASS A2 en 721x900: an activated step's heading is visible, not under the pinned art
+PASS A3 en 721x900: route progress marks the active step
+PASS A4 en 721x900: reverse scrolling runs the steps back 4-1
+PASS A5 en 721x900: rapid scrolling past and back settles on the scroll position
+PASS A6 en 721x900: a settled scene costs no frames
+PASS A7 en 721x900: no horizontal overflow; no layout shift
+PASS A1 en 768x1024: steps activate in order 1-4 while scrolling forward
+PASS A2 en 768x1024: an activated step's heading is visible, not under the pinned art
+PASS A3 en 768x1024: route progress marks the active step
+PASS A4 en 768x1024: reverse scrolling runs the steps back 4-1
+PASS A5 en 768x1024: rapid scrolling past and back settles on the scroll position
+PASS A6 en 768x1024: a settled scene costs no frames
+PASS A7 en 768x1024: no horizontal overflow; no layout shift
+PASS A1 en 980x900: steps activate in order 1-4 while scrolling forward
+PASS A2 en 980x900: an activated step's heading is visible, not under the pinned art
+PASS A3 en 980x900: route progress marks the active step
+PASS A4 en 980x900: reverse scrolling runs the steps back 4-1
+PASS A5 en 980x900: rapid scrolling past and back settles on the scroll position
+PASS A6 en 980x900: a settled scene costs no frames
+PASS A7 en 980x900: no horizontal overflow; no layout shift
+PASS A1 en 981x900: steps activate in order 1-4 while scrolling forward
+PASS A2 en 981x900: an activated step's heading is visible, not under the pinned art
+PASS A3 en 981x900: route progress marks the active step
+PASS A4 en 981x900: reverse scrolling runs the steps back 4-1
+PASS A5 en 981x900: rapid scrolling past and back settles on the scroll position
+PASS A6 en 981x900: a settled scene costs no frames
+PASS A7 en 981x900: no horizontal overflow; no layout shift
+PASS A1 en 1180x800: steps activate in order 1-4 while scrolling forward
+PASS A2 en 1180x800: an activated step's heading is visible, not under the pinned art
+PASS A3 en 1180x800: route progress marks the active step
+PASS A4 en 1180x800: reverse scrolling runs the steps back 4-1
+PASS A5 en 1180x800: rapid scrolling past and back settles on the scroll position
+PASS A6 en 1180x800: a settled scene costs no frames
+PASS A7 en 1180x800: no horizontal overflow; no layout shift
+PASS A1 en 1181x800: steps activate in order 1-4 while scrolling forward
+PASS A2 en 1181x800: an activated step's heading is visible, not under the pinned art
+PASS A3 en 1181x800: route progress marks the active step
+PASS A4 en 1181x800: reverse scrolling runs the steps back 4-1
+PASS A5 en 1181x800: rapid scrolling past and back settles on the scroll position
+PASS A6 en 1181x800: a settled scene costs no frames
+PASS A7 en 1181x800: no horizontal overflow; no layout shift
+PASS A1 en 1440x900: steps activate in order 1-4 while scrolling forward
+PASS A2 en 1440x900: an activated step's heading is visible, not under the pinned art
+PASS A3 en 1440x900: route progress marks the active step
+PASS A4 en 1440x900: reverse scrolling runs the steps back 4-1
+PASS A5 en 1440x900: rapid scrolling past and back settles on the scroll position
+PASS A6 en 1440x900: a settled scene costs no frames
+PASS A7 en 1440x900: no horizontal overflow; no layout shift
+PASS A1 en 1440x700: steps activate in order 1-4 while scrolling forward
+PASS A2 en 1440x700: an activated step's heading is visible, not under the pinned art
+PASS A3 en 1440x700: route progress marks the active step
+PASS A4 en 1440x700: reverse scrolling runs the steps back 4-1
+PASS A5 en 1440x700: rapid scrolling past and back settles on the scroll position
+PASS A6 en 1440x700: a settled scene costs no frames
+PASS A7 en 1440x700: no horizontal overflow; no layout shift
+PASS A1 en 1920x1080: steps activate in order 1-4 while scrolling forward
+PASS A2 en 1920x1080: an activated step's heading is visible, not under the pinned art
+PASS A3 en 1920x1080: route progress marks the active step
+PASS A4 en 1920x1080: reverse scrolling runs the steps back 4-1
+PASS A5 en 1920x1080: rapid scrolling past and back settles on the scroll position
+PASS A6 en 1920x1080: a settled scene costs no frames
+PASS A7 en 1920x1080: no horizontal overflow; no layout shift
+PASS A1 en 2560x1440: steps activate in order 1-4 while scrolling forward
+PASS A2 en 2560x1440: an activated step's heading is visible, not under the pinned art
+PASS A3 en 2560x1440: route progress marks the active step
+PASS A4 en 2560x1440: reverse scrolling runs the steps back 4-1
+PASS A5 en 2560x1440: rapid scrolling past and back settles on the scroll position
+PASS A6 en 2560x1440: a settled scene costs no frames
+PASS A7 en 2560x1440: no horizontal overflow; no layout shift
+PASS A1 en 844x390: steps activate in order 1-4 while scrolling forward
+PASS A2 en 844x390: an activated step's heading is visible, not under the pinned art
+PASS A3 en 844x390: route progress marks the active step
+PASS A4 en 844x390: reverse scrolling runs the steps back 4-1
+PASS A5 en 844x390: rapid scrolling past and back settles on the scroll position
+PASS A6 en 844x390: a settled scene costs no frames
+PASS A7 en 844x390: no horizontal overflow; no layout shift
+PASS A1 en 667x375: steps activate in order 1-4 while scrolling forward
+PASS A2 en 667x375: an activated step's heading is visible, not under the pinned art
+PASS A3 en 667x375: route progress marks the active step
+PASS A4 en 667x375: reverse scrolling runs the steps back 4-1
+PASS A5 en 667x375: rapid scrolling past and back settles on the scroll position
+PASS A6 en 667x375: a settled scene costs no frames
+PASS A7 en 667x375: no horizontal overflow; no layout shift
+PASS A1 /de 320x640: steps activate in order 1-4 while scrolling forward
+PASS A2 /de 320x640: an activated step's heading is visible, not under the pinned art
+PASS A3 /de 320x640: route progress marks the active step
+PASS A4 /de 320x640: reverse scrolling runs the steps back 4-1
+PASS A5 /de 320x640: rapid scrolling past and back settles on the scroll position
+PASS A6 /de 320x640: a settled scene costs no frames
+PASS A7 /de 320x640: no horizontal overflow; no layout shift
+PASS A1 /de 360x640: steps activate in order 1-4 while scrolling forward
+PASS A2 /de 360x640: an activated step's heading is visible, not under the pinned art
+PASS A3 /de 360x640: route progress marks the active step
+PASS A4 /de 360x640: reverse scrolling runs the steps back 4-1
+PASS A5 /de 360x640: rapid scrolling past and back settles on the scroll position
+PASS A6 /de 360x640: a settled scene costs no frames
+PASS A7 /de 360x640: no horizontal overflow; no layout shift
+PASS A1 /de 390x844: steps activate in order 1-4 while scrolling forward
+PASS A2 /de 390x844: an activated step's heading is visible, not under the pinned art
+PASS A3 /de 390x844: route progress marks the active step
+PASS A4 /de 390x844: reverse scrolling runs the steps back 4-1
+PASS A5 /de 390x844: rapid scrolling past and back settles on the scroll position
+PASS A6 /de 390x844: a settled scene costs no frames
+PASS A7 /de 390x844: no horizontal overflow; no layout shift
+PASS A1 /de 430x932: steps activate in order 1-4 while scrolling forward
+PASS A2 /de 430x932: an activated step's heading is visible, not under the pinned art
+PASS A3 /de 430x932: route progress marks the active step
+PASS A4 /de 430x932: reverse scrolling runs the steps back 4-1
+PASS A5 /de 430x932: rapid scrolling past and back settles on the scroll position
+PASS A6 /de 430x932: a settled scene costs no frames
+PASS A7 /de 430x932: no horizontal overflow; no layout shift
+PASS A1 /de 560x900: steps activate in order 1-4 while scrolling forward
+PASS A2 /de 560x900: an activated step's heading is visible, not under the pinned art
+PASS A3 /de 560x900: route progress marks the active step
+PASS A4 /de 560x900: reverse scrolling runs the steps back 4-1
+PASS A5 /de 560x900: rapid scrolling past and back settles on the scroll position
+PASS A6 /de 560x900: a settled scene costs no frames
+PASS A7 /de 560x900: no horizontal overflow; no layout shift
+PASS A1 /de 561x900: steps activate in order 1-4 while scrolling forward
+PASS A2 /de 561x900: an activated step's heading is visible, not under the pinned art
+PASS A3 /de 561x900: route progress marks the active step
+PASS A4 /de 561x900: reverse scrolling runs the steps back 4-1
+PASS A5 /de 561x900: rapid scrolling past and back settles on the scroll position
+PASS A6 /de 561x900: a settled scene costs no frames
+PASS A7 /de 561x900: no horizontal overflow; no layout shift
+PASS A1 /de 720x900: steps activate in order 1-4 while scrolling forward
+PASS A2 /de 720x900: an activated step's heading is visible, not under the pinned art
+PASS A3 /de 720x900: route progress marks the active step
+PASS A4 /de 720x900: reverse scrolling runs the steps back 4-1
+PASS A5 /de 720x900: rapid scrolling past and back settles on the scroll position
+PASS A6 /de 720x900: a settled scene costs no frames
+PASS A7 /de 720x900: no horizontal overflow; no layout shift
+PASS A1 /de 721x900: steps activate in order 1-4 while scrolling forward
+PASS A2 /de 721x900: an activated step's heading is visible, not under the pinned art
+PASS A3 /de 721x900: route progress marks the active step
+PASS A4 /de 721x900: reverse scrolling runs the steps back 4-1
+PASS A5 /de 721x900: rapid scrolling past and back settles on the scroll position
+PASS A6 /de 721x900: a settled scene costs no frames
+PASS A7 /de 721x900: no horizontal overflow; no layout shift
+PASS A1 /de 768x1024: steps activate in order 1-4 while scrolling forward
+PASS A2 /de 768x1024: an activated step's heading is visible, not under the pinned art
+PASS A3 /de 768x1024: route progress marks the active step
+PASS A4 /de 768x1024: reverse scrolling runs the steps back 4-1
+PASS A5 /de 768x1024: rapid scrolling past and back settles on the scroll position
+PASS A6 /de 768x1024: a settled scene costs no frames
+PASS A7 /de 768x1024: no horizontal overflow; no layout shift
+PASS A1 /de 980x900: steps activate in order 1-4 while scrolling forward
+PASS A2 /de 980x900: an activated step's heading is visible, not under the pinned art
+PASS A3 /de 980x900: route progress marks the active step
+PASS A4 /de 980x900: reverse scrolling runs the steps back 4-1
+PASS A5 /de 980x900: rapid scrolling past and back settles on the scroll position
+PASS A6 /de 980x900: a settled scene costs no frames
+PASS A7 /de 980x900: no horizontal overflow; no layout shift
+PASS A1 /de 981x900: steps activate in order 1-4 while scrolling forward
+PASS A2 /de 981x900: an activated step's heading is visible, not under the pinned art
+PASS A3 /de 981x900: route progress marks the active step
+PASS A4 /de 981x900: reverse scrolling runs the steps back 4-1
+PASS A5 /de 981x900: rapid scrolling past and back settles on the scroll position
+PASS A6 /de 981x900: a settled scene costs no frames
+PASS A7 /de 981x900: no horizontal overflow; no layout shift
+PASS A1 /de 1180x800: steps activate in order 1-4 while scrolling forward
+PASS A2 /de 1180x800: an activated step's heading is visible, not under the pinned art
+PASS A3 /de 1180x800: route progress marks the active step
+PASS A4 /de 1180x800: reverse scrolling runs the steps back 4-1
+PASS A5 /de 1180x800: rapid scrolling past and back settles on the scroll position
+PASS A6 /de 1180x800: a settled scene costs no frames
+PASS A7 /de 1180x800: no horizontal overflow; no layout shift
+PASS A1 /de 1181x800: steps activate in order 1-4 while scrolling forward
+PASS A2 /de 1181x800: an activated step's heading is visible, not under the pinned art
+PASS A3 /de 1181x800: route progress marks the active step
+PASS A4 /de 1181x800: reverse scrolling runs the steps back 4-1
+PASS A5 /de 1181x800: rapid scrolling past and back settles on the scroll position
+PASS A6 /de 1181x800: a settled scene costs no frames
+PASS A7 /de 1181x800: no horizontal overflow; no layout shift
+PASS A1 /de 1440x900: steps activate in order 1-4 while scrolling forward
+PASS A2 /de 1440x900: an activated step's heading is visible, not under the pinned art
+PASS A3 /de 1440x900: route progress marks the active step
+PASS A4 /de 1440x900: reverse scrolling runs the steps back 4-1
+PASS A5 /de 1440x900: rapid scrolling past and back settles on the scroll position
+PASS A6 /de 1440x900: a settled scene costs no frames
+PASS A7 /de 1440x900: no horizontal overflow; no layout shift
+PASS A1 /de 1440x700: steps activate in order 1-4 while scrolling forward
+PASS A2 /de 1440x700: an activated step's heading is visible, not under the pinned art
+PASS A3 /de 1440x700: route progress marks the active step
+PASS A4 /de 1440x700: reverse scrolling runs the steps back 4-1
+PASS A5 /de 1440x700: rapid scrolling past and back settles on the scroll position
+PASS A6 /de 1440x700: a settled scene costs no frames
+PASS A7 /de 1440x700: no horizontal overflow; no layout shift
+PASS A1 /de 1920x1080: steps activate in order 1-4 while scrolling forward
+PASS A2 /de 1920x1080: an activated step's heading is visible, not under the pinned art
+PASS A3 /de 1920x1080: route progress marks the active step
+PASS A4 /de 1920x1080: reverse scrolling runs the steps back 4-1
+PASS A5 /de 1920x1080: rapid scrolling past and back settles on the scroll position
+PASS A6 /de 1920x1080: a settled scene costs no frames
+PASS A7 /de 1920x1080: no horizontal overflow; no layout shift
+PASS A1 /de 2560x1440: steps activate in order 1-4 while scrolling forward
+PASS A2 /de 2560x1440: an activated step's heading is visible, not under the pinned art
+PASS A3 /de 2560x1440: route progress marks the active step
+PASS A4 /de 2560x1440: reverse scrolling runs the steps back 4-1
+PASS A5 /de 2560x1440: rapid scrolling past and back settles on the scroll position
+PASS A6 /de 2560x1440: a settled scene costs no frames
+PASS A7 /de 2560x1440: no horizontal overflow; no layout shift
+PASS A1 /de 844x390: steps activate in order 1-4 while scrolling forward
+PASS A2 /de 844x390: an activated step's heading is visible, not under the pinned art
+PASS A3 /de 844x390: route progress marks the active step
+PASS A4 /de 844x390: reverse scrolling runs the steps back 4-1
+PASS A5 /de 844x390: rapid scrolling past and back settles on the scroll position
+PASS A6 /de 844x390: a settled scene costs no frames
+PASS A7 /de 844x390: no horizontal overflow; no layout shift
+PASS A1 /de 667x375: steps activate in order 1-4 while scrolling forward
+PASS A2 /de 667x375: an activated step's heading is visible, not under the pinned art
+PASS A3 /de 667x375: route progress marks the active step
+PASS A4 /de 667x375: reverse scrolling runs the steps back 4-1
+PASS A5 /de 667x375: rapid scrolling past and back settles on the scroll position
+PASS A6 /de 667x375: a settled scene costs no frames
+PASS A7 /de 667x375: no horizontal overflow; no layout shift
+PASS B1 reload inside the section: same scene as before
+PASS B2 browser back to the section: the scene matches the scroll position
+PASS B3 resize / orientation to 390x844: the scene re-measures and settles
+PASS B3 resize / orientation to 844x390: the scene re-measures and settles
+PASS B3 resize / orientation to 1180x800: the scene re-measures and settles
+PASS B3 resize / orientation to 1440x900: the scene re-measures and settles
+PASS B4 reduced motion switched on while open: the step shows its still at once, no walk cycle
+PASS B5 scrolling through the walk never moves focus
+PASS B6 the walk has no focusable decoration (progress is aria-hidden; only the How it works link)
+PASS B7 reduced motion en 1440: each step shows one still (no in-between positions)
+PASS B8 reduced motion en 1440: no running animations in the page
+PASS B7 reduced motion en 390: each step shows one still (no in-between positions)
+PASS B8 reduced motion en 390: no running animations in the page
+PASS B7 reduced motion /de 1440: each step shows one still (no in-between positions)
+PASS B8 reduced motion /de 1440: no running animations in the page
+PASS B7 reduced motion /de 390: each step shows one still (no in-between positions)
+PASS B8 reduced motion /de 390: no running animations in the page
+PASS C1 no JavaScript en: four steps with availability lines at full opacity, no progress line, board links and names
+PASS C1 no JavaScript /de: four steps with availability lines at full opacity, no progress line, board links and names
+PASS D2 real 1440: the flip runs once in view and settles within 1.5 s
+PASS D3 real 1440: nothing repeats afterwards
+PASS D4 real 1440: every tile on screen (long names wrap), links at least 44 px tall, tiles hidden from screen readers
+PASS D5 real 1440: live links go to destination pages; upcoming to the city list, labelled coming soon
+PASS D1 phone: the board does not flip before it is in view
+PASS D2 real 390: the flip runs once in view and settles within 1.5 s
+PASS D3 real 390: nothing repeats afterwards
+PASS D4 real 390: every tile on screen (long names wrap), links at least 44 px tall, tiles hidden from screen readers
+PASS D5 real 390: live links go to destination pages; upcoming to the city list, labelled coming soon
+PASS D2 fixtures 1440: the flip runs once in view and settles within 1.5 s
+PASS D3 fixtures 1440: nothing repeats afterwards
+PASS D4 fixtures 1440: every tile on screen (long names wrap), links at least 44 px tall, tiles hidden from screen readers
+PASS D5 fixtures 1440: live links go to destination pages; upcoming to the city list, labelled coming soon
+PASS D6 fixtures 1440: 4 live destinations shown (incl. the long accented name) and All destinations
+PASS D2 fixtures 390: the flip runs once in view and settles within 1.5 s
+PASS D3 fixtures 390: nothing repeats afterwards
+PASS D4 fixtures 390: every tile on screen (long names wrap), links at least 44 px tall, tiles hidden from screen readers
+PASS D5 fixtures 390: live links go to destination pages; upcoming to the city list, labelled coming soon
+PASS D6 fixtures 390: 2 live destinations shown (incl. the long accented name) and All destinations
+PASS D7 a live destination can be opened while its flaps are still turning
+PASS D8 reduced motion: final names at once, no flip
+PASS E1 en 1440: no speech on load
+PASS E2 en 1440: play starts the voice once; the button and the status line say so
+PASS E3 en 1440: next while playing jumps to the next sentence and keeps playing (old voice cancelled first)
+PASS E4 en 1440: rapid previous/next: never more than one utterance in flight
+PASS E5 en 1440: pause stops the voice; status says paused and where play continues
+PASS E5b en 1440: paused mid-story: the button says it continues from the start of the sentence; progress names the sentence
+PASS E6 en 1440: previous while paused moves the place without speaking
+PASS E7 en 1440: the end of the story: status finished, play offered again
+PASS E8 en 1440: another audio element starting pauses the demo
+PASS E9 en 1440: keyboard Enter plays, Space pauses
+PASS E10 en 1440: control hit areas at least 44 px
+PASS E11 en 1440: switching language stops the voice (pagehide)
+PASS E1 en 390: no speech on load
+PASS E2 en 390: play starts the voice once; the button and the status line say so
+PASS E3 en 390: next while playing jumps to the next sentence and keeps playing (old voice cancelled first)
+PASS E4 en 390: rapid previous/next: never more than one utterance in flight
+PASS E5 en 390: pause stops the voice; status says paused and where play continues
+PASS E5b en 390: paused mid-story: the button says it continues from the start of the sentence; progress names the sentence
+PASS E6 en 390: previous while paused moves the place without speaking
+PASS E7 en 390: the end of the story: status finished, play offered again
+PASS E8 en 390: another audio element starting pauses the demo
+PASS E9 en 390: keyboard Enter plays, Space pauses
+PASS E10 en 390: control hit areas at least 44 px
+PASS E11 en 390: switching language stops the voice (pagehide)
+PASS E1 /de 1440: no speech on load
+PASS E2 /de 1440: play starts the voice once; the button and the status line say so
+PASS E3 /de 1440: next while playing jumps to the next sentence and keeps playing (old voice cancelled first)
+PASS E4 /de 1440: rapid previous/next: never more than one utterance in flight
+PASS E5 /de 1440: pause stops the voice; status says paused and where play continues
+PASS E5b /de 1440: paused mid-story: the button says it continues from the start of the sentence; progress names the sentence
+PASS E6 /de 1440: previous while paused moves the place without speaking
+PASS E7 /de 1440: the end of the story: status finished, play offered again
+PASS E8 /de 1440: another audio element starting pauses the demo
+PASS E9 /de 1440: keyboard Enter plays, Space pauses
+PASS E10 /de 1440: control hit areas at least 44 px
+PASS E11 /de 1440: switching language stops the voice (pagehide)
+PASS E1 /de 390: no speech on load
+PASS E2 /de 390: play starts the voice once; the button and the status line say so
+PASS E3 /de 390: next while playing jumps to the next sentence and keeps playing (old voice cancelled first)
+PASS E4 /de 390: rapid previous/next: never more than one utterance in flight
+PASS E5 /de 390: pause stops the voice; status says paused and where play continues
+PASS E5b /de 390: paused mid-story: the button says it continues from the start of the sentence; progress names the sentence
+PASS E6 /de 390: previous while paused moves the place without speaking
+PASS E7 /de 390: the end of the story: status finished, play offered again
+PASS E8 /de 390: another audio element starting pauses the demo
+PASS E9 /de 390: keyboard Enter plays, Space pauses
+PASS E10 /de 390: control hit areas at least 44 px
+PASS E11 /de 390: switching language stops the voice (pagehide)
+PASS E12 /: no speech synthesis: message, status, How it works link where useful, not "playing"
+PASS E12 /de/: no speech synthesis: message, status, How it works link where useful, not "playing"
+PASS E12 /tours/imperial-vienna/: no speech synthesis: message, status, How it works link where useful, not "playing"
+PASS E12 /how-it-works/: no speech synthesis: message, status, How it works link where useful, not "playing"
+Traceback (most recent call last):
+  File "/home/claude/t6/qa6.py", line 272, in <module>
+    json.dump(res, open(OUT, 'w'), indent=1)
+                   ~~~~^^^^^^^^^^
+IsADirectoryError: [Errno 21] Is a directory: '/home/claude/t9/qa6out'

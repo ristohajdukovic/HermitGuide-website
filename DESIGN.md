@@ -746,3 +746,85 @@ Hero: title, red mono status line, one primary action (Explore tours → local t
 ### 20.5 Checks
 
 320–2560px, 844×390 and the breakpoint boundaries (480/481, 620/621, 720/721, 860/861, 980/981, 1180/1181), EN/DE, default and `?font=one`: no overflow, actions and choices ≥44px, no text below 13px, contrast ≥4.5:1 on all sampled text (Chromium only).
+
+## 21. Tour page (Task 09, in review at /preview/ until promotion)
+
+One template (`tour.dc.html`) and one set of components for every tour; the parts are rendered by `tools/content/tour_page.py` from the tour record. Sections without true content are not rendered. No page-specific CSS.
+
+### 21.1 Order
+
+| # | Section | Shown when |
+|---|---|---|
+| 1 | Breadcrumb + destination link | always |
+| 2 | Hero + purchase ticket | always |
+| 3 | Highlights | the record has `highlights` |
+| 4 | Listen (`#listen`) | a recorded sample or device-voice demo exists |
+| 5–7 | The route (`#route`): route facts, modes, map, itinerary | the route is known (or declared by `route.summary`) |
+| 8 | Optional routes (`#detours`) | confirmed detours or alternative ways |
+| 9 | Included features (`#included`) | at least one configured feature shown |
+| 10 | Practical (`#practical`) | the route is known |
+| 11 | Tour FAQ (`#faq`) | a generated or authored question applies |
+| 12 | Related tours (`#related`) | at least one suitable tour |
+| 13 | Final action (`#next-step`) | always |
+
+Deviation from the brief's order: modes (5) are inside the route section, next to the map, because both describe the walk; a separate section repeated the hero's time range.
+
+### 21.2 Tour hero
+
+Two columns ≥981px (copy 1.12fr, ticket .88fr), one column below. Copy: breadcrumb, red mono kicker (theme, or `City · theme` when the destination has no page), H1 (`.d1`, wraps, hyphenates), optional subtitle (22/30 bold navy-3), description (`.lead`, max 600px), facts (`.tc-facts`, 4 columns; 2 ≤720px): Estimated time, Stops, Distance, Narration. Side: the tour stamp tilted 4°, overlapping the ticket's top edge (184px; 168px ≤980px; hidden ≤720px).
+
+### 21.3 Purchase ticket
+
+The `.wavy` ticket (perforated edges) on `--card`. Mono kicker, price (44px heavy; 38px ≤720px), terms with teal ticks, actions full width. On phones the actions come before the terms so the primary action sits near the first screen.
+
+| Tour state | Kicker | Price line | Terms | Actions |
+|---|---|---|---|---|
+| on sale, preview n | Price for the whole tour | price (+ struck reference only if `display` allows) | phones; "first n stops are free; you pay only to continue" | Try n stops free in the app (red) · Listen to a sample / See the route |
+| on sale, no preview | same | price | phones | Get the app · secondary |
+| free tour | Free tour | Free | The whole tour is free. | Get the app · secondary |
+| temporarily unavailable | Temporarily unavailable | price muted (`.is-off`) + state line | — | See tours in X (outline) |
+| price not announced | Price | Not announced yet | — | secondary only |
+
+The red action always opens the get-app page with `?tour=<website slug>`; the label says "in the app" because nothing plays on the website.
+
+### 21.4 Phone conversion bar
+
+≤980px only. Fixed to the bottom, cream-2 with a top rule, `env(safe-area-inset-bottom)` padding, price (22px heavy) + one line (13px, hidden ≤380px) + one red button. Appears only after the purchase ticket has scrolled above the viewport; hidden again before the final action, over the footer and while the menu is open. Hidden = `visibility:hidden` + `inert` + `aria-hidden`. `scroll-padding-bottom:96px` while shown, so focused content is never under it. Slide 300ms; none with reduced motion. Not rendered for tours that cannot be bought. A desktop sticky panel was considered and not used: the route, itinerary and optional-route grids need the full width, and a sticky side column would leave a tall empty column beside them.
+
+### 21.5 Listen
+
+Two columns (copy | phone 380px) ≥981px. A mustard pill names the kind: "Device-voice demonstration · not the recorded narration", "Recorded narration from this tour", or "Representative recording, not from this tour". Recorded samples use `.tp-player`: 52px red play/pause (label says the next action), title, `.np-bar` progressbar with time text (`0:12 / 0:38`), polite status line, optional transcript (`details`). The note under it says where the real free preview is (in the app).
+
+### 21.6 Modes
+
+`.tp-modes` table on `--card`: Mode (name + optional description), Estimated time (if per-mode), Narration length (if any measured). Notes: "Estimates for the whole walk…" / "Estimated time for the whole experience: …", and "Narration length is measured audio, not walking time." ≤560px rows become cards with mono labels. Not shown for a single mode without description or measured length.
+
+### 21.7 Route overview and map
+
+Route facts as pills (`.tp-meta`): route type, core distance, unique walking stories, brief stops, optional stops, detours. Map only from coordinates of every numbered stop: inline SVG, positions to scale, no tiles. With `route.geometry`: solid navy core path, dashed red optional paths. Without: dotted connectors with the caption "The lines only join the stops in order; they are not the walking path." Numbered red markers; optional stops as hollow markers. Without coordinates: no map; the itinerary is the ordered overview.
+
+### 21.8 Itinerary
+
+| Entry | Treatment |
+|---|---|
+| core stop | `.rt-stop` card, mono number, name, Free tag on preview stops |
+| flexible stop | same card, dashed navy-3 border, "Flexible" tag |
+| brief (micro) stop | compact row, dot, unnumbered, "Brief stop" tag |
+| walking story | `.rt-story` (hand title on the dotted connector) + excerpt from the story record |
+| detour / alternative leaves here | dashed red pointer link to its card |
+| navigation | not shown |
+| declared but unnamed stops | dashed box "N more stops on the core route; names not listed yet" |
+
+>8 stops: two columns ≥981px. >14 stops (`site.tour_page.itinerary_compact_after`): story excerpts start collapsed behind "Show the story notes" (`aria-expanded`); stop names always visible; everything open without JavaScript. Legend shows only the kinds present.
+
+### 21.9 Optional routes
+
+Cards (3 / 2 / 1 columns at >1180 / >720 / below): dashed red border (detour) or dashed navy-3 (alternative), kind pill, title, optional summary, extras pills (+distance, "about +n on foot": route time only), then mono-labelled rows: leaves after / rejoins at (or "Leaves and returns at"; "Not specified yet" when unknown), stops, stories ("also on the main route" for repeats). Lead: "Optional routes are not counted in the N stops."
+
+### 21.10 Included features and practical information
+
+Features reuse `.inc` with stamp icons (new: `feature-gps.svg`, `feature-qa.svg`). Shown: configured features with a shown status whose requirement holds (Q&A only when confirmed and available). The phones and the free preview are not repeated here (the ticket says them). Practical uses `.know` in 2 columns (1 ≤560px): Start, Getting there, Finish, Tickets, Indoors or outdoors, Surface, Steps, Accessibility (always present; "We don't have verified accessibility information…" when unknown), Before you set off, Internet.
+
+### 21.11 Proposed values (handoff demonstration only)
+
+`.tp-prop`: small dashed mustard pill "Proposed" after the value, plus a page note at the top. Never rendered outside the handoff dataset.

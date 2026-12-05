@@ -20,6 +20,7 @@ PREFIXES = {c['prefix'].strip('/'): l for l, c in _LOC['locales'].items() if c.g
 ROOTS = r'(?:tours|cities' + ''.join('|' + re.escape(x) for x in PREFIXES) + r'|help|stories|assets|how-it-works|about|press|partners|contact|privacy|terms|imprint|get-app|design-system)\b'
 
 FIXTURES = ROOT / 'fixtures' / 'content'
+HANDOFF = ROOT / 'fixtures' / 'handoff'     # Task 09: proposed app-handoff demonstration (tour page only)
 BANNER = {'en': 'Demonstration data · fictional catalogue for structural tests · not part of the Hermit Guide website',
           'de': 'Demonstrationsdaten · fiktiver Katalog für Strukturtests · nicht Teil der Hermit-Guide-Website'}
 
@@ -33,6 +34,8 @@ def build_variant(base, tmp_src, tmp_out, content=None):
     if (ROOT / 'next').exists():
         shutil.copytree(ROOT / 'next', tmp_src, dirs_exist_ok=True)
     if (tmp_src / 'content').exists():   # Task 03: canvas pages are rendered from the content records and templates
+        if content and (Path(content) / 'media/audio').is_dir():     # Task 09: a dataset's own audio samples
+            shutil.copytree(Path(content) / 'media/audio', tmp_src / 'content/media/audio', dirs_exist_ok=True)
         cmd = [sys.executable, str(ROOT / 'tools/content/generate.py'), 'generate', '--templates', str(tmp_src / 'templates'), '--out', str(tmp_src)]
         if content:
             cmd += ['--content', str(content), '--base', str(tmp_src / 'content')]
@@ -59,7 +62,10 @@ def build_variant(base, tmp_src, tmp_out, content=None):
             if content:
                 first = f.relative_to(tmp_out).parts[0]
                 lang = PREFIXES.get(first, _LOC.get('default', 'en'))
-                s = s.replace('<body>', f'<body>\n<div class="wrap" data-fixture-banner style="padding-top:10px"><span class="ph">{BANNER.get(lang, BANNER["en"])}</span></div>', 1)
+                if Path(content) != HANDOFF:      # the handoff page carries its own demonstration note (content/ui.json)
+                    s = s.replace('<body>', f'<body>\n<div class="wrap" data-fixture-banner style="padding-top:10px"><span class="ph">{BANNER.get(lang, BANNER["en"])}</span></div>', 1)
+                if Path(content) == HANDOFF:      # only the tour page exists here: other site links go to the reviewed preview
+                    s = re.sub(rf'\b(href)="{re.escape(base)}/(?!assets/|tours/vienna-imperial-city-90/|de/tours/vienna-imperial-city-90/)', r'\1="/preview/', s)
             f.write_text(s, encoding='utf-8')
         elif f.suffix == '.css':
             s = f.read_text(encoding='utf-8')
@@ -83,6 +89,10 @@ def main():
         build_variant(BASE + '/fixtures', Path('/tmp/hg-fixture-src'), Path('/tmp/hg-fixture-site'), FIXTURES)
         shutil.copytree(Path('/tmp/hg-fixture-site'), dest / 'fixtures')
         print('fixture catalogue built:', dest / 'fixtures')
+    if HANDOFF.exists() and content.exists():
+        build_variant(BASE + '/handoff', Path('/tmp/hg-handoff-src'), Path('/tmp/hg-handoff-site'), HANDOFF)
+        shutil.copytree(Path('/tmp/hg-handoff-site'), dest / 'handoff')
+        print('handoff demonstration built:', dest / 'handoff')
 
 
 if __name__ == '__main__':

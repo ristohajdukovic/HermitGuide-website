@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>[[hg:dest:title]]</title>
+<meta name="description" content="[[hg:dest:description]]">
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/82b1bbab806f35bbbdf08b49f22f2403">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&amp;family=Caveat:wght@500..700&amp;family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&amp;display=swap">
+<style>
+body{margin:0}
+:where(a){color:inherit}
+</style>
+</helmet>
+<div class="{{pmCls}}">
+[[hg:header]]
+<main id="top" tabindex="-1" inert="{{menuOpen}}">
+<section class="hero dest-hero" aria-labelledby="city-h">
+<div class="wrap hero-grid">
+<div class="hero-copy">
+[[hg:crumbs]]
+<h1 id="city-h" class="serif d1">[[hg:text field=page.hero_title]]</h1>
+<p class="mono dest-status">[[hg:dest:status]]</p>
+<p class="lead">[[hg:text field=page.hero_lead]]</p>
+<div class="hero-ctas">[[hg:dest:ctas]]</div>
+</div>
+<div class="city-visual"><div class="stamp city-stamp"><div class="stamp-in"><div class="stamp-art">[[hg:stamp_art]]</div><div class="stamp-row"><span class="stamp-name">[[hg:v field=local_name]]</span></div><span class="stamp-iss">[[hg:issued]]</span></div></div></div>
+</div>
+</section>
+
+[[hg:if:dest_tours]]
+<section id="tours" class="sec band" aria-labelledby="tours-h">
+<div class="wrap">
+<div class="sbs-head"><span class="mono">[[hg:t:dest.tours_kicker]]</span><h2 id="tours-h" class="serif d2">[[hg:text field=page.tours_heading]]</h2><p class="lead">[[hg:tours_lead]]</p></div>
+<div class="dt">[[hg:dest:tours]]</div>
+</div>
+</section>
+[[hg:endif]]
+
+[[hg:if:dest_themes]]
+<section id="interests" class="sec" aria-labelledby="dint-h">
+<div class="wrap">
+<div class="sbs-head"><span class="mono">[[hg:t:dest.themes.kicker]]</span><h2 id="dint-h" class="serif d2">[[hg:t:dest.themes.heading]]</h2><p class="lead">[[hg:t:dest.themes.lead]]</p></div>
+<nav class="cx-themes dest-themes" aria-labelledby="dint-h">[[hg:dest:themes]]</nav>
+</div>
+</section>
+[[hg:endif]]
+
+[[hg:if:dest_stories]]
+<section id="stories" class="sec" aria-labelledby="stories-h">
+<div class="wrap">
+<div class="sbs-head"><span class="mono">[[hg:dest:stories_kicker]]</span><h2 id="stories-h" class="serif d2">[[hg:dest:stories_heading]]</h2><p class="lead">[[hg:dest:stories_lead]]</p></div>
+<ul class="pmc-grid">[[hg:dest:stories]]</ul>
+</div>
+</section>
+[[hg:endif]]
+
+[[hg:if:local]]
+<section id="local" class="sec" aria-labelledby="local-h">
+<div class="wrap">
+<div class="sbs-head"><span class="mono">[[hg:text field=page.local.kicker]]</span><h2 id="local-h" class="serif d2">[[hg:text field=page.local.heading]]</h2><p class="lead">[[hg:text field=page.local.lead]]</p></div>
+[[hg:local_tips]]
+</div>
+</section>
+[[hg:endif]]
+
+[[hg:if:dest_plan]]
+<section id="plan" class="sec band" aria-labelledby="plan-h">
+<div class="wrap">
+<div class="sbs-head"><span class="mono">[[hg:t:dest.plan.kicker]]</span><h2 id="plan-h" class="serif d2">Good to know.</h2></div>
+[[hg:dest:plan]]
+</div>
+</section>
+[[hg:endif]]
+
+[[hg:if:dest_faqs]]
+<section id="faq" class="sec" aria-labelledby="cfaq-h">
+<div class="wrap two faq-two">
+<div class="faq-side"><span class="mono">FAQ</span><h2 id="cfaq-h" class="serif d2">Before you go</h2><p class="lead">[[hg:t:dest.faq_lead]]</p><a class="btn btn-line faq-all" href="PM-FAQ.dc.html">See all questions</a></div>
+<div class="faq">[[hg:faq]]</div>
+</div>
+</section>
+[[hg:endif]]
+
+[[hg:if:dest_related]]
+<section id="related" class="sec band" aria-labelledby="rel-h">
+<div class="wrap">
+<div class="sbs-head"><span class="mono">[[hg:t:dest.related.kicker]]</span><h2 id="rel-h" class="serif d2">[[hg:t:dest.related.heading]]</h2></div>
+<ul class="lc-grid cities-grid dest-rel">[[hg:dest:related]]</ul>
+</div>
+</section>
+[[hg:endif]]
+
+<section id="next-step" class="sec dest-final" aria-labelledby="final-h">
+<div class="wrap dest-final-in">
+[[hg:dest:final]]
+</div>
+</section>
+</main>
+[[hg:footer]]
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"askPlanned": {"editor": "boolean", "default": false, "section": "Content"}, "showReviews": {"editor": "boolean", "default": false, "section": "Content"}, "oneFont": {"editor": "boolean", "default": false, "section": "Typography"}, "$preview": {"width": 1440, "height": 5300}}'>
+[[hg:js:nav]]
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    HG_NAV.init(this);
+    this.state = { menuOpen: false };
+  }
+  renderVals() {
+    const s = this.state;
+    return {
+      ...HG_NAV.vals(this),
+      askPlanned: !!this.props.askPlanned, pmCls: this.props.oneFont ? 'pm one-font' : 'pm',
+      showReviews: !!this.props.showReviews
+    };
+  }
+}
+</script>
+</body>
+</html>

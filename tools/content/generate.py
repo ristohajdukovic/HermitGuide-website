@@ -90,7 +90,10 @@ def generate(content, templates, out, quiet=False, base=None):
     canvas.mkdir(parents=True, exist_ok=True)
     for old in list(canvas.glob('*.dc.html')) + list(canvas.glob('*/*.dc.html')):
         old.unlink()
+    only = (cat.site.get('demonstration') or {}).get('only_kind')    # Task 09 handoff demo: render its tour page only
     for name, p in pages.items():
+        if only and p['kind'] != only:
+            continue
         tpl = (templates / p['template']).read_text(encoding='utf-8')
         rec = cat.get(p['kind'], p['id']) if p['kind'] != 'static' else None
         for loc in cat.locs:
@@ -111,7 +114,8 @@ def generate(content, templates, out, quiet=False, base=None):
            'pages': {n: {'path': p['path'], 'script': p['script'], 'kind': p['kind']} for n, p in pages.items()}}
     (canvas / 'pages.json').write_text(json.dumps(reg, indent=1, ensure_ascii=False) + '\n', encoding='utf-8')
     if not quiet:
-        print(f'generated {len(pages)} pages × {len(cat.locs)} locales into {canvas}')
+        n = len([p for p in pages.values() if not only or p['kind'] == only])
+        print(f'generated {n} pages × {len(cat.locs)} locales into {canvas}' + (f' (only {only} pages: demonstration)' if only else ''))
     return cat, pages
 
 
@@ -247,6 +251,7 @@ def main():
         tmp = Path(tempfile.mkdtemp())
         if not generate(a.content, a.templates, tmp, quiet=True, base=a.base):
             sys.exit(1)
+        a.canvas = a.canvas or str(Path(a.templates).parent / 'canvas')     # `npm run canvas:check` passes no --canvas
         want = {p.name for p in (tmp / 'canvas').glob('*.dc.html')}
         have = {p.name for p in Path(a.canvas).glob('PM-*.dc.html')}
         drift = sorted(n for n in want & have if not filecmp.cmp(tmp / 'canvas' / n, Path(a.canvas) / n, shallow=False))

@@ -297,9 +297,16 @@ def build():
         shutil.copy(f, OUT / 'assets/fonts' / f.name)
 
     qr = qr_svg(SITE + '/app')
-    sitemap = [build_page(name, lang, qr) for lang in LANGS for name in PAGES]
+    # a demonstration build may render only some pages (Task 09 handoff demo); the default build renders every page
+    sitemap = [build_page(name, lang, qr) for lang in LANGS for name in PAGES if (SRC / 'canvas' / f'{name}.dc.html').exists() or not REGISTRY.exists()]
+    audio = SRC / 'content/media/audio'           # Task 09: recorded samples referenced by tour records
+    if audio.is_dir():
+        (OUT / 'assets/audio').mkdir(parents=True, exist_ok=True)
+        for f in sorted(audio.iterdir()):
+            shutil.copy(f, OUT / 'assets/audio' / f.name)
     for lang in LANGS:
-        build_404(lang)
+        if (OUT / (LANGS[lang].strip('/') + '/about/index.html').lstrip('/')).exists():   # not in a tour-only demo build
+            build_404(lang)
 
     (OUT / 'robots.txt').write_text(f'User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n')
     urls = ''.join(f'  <url><loc>{u}</loc></url>\n' for u in sitemap)

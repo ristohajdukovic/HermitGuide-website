@@ -101,5 +101,95 @@
       "en": "The flooded cellar",
       "de": "Der geflutete Keller"
     }
+  },
+  {
+    "fixture": true,
+    "id": "the-long-shore-ledger",
+    "destination": "port-aster",
+    "publication": "published",
+    "availability": "available",
+    "title": {
+      "en": "The long shore ledger",
+      "de": "The long shore ledger (DE)"
+    },
+    "excerpt": {
+      "en": "A fictional excerpt: a ledger of tides kept by nobody in particular.",
+      "de": "Ein fiktiver Auszug: a ledger of tides kept by nobody in particular. (DE)"
+    }
+  },
+  {
+    "fixture": true,
+    "id": "nets-and-knots",
+    "destination": "port-aster",
+    "publication": "published",
+    "availability": "available",
+    "title": {
+      "en": "Nets and knots",
+      "de": "Nets and knots (DE)"
+    },
+    "excerpt": {
+      "en": "A fictional excerpt about knots that were never tied.",
+      "de": "Ein fiktiver Auszug about knots that were never tied. (DE)"
+    }
+  },
+  {
+    "fixture": true,
+    "id": "the-bell-in-the-storm",
+    "destination": "port-aster",
+    "publication": "published",
+    "availability": "available",
+    "title": {
+      "en": "The bell in the storm",
+      "de": "The bell in the storm (DE)"
+    },
+    "excerpt": {
+      "en": "A fictional excerpt about a bell that rang on its own.",
+      "de": "Ein fiktiver Auszug about a bell that rang on its own. (DE)"
+    }
+  },
+  {
+    "fixture": true,
+    "id": "oysters-for-the-mayor",
+    "destination": "port-aster",
+    "publication": "published",
+    "availability": "available",
+    "title": {
+      "en": "Oysters for the mayor",
+      "de": "Oysters for the mayor (DE)"
+    },
+    "excerpt": {
+      "en": "A fictional excerpt: the mayor never ate them.",
+      "de": "Ein fiktiver Auszug: the mayor never ate them. (DE)"
+    }
+  },
+  {
+    "fixture": true,
+    "id": "the-lamp-that-moved",
+    "destination": "port-aster",
+    "publication": "published",
+    "availability": "available",
+    "title": {
+      "en": "The lamp that moved",
+      "de": "The lamp that moved (DE)"
+    },
+    "excerpt": {
+      "en": "A fictional excerpt about a lamp that changed corners.",
+      "de": "Ein fiktiver Auszug about a lamp that changed corners. (DE)"
+    }
+  },
+  {
+    "fixture": true,
+    "id": "herring-season",
+    "destination": "port-aster",
+    "publication": "published",
+    "availability": "available",
+    "title": {
+      "en": "Herring season",
+      "de": "Herring season (DE)"
+    },
+    "excerpt": {
+      "en": "A fictional excerpt about a season that came late.",
+      "de": "Ein fiktiver Auszug about a season that came late. (DE)"
+    }
   }
 ]

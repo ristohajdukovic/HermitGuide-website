@@ -138,8 +138,8 @@ section('pills', 'Pills, badges and labels', 'Different purposes, different trea
         '<div class="ds-stack">' + ''.join(f'<div class="ds-row"><span class="mono ds-k">{a}</span><div class="ds-inline">{b}</div></div>' for a, b in pills) + '</div>')
 
 # ---------------------------------------------------------------- price
-prices = [('Discounted (production)', pick('tours/imperial-vienna', '.hero-buy .price')),
-          ('Discounted, German (production)', pick('de/tours/imperial-vienna', '.hero-buy .price')),
+prices = [('Discounted (production)', pick_any(('tours/imperial-vienna', '.hero-buy .price'), ('tours/imperial-vienna', '.tp-price'))),
+          ('Discounted, German (production)', pick_any(('de/tours/imperial-vienna', '.hero-buy .price'), ('de/tours/imperial-vienna', '.tp-price'))),
           ('Standard ' + DEMO, '<span class="price"><b>€12.00</b><span class="tiny">per tour · 2 phones included</span></span>'),
           ('Other currency ' + DEMO, '<span class="price"><b>CHF 14.90</b><s><span class="sr">Previous price: </span>CHF 19.90</s><span class="tiny">per tour</span></span>'),
           ('Free preview is not a free tour ' + DEMO, '<span class="price"><b>€6.99</b><span class="tiny">per tour</span></span><p class="price-free">First 2 stops free</p>'),
@@ -185,7 +185,7 @@ section('headings', 'Section headings', 'Kicker (12px label), heading, lead; 16p
         grid(ex('Marketing', pick('', '#why .sec-head'), wide=True), ex('Editorial', pick('', '#between .sbs-head'), wide=True), ex('Page hero', pick('tours', '.tours-head'), wide=True)))
 section('metadata', 'Metadata, breadcrumbs and icons', 'The same fact always looks the same: label in mono, value in body text. Stamp icons are decoration (aria-hidden).',
         'Fact list, compact duration line, breadcrumbs, language switch, feature icons (64–76px, 2px tilt via --tilt).',
-        grid(ex('Fact list', pick('tours/imperial-vienna', '.hero-facts')), ex('Compact duration line', pick('tours', '.lc-len')),
+        grid(ex('Fact list', pick_any(('tours/imperial-vienna', '.hero-facts'), ('tours/imperial-vienna', '.tp-facts'))), ex('Compact duration line', pick('tours', '.lc-len')),
              ex('Breadcrumbs', pick('tours/imperial-vienna', '.crumbs')), ex('Language switch', pick('', '.lang-sw.hdr-cta') + ' ' + pick('', '.lang-sw-ft')),
              ex('Feature icons', '<div class="ds-inline">' + pick('tours/imperial-vienna', '.inc .stico', 0, 4) + '</div>', wide=True)))
 # ---------------------------------------------------------------- Task 04: global navigation (only when the build uses the shared renderers)

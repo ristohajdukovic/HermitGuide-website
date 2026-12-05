@@ -1,0 +1,187 @@
+{
+  "demonstration": true,
+  "proposed_handoff": true,
+  "id": "vienna-imperial-city-90",
+  "slug": "vienna-imperial-city-90",
+  "code": "HV",
+  "order": 10,
+  "publication": "published",
+  "availability": "available",
+  "destination": "vienna",
+  "themes": [
+    "history"
+  ],
+  "title": {
+    "en": "Habsburg Vienna, the Family Business",
+    "de": "Habsburg Vienna, the Family Business"
+  },
+  "summary": {
+    "en": "Proposed app configuration: State Opera to Heldenplatz.",
+    "de": "Vorgeschlagene App-Konfiguration: Staatsoper bis Heldenplatz."
+  },
+  "app_product_id": {
+    "status": "proposed",
+    "value": "vienna-imperial-city-90"
+  },
+  "commercial": {
+    "status": "unknown",
+    "price_status": "unannounced"
+  },
+  "preview": {
+    "status": "unknown"
+  },
+  "narration": {
+    "status": "proposed",
+    "languages": [
+      "en"
+    ]
+  },
+  "qa": {
+    "status": "proposed",
+    "available": false
+  },
+  "durations": {
+    "status": "proposed",
+    "experience_minutes": 90,
+    "modes": [
+      {
+        "id": "short",
+        "audio": {
+          "status": "proposed",
+          "seconds": 2933
+        }
+      },
+      {
+        "id": "balanced",
+        "audio": {
+          "status": "proposed",
+          "seconds": 3248
+        }
+      },
+      {
+        "id": "full",
+        "audio": {
+          "status": "proposed",
+          "seconds": 3480
+        }
+      }
+    ]
+  },
+  "distance": {
+    "status": "proposed",
+    "metres": 2016
+  },
+  "detours": {
+    "status": "proposed"
+  },
+  "features": [
+    {
+      "id": "pace",
+      "status": "proposed"
+    },
+    {
+      "id": "detours",
+      "status": "proposed"
+    }
+  ],
+  "route": {
+    "type": "point_to_point",
+    "status": "proposed",
+    "entries": [
+      {
+        "id": "start",
+        "stop": "vienna-state-opera",
+        "role": "core"
+      },
+      {
+        "id": "end",
+        "stop": "heldenplatz",
+        "role": "core"
+      }
+    ],
+    "summary": {
+      "status": "proposed",
+      "core_stops": 9,
+      "micro_stops": 1,
+      "optional_stops": 3,
+      "total_stops": 12,
+      "segments": 14,
+      "stories_unique": 25,
+      "story_occurrences": 27
+    },
+    "branches": [
+      {
+        "id": "augustinian-church",
+        "kind": "detour",
+        "title": {
+          "en": "Augustinian Church",
+          "de": "Augustinian Church"
+        },
+        "entries": [
+          {
+            "id": "augustinian-church-stop",
+            "stop": "hv-augustinian-church",
+            "role": "flexible"
+          }
+        ],
+        "extra_metres": {
+          "status": "proposed",
+          "value": 241
+        },
+        "extra_minutes": {
+          "status": "proposed",
+          "value": 4
+        }
+      },
+      {
+        "id": "mozarts-apartment",
+        "kind": "detour",
+        "title": {
+          "en": "Mozart's Apartment",
+          "de": "Mozart's Apartment"
+        },
+        "entries": [
+          {
+            "id": "mozarts-apartment-stop",
+            "stop": "hv-mozarts-apartment",
+            "role": "flexible"
+          }
+        ],
+        "extra_metres": {
+          "status": "proposed",
+          "value": 426
+        },
+        "extra_minutes": {
+          "status": "proposed",
+          "value": 6
+        }
+      },
+      {
+        "id": "empress-elisabeth-monument",
+        "kind": "detour",
+        "title": {
+          "en": "Empress Elisabeth Monument",
+          "de": "Empress Elisabeth Monument"
+        },
+        "entries": [
+          {
+            "id": "empress-elisabeth-monument-stop",
+            "stop": "hv-empress-elisabeth-monument",
+            "role": "flexible"
+          }
+        ],
+        "extra_metres": {
+          "status": "proposed",
+          "value": 626
+        },
+        "extra_minutes": {
+          "status": "proposed",
+          "value": 10
+        }
+      }
+    ]
+  },
+  "verify_notes": {
+    "all": "Proposed handoff values only (Task 09 §14). Unknown: price, preview, companion, core stop names 2–8, story titles, branch points, route geometry, German text, audio files. Route-time estimates of detours are not total detour durations."
+  }
+}

@@ -1,0 +1,58 @@
+[
+  {
+    "id": "austria",
+    "code": "AT",
+    "name": {
+      "en": "Austria",
+      "de": "Österreich"
+    }
+  },
+  {
+    "id": "czechia",
+    "code": "CZ",
+    "name": {
+      "en": "Czechia",
+      "de": "Tschechien"
+    }
+  },
+  {
+    "id": "slovakia",
+    "code": "SK",
+    "name": {
+      "en": "Slovakia",
+      "de": "Slowakei"
+    }
+  },
+  {
+    "id": "hungary",
+    "code": "HU",
+    "name": {
+      "en": "Hungary",
+      "de": "Ungarn"
+    }
+  },
+  {
+    "id": "slovenia",
+    "code": "SI",
+    "name": {
+      "en": "Slovenia",
+      "de": "Slowenien"
+    }
+  },
+  {
+    "id": "croatia",
+    "code": "HR",
+    "name": {
+      "en": "Croatia",
+      "de": "Kroatien"
+    }
+  },
+  {
+    "id": "poland",
+    "code": "PL",
+    "name": {
+      "en": "Poland",
+      "de": "Polen"
+    }
+  }
+]
