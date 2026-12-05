@@ -255,3 +255,12 @@ German copy carries the same corrections. The register keeps `status` (for the T
 - **Tests and fixtures:** `tools/content/tests/test_task10.py`, `fixtures/content/{stories,site,placements,tours}`
 - **Docs:** `DESIGN.md` §22, `CONTENT.md` §20
 - **Reports:** `reports/task10/` (screens before/after/fixtures, qa, heights, claims register)
+
+## Deployed check (GitHub Pages, after `d767359`)
+
+The Pages workflow for `d767359` succeeded. Fetched after deployment:
+
+| Page | Result |
+|---|---|
+| `/HermitGuide-website/preview/stories/` | Task 10 page: “The stories.”, “Nine stories from Vienna, told on the walk.”, 9 cards (the last one “Coming soon”, no link), first action “Discover the associated tour”, no “Now playing” |
+| `/HermitGuide-website/stories/` | Unchanged approved page (“Now playing · on the way”, “A few stories you could hear.”), as expected before promotion |
