@@ -13,6 +13,14 @@
       "script": "city-{slug}",
       "canvas_prefix": "PM-City-",
       "template": "destination.dc.html"
+    },
+    "story": {
+      "path": "/stories/{slug}/",
+      "script": "story-{slug}",
+      "canvas_prefix": "PM-Story-",
+      "template": "story.dc.html",
+      "fallback": "/stories/",
+      "_doc": "Task 10: a page only for a public editorial story whose article is approved and has enough substance (story_page). Excerpt stories have no page; private narration never appears."
     }
   },
   "duration_buckets": [
@@ -51,13 +59,9 @@
     {
       "claim": "qa",
       "pages": [
-        "PM-Home",
-        "PM-How",
-        "PM-FAQ",
-        "PM-About",
-        "PM-Stories"
+        "PM-Home"
       ],
-      "note": "their copy describes asking your guide questions as part of every walk"
+      "note": "its “Ask the city” section presents questions to the guide as a headline feature (Task 10 rewrote How, Help, About and Stories to say it depends on the tour)"
     }
   ],
   "homepage": {
@@ -121,5 +125,16 @@
       "languages",
       "data"
     ]
+  },
+  "story_page": {
+    "min_paragraphs": 3,
+    "min_words": 250,
+    "floor_words": 60,
+    "_doc": "Task 10.1: editorial guideline for an approved article (every language it is shown in). A shorter article is published only with article.length_exception (who approved it and why); below floor_words nothing is published."
+  },
+  "stories_index": {
+    "filter_min": 8,
+    "related_max": 3,
+    "_doc": "Task 10 §4: place filters appear only with stories from at least two destinations and at least filter_min stories; related stories on a story page: same destination, at most related_max."
   }
 }

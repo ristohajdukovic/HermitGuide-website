@@ -28,16 +28,18 @@ const HG_NAV = {
     };
   },
 };
+const HG_ST = { vals() { return { stF: 'all' }; } };
 class Component extends DCLogic {
   constructor(props) {
     super(props);
     HG_NAV.init(this);
-    this.state = { menuOpen: false };
+    this.state = { menuOpen: false, stF: 'all' };
   }
   renderVals() {
     const s = this.state;
     return {
       ...HG_NAV.vals(this),
+      ...HG_ST.vals(this),
       askPlanned: !!this.props.askPlanned, pmCls: this.props.oneFont ? 'pm one-font' : 'pm',
       showReviews: !!this.props.showReviews
     };

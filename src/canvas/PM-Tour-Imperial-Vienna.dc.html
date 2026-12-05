@@ -5,7 +5,7 @@
 <title>Imperial Vienna audio walking tour — Hermit Guide</title>
 <meta name="description" content="Self-guided audio walking tour of imperial Vienna: 12 stops from the State Opera to Heldenplatz, 1 h 30 – 2 h 30. First 2 stops free.">
 <script src="./support.js"></script>
-<link rel="stylesheet" href="/_blob/5c520c4306000617c2b80eaa0c7f3d60">
+<link rel="stylesheet" href="/_blob/ce303f348c6ec68bb233f440cd07604c">
 </head>
 <body>
 <x-dc>
@@ -64,7 +64,7 @@ body{margin:0}
 <div class="tp-listen-copy">
 <div class="sbs-head"><span class="mono">Listen</span><h2 id="listen-h" class="serif d2">How the audio tour works</h2></div>
 <p class="pill tp-kind">Device-voice demonstration · not the finished narration</p>
-<p class="lead">An illustration of how the audio tour works, using your device's voice. This is not the finished narration.</p>
+<p class="lead">This demonstration uses your device's voice to illustrate the listening experience. It is not the finished narration.</p>
 <p class="tp-note">The real free preview is in the app: the first 2 stops of this tour.</p>
 </div>
 <div class="tp-listen-media"><div class="phone hero-ph" role="group" aria-label="Audio demo">
@@ -245,7 +245,7 @@ const HG_DEMO = (function () {
         // where the story is: a sentence count, not a clock (the device voice sets the real length)
         posLabel: 'Sentence {i} of {n}'.replace('{i}', String(s.sent < 0 ? (prog >= 1 ? SENT.length : 1) : cur + 1)).replace('{n}', String(SENT.length)),
         noVoice: !!s.noVoice,
-        caption: s.noVoice ? (t.fail || 'Your browser cannot read the demo aloud. How it works shows what the app does.') : s.sent >= 0 ? SENT[s.sent] : (prog >= 1 ? t.end : 'Press play to hear stop 1. This preview is read by your device\'s voice; the app plays the recorded narration.'),
+        caption: s.noVoice ? (t.fail || 'Your browser cannot read the demo aloud. How it works shows what the app does.') : s.sent >= 0 ? SENT[s.sent] : (prog >= 1 ? t.end : 'Press play to hear stop 1.'),
         demoStatus: s.status === 'playing' ? 'Playing the demo.' : s.status === 'paused' ? 'Demo paused. Play continues from the start of this sentence.' : s.status === 'ended' ? 'Demo finished.' : s.status === 'novoice' ? 'Your browser cannot read the demo aloud.' : ''
       };
     }

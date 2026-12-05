@@ -1,0 +1,237 @@
+[
+ {
+  "check": "all 18 page versions return 200",
+  "pass": true,
+  "detail": "[]"
+ },
+ {
+  "check": "no horizontal overflow from 320 to 2560 px incl. breakpoint boundaries 559/560, 639/640, 979/980/981 (EN, DE: 252 views)",
+  "pass": true,
+  "detail": "[]"
+ },
+ {
+  "check": "fixtures /stories/ at 320px: 200 and no overflow",
+  "pass": true,
+  "detail": "(200, 320)"
+ },
+ {
+  "check": "fixtures /stories/ at 390px: 200 and no overflow",
+  "pass": true,
+  "detail": "(200, 390)"
+ },
+ {
+  "check": "fixtures /stories/ at 1440px: 200 and no overflow",
+  "pass": true,
+  "detail": "(200, 1440)"
+ },
+ {
+  "check": "fixtures /de/stories/ at 320px: 200 and no overflow",
+  "pass": true,
+  "detail": "(200, 320)"
+ },
+ {
+  "check": "fixtures /de/stories/ at 390px: 200 and no overflow",
+  "pass": true,
+  "detail": "(200, 390)"
+ },
+ {
+  "check": "fixtures /de/stories/ at 1440px: 200 and no overflow",
+  "pass": true,
+  "detail": "(200, 1440)"
+ },
+ {
+  "check": "fixtures /stories/the-lighthouse-keepers-ledger/ at 320px: 200 and no overflow",
+  "pass": true,
+  "detail": "(200, 320)"
+ },
+ {
+  "check": "fixtures /stories/the-lighthouse-keepers-ledger/ at 390px: 200 and no overflow",
+  "pass": true,
+  "detail": "(200, 390)"
+ },
+ {
+  "check": "fixtures /stories/the-lighthouse-keepers-ledger/ at 1440px: 200 and no overflow",
+  "pass": true,
+  "detail": "(200, 1440)"
+ },
+ {
+  "check": "fixtures /stories/the-weavers-strike/ at 320px: 200 and no overflow",
+  "pass": true,
+  "detail": "(200, 320)"
+ },
+ {
+  "check": "fixtures /stories/the-weavers-strike/ at 390px: 200 and no overflow",
+  "pass": true,
+  "detail": "(200, 390)"
+ },
+ {
+  "check": "fixtures /stories/the-weavers-strike/ at 1440px: 200 and no overflow",
+  "pass": true,
+  "detail": "(200, 1440)"
+ },
+ {
+  "check": "fixtures /de/stories/nets-and-knots/ at 320px: 200 and no overflow",
+  "pass": true,
+  "detail": "(200, 320)"
+ },
+ {
+  "check": "fixtures /de/stories/nets-and-knots/ at 390px: 200 and no overflow",
+  "pass": true,
+  "detail": "(200, 390)"
+ },
+ {
+  "check": "fixtures /de/stories/nets-and-knots/ at 1440px: 200 and no overflow",
+  "pass": true,
+  "detail": "(200, 1440)"
+ },
+ {
+  "check": "contrast: 1310 text samples on new and changed pages meet WCAG AA",
+  "pass": true,
+  "detail": "[]"
+ },
+ {
+  "check": "filter: choosing a place shows only its stories, marks the chip pressed and announces the count",
+  "pass": true,
+  "detail": "(39, 13, 'true', '13 STORIES FROM PORT ASTER')"
+ },
+ {
+  "check": "filter: keyboard (Enter on \"All\") restores every story",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "listen: the sample opens a native audio player in the card",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "listen: a play icon only on cards with audio (3 in the fixtures)",
+  "pass": true,
+  "detail": "3"
+ },
+ {
+  "check": "no JavaScript: all 39 stories listed and the (non-working) filter hidden",
+  "pass": true,
+  "detail": "[39, False]"
+ },
+ {
+  "check": "story page: every \"where you hear it\" link reaches an existing story anchor",
+  "pass": true,
+  "detail": "[('/preview/fixtures/tours/harbour-lights/#story-01-02', True), ('/preview/fixtures/tours/merchants-and-mints/#story-01-02', True)]"
+ },
+ {
+  "check": "stories (real): every tour link reaches an existing anchor on the Imperial Vienna page",
+  "pass": true,
+  "detail": "[('/tours/imperial-vienna/#story-01-02', True), ('/tours/imperial-vienna/#story-08-09', True), ('/tours/imperial-vienna/#story-05-06', True), ('/tours/imperial-vienna/#story-02-03', True), ('/tours/imperial-vienna/#story"
+ },
+ {
+  "check": "help: nine jump links, each reaching its category",
+  "pass": true,
+  "detail": "[True, True, True, True, True, True, True, True, True]"
+ },
+ {
+  "check": "help: every tour/city tag link resolves",
+  "pass": true,
+  "detail": "[('/cities/vienna/', 200), ('/cities/vienna/', 200)]"
+ },
+ {
+  "check": "get app (no tour): generic journey only; both stores shown as not yet linked",
+  "pass": true,
+  "detail": "[True, False, 2, 0]"
+ },
+ {
+  "check": "get app (?tour=imperial-vienna): tour journey names the tour, its languages and preview, with a back link",
+  "pass": true,
+  "detail": "[False, 'You are getting the app for Imperial Vienna.\\nBack to Imperial Vienna\\n\\nInstall Hermit Guide on your phone.\\nOpen Imperial Vienna in the app.\\nFirst 2 stops free \u00b7 Narration in English and German']"
+ },
+ {
+  "check": "get app (DE, font=one): German tour journey, one-font class, language switch keeps ?tour",
+  "pass": true,
+  "detail": "['Du holst dir die App f\u00fcr Kaiserliches Wien.\\nZur\u00fcck zu Kaiserliches Wien\\n\\nInstalliere Hermit Guide auf deinem Handy.\\n\u00d6ffne Kaiserliches Wien in der App.\\nDie ersten 2 Stationen kostenlos \u00b7 Erz\u00e4hlt auf Englisch und D"
+ },
+ {
+  "check": "caption on /: exact demonstration caption, no \"recorded narration\"",
+  "pass": true,
+  "detail": "Press play to hear stop 1."
+ },
+ {
+  "check": "caption on /how-it-works/: exact demonstration caption, no \"recorded narration\"",
+  "pass": true,
+  "detail": "Press play to hear stop 1."
+ },
+ {
+  "check": "caption on /tours/imperial-vienna/: exact demonstration caption, no \"recorded narration\"",
+  "pass": true,
+  "detail": "Press play to hear stop 1."
+ },
+ {
+  "check": "caption on /de/: exact demonstration caption, no \"recorded narration\"",
+  "pass": true,
+  "detail": "Dr\u00fcck auf Play, um Station 1 zu h\u00f6ren."
+ },
+ {
+  "check": "caption on /de/how-it-works/: exact demonstration caption, no \"recorded narration\"",
+  "pass": true,
+  "detail": "Dr\u00fcck auf Play, um Station 1 zu h\u00f6ren."
+ },
+ {
+  "check": "Vienna: \"walk today\" answer from the catalogue",
+  "pass": true,
+  "detail": "\n\nFAQBefore you goThe questions we hear most about walking Vienna.See all questions\nQ.01Can I try a Vienna tour before buying it?Yes. Imperial Vienna: First 2 stops free, the State Opera and the Seces"
+ },
+ {
+  "check": "no visible placeholder on the nine pages",
+  "pass": true,
+  "detail": "[]"
+ },
+ {
+  "check": "keyboard: chips, listen controls and links are focusable with a visible outline",
+  "pass": true,
+  "detail": "[('.chip[data-f=\"all\"]', ['solid', '3px', True]), ('.stc-listen summary', ['solid', '3px', True]), ('.stc-tour', ['solid', '3px', True]), ('.btn-line', ['solid', '3px', True])]"
+ },
+ {
+  "check": "reduced motion: headings visible on Home, How it works, Stories, Help",
+  "pass": true,
+  "detail": "[]"
+ },
+ {
+  "check": "one-font configuration applies on the reworked pages",
+  "pass": true,
+  "detail": "[('/how-it-works/?font=one', True, '\"Plus Jakarta Sans\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif'), ('/stories/?font=one', True, '\"Plus Jakarta Sans\", ui-sans-serif, system-ui, -apple-system, \"Seg"
+ },
+ {
+  "check": "form /contact/: no success message; says nothing was sent",
+  "pass": true,
+  "detail": "This form is not connected yet, so nothing was sent. Please try again later."
+ },
+ {
+  "check": "form /partners/: no success message; says nothing was sent",
+  "pass": true,
+  "detail": "This form is not connected yet, so nothing was sent. Please try again later."
+ },
+ {
+  "check": "form /de/contact/: no success message; says nothing was sent",
+  "pass": true,
+  "detail": "Dieses Formular ist noch nicht verbunden, daher wurde nichts gesendet. Bitte versuch es sp\u00e4ter noch einmal."
+ },
+ {
+  "check": "private exposure: not in the search index",
+  "pass": true,
+  "detail": "-2"
+ },
+ {
+  "check": "Vienna: market tip shows the check date and links to the City of Vienna page",
+  "pass": true,
+  "detail": "('Checked 5 December 2026 \u00b7 Current opening hours (City of Vienna)', 'https://www.wien.gv.at/freizeit/einkaufen/maerkte/flohmarkt/')"
+ },
+ {
+  "check": "nested Pages path: pages load and every root-relative link keeps the /HermitGuide-website base",
+  "pass": true,
+  "detail": "[('/stories/', 200, []), ('/how-it-works/', 200, []), ('/help/', 200, []), ('/get-app/?tour=imperial-vienna', 200, []), ('/de/press/', 200, [])]"
+ },
+ {
+  "check": "no console errors on the checked pages",
+  "pass": true,
+  "detail": "[]"
+ }
+]

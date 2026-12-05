@@ -28,7 +28,7 @@ const HG_NAV = {
     };
   },
 };
-const TOUR_CTX = {"tours": {"imperial-vienna": {"title": "Imperial Vienna", "href": "/tours/imperial-vienna/"}}, "l": {"context": "You are getting the app for %title%.", "back": "Back to %title%"}};
+const TOUR_CTX = {"tours": {"imperial-vienna": {"title": "Imperial Vienna", "href": "/tours/imperial-vienna/", "facts": "First 2 stops free · Narration in English and German"}}, "l": {"context": "You are getting the app for %title%.", "back": "Back to %title%"}};
 class Component extends DCLogic {
   constructor(props) {
     super(props);
@@ -44,7 +44,7 @@ class Component extends DCLogic {
     let tc = null;
     try { const m = /[?&]tour=([a-z0-9-]{1,80})(?:&|$)/.exec((typeof location !== 'undefined' && location.search) || ''); tc = m && Object.prototype.hasOwnProperty.call(TOUR_CTX.tours, m[1]) ? TOUR_CTX.tours[m[1]] : null; } catch (e) { tc = null; }
     return {
-      hasTour: !!tc, tourCtx: tc ? TOUR_CTX.l.context.split('%title%').join(tc.title) : '', tourHref: tc ? tc.href : '#',
+      hasTour: !!tc, noTour: !tc, tourTitle: tc ? tc.title : '', tourFacts: tc ? tc.facts : '', tourCtx: tc ? TOUR_CTX.l.context.split('%title%').join(tc.title) : '', tourHref: tc ? tc.href : '#',
       tourBack: tc ? TOUR_CTX.l.back.split('%title%').join(tc.title) : '',
       devIOS: devIOS, devAndroid: devAndroid,
       iosCls: 'box ga-card' + (devIOS ? ' is-you' : ''),

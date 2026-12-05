@@ -1,6 +1,11 @@
 {
  "about": "Uploads the canvas pages load, with the sha256 the canvas reports for each upload (list_assets source_sha256). Checked by tools/canvas_assets.py check.",
  "assets": {
+  "5c520c4306000617c2b80eaa0c7f3d60": {
+   "file": "src/css/site.css",
+   "sha256": "2b86434f60611b67131562d1d27993dab5bf83b4f31d7a15d5a386d5eaa69c8e",
+   "uploaded": "2026-12-05 (Task 09.1)"
+  },
   "772d5becbd8ed4de3e480e780a5aaabc": {
    "file": "src/img/hermit-guide-icon.svg",
    "sha256": "4ff3280bbac617558a3b75ec3245ba731dfe98bee4ea3d015bcb1e78312d9ef5",
@@ -11,10 +16,9 @@
    "sha256": "ffa119b8bb7c5432318f277e9cbc069fe7cb37acae2413ec68ee7fab9ca7f373",
    "uploaded": "2026-12-04 (Task 06.1)"
   },
-  "5c520c4306000617c2b80eaa0c7f3d60": {
+  "ce303f348c6ec68bb233f440cd07604c": {
    "file": "src/css/site.css",
-   "sha256": "2b86434f60611b67131562d1d27993dab5bf83b4f31d7a15d5a386d5eaa69c8e",
-   "uploaded": "2026-12-05 (Task 09.1)"
+   "sha256": "83726d2ff206d7d18a2c0849ddfbcb243343f509e95a842ef840a62669f610aa"
   }
  }
 }

@@ -135,7 +135,7 @@ function initForms() {
     if (f.getAttribute('action')) return; // a form endpoint is configured: let it post
     e.preventDefault();
     const msg = f.querySelector('.cf-msg');
-    if (msg) { msg.hidden = false; msg.textContent = msg.getAttribute('data-offline') || 'This form is not connected yet. Please email us instead.'; }
+    if (msg) { msg.hidden = false; msg.textContent = msg.getAttribute('data-offline') || 'This form is not connected yet, so nothing was sent. Please try again later.'; }
   });
 }
 

@@ -71,60 +71,79 @@
       "does-it-work-without-internet"
     ]
   },
-  "help.vienna": {
-    "kind": "faq",
-    "ids": [
-      "what-is-the-best-walking-tour-in-vienna-for-a-first-visit",
-      "can-i-do-a-self-guided-walking-tour-of-vienna",
-      "are-there-free-walking-tours-in-vienna",
-      "where-do-walking-tours-in-vienna-start",
-      "how-long-does-it-take-to-see-viennas-old-town-on-foot",
-      "when-is-the-best-time-for-a-walking-tour-in-vienna"
-    ]
-  },
-  "help.audio": {
+  "help.start": {
     "kind": "faq",
     "ids": [
       "what-is-a-self-guided-audio-walking-tour",
+      "do-i-need-to-book-a-time",
+      "does-it-work-on-iphone-and-android"
+    ]
+  },
+  "help.choosing": {
+    "kind": "faq",
+    "ids": [
+      "which-cities-can-i-walk",
+      "whats-the-best-self-guided-walk-for-a-first-visit",
+      "what-is-the-best-walking-tour-in-vienna-for-a-first-visit",
+      "can-i-do-a-self-guided-walking-tour-of-vienna",
+      "where-do-walking-tours-in-vienna-start",
+      "how-long-does-a-walk-take-2",
+      "how-long-does-it-take-to-see-viennas-old-town-on-foot"
+    ]
+  },
+  "help.listening": {
+    "kind": "faq",
+    "ids": [
       "how-does-the-audio-start",
-      "audio-tour-or-guided-tour-which-is-better",
       "how-is-hermit-guide-different-from-other-audio-guide-apps",
-      "does-it-work-on-iphone-and-android",
+      "audio-tour-or-guided-tour-which-is-better",
+      "can-i-ask-the-guide-questions",
       "can-i-listen-without-headphones"
     ]
   },
-  "help.tours": {
+  "help.modes": {
     "kind": "faq",
     "ids": [
-      "how-long-does-a-walk-take",
-      "which-cities-can-i-walk"
+      "can-i-walk-at-my-own-pace",
+      "does-every-tour-have-several-lengths",
+      "can-i-take-detours"
     ]
   },
-  "help.price": {
+  "help.companion": {
+    "kind": "faq",
+    "ids": [
+      "can-two-of-us-listen-together"
+    ]
+  },
+  "help.pricing": {
     "kind": "faq",
     "ids": [
       "can-i-try-it-for-free",
       "how-much-does-a-tour-cost",
-      "can-two-of-us-listen-together"
+      "are-there-free-walking-tours-in-vienna"
     ]
   },
-  "help.app": {
+  "help.offline": {
     "kind": "faq",
     "ids": [
-      "does-it-work-without-internet",
-      "which-languages-are-available",
-      "do-i-have-to-join-a-group",
-      "can-i-ask-the-guide-questions"
+      "does-it-work-without-internet"
     ]
   },
-  "help.walk": {
+  "help.access": {
     "kind": "faq",
     "ids": [
-      "do-i-need-to-book-a-time",
-      "can-i-walk-at-my-own-pace",
       "is-the-route-step-free",
+      "which-languages-are-available",
       "do-i-need-tickets-for-the-sights",
-      "can-i-walk-it-in-the-evening"
+      "can-i-walk-it-in-the-evening",
+      "when-is-the-best-time-for-a-walking-tour-in-vienna"
     ]
-  }
+  },
+  "help.technical": {
+    "kind": "faq",
+    "ids": [
+      "which-phone-settings-does-the-app-need"
+    ]
+  },
+  "_help_doc": "Task 10 §8: Help page categories, in page order. General answers first in each category; answers about one tour or destination are tagged and linked on the page. Consolidated: “Do I have to join a group?” (into “Do I need to book a time?”), the Imperial Vienna duration answer (the general one stays), “Do I need mobile data in Vienna?” (Vienna page only)."
 }

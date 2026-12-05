@@ -118,8 +118,8 @@ for name, en, de in (('Home', HO, HOd), ('How it works', H, Hd), ('Imperial Vien
     check(f'caption: {name} shows the exact demonstration caption (EN and DE)', CAP_EN.replace("'", '&#x27;') in en or CAP_EN in en, name)
     check(f'caption: {name} German caption', CAP_DE in de or CAP_EN in de, name)
 check('caption: the old wording ("recorded narration") is gone from templates and the demo player',
-      not any('recorded narration' in x for x in (HO, H, IV)) and 'the app plays the recorded narration' not in (ROOT / ('next' if NEXT else 'src') / 'components/demo-player/demo-player.js').read_text()
-      if (ROOT / 'next/components/demo-player/demo-player.js').exists() else False)
+      not any('recorded narration' in x for x in (HO, H, IV)) and 'the app plays the recorded narration' not in next(
+          p for p in (ROOT / 'next/components/demo-player/demo-player.js', ROOT / 'src/components/demo-player/demo-player.js') if p.exists()).read_text())
 
 # How it works
 check('how: six-step journey', len(re.findall(r'<span class="mono hw-n">Step 0[1-6]</span>', sec(H, 'steps'))) == 6)
@@ -363,12 +363,13 @@ if (SITE / 'sitemap.xml').exists():
         w = (SITE / 'preview/fixtures/stories/the-weavers-strike/index.html').read_text()
         check('preview: language-only page: hreflang only for its language, switch goes to the German stories index',
               'hreflang="de" href=' not in w.split('</head>')[0] and 'href="/preview/fixtures/de/stories/" lang="de"' in w)
-        ga = (SITE / 'preview/get-app/index.html').read_text()
+        REAL, RP = (SITE / 'preview', '/preview') if (SITE / 'preview/get-app/index.html').exists() else (SITE, '')   # after promotion: the default site
+        ga = (REAL / 'get-app/index.html').read_text()
         check('preview: stores without a URL are shown as not yet linked (no badge linking back to the page)', 'sbadge is-pending' in ga and 'The store link is added here when the app is listed.' in ga)
-        gad = (SITE / 'preview/de/get-app/index.html').read_text()
+        gad = (REAL / 'de/get-app/index.html').read_text()
         check('preview: the pending-store note is German on the German page', 'Der Store-Link erscheint hier' in gad)
-        for a in re.findall(r'href="(/preview/assets/img/[^"]+)" download', (SITE / 'preview/press/index.html').read_text()):
-            check(f'preview: press download {a.split("/")[-1]} resolves', (SITE / a.lstrip('/').replace('preview/', '', 1)).exists() or (SITE / a.lstrip('/')).exists(), a)
+        for a in re.findall(r'href="(' + RP + r'/assets/img/[^"]+)" download', (REAL / 'press/index.html').read_text()):
+            check(f'built: press download {a.split("/")[-1]} resolves', (SITE / a.lstrip('/')).exists(), a)
         hv = (SITE / 'preview/handoff').rglob('index.html') if (SITE / 'preview/handoff').exists() else []
         check('isolation: handoff demonstration builds no story page', not any('/stories/' in str(p) and p.parent.name != 'stories' for p in hv))
 

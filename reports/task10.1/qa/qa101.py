@@ -209,7 +209,7 @@ async def main():
         nested = []
         for path in ('/stories/', '/how-it-works/', '/help/', '/get-app/?tour=imperial-vienna', '/de/press/'):
             ctx = await b.new_context(viewport={'width': 1440, 'height': 900}); pg = await ctx.new_page()
-            r = await pg.goto('http://localhost:8773/HermitGuide-website/preview' + path); await pg.wait_for_timeout(300)
+            r = await pg.goto('http://localhost:8773/HermitGuide-website' + PX + path); await pg.wait_for_timeout(300)
             bad_links = await pg.evaluate("[...document.querySelectorAll('main a[href^=\"/\"]')].map(a => a.getAttribute('href')).filter(h => !h.startsWith('/HermitGuide-website/'))")
             nested.append((path, r.status, bad_links[:3]))
             await ctx.close()

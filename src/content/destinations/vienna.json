@@ -33,8 +33,8 @@
       "de": "Such dir deinen Spaziergang aus."
     },
     "stories_heading": {
-      "en": "The Vienna most visitors walk past.",
-      "de": "Das Wien, an dem die meisten vorbeigehen."
+      "en": "The Vienna you might walk past.",
+      "de": "Das Wien, an dem du vielleicht vorbeigehst."
     },
     "stories": [
       "how-mozart-made-a-living",
@@ -50,8 +50,8 @@
         "de": "Wien kennen wie die Einheimischen"
       },
       "heading": {
-        "en": "Six things most visitors miss.",
-        "de": "Sechs Dinge, die die meisten verpassen."
+        "en": "Six local tips.",
+        "de": "Sechs Tipps aus Wien."
       },
       "lead": {
         "en": "Small habits and odd facts that make the city easier, and more fun.",
@@ -65,8 +65,8 @@
             "de": "Trink aus den Brunnen"
           },
           "text": {
-            "en": "Vienna’s tap water is Alpine spring water. It reaches the city in about 36 hours, without a single pump, and around 1,800 drinking fountains are free to use.",
-            "de": "Wiens Leitungswasser ist Quellwasser aus den Alpen. Es erreicht die Stadt in rund 36 Stunden, ganz ohne Pumpe, und rund 1.800 Trinkbrunnen sind gratis."
+            "en": "Vienna’s tap water is Alpine spring water. It runs to the city downhill all the way, without a single pump, and takes about one to one and a half days to arrive. Around 1,800 public drinking fountains are free to use; some are turned off in winter.",
+            "de": "Wiens Leitungswasser ist Quellwasser aus den Alpen. Es fließt im natürlichen Gefälle, ohne eine einzige Pumpe, in die Stadt und ist rund ein bis eineinhalb Tage unterwegs. Rund 1.800 öffentliche Trinkbrunnen sind gratis; einige sind im Winter abgestellt."
           }
         },
         {
@@ -76,19 +76,19 @@
             "de": "Wein mitten in der Stadt"
           },
           "text": {
-            "en": "No other city has more vineyards within its limits, about 700 hectares. A branch hung above a wine tavern’s door means it is open.",
-            "de": "Keine andere Stadt hat mehr Weingärten innerhalb ihrer Grenzen, rund 700 Hektar. Hängt ein Buschen über der Tür eines Heurigen, ist er geöffnet."
+            "en": "Unusually for a big city, Vienna grows wine inside its own limits, on several hundred hectares of vineyards. A bundle of pine branches over a wine tavern’s door, often with a sign saying “Ausg’steckt”, means it is open.",
+            "de": "Ungewöhnlich für eine Großstadt: Wien baut innerhalb der Stadtgrenzen Wein an, auf mehreren hundert Hektar. Hängt ein Föhrenbuschen über der Tür eines Heurigen, oft mit dem Schild „Ausg’steckt“, hat er geöffnet."
           }
         },
         {
           "icon": "icons/tip-vienna-coffee.svg",
           "title": {
-            "en": "One coffee, three hours",
-            "de": "Ein Kaffee, drei Stunden"
+            "en": "Take your time",
+            "de": "Lass dir Zeit"
           },
           "text": {
-            "en": "In a coffee house you can stay all afternoon on one cup. The water comes free. UNESCO calls it a place where “only the coffee is found on the bill”.",
-            "de": "Im Kaffeehaus kannst du mit einer Tasse den ganzen Nachmittag bleiben. Das Wasser gibt’s gratis dazu. Die UNESCO nennt es einen Ort, an dem „nur der Kaffee auf der Rechnung steht“."
+            "en": "In a traditional coffee house you are welcome to linger over one cup, and a glass of water usually comes with it. Austria’s UNESCO inventory describes it as a place where time and space are consumed, “but only the coffee is listed on the bill”.",
+            "de": "Im klassischen Kaffeehaus darfst du lange bei einer Tasse sitzen, und meist kommt ein Glas Wasser dazu. Das österreichische UNESCO-Verzeichnis beschreibt es als Ort, an dem Zeit und Raum konsumiert werden, „aber nur der Kaffee auf der Rechnung steht“."
           }
         },
         {
@@ -98,8 +98,8 @@
             "de": "Bestell einen Einspänner"
           },
           "text": {
-            "en": "A mokka under a cap of whipped cream, first made so carriage drivers’ coffee stayed warm on the coach box.",
-            "de": "Ein Mokka unter einer Haube aus Schlagobers, einst erfunden, damit der Kaffee der Kutscher auf dem Kutschbock warm blieb."
+            "en": "A mokka under a cap of whipped cream. The usual story says it was made for carriage drivers, whose coffee had to stay warm on the coach box.",
+            "de": "Ein Mokka unter einer Haube aus Schlagobers. Der Überlieferung nach war er für Kutscher gedacht, deren Kaffee auf dem Kutschbock warm bleiben sollte."
           }
         },
         {
@@ -111,6 +111,14 @@
           "text": {
             "en": "Every Saturday from 6:30, around 400 sellers fill the flea market by U4 Kettenbrückengasse. Come early for the best finds.",
             "de": "Jeden Samstag ab 6:30 füllen rund 400 Händlerinnen und Händler den Flohmarkt bei der U4 Kettenbrückengasse. Komm früh für die besten Funde."
+          },
+          "source": {
+            "url": "https://www.wien.gv.at/freizeit/einkaufen/maerkte/flohmarkt/",
+            "checked": "2026-12-05",
+            "label": {
+              "en": "Current opening hours (City of Vienna)",
+              "de": "Aktuelle Öffnungszeiten (Stadt Wien)"
+            }
           }
         },
         {
@@ -120,8 +128,8 @@
             "de": "„Mit dem 71er fahren“"
           },
           "text": {
-            "en": "Tram 71 once carried coffins to the Central Cemetery, so locals still say it of someone who has died. Beethoven and Schubert were moved there in 1888.",
-            "de": "Die Straßenbahnlinie 71 brachte einst Särge zum Zentralfriedhof, deshalb sagen Wiener das bis heute über jemanden, der gestorben ist. Beethoven und Schubert wurden 1888 dorthin umgebettet."
+            "en": "From 1918, tram 71 also carried coffins to the Central Cemetery for some years, which is why older Viennese may say someone who has died “has taken the 71”. Beethoven and Schubert were reburied there in 1888.",
+            "de": "Ab 1918 brachte die Straßenbahnlinie 71 einige Jahre lang auch Särge zum Zentralfriedhof. Deshalb sagen ältere Wiener über jemanden, der gestorben ist, mitunter: „Er hat den 71er genommen.“ Beethoven und Schubert wurden 1888 dorthin umgebettet."
           }
         }
       ]

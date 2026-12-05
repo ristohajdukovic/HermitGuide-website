@@ -224,26 +224,28 @@ check('press: no font files offered and no unrestricted licence claim', not re.s
 
 # ================================================================================================ 5. built preview (when present)
 SITE = ROOT / 'site'
-pv = SITE / 'preview'
-if (pv / 'contact/index.html').exists():
+pv, RP = (SITE / 'preview', '/preview') if (SITE / 'preview/contact/index.html').exists() else (SITE, '')   # after promotion: the default site
+if (pv / 'contact/index.html').exists() and (SITE / 'preview/fixtures').exists():
     for page in ('contact', 'partners'):
         h = (pv / page / 'index.html').read_text()
         check(f'forms: {page} form never claims success; offline message says nothing was sent',
               'data-offline="This form is not connected yet, so nothing was sent. Please try again later."' in h and 'by email' not in h.split('data-offline=')[1][:120])
     hd = (pv / 'de/contact/index.html').read_text()
     check('forms: German offline message', 'daher wurde nichts gesendet' in hd)
-    fx = pv / 'fixtures'
+    fx = SITE / 'preview/fixtures'
     blobs = {f: f.read_text(errors='ignore') for f in fx.rglob('*') if f.is_file() and f.suffix in ('.html', '.js', '.json', '.xml', '.txt')}
-    leak = [str(f.relative_to(pv)) for f, t in blobs.items() if 'Private narration (never on the website)' in t or 'Privat Erzählung' in t]
+    leak = [str(f.relative_to(SITE)) for f, t in blobs.items() if 'Private narration (never on the website)' in t or 'Privat Erzählung' in t]
     check('private exposure: unlabelled private title in no HTML, JavaScript, JSON or XML file of the built fixture site', not leak, leak[:5])
-    lab = [str(f.relative_to(pv)) for f, t in blobs.items() if 'Permitted public label (fixture)' in t]
+    lab = [str(f.relative_to(SITE)) for f, t in blobs.items() if 'Permitted public label (fixture)' in t]
     check('private exposure: a permitted label appears only on its tour page (HTML and its page script)',
           lab and all('aubrelle-markets' in x for x in lab), lab)
-    meta = [str(f.relative_to(pv)) for f, t in blobs.items() if re.search(r'(og:title|og:description|application/ld\+json)[^>]*Permitted public label', t)]
+    meta = [str(f.relative_to(SITE)) for f, t in blobs.items() if re.search(r'(og:title|og:description|application/ld\+json)[^>]*Permitted public label', t)]
     check('private exposure: never in social metadata or structured data', not meta, meta)
     sm = ''.join(t for f, t in blobs.items() if f.suffix == '.xml')
     check('private exposure: no private story in any sitemap', 'narrators-private' not in sm and 'private-story' not in sm)
-    for a in re.findall(r'href="(/preview/assets/img/[^"]+)" download', (pv / 'press/index.html').read_text()):
+    prod = ''.join(f.read_text(errors='ignore') for f in SITE.rglob('*') if f.is_file() and 'preview' not in f.parts and f.suffix in ('.html', '.js', '.json', '.xml'))
+    check('production: no private narration, permitted label or fixture story text outside /preview/', not any(x in prod for x in ('Private narration', 'Permitted public label', 'Fictional fixture text')))
+    for a in re.findall(r'href="(' + RP + r'/assets/img/[^"]+)" download', (pv / 'press/index.html').read_text()):
         check(f'press: download {a.rsplit("/", 1)[-1]} resolves in the built preview', (SITE / a.lstrip('/')).exists(), a)
 
 w = max(len(n) for n, _, _ in res)

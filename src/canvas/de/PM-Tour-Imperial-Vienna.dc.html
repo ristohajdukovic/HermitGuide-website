@@ -5,7 +5,7 @@
 <title>Kaiserliches Wien Audio-Stadtspaziergang — Hermit Guide</title>
 <meta name="description" content="Selbstgeführter Audio-Stadtspaziergang durch das kaiserliche Wien: 12 Stationen von der Staatsoper zum Heldenplatz, 1 h 30 – 2 h 30. Die ersten 2 Stationen kostenlos.">
 <script src="./support.js"></script>
-<link rel="stylesheet" href="/_blob/5c520c4306000617c2b80eaa0c7f3d60">
+<link rel="stylesheet" href="/_blob/ce303f348c6ec68bb233f440cd07604c">
 </head>
 <body>
 <x-dc>
@@ -64,7 +64,7 @@ body{margin:0}
 <div class="tp-listen-copy">
 <div class="sbs-head"><span class="mono">Hören</span><h2 id="listen-h" class="serif d2">So funktioniert die Audiotour</h2></div>
 <p class="pill tp-kind">Demo mit der Stimme deines Geräts · nicht die fertige Erzählung</p>
-<p class="lead">Eine Veranschaulichung, wie die Audiotour funktioniert, mit der Stimme deines Geräts. Das ist nicht die fertige Erzählung.</p>
+<p class="lead">Diese Demonstration nutzt die Stimme deines Geräts, um das Hörerlebnis zu veranschaulichen. Sie ist nicht die fertige Erzählung.</p>
 <p class="tp-note">Die echte kostenlose Vorschau gibt es in der App: die ersten 2 Stationen dieser Tour.</p>
 </div>
 <div class="tp-listen-media"><div class="phone hero-ph" role="group" aria-label="Audio demo">
@@ -245,7 +245,7 @@ const HG_DEMO = (function () {
         // where the story is: a sentence count, not a clock (the device voice sets the real length)
         posLabel: 'Sentence {i} of {n}'.replace('{i}', String(s.sent < 0 ? (prog >= 1 ? SENT.length : 1) : cur + 1)).replace('{n}', String(SENT.length)),
         noVoice: !!s.noVoice,
-        caption: s.noVoice ? (t.fail || 'Your browser cannot read the demo aloud. How it works shows what the app does.') : s.sent >= 0 ? SENT[s.sent] : (prog >= 1 ? t.end : 'Press play to hear stop 1. This preview is read by your device\'s voice; the app plays the recorded narration.'),
+        caption: s.noVoice ? (t.fail || 'Your browser cannot read the demo aloud. How it works shows what the app does.') : s.sent >= 0 ? SENT[s.sent] : (prog >= 1 ? t.end : 'Press play to hear stop 1.'),
         demoStatus: s.status === 'playing' ? 'Playing the demo.' : s.status === 'paused' ? 'Demo paused. Play continues from the start of this sentence.' : s.status === 'ended' ? 'Demo finished.' : s.status === 'novoice' ? 'Your browser cannot read the demo aloud.' : ''
       };
     }

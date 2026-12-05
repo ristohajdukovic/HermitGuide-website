@@ -410,16 +410,22 @@
   "claim.every_tour_devices": {
     "claim": "devices",
     "en": {
-      "uniform": "Every tour: {all.devices_included}.",
-      "all": "Every tour: at least {all.devices_min} phones included.",
+      "uniform": "Every tour on sale today: {all.devices_included}.",
+      "all": "Every tour on sale today: at least {all.devices_min} phones included.",
       "some": "Selected tours include a second phone for a companion.",
-      "none": "Each tour page shows how many phones one purchase covers."
+      "none": "Each tour page shows how many phones one purchase covers.",
+      "single": "{all.tour}: {all.devices_included}. Each tour page shows how many phones one purchase covers.",
+      "single_provisional": "Planned for {all.tour}: {all.devices_included}. Each tour page shows how many phones one purchase covers.",
+      "provisional": "On tours that include a second phone, a companion listens on their own. Each tour page shows how many phones one purchase covers."
     },
     "de": {
-      "uniform": "Jede Tour: {all.devices_included}.",
-      "all": "Jede Tour: mindestens {all.devices_min} Handys inklusive.",
+      "uniform": "Jede Tour, die es heute gibt: {all.devices_included}.",
+      "all": "Jede Tour, die es heute gibt: mindestens {all.devices_min} Handys inklusive.",
       "some": "Ausgewählte Touren enthalten ein zweites Handy für eine Begleitung.",
-      "none": "Auf jeder Tourseite steht, für wie viele Handys ein Kauf gilt."
+      "none": "Auf jeder Tourseite steht, für wie viele Handys ein Kauf gilt.",
+      "single": "{all.tour}: {all.devices_included}. Jede Tourseite zeigt, für wie viele Handys ein Kauf gilt.",
+      "single_provisional": "Geplant für {all.tour}: {all.devices_included}. Jede Tourseite zeigt, für wie viele Handys ein Kauf gilt.",
+      "provisional": "Bei Touren mit zweitem Handy hört deine Begleitung auf dem eigenen mit. Jede Tourseite zeigt, für wie viele Handys ein Kauf gilt."
     }
   },
   "home.bring": {
@@ -447,13 +453,15 @@
       "uniform": "{all.preview}. Buy the tour when you are hooked, and download it on wifi before you go.",
       "all": "Try the first stops for free. Buy the tour when you are hooked, and download it on wifi before you go.",
       "some": "Selected tours let you try the first stops for free. Buy the tour when you are hooked, and download it on wifi before you go.",
-      "none": "Buy the tour in the app, and download it on wifi before you go."
+      "none": "Buy the tour in the app, and download it on wifi before you go.",
+      "single": "{all.tour}: {all.preview}. Buy the tour when you are hooked, and download it on wifi before you go."
     },
     "de": {
       "uniform": "{all.preview}. Kauf die Tour, wenn sie dich gepackt hat, und lade sie vorher im WLAN herunter.",
       "all": "Die ersten Stationen kostenlos testen. Kauf die Tour, wenn sie dich gepackt hat, und lade sie vorher im WLAN herunter.",
       "some": "Ausgewählte Touren kannst du zu Beginn kostenlos testen. Kauf die Tour, wenn sie dich gepackt hat, und lade sie vorher im WLAN herunter.",
-      "none": "Kauf die Tour in der App und lade sie vorher im WLAN herunter."
+      "none": "Kauf die Tour in der App und lade sie vorher im WLAN herunter.",
+      "single": "{all.tour}: {all.preview}. Kauf die Tour, wenn sie dich gepackt hat, und lade sie vorher im WLAN herunter."
     }
   },
   "how.bring": {
@@ -462,13 +470,15 @@
       "uniform": "{all.devices_included} with every tour. Your companion listens on their own phone.",
       "all": "At least {all.devices_min} phones included with every tour. Your companion listens on their own phone.",
       "some": "A second phone is included with selected tours. Your companion listens on their own phone.",
-      "none": "Each tour page shows how many phones one purchase covers."
+      "none": "Each tour page shows how many phones one purchase covers.",
+      "single": "{all.tour}: {all.devices_included}. Your companion listens on their own phone."
     },
     "de": {
       "uniform": "{all.devices_included} bei jeder Tour. Deine Begleitung hört auf dem eigenen Handy mit.",
       "all": "Mindestens {all.devices_min} Handys inklusive bei jeder Tour. Deine Begleitung hört auf dem eigenen Handy mit.",
       "some": "Bei ausgewählten Touren ist ein zweites Handy inklusive. Deine Begleitung hört auf dem eigenen Handy mit.",
-      "none": "Auf jeder Tourseite steht, für wie viele Handys ein Kauf gilt."
+      "none": "Auf jeder Tourseite steht, für wie viele Handys ein Kauf gilt.",
+      "single": "{all.tour}: {all.devices_included}. Deine Begleitung hört auf dem eigenen Handy mit."
     }
   },
   "how.samples": {
@@ -484,16 +494,22 @@
   "getapp.lead": {
     "claim": "preview",
     "en": {
-      "uniform": "Free to download. {all.preview} on every tour.",
-      "all": "Free to download. Free preview stops on every tour.",
+      "uniform": "Free to download. {all.preview} on every tour on sale today.",
+      "all": "Free to download. Free preview stops on every tour on sale today.",
       "some": "Free to download. Free preview stops on selected tours.",
-      "none": "Free to download."
+      "none": "Free to download.",
+      "single": "Free to download. {all.tour}: {all.preview}.",
+      "single_provisional": "Free to download. Where a tour offers free preview stops, try them before you buy.",
+      "provisional": "Free to download. Where a tour offers free preview stops, try them before you buy."
     },
     "de": {
-      "uniform": "Kostenlos herunterladen. {all.preview} bei jeder Tour.",
-      "all": "Kostenlos herunterladen. Kostenlose Vorschau bei jeder Tour.",
+      "uniform": "Kostenlos herunterladen. {all.preview} bei jeder Tour, die es heute gibt.",
+      "all": "Kostenlos herunterladen. Kostenlose Vorschau bei jeder Tour, die es heute gibt.",
       "some": "Kostenlos herunterladen. Kostenlose Vorschau bei ausgewählten Touren.",
-      "none": "Kostenlos herunterladen."
+      "none": "Kostenlos herunterladen.",
+      "single": "Kostenlos herunterladen. {all.tour}: {all.preview}.",
+      "single_provisional": "Kostenlos herunterladen. Wo eine Tour kostenlose Vorschau-Stationen hat, probierst du sie vor dem Kauf.",
+      "provisional": "Kostenlos herunterladen. Wo eine Tour kostenlose Vorschau-Stationen hat, probierst du sie vor dem Kauf."
     }
   },
   "terms.preview": {
@@ -555,13 +571,15 @@
       "uniform": "{all.preview}, then",
       "all": "Free preview stops, then",
       "some": "Free preview on selected tours, then",
-      "none": "From"
+      "none": "From",
+      "single": "{all.preview}, then"
     },
     "de": {
       "uniform": "{all.preview}, dann",
       "all": "Kostenlose Vorschau, dann",
       "some": "Kostenlose Vorschau bei ausgewählten Touren, dann",
-      "none": "Ab"
+      "none": "Ab",
+      "single": "{all.preview}, dann"
     }
   },
   "press.cities_lead": {
@@ -578,16 +596,22 @@
   "getapp.meta": {
     "claim": "preview",
     "en": {
-      "uniform": "Download Hermit Guide for iPhone or Android: self-guided GPS audio walking tours. {all.preview} on every tour.",
-      "all": "Download Hermit Guide for iPhone or Android: self-guided GPS audio walking tours. Free preview stops on every tour.",
+      "uniform": "Download Hermit Guide for iPhone or Android: self-guided GPS audio walking tours. {all.preview} on every tour on sale today.",
+      "all": "Download Hermit Guide for iPhone or Android: self-guided GPS audio walking tours. Free preview stops on every tour on sale today.",
       "some": "Download Hermit Guide for iPhone or Android: self-guided GPS audio walking tours. Free preview stops on selected tours.",
-      "none": "Download Hermit Guide for iPhone or Android: self-guided GPS audio walking tours."
+      "none": "Download Hermit Guide for iPhone or Android: self-guided GPS audio walking tours.",
+      "single": "Download Hermit Guide for iPhone or Android: self-guided GPS audio walking tours. {all.tour}: {all.preview}.",
+      "single_provisional": "Download Hermit Guide for iPhone or Android: self-guided GPS audio walking tours. Where a tour offers free preview stops, try them before you buy.",
+      "provisional": "Download Hermit Guide for iPhone or Android: self-guided GPS audio walking tours. Where a tour offers free preview stops, try them before you buy."
     },
     "de": {
-      "uniform": "Lade Hermit Guide für iPhone oder Android: selbstgeführte GPS-Audio-Stadtspaziergänge. {all.preview} bei jeder Tour.",
-      "all": "Lade Hermit Guide für iPhone oder Android: selbstgeführte GPS-Audio-Stadtspaziergänge. Kostenlose Vorschau bei jeder Tour.",
+      "uniform": "Lade Hermit Guide für iPhone oder Android: selbstgeführte GPS-Audio-Stadtspaziergänge. {all.preview} bei jeder Tour, die es heute gibt.",
+      "all": "Lade Hermit Guide für iPhone oder Android: selbstgeführte GPS-Audio-Stadtspaziergänge. Kostenlose Vorschau bei jeder Tour, die es heute gibt.",
       "some": "Lade Hermit Guide für iPhone oder Android: selbstgeführte GPS-Audio-Stadtspaziergänge. Kostenlose Vorschau bei ausgewählten Touren.",
-      "none": "Lade Hermit Guide für iPhone oder Android: selbstgeführte GPS-Audio-Stadtspaziergänge."
+      "none": "Lade Hermit Guide für iPhone oder Android: selbstgeführte GPS-Audio-Stadtspaziergänge.",
+      "single": "Lade Hermit Guide für iPhone oder Android: selbstgeführte GPS-Audio-Stadtspaziergänge. {all.tour}: {all.preview}.",
+      "single_provisional": "Lade Hermit Guide für iPhone oder Android: selbstgeführte GPS-Audio-Stadtspaziergänge. Wo eine Tour kostenlose Vorschau-Stationen hat, probierst du sie vor dem Kauf.",
+      "provisional": "Lade Hermit Guide für iPhone oder Android: selbstgeführte GPS-Audio-Stadtspaziergänge. Wo eine Tour kostenlose Vorschau-Stationen hat, probierst du sie vor dem Kauf."
     }
   },
   "press.boilerplate": {
@@ -1395,8 +1419,8 @@
     "de": "Bereit für {name}?"
   },
   "dest.final.lead.available": {
-    "en": "Pick a tour and download it in the app before you go.",
-    "de": "Such dir eine Tour aus und lade sie vor dem Spaziergang in der App herunter."
+    "en": "Pick a tour and get it in the app before you go.",
+    "de": "Such dir eine Tour aus und hol sie dir vor dem Spaziergang in der App."
   },
   "dest.final.h.soon": {
     "en": "{name} is on the way.",
@@ -1717,8 +1741,8 @@
     "de": "Hören"
   },
   "tp.listen.lead.device": {
-    "en": "An illustration of how the audio tour works, using your device's voice. This is not the finished narration.",
-    "de": "Eine Veranschaulichung, wie die Audiotour funktioniert, mit der Stimme deines Geräts. Das ist nicht die fertige Erzählung."
+    "en": "This demonstration uses your device's voice to illustrate the listening experience. It is not the finished narration.",
+    "de": "Diese Demonstration nutzt die Stimme deines Geräts, um das Hörerlebnis zu veranschaulichen. Sie ist nicht die fertige Erzählung."
   },
   "tp.listen.kind.recorded": {
     "en": "Recorded narration from this tour",
@@ -2495,5 +2519,386 @@
   "tp.faq.data.q": {
     "en": "Do I need a data connection on the walk?",
     "de": "Brauche ich unterwegs eine Datenverbindung?"
+  },
+  "demo.caption": {
+    "en": "This demonstration uses your device's voice to illustrate the listening experience. It is not the finished narration.",
+    "de": "Diese Demonstration nutzt die Stimme deines Geräts, um das Hörerlebnis zu veranschaulichen. Sie ist nicht die fertige Erzählung."
+  },
+  "st.act.read": {
+    "en": "Read the story",
+    "de": "Geschichte lesen"
+  },
+  "st.act.listen": {
+    "en": "Listen to a sample",
+    "de": "Hörprobe anhören"
+  },
+  "st.act.tour": {
+    "en": "Discover the associated tour",
+    "de": "Die Tour dazu entdecken"
+  },
+  "st.act.tours": {
+    "en": {
+      "one": "Told on 1 tour",
+      "other": "Told on {n} tours"
+    },
+    "de": {
+      "one": "Erzählt auf 1 Tour",
+      "other": "Erzählt auf {n} Touren"
+    }
+  },
+  "st.listen.kind.recorded": {
+    "en": "Recorded narration from this story",
+    "de": "Aufgenommene Erzählung dieser Geschichte"
+  },
+  "st.listen.kind.representative": {
+    "en": "Representative recording, not from this story",
+    "de": "Beispielaufnahme, nicht aus dieser Geschichte"
+  },
+  "st.listen.kind.test": {
+    "en": "Technical test audio (fictional data)",
+    "de": "Technisches Testaudio (fiktive Daten)"
+  },
+  "st.filter.all": {
+    "en": "All",
+    "de": "Alle"
+  },
+  "st.filter.label": {
+    "en": "Show stories from",
+    "de": "Geschichten zeigen aus"
+  },
+  "st.count": {
+    "en": {
+      "one": "1 story",
+      "other": "{n} stories"
+    },
+    "de": {
+      "one": "1 Geschichte",
+      "other": "{n} Geschichten"
+    }
+  },
+  "st.count.in": {
+    "en": {
+      "one": "1 story from {name}",
+      "other": "{n} stories from {name}"
+    },
+    "de": {
+      "one": "1 Geschichte aus {name}",
+      "other": "{n} Geschichten aus {name}"
+    }
+  },
+  "st.index.lead": {
+    "en": {
+      "one": "One story on a tour you can walk today, from {places}.",
+      "other": "{n|Word} stories on tours you can walk today, from {places}."
+    },
+    "de": {
+      "one": "Eine Geschichte auf einer Tour, die du heute gehen kannst, aus {places}.",
+      "other": "{n|Word} Geschichten auf Touren, die du heute gehen kannst, aus {places}."
+    }
+  },
+  "st.index.lead.none": {
+    "en": "Stories appear here as tours are published.",
+    "de": "Geschichten erscheinen hier, sobald Touren veröffentlicht sind."
+  },
+  "st.index.none": {
+    "en": "No stories to show yet.",
+    "de": "Noch keine Geschichten."
+  },
+  "st.kind.history": {
+    "en": "History, checked against the sources at the end of this page.",
+    "de": "Geschichte, geprüft anhand der Quellen am Ende dieser Seite."
+  },
+  "st.kind.legend": {
+    "en": "A legend, told as a legend: not established history.",
+    "de": "Eine Legende, als Legende erzählt: keine belegte Geschichte."
+  },
+  "st.kind.mixed": {
+    "en": "History and legend: the story says which part is which.",
+    "de": "Geschichte und Legende: Die Erzählung sagt, was was ist."
+  },
+  "st.kicker.history": {
+    "en": "History",
+    "de": "Geschichte"
+  },
+  "st.kicker.legend": {
+    "en": "Legend",
+    "de": "Legende"
+  },
+  "st.kicker.mixed": {
+    "en": "History and legend",
+    "de": "Geschichte und Legende"
+  },
+  "st.where.k": {
+    "en": "Where you hear it",
+    "de": "Wo du sie hörst"
+  },
+  "st.where.h": {
+    "en": "On the walk",
+    "de": "Unterwegs"
+  },
+  "st.where.none": {
+    "en": "This story is not part of a tour you can walk today.",
+    "de": "Diese Geschichte gehört zu keiner Tour, die du heute gehen kannst."
+  },
+  "st.where.between": {
+    "en": "Between stops {a} and {b}",
+    "de": "Zwischen Station {a} und {b}"
+  },
+  "st.listen.k": {
+    "en": "Listen",
+    "de": "Hören"
+  },
+  "st.listen.h": {
+    "en": "A sample",
+    "de": "Eine Hörprobe"
+  },
+  "st.sources.k": {
+    "en": "Sources",
+    "de": "Quellen"
+  },
+  "st.sources.h": {
+    "en": "What we checked",
+    "de": "Was wir geprüft haben"
+  },
+  "st.related.k": {
+    "en": "More stories",
+    "de": "Mehr Geschichten"
+  },
+  "st.related.h": {
+    "en": "From the same city",
+    "de": "Aus derselben Stadt"
+  },
+  "st.meta.title": {
+    "en": "{title}: a story from {destination} — Hermit Guide",
+    "de": "{title}: eine Geschichte aus {destination} — Hermit Guide"
+  },
+  "st.final.dest": {
+    "en": "Explore {name}",
+    "de": "{name} entdecken"
+  },
+  "st.final.tours": {
+    "en": "See all tours",
+    "de": "Alle Touren ansehen"
+  },
+  "st.final.all": {
+    "en": "All stories",
+    "de": "Alle Geschichten"
+  },
+  "st.hero.k": {
+    "en": "A story on the way",
+    "de": "Eine Geschichte unterwegs"
+  },
+  "dest.today.one": {
+    "en": "Today you can walk {tour}: {summary}",
+    "de": "Heute kannst du {tour} gehen: {summary}"
+  },
+  "dest.today.many": {
+    "en": "Today you can walk {n|word} tours: {tours}.",
+    "de": "Heute kannst du {n|word} Touren gehen: {tours}."
+  },
+  "dest.today.soon": {
+    "en": {
+      "one": "One more tour is marked “Coming soon” on this page: it cannot be walked yet.",
+      "other": "{n|Word} more tours are marked “Coming soon” on this page: they cannot be walked yet."
+    },
+    "de": {
+      "one": "Eine weitere Tour ist auf dieser Seite mit „Demnächst“ markiert: Sie ist noch nicht verfügbar.",
+      "other": "{n|Word} weitere Touren sind auf dieser Seite mit „Demnächst“ markiert: Sie sind noch nicht verfügbar."
+    }
+  },
+  "dest.today.soon_only": {
+    "en": {
+      "one": "Not yet. One tour is coming soon, without a confirmed date.",
+      "other": "Not yet. {n|Word} tours are coming soon, without confirmed dates."
+    },
+    "de": {
+      "one": "Noch keine. Eine Tour kommt bald, ohne festes Datum.",
+      "other": "Noch keine. {n|Word} Touren kommen bald, ohne feste Daten."
+    }
+  },
+  "dest.today.paused": {
+    "en": {
+      "one": "{tours} is paused for now.",
+      "other": "{tours} are paused for now."
+    },
+    "de": {
+      "one": "{tours} ist vorübergehend nicht verfügbar.",
+      "other": "{tours} sind vorübergehend nicht verfügbar."
+    }
+  },
+  "dest.today.none_now": {
+    "en": "Not right now.",
+    "de": "Gerade keine."
+  },
+  "dest.today.none": {
+    "en": "No {name} tour is on sale yet. Tours appear on this page as they are announced.",
+    "de": "Noch gibt es keine Tour in {name}. Touren erscheinen auf dieser Seite, sobald sie angekündigt sind."
+  },
+  "how.f.qa.t": {
+    "en": "Questions to the guide",
+    "de": "Fragen an den Guide"
+  },
+  "how.f.qa.d": {
+    "en": "Where a tour offers it, ask about the place in front of you. Asking needs a connection.",
+    "de": "Wo eine Tour das anbietet, fragst du nach dem Ort vor dir. Dafür brauchst du eine Verbindung."
+  },
+  "how.f.modes.t": {
+    "en": "A choice of lengths",
+    "de": "Verschiedene Längen"
+  },
+  "how.f.modes.d": {
+    "en": "Where a tour offers it, walk a shorter or a longer version of the same route.",
+    "de": "Wo eine Tour das anbietet, gehst du eine kürzere oder längere Fassung derselben Route."
+  },
+  "how.f.detours.t": {
+    "en": "Optional detours",
+    "de": "Optionale Abstecher"
+  },
+  "how.f.detours.d": {
+    "en": "Where a tour has them, extra stops off the main route.",
+    "de": "Wo eine Tour sie hat, zusätzliche Stationen abseits der Hauptroute."
+  },
+  "how.f.companion.t": {
+    "en": "Companion listening",
+    "de": "Gemeinsam hören"
+  },
+  "how.f.companion.d": {
+    "en": "Where a tour includes a second phone, a companion listens on their own.",
+    "de": "Wo eine Tour ein zweites Handy einschließt, hört deine Begleitung auf dem eigenen mit."
+  },
+  "how.f.preview.t": {
+    "en": "Free preview stops",
+    "de": "Kostenlose Vorschau"
+  },
+  "how.f.preview.d": {
+    "en": "Where a tour offers them, the first stops play before you buy.",
+    "de": "Wo eine Tour sie anbietet, hörst du die ersten Stationen vor dem Kauf."
+  },
+  "how.f.offline.t": {
+    "en": "Offline listening",
+    "de": "Offline hören"
+  },
+  "how.f.offline.d": {
+    "en": "Where a tour offers it, the downloaded stories play without a connection.",
+    "de": "Wo eine Tour das anbietet, laufen die heruntergeladenen Geschichten ohne Verbindung."
+  },
+  "how.f.on": {
+    "en": "On {tours}",
+    "de": "Bei {tours}"
+  },
+  "how.f.on_all": {
+    "en": "On every tour on sale today",
+    "de": "Bei jeder Tour, die es heute gibt"
+  },
+  "how.f.off": {
+    "en": "Not confirmed for the tours on sale today",
+    "de": "Für die heute erhältlichen Touren nicht bestätigt"
+  },
+  "how.f.nothing": {
+    "en": "Each tour page will show whether it has this.",
+    "de": "Jede Tourseite zeigt, ob es das gibt."
+  },
+  "how.j.try": {
+    "claim": "preview",
+    "en": {
+      "single": "{all.tour}: {all.preview}. Every tour page shows whether it has a free preview.",
+      "uniform": "Every tour on sale today has free preview stops. Its tour page shows how many.",
+      "all": "Every tour on sale today has free preview stops. Its tour page shows how many.",
+      "some": "Some tours have free preview stops. Each tour page shows whether it has one.",
+      "none": "Each tour page shows whether it has a free preview.",
+      "single_provisional": "Where a tour offers a free preview, its first stops play before you buy. Planned for {all.tour}: {all.preview}.",
+      "provisional": "Where a tour offers a free preview, its first stops play before you buy. Each tour page shows its preview."
+    },
+    "de": {
+      "single": "{all.tour}: {all.preview}. Jede Tourseite zeigt, ob es eine kostenlose Vorschau gibt.",
+      "uniform": "Jede Tour, die es heute gibt, hat kostenlose Vorschau-Stationen. Ihre Tourseite zeigt, wie viele.",
+      "all": "Jede Tour, die es heute gibt, hat kostenlose Vorschau-Stationen. Ihre Tourseite zeigt, wie viele.",
+      "some": "Manche Touren haben kostenlose Vorschau-Stationen. Jede Tourseite zeigt, ob es eine gibt.",
+      "none": "Jede Tourseite zeigt, ob es eine kostenlose Vorschau gibt.",
+      "single_provisional": "Wo eine Tour eine kostenlose Vorschau hat, hörst du die ersten Stationen vor dem Kauf. Geplant für {all.tour}: {all.preview}.",
+      "provisional": "Wo eine Tour eine kostenlose Vorschau hat, hörst du die ersten Stationen vor dem Kauf. Jede Tourseite zeigt ihre Vorschau."
+    }
+  },
+  "faq.scope.tour": {
+    "en": "About the tour",
+    "de": "Zur Tour"
+  },
+  "faq.scope.destination": {
+    "en": "About",
+    "de": "Zu"
+  },
+  "ga.ctx.narration": {
+    "en": "Narration in {languages}",
+    "de": "Erzählt auf {languages}"
+  },
+  "ga.ctx.page": {
+    "en": "Its tour page shows what it includes.",
+    "de": "Ihre Tourseite zeigt, was enthalten ist."
+  },
+  "how.f.more": {
+    "en": {
+      "one": "1 more tour",
+      "other": "{n} more tours"
+    },
+    "de": {
+      "one": "1 weitere Tour",
+      "other": "{n} weitere Touren"
+    }
+  },
+  "press.short": {
+    "en": "Hermit Guide is a self-guided walking audio tour app from Vienna that tells a city’s stories where they happened, including on the walk between the stops.",
+    "de": "Hermit Guide ist eine App für selbstgeführte Audio-Stadtspaziergänge aus Wien, die die Geschichten einer Stadt dort erzählt, wo sie passiert sind, auch auf dem Weg zwischen den Stationen."
+  },
+  "press.long": {
+    "en": "Hermit Guide is a self-guided walking audio tour app from Vienna. Its tours tell stories where they happened, and on the walk between the stops: forgotten characters, local details and legends, told from a local point of view and built around the walker’s location. Depending on the tour, walkers can also ask the guide questions, choose a shorter or longer walk and listen with a companion on a second phone. The first tour is {tour.title}.",
+    "de": "Hermit Guide ist eine App für selbstgeführte Audio-Stadtspaziergänge aus Wien. Ihre Touren erzählen Geschichten dort, wo sie passiert sind, und auf dem Weg zwischen den Stationen: vergessene Figuren, lokale Details und Legenden, erzählt aus dem Blick von Einheimischen und auf den Standort der Gehenden ausgelegt. Je nach Tour kann man dem Guide auch Fragen stellen, einen kürzeren oder längeren Spaziergang wählen und mit einer Begleitung auf einem zweiten Handy hören. Die erste Tour ist {tour.title}."
+  },
+  "press.price": {
+    "en": "{tour.title}: {tour.price} per tour",
+    "de": "{tour.title}: {tour.price} pro Tour"
+  },
+  "how.f.planned": {
+    "en": "Planned for {tours} · not yet confirmed",
+    "de": "Geplant für {tours} · noch nicht bestätigt"
+  },
+  "story.label.private": {
+    "en": "A story on the way",
+    "de": "Eine Geschichte unterwegs"
+  },
+  "st.index.lead.nolisten": {
+    "en": "No story is on a tour you can walk today yet.",
+    "de": "Noch gehört keine Geschichte zu einer Tour, die du heute gehen kannst."
+  },
+  "st.index.lead.upcoming": {
+    "en": {
+      "one": "One more comes with an upcoming tour.",
+      "other": "{n|Word} more come with upcoming tours."
+    },
+    "de": {
+      "one": "Eine weitere kommt mit einer kommenden Tour.",
+      "other": "{n|Word} weitere kommen mit kommenden Touren."
+    }
+  },
+  "st.index.lead.other": {
+    "en": {
+      "one": "One more is not part of a tour you can walk today.",
+      "other": "{n|Word} more are not part of a tour you can walk today."
+    },
+    "de": {
+      "one": "Eine weitere gehört zu keiner Tour, die du heute gehen kannst.",
+      "other": "{n|Word} weitere gehören zu keiner Tour, die du heute gehen kannst."
+    }
+  },
+  "st.act.upcoming": {
+    "en": "Coming with an upcoming tour",
+    "de": "Kommt mit einer kommenden Tour"
+  },
+  "st.where.upcoming": {
+    "en": "This story comes with a tour that is not available yet.",
+    "de": "Diese Geschichte kommt mit einer Tour, die noch nicht verfügbar ist."
+  },
+  "tip.checked": {
+    "en": "Checked {date}",
+    "de": "Geprüft am {date}"
   }
 }
