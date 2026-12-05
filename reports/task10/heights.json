@@ -1,0 +1,218 @@
+{
+ "about_desktop": [
+  3557,
+  2855
+ ],
+ "about_mobile": [
+  6015,
+  4718
+ ],
+ "about_tablet": [
+  4453,
+  3411
+ ],
+ "cities_vienna_desktop": [
+  6100,
+  6172
+ ],
+ "cities_vienna_mobile": [
+  9671,
+  9901
+ ],
+ "cities_vienna_tablet": [
+  7967,
+  8159
+ ],
+ "contact_desktop": [
+  2386,
+  2376
+ ],
+ "contact_mobile": [
+  4163,
+  4144
+ ],
+ "contact_tablet": [
+  3119,
+  3003
+ ],
+ "de_about_desktop": [
+  3798,
+  2874
+ ],
+ "de_about_mobile": [
+  6210,
+  4861
+ ],
+ "de_about_tablet": [
+  4596,
+  3524
+ ],
+ "de_cities_vienna_desktop": [
+  6338,
+  6434
+ ],
+ "de_cities_vienna_mobile": [
+  10063,
+  10245
+ ],
+ "de_cities_vienna_tablet": [
+  8236,
+  8380
+ ],
+ "de_contact_desktop": [
+  2474,
+  2514
+ ],
+ "de_contact_mobile": [
+  4267,
+  4273
+ ],
+ "de_contact_tablet": [
+  3143,
+  3051
+ ],
+ "de_get-app_desktop": [
+  1992,
+  2173
+ ],
+ "de_get-app_mobile": [
+  3530,
+  4015
+ ],
+ "de_get-app_tablet": [
+  2602,
+  2936
+ ],
+ "de_help_desktop": [
+  4847,
+  5266
+ ],
+ "de_help_mobile": [
+  6643,
+  7179
+ ],
+ "de_help_tablet": [
+  4965,
+  5467
+ ],
+ "de_how-it-works_desktop": [
+  5559,
+  6437
+ ],
+ "de_how-it-works_mobile": [
+  9227,
+  10989
+ ],
+ "de_how-it-works_tablet": [
+  6928,
+  7988
+ ],
+ "de_partners_desktop": [
+  3652,
+  4039
+ ],
+ "de_partners_mobile": [
+  6144,
+  6556
+ ],
+ "de_partners_tablet": [
+  4677,
+  5065
+ ],
+ "de_press_desktop": [
+  4247,
+  4304
+ ],
+ "de_press_mobile": [
+  7858,
+  7673
+ ],
+ "de_press_tablet": [
+  5331,
+  5333
+ ],
+ "de_stories_desktop": [
+  4145,
+  4673
+ ],
+ "de_stories_mobile": [
+  6225,
+  7627
+ ],
+ "de_stories_tablet": [
+  5257,
+  5871
+ ],
+ "get-app_desktop": [
+  1900,
+  2075
+ ],
+ "get-app_mobile": [
+  3480,
+  3918
+ ],
+ "get-app_tablet": [
+  2500,
+  2781
+ ],
+ "help_desktop": [
+  4779,
+  5198
+ ],
+ "help_mobile": [
+  6445,
+  6957
+ ],
+ "help_tablet": [
+  4921,
+  5340
+ ],
+ "how-it-works_desktop": [
+  5371,
+  6275
+ ],
+ "how-it-works_mobile": [
+  8783,
+  10582
+ ],
+ "how-it-works_tablet": [
+  6717,
+  7779
+ ],
+ "partners_desktop": [
+  3513,
+  3869
+ ],
+ "partners_mobile": [
+  5919,
+  6311
+ ],
+ "partners_tablet": [
+  4535,
+  4945
+ ],
+ "press_desktop": [
+  4131,
+  4154
+ ],
+ "press_mobile": [
+  7579,
+  7339
+ ],
+ "press_tablet": [
+  5209,
+  5094
+ ],
+ "stories_desktop": [
+  3945,
+  4422
+ ],
+ "stories_mobile": [
+  5811,
+  7116
+ ],
+ "stories_tablet": [
+  5025,
+  5630
+ ]
+}

@@ -28,16 +28,29 @@ const HG_NAV = {
     };
   },
 };
+const HG_ST = {
+  labels: {"all": "38 stories", "port-aster": "13 stories from Port Aster", "elmbridge": "5 stories from Elmbridge", "saint-aubrelle": "5 stories from Saint-Aubrelle-sur-la-Grande-Rivière-des-Cormorans", "vellenstadt": "5 stories from Vellenstadt", "kiyora": "6 stories from Kiyora", "oldmere": "4 stories from Oldmere"},
+  keys: ["all", "port-aster", "elmbridge", "saint-aubrelle", "vellenstadt", "kiyora", "oldmere"],
+  vals(c) {
+    if (typeof document !== 'undefined') document.documentElement.classList.add('st-js');
+    const f = c.state.stF || 'all';
+    const v = { stF: f, stCountLabel: HG_ST.labels[f] || '',
+};
+    for (const k of HG_ST.keys) { const id = k.replace(/-/g, '_'); v['stOn_' + id] = f === k ? 'true' : 'false'; v['stPick_' + id] = () => c.setState({ stF: k }); }
+    return v;
+  },
+};
 class Component extends DCLogic {
   constructor(props) {
     super(props);
     HG_NAV.init(this);
-    this.state = { menuOpen: false };
+    this.state = { menuOpen: false, stF: 'all' };
   }
   renderVals() {
     const s = this.state;
     return {
       ...HG_NAV.vals(this),
+      ...HG_ST.vals(this),
       askPlanned: !!this.props.askPlanned, pmCls: this.props.oneFont ? 'pm one-font' : 'pm',
       showReviews: !!this.props.showReviews
     };

@@ -101,8 +101,12 @@ check('A mixed: builds without errors', not errors, '; '.join(errors[:2]))
 check('A mixed: claim states', {k: cat.claims[k]['state'] for k in ('preview', 'devices', 'qa')} == {'preview': 'some', 'devices': 'some', 'qa': 'some'},
       str({k: v['state'] for k, v in cat.claims.items()}))
 check('A mixed: Q&A copy flagged for editorial review (warning, not an error)', any(i.kind == 'site claim' and i.level == 'warning' for i in cat.issues))
-for page, key in (('PM-Home', 'home.bring'), ('PM-About', 'claim.every_tour_devices'), ('PM-How', 'how.step1'), ('PM-How', 'how.bring'),
-                  ('PM-GetApp', 'getapp.lead'), ('PM-Terms', 'terms.preview'), ('PM-Terms', 'terms.devices')):
+PAIRS = (('PM-Home', 'home.bring'), ('PM-About', 'claim.every_tour_devices'), ('PM-How', 'how.step1'), ('PM-How', 'how.bring'),
+         ('PM-GetApp', 'getapp.lead'), ('PM-Terms', 'terms.preview'), ('PM-Terms', 'terms.devices'),
+         ('PM-GetApp', 'claim.every_tour_devices'), ('PM-How', 'how.j.try'), ('PM-GetApp', 'how.j.try'))
+# Task 10 moved some claim sentences between pages: check each sentence on the pages whose template uses it
+_used = lambda page, key: f'[[hg:t:{key}' in (TEMPLATES / 'pages' / f'{page}.dc.html').read_text(encoding='utf-8')
+for page, key in [(pg, k) for pg, k in PAIRS if _used(pg, k)]:
     for loc in ('en', 'de'):
         name = page if loc == 'en' else f'de/{page}'
         check(f'A mixed: {page} "{key}" uses the truthful "some" text ({loc})', text(key, 'some', loc) in P[name])
@@ -128,7 +132,10 @@ else:
 # ------------------------------------------------------------------------------------------------- B. all have companion
 cat, errors, P = scenario('all', lambda c: add(c, tour_like(iv, 'group-walk', **{'commercial.entitlement': {'devices': 3}})))
 check('B all: devices state "all", preview stays "uniform"', cat.claims['devices']['state'] == 'all' and cat.claims['preview']['state'] == 'uniform')
-check('B all: "at least 2 phones" wording', 'Every tour: at least 2 phones included.' in P['PM-About'] and 'Jede Tour: mindestens 2 Handys inklusive.' in P['de/PM-About'])
+_pg = 'PM-About' if '[[hg:t:claim.every_tour_devices' in (TEMPLATES / 'pages/PM-About.dc.html').read_text(encoding='utf-8') else 'PM-GetApp'
+_en = 'Every tour on sale today: at least 2 phones included.' if _pg == 'PM-GetApp' else 'Every tour: at least 2 phones included.'
+_de = 'Jede Tour, die es heute gibt: mindestens 2 Handys inklusive.' if _pg == 'PM-GetApp' else 'Jede Tour: mindestens 2 Handys inklusive.'
+check('B all: "at least 2 phones" wording', _en in P[_pg] and _de in P['de/' + _pg])
 check('B all: preview claim keeps "First 2 stops free on every tour"', 'First 2 stops free on every tour' in P['PM-GetApp'])
 
 # ------------------------------------------------------------------------------------------------- C. nothing available now

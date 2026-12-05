@@ -38,6 +38,9 @@
   <url><loc>/preview/fixtures/tours/kiyora-night-market/</loc></url>
   <url><loc>/preview/fixtures/tours/kiyora-gardens/</loc></url>
   <url><loc>/preview/fixtures/tours/greywater-mills/</loc></url>
+  <url><loc>/preview/fixtures/stories/the-lighthouse-keepers-ledger/</loc></url>
+  <url><loc>/preview/fixtures/stories/nets-and-knots/</loc></url>
+  <url><loc>/preview/fixtures/stories/the-weavers-strike/</loc></url>
   <url><loc>/preview/fixtures/de/</loc></url>
   <url><loc>/preview/fixtures/de/tours/</loc></url>
   <url><loc>/preview/fixtures/de/cities/</loc></url>
@@ -76,4 +79,6 @@
   <url><loc>/preview/fixtures/de/tours/kiyora-night-market/</loc></url>
   <url><loc>/preview/fixtures/de/tours/kiyora-gardens/</loc></url>
   <url><loc>/preview/fixtures/de/tours/greywater-mills/</loc></url>
+  <url><loc>/preview/fixtures/de/stories/the-lighthouse-keepers-ledger/</loc></url>
+  <url><loc>/preview/fixtures/de/stories/nets-and-knots/</loc></url>
 </urlset>

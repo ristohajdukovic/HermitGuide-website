@@ -1,0 +1,48 @@
+{
+  "_doc": "Site navigation: header, mobile menu, breadcrumbs and footer are rendered from this file by tools/content/render.py (directives [[hg:header]], [[hg:crumbs]], [[hg:footer]], [[hg:js:nav]]). Labels are ui.json keys. Pages are canvas page names from pages.json; entity pages (tour, destination) attach to the item whose 'kinds' list their kind. See DESIGN.md §16 and CONTENT.md §Navigation.",
+  "home": {"page": "PM-Home", "label": "nav.home"},
+  "primary": [
+    {"id": "tours", "page": "PM-Tours", "label": "nav.tours", "kinds": ["tour"]},
+    {"id": "destinations", "page": "PM-Cities", "label": "nav.destinations", "kinds": ["destination"]},
+    {"id": "how", "page": "PM-How", "label": "nav.how"},
+    {"id": "stories", "page": "PM-Stories", "label": "nav.stories", "kinds": ["story"]},
+    {"id": "help", "page": "PM-FAQ", "label": "nav.help"}
+  ],
+  "cta": {"page": "PM-GetApp", "label": "nav.get_app"},
+  "social": [
+    {"id": "facebook", "name": "Facebook", "href": "https://www.facebook.com/HermitGuide"},
+    {"id": "instagram", "name": "Instagram", "href": "https://www.instagram.com/hermitguidecom/"},
+    {"id": "tiktok", "name": "TikTok", "href": "https://www.tiktok.com/@hermitguide"}
+  ],
+  "footer": {
+    "_doc": "Groups in order. A link is {page, label[, anchor]}; {language: true} places the language switcher. 'featured' (optional) appends the tours of a placement that have a page, after the group's links: 0 adds nothing.",
+    "groups": [
+      {"id": "explore", "label": "footer.explore", "links": [
+        {"page": "PM-Tours", "label": "footer.all_tours"},
+        {"page": "PM-Cities", "label": "nav.destinations"},
+        {"page": "PM-Stories", "label": "nav.stories"}
+      ]},
+      {"id": "experience", "label": "footer.experience", "links": [
+        {"page": "PM-How", "label": "nav.how"},
+        {"page": "PM-GetApp", "label": "nav.get_app"}
+      ]},
+      {"id": "company", "label": "footer.company", "links": [
+        {"page": "PM-About", "label": "footer.about"},
+        {"page": "PM-Partner", "label": "footer.partners"},
+        {"page": "PM-Press", "label": "footer.press"}
+      ]},
+      {"id": "support", "label": "footer.support", "links": [
+        {"page": "PM-FAQ", "label": "footer.help_centre"},
+        {"page": "PM-Contact", "label": "footer.contact"},
+        {"language": true}
+      ]}
+    ],
+    "featured": null,
+    "legal": [
+      {"page": "PM-Imprint", "label": "footer.imprint"},
+      {"page": "PM-Privacy", "label": "footer.privacy"},
+      {"page": "PM-Terms", "label": "footer.terms"},
+      {"page": "PM-Privacy", "anchor": "cookies", "label": "footer.cookies"}
+    ]
+  }
+}

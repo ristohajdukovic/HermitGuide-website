@@ -173,11 +173,17 @@ section('catalogue-cards', 'Catalogue stamp cards', 'Perforated stamp cards for 
         f'<p class="ds-note">The first two cards are production; the rest are {DEMO}.</p><ul class="lc-grid tl-grid">{avail}{soon}{demo}</ul>')
 section('destination-cards', 'Destination cards', 'One card per city: country, city, tours and status.', 'Live, coming soon.',
         f'<ul class="lc-grid cities-grid">{pick("cities", ".cities-grid > li", 0, 3)}</ul>')
-section('story-cards', 'Story cards', 'A story between the stops: title and city tag only.', 'Default, coming soon, German.',
-        f'<ul class="pmc-grid st-grid">{pick("stories", ".st-grid > li", 0, 3)}{pick("de/stories", ".st-grid > li", 3)}</ul>', band=True)
+NEW_STORIES = bool(page('stories').select('.st-list > li'))      # Task 10: story cards with actions (review preview)
+if NEW_STORIES:
+    section('story-cards', 'Story cards', 'A story: city tag, title, optional excerpt and only the actions that exist (read, listen, tour).',
+            'With a tour link, coming soon, German.',
+            f'<ul class="st-list">{pick("stories", ".st-list > li", 0, 3)}{pick("de/stories", ".st-list > li", 8)}</ul>', band=True)
+else:
+    section('story-cards', 'Story cards', 'A story between the stops: title and city tag only.', 'Default, coming soon, German.',
+            f'<ul class="pmc-grid st-grid">{pick("stories", ".st-grid > li", 0, 3)}{pick("de/stories", ".st-grid > li", 3)}</ul>', band=True)
 section('info-cards', 'Information and feature cards', 'Explanations, contact routes, people. 28px padding (24px on phones), 20px radius.',
         'Feature card with stamp icon, contact card, team card, side card, rule callout.',
-        grid(ex('Feature card', pick('about', '.hw-card')), ex('Contact card', pick('contact', '.ct-card')), ex('Team card', pick('about', '.team-card')), ex('Side card', pick('partners', '.side-card')), ex('Rule callout', pick('partners', '.pt-rule'), wide=True)))
+        grid(ex('Feature card', pick('about', '.hw-card')), ex('Contact card', pick('contact', '.ct-card')), ex('Team card' if page('about').select('.team-card') else 'Column box', pick_any(('about', '.team-card'), ('about', '.ab-col'))), ex('Side card', pick('partners', '.side-card')), ex('Rule callout', pick_any(('partners', '.pt-rule'), ('partners', '#why .ab-col', 1)), wide=True)))
 
 # ---------------------------------------------------------------- headings, metadata, audio, accordions, tables, states
 section('headings', 'Section headings', 'Kicker (12px label), heading, lead; 16px between heading and lead, 40px (32px phone) to the content.',
@@ -337,9 +343,15 @@ def city(name, country, count, go=True, art=True):
 cities = ''.join([city('Ulm', 'Germany', '1 tour'), city('Llanfairpwllgwyngyll', 'United Kingdom of Great Britain and Northern Ireland', '3 tours · 1 coming'),
                   city('České Budějovice', 'Czechia', '12 tours'), city('Thessaloníki · Θεσσαλονίκη', 'Greece', '48 tours · 6 coming'),
                   city('Sarajevo', 'Bosnia and Herzegovina', '2 tours', art=False), city('Zürich', 'Switzerland', 'Coming soon', go=False)])
-story_tpl = soup(pick('stories', '.st-grid > li', 3))
+story_tpl = soup(pick_any(('stories', '.st-grid > li', 3), ('stories', '.st-list > li', 8)))
 def story(title, tag, soon=True, tagged=True):
     st = copy.copy(story_tpl)
+    if st.select_one('.stc-t'):          # Task 10 card: tag, title, actions
+        st.select_one('.stc-t').string = title
+        if not tagged: st.select_one('.stc-tag').decompose()
+        else: st.select_one('.stc-tag').string = tag
+        if not soon: st.select_one('.stc-acts').decompose()
+        return str(st)
     st.select_one('.pmc-t').string = title
     tags = st.select_one('.pmc-tags')
     if not tagged: tags.decompose()
@@ -367,7 +379,7 @@ section('stress', 'Stress test: variable content', 'Mixed real-world lengths in 
         f'<h3 class="ds-sub">Catalogue stamp cards {DEMO}</h3><ul class="lc-grid tl-grid ds-stress">{cards}</ul>'
         f'<h3 class="ds-sub">Tour cards {DEMO}</h3><div class="ds-stack ds-stress">{tcards}</div>'
         f'<h3 class="ds-sub">Destination cards {DEMO}</h3><ul class="lc-grid cities-grid ds-stress">{cities}</ul>'
-        f'<h3 class="ds-sub">Story cards {DEMO}</h3><ul class="pmc-grid st-grid ds-stress">{stories}</ul>'
+        f'<h3 class="ds-sub">Story cards {DEMO}</h3><ul class="{'st-list' if NEW_STORIES else 'pmc-grid st-grid'} ds-stress">{stories}</ul>'
         f'<h3 class="ds-sub">Other components {DEMO}</h3>' + grid(ex('Long accordion', faq_long, wide=True), ex('Long filter labels, 2 selected, large counts', str(fg_tpl)), ex('Long validation message', valid), ex('Long metadata values', meta)))
 
 nav = ''.join(f'<li><a href="#{sid}">{name}</a></li>' for sid, name, _ in SECTIONS)

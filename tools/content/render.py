@@ -9,6 +9,8 @@ import html, json, random, re
 from pathlib import Path
 
 from tour_page import TourPage
+from story_page import StoryPage
+from info_pages import InfoPages
 
 DIRECTIVE = re.compile(r'\[\[hg:([\w.:-]+)((?:\s+[\w-]+=[^\s\]]+)*)\s*\]\]')
 TOKEN = re.compile(r'(?<!\{)\{([a-z][\w.:|-]*)\}(?!\})')
@@ -45,7 +47,7 @@ CANCEL = ('<svg class="cancel" width="96" height="96" viewBox="0 0 100 100" aria
 COMPONENTS = None   # src/components (or the preview's overlay): set by generate.py next to the templates
 
 
-class Renderer(TourPage):
+class Renderer(TourPage, StoryPage, InfoPages):
     def __init__(self, cat, fmt, loc, page=None):
         self.cat, self.f, self.loc = cat, fmt, loc
         self.page = page or {}          # {'kind': 'tour'|'destination'|'static', 'rec': record, 'name': canvas name}
@@ -67,7 +69,8 @@ class Renderer(TourPage):
             n = int(self.fill('{' + entry['count'] + '}', **bind))
         if isinstance(val, dict) and entry.get('claim'):      # site-wide copy: one text per catalogue state
             claim = self.cat.claims[entry['claim']]
-            val = val[claim['state']]
+            # Task 10: exactly one tour available and a "single" form exists: name the tour, never "every tour"
+            val = val['single'] if claim.get('single') and 'single' in val else val[claim['state']]
             if n is None and isinstance(claim['value'], int) and not isinstance(claim['value'], bool):
                 n = claim['value']
         if isinstance(val, dict):
@@ -118,6 +121,10 @@ class Renderer(TourPage):
             return self.ui('preview.first_stops' if field == 'preview' else 'entitlement.devices_included', n=claim['value'])
         if field in ('preview_min', 'devices_min'):
             return cat.claims[field[:-4]]['min']
+        if field == 'tour':                     # Task 10: the one tour on sale ("single" claim forms only)
+            if not getattr(cat, 'single_tour', None):
+                raise KeyError('{all.tour} used while more or fewer than one tour is available')
+            return self.L(cat.single_tour['title'])
         live = [d for d in cat.destinations if d['publication'] == 'published' and d['_status'] == 'available']
         soon = [d for d in cat.destinations if d['publication'] == 'published' and d['_status'] == 'coming_soon']
         if field == 'available_destinations':
@@ -138,6 +145,8 @@ class Renderer(TourPage):
             return self.dest_view(rec, field)
         if rec.kind == 'stop':
             return self.L(rec['name']) if field == 'name' else self.L(rec.get(field))
+        if rec.kind == 'story' and field == 'title':
+            return self.L(rec['title'])
         raise KeyError(f'no view for {rec.kind}.{field}')
 
     def tour_view(self, t, field):
@@ -220,7 +229,29 @@ class Renderer(TourPage):
             return len(d['_available'])
         if field == 'n_soon':
             return len(d['_soon'])
+        if field == 'walk_today':        # Task 10 §14: "which tour can I walk today", from the catalogue state
+            return self.dest_walk_today(d)
         raise KeyError(f'unknown destination field {field!r}')
+
+    def dest_walk_today(self, d):
+        av, soon, paused = d['_available'], d['_soon'], d['_paused']
+        names = lambda ts: self.f.join([self.L(t['title']) for t in ts], self.loc)
+        if not (av or soon or paused):
+            return self.ui('dest.today.none', name=self.L(d['name']))
+        out = []
+        if len(av) == 1:
+            out.append(self.ui('dest.today.one', tour=self.L(av[0]['title']), summary=self.L(av[0]['summary'])))
+        elif av:
+            out.append(self.ui('dest.today.many', n=len(av), tours=names(av)))
+        elif soon:
+            out.append(self.ui('dest.today.soon_only', n=len(soon)))
+        else:
+            out.append(self.ui('dest.today.none_now'))
+        if paused:
+            out.append(self.ui('dest.today.paused', n=len(paused), tours=names(paused)))
+        if av and soon:
+            out.append(self.ui('dest.today.soon', n=len(soon)))
+        return ' '.join(out)
 
     # ------------------------------------------------------------------------------------------- utilities
     def end_stop(self, t, last):
@@ -757,7 +788,12 @@ class Renderer(TourPage):
         if page.get('stories'):
             return [self.cat.get('story', s) for s in page['stories']]
         cap = int((self.cat.site.get('destination') or {}).get('stories_max', 6))
-        return [s for s in self.cat.stories if s.get('destination') == d['id'] and s.get('publication', 'published') == 'published'][:cap]
+        return [s for s in self.cat.stories if s.get('destination') == d['id'] and s.get('publication', 'published') == 'published'
+                and self.story_shown_here(s)][:cap]
+
+    def story_shown_here(self, s):
+        """Task 10: private narration never appears; a story written in some languages only appears in those."""
+        return s.get('visibility', 'excerpt') != 'private' and (not s.get('locales') or self.loc in s['locales'])
 
     def dest_plan_tour(self, d):
         t = self.cat.get('tour', (d.get('page') or {}).get('plan_tour')) if (d.get('page') or {}).get('plan_tour') else None
@@ -818,7 +854,24 @@ class Renderer(TourPage):
         return f'<li><div class="stamp pmc pmc-later">{inner}</div></li>'
 
     def story_cards(self, stories):
-        return ''.join(self.story_card(s) for s in stories)
+        return ''.join(self.story_card(s) for s in stories if self.story_shown_here(s))
+
+    def faq_tagged(self, items, start):
+        out = []
+        for i, q in enumerate(items):
+            sc = q.get('scope') or {}
+            tag = ''
+            if sc.get('type') in ('tour', 'destination'):
+                rec = self.cat.get(sc['type'], sc['id'])
+                name = self.L(rec['title'] if sc['type'] == 'tour' else rec['name'])
+                if rec.get('_page'):
+                    name = f'<a href="{self.href(sc["type"], rec["id"])}">{esc(name)}</a>'
+                else:
+                    name = esc(name)
+                tag = f'<span class="faq-scope mono">{esc(self.ui("faq.scope." + sc["type"]))} {name}</span>'
+            out.append(f'<details><summary><span class="qn">Q.{start + i:02d}</span><span class="qt">{esc(self.fill(self.L(q["q"])))}</span>'
+                       f'<span class="pm-i" aria-hidden="true"></span></summary>{tag}<p>{esc(self.fill(self.L(q["a"])))}</p></details>')
+        return ''.join(out)
 
     def faq(self, items, start=1, open_first=True):
         out = []
@@ -1295,10 +1348,20 @@ class Renderer(TourPage):
         demo = (t.get('demo') or {}).get('sentences')     # a tour without a narration sample shows no phone preview
         return f'const SENT = {js(self.L(demo) if demo else [])};'
 
-    def js_tour_context(self):
-        """Task 09: the get-app page names the tour a visitor came from (?tour=<website slug>), from this list only."""
+    def js_tour_context(self, v2=False):
+        """Task 09: the get-app page names the tour a visitor came from (?tour=<website slug>), from this list only.
+        Task 10 (v=2): also one line of facts from the record: narration languages and the free preview, where shown."""
         tours = {t['slug']: {'title': self.L(t['title']), 'href': self.href('tour', t['id'])}
                  for t in self.cat.tours if t.get('_page') and t['availability'] == 'available'}
+        if v2:
+            for t in self.cat.tours:
+                if t['slug'] in tours:
+                    facts = []
+                    if self.has_preview(t):
+                        facts.append(self.ui('preview.first_stops', n=t['preview']['stops']))
+                    if self.shown(t.get('narration')):
+                        facts.append(self.ui('ga.ctx.narration', languages=self.tour_view(t, 'languages_and')))
+                    tours[t['slug']]['facts'] = ' · '.join(facts) or self.ui('ga.ctx.page')
         return 'const TOUR_CTX = ' + js({'tours': tours, 'l': {'context': self.ui('tp.ga.context'), 'back': self.ui('tp.ga.back')}}) + ';'
 
     def js_text(self, key):
@@ -1389,7 +1452,7 @@ class Renderer(TourPage):
             sec = self.section()
             if sec:
                 trail.append((self.ui(sec['label']), link(sec['page'])))
-            trail.append((self.view(rec, 'title' if kind == 'tour' else 'name'), None))
+            trail.append((self.view(rec, 'title' if kind in ('tour', 'story') else 'name'), None))
         items = ''.join(f'<li><a href="{h}">{esc(t)}</a></li>' if h else f'<li><span aria-current="page">{esc(t)}</span></li>' for t, h in trail)
         out = f'<nav class="crumbs mono" aria-label="{esc_attr(self.ui("nav.breadcrumb"))}" data-hg-crumbs><ol>{items}</ol></nav>'
         if kind == 'tour':          # contextual link from a tour to its destination (when the destination has a page)
@@ -1508,6 +1571,8 @@ class Renderer(TourPage):
                 items = self.faqs_for(p.kind, p['id'])
             start = getattr(self, '_faq_next', 1) if args.get('start', '1') == 'next' else int(args.get('start', 1))
             self._faq_next = start + len(items)
+            if args.get('scope') == 'tag':                 # Task 10 §8: specific answers say what they are about
+                return self.faq_tagged(items, start)
             return self.faq(items, start, args.get('open', 'first') == 'first')
         if name == 'featured':
             variant = args.get('variant', 'plain')
@@ -1603,8 +1668,12 @@ class Renderer(TourPage):
             raise KeyError(f'unknown destination part {part!r}')
         if name.startswith('tp:'):                        # Task 09 tour page parts (tour_page.py)
             return self.tp_directive(name[3:], args, p)
+        if name.startswith('info:'):                      # Task 10 informational pages (info_pages.py)
+            return self.info_directive(name[5:], args, p)
+        if name.startswith('st:'):                        # Task 10 stories index and story page parts (story_page.py)
+            return self.st_directive(name[3:], args, p)
         if name == 'js:tour_context':                    # Task 09: get-app page context from ?tour=<website slug>
-            return self.js_tour_context()
+            return self.js_tour_context(args.get('v') == '2')
         if name == 'board':
             return self.board_v2() if args.get('v') == '2' else self.board()
         if name == 'phone':
@@ -1713,6 +1782,8 @@ class Renderer(TourPage):
             return bool(self.interest_themes())
         if name.startswith('tp_'):                      # Task 09 tour page sections
             return self.tp_condition(name[3:], p)
+        if name.startswith('st_'):                      # Task 10 stories index and story page sections
+            return self.st_condition(name[3:], p)
         if name.startswith('dest_'):                    # Task 08 destination page sections
             part = name[5:]
             if part == 'tours':

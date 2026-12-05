@@ -839,3 +839,28 @@ Features use `.inc.tp-inc` (icon left 64px, text right; 3 columns ≥981px). Sho
 ### 21.11 Proposed values (handoff demonstration only)
 
 `.tp-prop`: small dashed mustard pill "Proposed" after the value, plus a page note at the top. Never rendered outside the handoff dataset.
+
+## 22. Informational pages and stories (Task 10, review preview)
+
+Status: built in `next/` and served at `/preview/`; the default site and canvas are unchanged until the product owner approves promotion.
+
+| Page | Purpose | Main action | Structure |
+|---|---|---|---|
+| Stories `/stories/` | Discovery of public stories | Read the story · Listen to a sample · Discover the associated tour · Coming soon | Hero (story card only when a public story with an excerpt is placed), Directions vs story, why stories, all stories (place filter only with ≥2 places and ≥8 stories), FAQ |
+| Story `/stories/{slug}/` | One approved editorial article | Tour anchor, destination, all stories | Crumbs, kicker (place · History/Legend/Mixed), title, lead, kind note, body (max 680px), side panel (where you hear it, sample), sources, related (same place, max 3), final actions |
+| How it works | Customer journey and what depends on the tour | See all tours | Phone demo with the shared caption, six steps, “On every walk” (platform), “Depends on the tour” (per-tour list from the records), samples, four checks, FAQ |
+| About | Purpose and philosophy | See all tours · How it works | Proposed directions as hero, two purpose boxes, four beliefs, link to tour pages for per-tour features |
+| Help | Answers by nine topics | Topic jump links · Contact form | Two route cards, nine categories (general first), tour/city tags with links |
+| Get the app | Install, generic or for one tour | Store (when linked) | Generic three steps or tour journey (name, languages, preview, back link, `font=one` kept); stores without URLs shown as not yet linked; QR opens the page on a phone |
+| Partners | Hotels, hostels, apartments, tourism businesses | Inquiry form | Audiences, value, one rule, four steps, form |
+| Press | Descriptions and assets | Logos and artwork | One-sentence and one-paragraph descriptions, fact sheet from records, downloadable assets that exist, palette, type, “not available yet” card |
+| Contact | Route each question | Form | Four inquiry types, form unchanged (labels, validation), imprint link |
+
+Components (CSS in `site.css`, “Task 10” block):
+- **Story card** (`.stc`, stamp): city tag (mono, red-ink), title (Caveat 26/24px), optional excerpt, actions column. A play icon (`.stc-play`) is drawn only inside a listen control that has audio. Coming soon is a label, never a link.
+- **Filter chips** (`.chip`, 44px, `aria-pressed`, live count `role="status"`): hidden without JavaScript (`html.st-js`), when every story is listed.
+- **Story page side panel** (`.sp-side`): sticky from 981px, static below.
+- **Per-tour feature card** (`.hw-feat`): status line names the tours that have it (navy with a teal dot), “Not confirmed…” (muted) or “Each tour page will show…”.
+- **FAQ scope tag** (`.faq-scope`): mono label “About the tour / About” with a link.
+- **Pending store badge** (`.sbadge.is-pending`, 45% opacity, not focusable) with a note.
+- Shared phone caption (Home, How it works, tour page): “This demonstration uses your device's voice to illustrate the listening experience. It is not the finished narration.”

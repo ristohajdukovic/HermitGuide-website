@@ -94,8 +94,11 @@ check('real (09.1): 12-stop itinerary opens as an overview: stops 1–3, a summa
       and '8 more stops and 8 walking stories' in B and 'id="it-toggle"' in B and 'Show complete itinerary (12 stops)' in IV and '"compact": true' in IV)
 check('real (09.1): German overview and button', '8 weitere Stationen und 8 Geschichten unterwegs' in Bd and 'Vollständige Route zeigen (12 Stationen)' in IVd)
 check('real (09.1): route heading from story positions (8 of 11 gaps: "most")', '12 stops. A story between most of them.' in B)
-check('real (09.1): device-voice demonstration worded as an illustration, not narration (EN, DE)', "An illustration of how the audio tour works, using your device's voice. This is not the finished narration." in B
-      and 'Das ist nicht die fertige Erzählung.' in Bd and 'How the audio tour works' in B)
+_cap10 = ("This demonstration uses your device's voice to illustrate the listening experience. It is not the finished narration.",
+          'This demonstration uses your device&#x27;s voice to illustrate the listening experience. It is not the finished narration.')
+check('real (09.1): device-voice demonstration worded as an illustration, not narration (EN, DE)',
+      ("An illustration of how the audio tour works, using your device's voice. This is not the finished narration." in B or any(c in B for c in _cap10))   # Task 10 §6 shared caption
+      and ('Das ist nicht die fertige Erzählung.' in Bd or 'Sie ist nicht die fertige Erzählung.' in Bd) and 'How the audio tour works' in B)
 BAN = ['Stories at every stop', 'may be left out of shorter modes', 'Prepared side trips', 'map play without data', 'Starts where you are', 'Geschichten an jeder Station',
        'in kürzeren Modi entfallen', 'Vorbereitete Abstecher', 'Karte laufen ohne', 'Startet dort, wo du bist']
 check('real (09.1): no unsupported generic route or feature claims on tour pages (EN, DE)', not [x for n, h in P.items() if 'PM-Tour-' in n for x in BAN if x in body(h)])

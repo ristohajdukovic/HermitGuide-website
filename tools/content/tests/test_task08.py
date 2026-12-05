@@ -133,7 +133,7 @@ check('real Vienna (08.1): no unconditional guide-question, free-guide, best-tou
       not [c for c in claims if c in V or c in Vde], [c for c in claims if c in V or c in Vde])
 faq = re.search(r'<div class="faq">(.*?)</div>\n</div>', V, re.S).group(1)
 check('real Vienna (08.1): FAQ answers derive tour facts from records (title, preview, stops)',
-      'Can I try a Vienna tour before buying it?' in faq and 'Yes. Imperial Vienna: First 2 stops free' in faq and 'Imperial Vienna, with 12 stops' in faq
+      'Can I try a Vienna tour before buying it?' in faq and 'Yes. Imperial Vienna: First 2 stops free' in faq and ('Imperial Vienna, with 12 stops' in faq or 'Today you can walk Imperial Vienna:' in faq)   # Task 10 §14: data-driven "walk today" answer
       and 'questions to the guide where a tour offers them' in faq, faq[:300])
 check('real Vienna: no related destinations (no other destination with tours or in Austria)', 'id="related"' not in V)
 check('real Vienna: metadata from records', '<title>Vienna audio walking tours — Hermit Guide</title>' in V and '<title>Audio-Stadtspaziergänge in Wien — Hermit Guide</title>' in Vde)

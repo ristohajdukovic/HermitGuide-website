@@ -89,7 +89,9 @@ check('A: the search is in the hero, once on the page', 'id="q"' in hero and mai
 check('A: hero actions: Explore tours (primary) and Try the audio demo (secondary), no third button',
       re.findall(r'class="btn (btn-\w+)"[^>]*>([^<]+)<', hero) == [('btn-red', 'Explore tours'), ('btn-line', 'Try the audio demo')], str(re.findall(r'class="btn (btn-\w+)"[^>]*>([^<]+)<', hero)))
 check('A: the demo is explained before playback (device voice, not the recorded narration)',
-      'onClick="{{hearStory}}"' in hero and 'aria-describedby="demo-note"' in hero and 'id="demo-note" class="hero-note">The demo uses your device’s voice, not the recorded narration.<' in hero)
+      'onClick="{{hearStory}}"' in hero and 'aria-describedby="demo-note"' in hero and ('id="demo-note" class="hero-note">The demo uses your device’s voice, not the recorded narration.<' in hero
+       or 'id="demo-note" class="hero-note">This demonstration uses your device&#x27;s voice to illustrate the listening experience. It is not the finished narration.<' in hero
+       or 'id="demo-note" class="hero-note">This demonstration uses your device\'s voice to illustrate the listening experience. It is not the finished narration.<' in hero))   # Task 10 §6 caption
 check('A: a failing or missing voice ends with a way to How it works', "u.onerror" in en and 'class="np-how"' in en and 'noVoice: true' in en)
 check('A: one editorial featured tour', featured(en).count('<article') == 1 and 'feat-tour' in featured(en))
 check('A: featured section has its own Explore all tours action', '>Explore all tours<' in featured(en))

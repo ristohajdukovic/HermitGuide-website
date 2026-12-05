@@ -1,0 +1,106 @@
+[
+  {
+    "id": "how-mozart-made-a-living",
+    "destination": "vienna",
+    "publication": "published",
+    "availability": "available",
+    "title": {
+      "en": "How Mozart made a living",
+      "de": "Wie Mozart sein Geld verdiente"
+    },
+    "excerpt": {
+      "en": "In 1781 Mozart left the service of the Prince-Archbishop of Salzburg and stayed in Vienna. No court post, no salary: he lived on lessons, concerts and music he could sell.",
+      "de": "1781 verließ Mozart den Dienst des Salzburger Fürsterzbischofs und blieb in Wien. Keine Stelle bei Hof, kein Gehalt: Er lebte von Unterricht, Konzerten und Musik, die er verkaufen konnte."
+    },
+    "visibility": "excerpt"
+  },
+  {
+    "id": "a-church-built-for-its-patron",
+    "destination": "vienna",
+    "publication": "published",
+    "availability": "available",
+    "title": {
+      "en": "A church built for its patron",
+      "de": "Eine Kirche für ihren Schutzpatron"
+    },
+    "visibility": "excerpt"
+  },
+  {
+    "id": "from-meadows-to-the-citys-park",
+    "destination": "vienna",
+    "publication": "published",
+    "availability": "available",
+    "title": {
+      "en": "From meadows to the city's park",
+      "de": "Von der Wiese zum Stadtpark"
+    },
+    "visibility": "excerpt"
+  },
+  {
+    "id": "back-inside-the-old-walls",
+    "destination": "vienna",
+    "publication": "published",
+    "availability": "available",
+    "title": {
+      "en": "Back inside the old walls",
+      "de": "Zurück innerhalb der alten Mauern"
+    },
+    "visibility": "excerpt"
+  },
+  {
+    "id": "a-centre-of-jewish-learning",
+    "destination": "vienna",
+    "publication": "published",
+    "availability": "available",
+    "title": {
+      "en": "A centre of Jewish learning",
+      "de": "Ein Zentrum jüdischer Gelehrsamkeit"
+    },
+    "visibility": "excerpt"
+  },
+  {
+    "id": "making-room-on-graben",
+    "destination": "vienna",
+    "publication": "published",
+    "availability": "available",
+    "title": {
+      "en": "Making room on Graben",
+      "de": "Platz schaffen am Graben"
+    },
+    "visibility": "excerpt"
+  },
+  {
+    "id": "pastry-from-bohemian-kitchens",
+    "destination": "vienna",
+    "publication": "published",
+    "availability": "available",
+    "title": {
+      "en": "Pastry from Bohemian kitchens",
+      "de": "Mehlspeisen aus böhmischen Küchen"
+    },
+    "visibility": "excerpt"
+  },
+  {
+    "id": "the-houses-before-the-palace-front",
+    "destination": "vienna",
+    "publication": "published",
+    "availability": "available",
+    "title": {
+      "en": "The houses before the palace front",
+      "de": "Die Häuser vor der Palastfront"
+    },
+    "visibility": "excerpt"
+  },
+  {
+    "id": "the-bakers-who-heard-the-tunnels",
+    "destination": "vienna",
+    "publication": "published",
+    "availability": "coming_soon",
+    "title": {
+      "en": "The bakers who heard the tunnels",
+      "de": "Die Bäcker, die die Tunnel hörten"
+    },
+    "_note": "Upcoming editorial story; tour relationship not confirmed (C6).",
+    "visibility": "excerpt"
+  }
+]

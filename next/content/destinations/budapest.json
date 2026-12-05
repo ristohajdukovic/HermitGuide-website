@@ -1,0 +1,17 @@
+{
+  "id": "budapest",
+  "slug": "budapest",
+  "code": "BUD",
+  "country": "hungary",
+  "publication": "published",
+  "order": 40,
+  "name": {
+    "en": "Budapest",
+    "de": "Budapest"
+  },
+  "card_art": "cards/budapest.svg",
+  "search_keywords": {
+    "en": "budapest hungary",
+    "de": "budapest ungarn hungary"
+  }
+}

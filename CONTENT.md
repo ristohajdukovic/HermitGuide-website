@@ -842,3 +842,34 @@ Recordings are never shown as "stories". Flexible stops are part of the advertis
 ### 19.4 Proposed handoff demonstration
 
 `fixtures/handoff/` is a separate dataset (`site.dataset: "handoff"`, every record `demonstration: true`, `proposed_handoff: true`), built to `/preview/handoff/` (tour page only, `site.demonstration.only_kind: "tour"`). Only there may `proposed` values be shown, each marked "Proposed". A `proposed_handoff` record in production content fails validation. Values come only from the Task 09 brief §14 and the stop order in the Task 09.1 brief §7 (from the earlier handoff summary; the original handoff was not available to reconcile). Unknown values stay unknown (price, preview, companion, story titles, number of distinct editorial stories, branch points, geometry, German text, audio files).
+
+## 20. Stories, informational pages and verified copy (Task 10, review preview)
+
+### 20.1 Story publication states (`content/stories/*.json`)
+
+| `visibility` | Public | Page | Rules |
+|---|---|---|---|
+| `editorial` | Card + page | `/stories/{slug}/` when `article.status` is `approved` and the story is available | `slug`; `article.kind` history / legend / mixed; approved: ≥3 paragraphs and ≥250 words in every language shown (`site.json` `story_page`), ≥1 source; `published` / `reviewed` only as real ISO dates |
+| `excerpt` (default) | Title (+ optional short excerpt) on cards and tour routes | none | — |
+| `private` | Only its title inside its tour route | never | no `excerpt`, `article` or `audio_sample`; never in placements |
+
+- Narration text never lives in website content: `narration`, `script`, `narration_text`, `full_text` are refused.
+- `locales: ["en"]` limits a story to some languages (cards and page in those only; the language switch on its page goes to the Stories index). Such a story cannot be on a tour route.
+- `audio_sample` on a story: `recorded` (from the story), `representative` (labelled “not from this story”), `test` (fixtures only).
+- Article structured data is emitted only when `article.author` and `article.published` are on the record; nothing is invented. Story pages are in the sitemap only when they exist in production (none today: every Vienna story is an excerpt).
+- No production story qualifies for a page today; the fixture catalogue has three fictional ones (`/preview/fixtures/stories/…`, noindex).
+
+### 20.2 Stories index
+All public stories of published destinations in the page language: `stories.index` placement pinned first, then the rest, coming soon last. Filter by place only with stories from ≥2 places and ≥ `stories_index.filter_min` (8). Card actions exist only when their target exists.
+
+### 20.3 Claims
+- A claim with exactly one tour on sale uses the `single` form when the string has one (`{all.tour}` = that tour). With several, “every tour on sale today”.
+- How it works “Depends on the tour” is computed from the tours on sale (preview, companion, lengths, questions, detours, offline).
+- Vienna FAQ “Which tour can I walk today?” = `{destination:vienna.walk_today}` (0, 1, several on sale; coming soon; paused).
+- Website-wide register: `content/editorial/claims-register.json` (claim, pages, evidence, state, scope, correction). Destination copy: `content/editorial/verification.json` with `original`, `outcome` (Verified | Verified with qualification | Incorrect | Outdated | Unsupported | Unresolved), sources with URL, publication date where shown, access date and how each was inspected. Update both with every copy change.
+
+### 20.4 Help categories
+Placements `help.start`, `help.choosing`, `help.listening`, `help.modes`, `help.companion`, `help.pricing`, `help.offline`, `help.access`, `help.technical`, in page order; answers scoped to a tour or destination are tagged and linked. Refund, purchase restoration and support procedures are not written until the product owner supplies them.
+
+### 20.5 Left for Task 11 (localization)
+Template text is still translated through `i18n/de.json` (0 missing strings for the Task 10 pages); the new pages follow the existing mechanism. Moving template text into records, a third language and German editorial review of the new copy belong to Task 11.

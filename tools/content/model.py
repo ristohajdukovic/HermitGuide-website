@@ -15,6 +15,12 @@ STATES = ('confirmed', 'provisional', 'proposed', 'planned', 'unannounced', 'unk
 SHOWN = ('confirmed', 'provisional')                      # states the website may display
 ROLES = ('core', 'flexible', 'micro')                     # stop role within one tour
 CLAIM_FORMS = ('uniform', 'all', 'some', 'none')
+# Task 10: optional form when exactly one tour is available: the copy names that tour instead of saying "every tour"
+CLAIM_SINGLE = 'single'
+# Task 10: what of a story may be public. editorial: a reviewed article with its own page; excerpt: the title (and a short
+# excerpt) on cards and tour pages; private: the narration stays in the app, nothing but the title inside its tour's route
+STORY_VISIBILITY = ('editorial', 'excerpt', 'private')
+STORY_FORBIDDEN = ('narration', 'script', 'narration_text', 'full_text')    # app narration never lives in website content
 MODES = ('short', 'balanced', 'full')
 ROUTE_TYPES = ('point_to_point', 'circular')
 SLUG = re.compile(r'^[a-z0-9]+(?:-[a-z0-9]+)*$')
@@ -184,7 +190,8 @@ class Catalog:
         self._placements()
 
     def _slugs(self):
-        for kind, coll in (('tour', self.tours), ('destination', self.destinations)):
+        editorial = [r for r in self.stories if r.get('visibility') == 'editorial']
+        for kind, coll in (('tour', self.tours), ('destination', self.destinations), ('story', editorial)):
             seen = {}
             for rec in coll:
                 slug = rec.get('slug')
@@ -263,14 +270,83 @@ class Catalog:
             self._media(s, 'art', s['art'])
 
     def _story(self, s):
-        self.localized(s, 'title', s.get('title'))
+        self._localized_in(s, 'title', s.get('title'), s.get('locales') or self.locs)
         if s.get('publication') not in PUBLICATION:
             self.err(s, 'publication', ' | '.join(PUBLICATION), f'got {s.get("publication")!r}')
         if s.get('availability', 'available') not in ('available', 'coming_soon'):
             self.err(s, 'availability', 'available | coming_soon', f'got {s.get("availability")!r}')
         self._ref(s, 'destination', 'destination', s.get('destination'))
+        vis = s.get('visibility', 'excerpt')
+        if vis not in STORY_VISIBILITY:
+            self.err(s, 'visibility', ' | '.join(STORY_VISIBILITY), f'got {vis!r}')
+        for k in STORY_FORBIDDEN:
+            if k in s:
+                self.err(s, k, 'no narration text in website content', 'app narration scripts stay in the app (Task 10 §5)')
+        only = s.get('locales')
+        if only is not None and (not isinstance(only, list) or not only or any(l not in self.locs for l in only)):
+            self.err(s, 'locales', f'a non-empty list of website locales ({", ".join(self.locs)})', f'got {only!r}')
+        shown_locs = only or self.locs
+        if vis == 'private':
+            for k in ('excerpt', 'article', 'audio_sample'):
+                if s.get(k) is not None:
+                    self.err(s, k, 'nothing public on a private story (only its title, inside its tour route)',
+                             'private narration must never reach the website')
+            return
         if s.get('excerpt') is not None:
-            self.localized(s, 'excerpt', s.get('excerpt'))
+            self._localized_in(s, 'excerpt', s['excerpt'], shown_locs)
+        if s.get('art'):
+            self._media(s, 'art', s['art'])
+        smp = s.get('audio_sample')
+        if smp is not None:
+            st = self._state(s, 'audio_sample', smp)
+            if smp.get('kind') not in ('recorded', 'representative', 'test'):
+                self.err(s, 'audio_sample.kind', 'recorded | representative | test (fixtures only)', f'got {smp.get("kind")!r}')
+            if smp.get('kind') == 'test' and self.dataset == 'production':
+                self.err(s, 'audio_sample.kind', 'no technical test audio in production content', 'test audio stays in fixtures')
+            if st in SHOWN:
+                self._media(s, 'audio_sample.src', smp.get('src'))
+                if smp.get('language') not in self.languages:
+                    self.err(s, 'audio_sample.language', f'a language id ({", ".join(self.languages)})', f'got {smp.get("language")!r}')
+        art = s.get('article')
+        if vis == 'editorial':
+            if not isinstance(s.get('slug'), str) or not SLUG.match(s['slug']):
+                self.err(s, 'slug', 'a URL slug for the story page', f'got {s.get("slug")!r}')
+            if not isinstance(art, dict) or art.get('status') not in ('draft', 'approved'):
+                self.err(s, 'article.status', 'draft | approved (an editorial story is an article under review or approved)',
+                         f'got {art!r}' if not isinstance(art, dict) else f'got {art.get("status")!r}')
+                return
+            if art.get('kind') not in ('history', 'legend', 'mixed'):
+                self.err(s, 'article.kind', 'history | legend | mixed (readers always know which is which)', f'got {art.get("kind")!r}')
+            if art['status'] == 'approved':
+                rule = (self.site.get('story_page') or {})
+                need_p, need_w = rule.get('min_paragraphs', 3), rule.get('min_words', 250)
+                for loc in shown_locs:
+                    body = (art.get('body') or {}).get(loc)
+                    if not isinstance(body, list) or not all(isinstance(x, str) and x.strip() for x in body):
+                        self.err(s, f'article.body.{loc}', 'a list of paragraphs', f'got {body!r:.60}')
+                        continue
+                    words = sum(len(x.split()) for x in body)
+                    if len(body) < need_p or words < need_w:
+                        self.err(s, f'article.body.{loc}', f'at least {need_p} paragraphs and {need_w} words (site.json story_page)',
+                                 f'{len(body)} paragraphs, {words} words: not enough substance for a story page')
+                if not art.get('sources'):
+                    self.err(s, 'article.sources', 'at least one source the editors checked', 'an approved article names its sources')
+                for i, src in enumerate(art.get('sources') or []):
+                    if not isinstance(src, dict) or not src.get('title'):
+                        self.err(s, f'article.sources[{i}]', '{"title": "...", "url": "https://..."}', f'got {src!r}')
+                for k in ('published', 'reviewed'):
+                    if art.get(k) is not None:
+                        try:
+                            date.fromisoformat(art[k])
+                        except (TypeError, ValueError):
+                            self.err(s, f'article.{k}', 'an ISO date (YYYY-MM-DD), never invented', f'got {art[k]!r}')
+        elif art is not None:
+            self.err(s, 'article', 'an article only on an editorial story', f'visibility is {vis}')
+
+    def _localized_in(self, rec, field, value, locs):
+        """A localized field that must have text in the given locales (a locale-only story needs only its own)."""
+        if not isinstance(value, dict) or any(not isinstance(value.get(l), str) or not value[l].strip() for l in locs):
+            self.err(rec, field, f'text in {", ".join(locs)}', f'got {value!r:.80}')
 
     def _state(self, t, field, value, allowed=STATES):
         """A fact object carries its verification state; unknown is explicit, never the same as missing, empty, false or zero."""
@@ -645,6 +721,9 @@ class Catalog:
                              f'{rid!r} is {target.get("publication")}; ' + ('choose another record for this placement' if single
                                                                          else 'it is left out of this selection'),
                              level='error' if single else 'warning')
+                elif kind == 'story' and target.get('visibility') == 'private':
+                    self.err(ctx, f'{key}.ids[{i}]' if 'ids' in spec else f'{key}.id', 'a public story (editorial or excerpt)',
+                             f'{rid!r} is private narration and never appears on the website')
 
     # ----------------------------------------------------------------------------------------------- derivation
     def derive(self):
@@ -704,6 +783,14 @@ class Catalog:
             d['_status'] = 'available' if d['_available'] else 'coming_soon'
         for s in self.stories:
             s['_tours'] = [(t, a, b) for t in pub if t['_page'] for (sid, a, b) in t['_stories'] if sid == s['id']]
+            vis = s.get('visibility', 'excerpt')
+            # Task 10: public = may appear on cards; a page only for an approved editorial article that can be read today
+            s['_public'] = s.get('publication') == 'published' and vis in ('editorial', 'excerpt')
+            s['_page'] = (s['_public'] and vis == 'editorial' and (s.get('article') or {}).get('status') == 'approved'
+                          and s.get('availability', 'available') == 'available')
+            if s.get('locales') and set(s['locales']) != set(self.locs) and any(
+                    e.get('story') == s['id'] for t in self.tours for e in (t.get('route') or {}).get('entries', [])):
+                self.err(s, 'locales', 'a story on a tour route in every website language', 'tour pages exist in every language')
         for c in self.countries:
             c['_destinations'] = [d for d in self.destinations if d['country'] == c['id'] and d['publication'] == 'published']
         self._claims()
@@ -733,7 +820,10 @@ class Catalog:
             else:
                 state = 'uniform' if len(vals) == 1 else 'all'
             self.claims[name] = {'state': state, 'value': vals.pop() if len(vals) == 1 else None,
-                                 'min': min((value(t) for t in having), default=None)}
+                                 'min': min((value(t) for t in having), default=None),
+                                 # Task 10: one tour available: copy with a "single" form names it, never "every tour"
+                                 'single': having[0] if state == 'uniform' and len(sell) == 1 else None}
+        self.single_tour = sell[0] if len(sell) == 1 else None
         for key, val in self.ui.items():
             if isinstance(val, dict) and val.get('claim'):
                 for loc in self.locs:

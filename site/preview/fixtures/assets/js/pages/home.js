@@ -669,7 +669,7 @@ const HG_DEMO = (function () {
         // where the story is: a sentence count, not a clock (the device voice sets the real length)
         posLabel: 'Sentence {i} of {n}'.replace('{i}', String(s.sent < 0 ? (prog >= 1 ? SENT.length : 1) : cur + 1)).replace('{n}', String(SENT.length)),
         noVoice: !!s.noVoice,
-        caption: s.noVoice ? (t.fail || 'Your browser cannot read the demo aloud. How it works shows what the app does.') : s.sent >= 0 ? SENT[s.sent] : (prog >= 1 ? t.end : 'Press play to hear stop 1. This preview is read by your device\'s voice; the app plays the recorded narration.'),
+        caption: s.noVoice ? (t.fail || 'Your browser cannot read the demo aloud. How it works shows what the app does.') : s.sent >= 0 ? SENT[s.sent] : (prog >= 1 ? t.end : 'Press play to hear stop 1.'),
         demoStatus: s.status === 'playing' ? 'Playing the demo.' : s.status === 'paused' ? 'Demo paused. Play continues from the start of this sentence.' : s.status === 'ended' ? 'Demo finished.' : s.status === 'novoice' ? 'Your browser cannot read the demo aloud.' : ''
       };
     }

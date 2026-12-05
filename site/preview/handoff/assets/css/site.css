@@ -1481,3 +1481,108 @@ html.menu-open .tp-bar{visibility:hidden}
 .tp-inc h3{margin:4px 0 4px}
 @media (max-width:980px){.tp-inc{grid-template-columns:minmax(0,1fr)}}
 .tp-js .is-collapsed .it{max-width:760px}
+
+/* ---------------------------------------------------------------- Task 10: informational pages, stories, story page */
+/* Stories index: cards with only the actions that exist; place filter only when it helps */
+.st-filter{display:none;flex-wrap:wrap;gap:10px;margin:32px 0 0}
+.st-count{display:none}
+html.st-js .st-filter{display:flex}html.st-js .st-count{display:block}   /* filters only work with JavaScript: hidden without it, all stories listed */
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1.5px solid var(--navy);border-radius:999px;background:transparent;color:var(--navy);font:inherit;font-size:15px;font-weight:600;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--navy);color:var(--card)}
+.chip:focus-visible{outline:3px solid var(--color-focus);outline-offset:2px}
+.chip-n{font-family:var(--font-mono);font-size:13px;opacity:.8}
+.st-count{margin:20px 0 0;font-size:13px;color:var(--muted)}
+.st-list{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.st-list>li{display:flex;min-width:0}
+.st-list .stc{width:100%;display:flex}
+.st-list .stc .stamp-in{flex:1;flex-direction:row;align-items:flex-start;gap:16px}
+.st-list .stc .stamp-in>svg,.st-list .stc .stamp-in>img{flex:none;width:56px;height:56px}
+.stc-txt{display:flex;flex-direction:column;gap:8px;min-width:0;flex:1}
+.stc-tag{font-size:12px;letter-spacing:var(--ls-label);text-transform:uppercase;color:var(--red-ink)}
+.stc-t{margin:0;font-size:26px;line-height:1.1;color:var(--navy);overflow-wrap:anywhere;hyphens:auto}
+.stc-x{margin:0;font-size:15px;line-height:22px;color:var(--muted)}
+.stc-acts{display:flex;flex-direction:column;align-items:flex-start;gap:8px;margin:auto 0 0;padding-top:6px}
+.stc-acts .pmc-soon{margin:0}
+.btn-sm{min-height:44px;padding:0 18px;font-size:15px}
+.stc-tour{display:inline-flex;flex-direction:column;min-height:44px;justify-content:center;color:var(--navy);font-weight:600;font-size:15px;text-decoration-thickness:1.5px;text-underline-offset:3px}
+.stc-tour-n{font-weight:400;font-size:14px;color:var(--muted)}
+.stc-tours{font-size:15px}.stc-tours-h{font-weight:600}
+.stc-tours ul{margin:4px 0 0;padding-left:18px}.stc-tours a{display:inline-block;min-height:32px;line-height:32px;color:var(--navy)}
+.stc-listen{width:100%}
+.stc-listen>summary{display:inline-flex;align-items:center;gap:10px;min-height:44px;cursor:pointer;font-weight:600;font-size:15px;color:var(--navy);list-style:none}
+.stc-listen>summary::-webkit-details-marker{display:none}
+.stc-listen>summary:focus-visible{outline:3px solid var(--color-focus);outline-offset:2px;border-radius:8px}
+.stc-play{width:28px;height:28px;border-radius:50%;background:var(--red);position:relative;flex:none}
+.stc-play::after{content:"";position:absolute;left:11px;top:8px;border-left:9px solid var(--card);border-top:6px solid transparent;border-bottom:6px solid transparent}
+.stc-listen audio{width:100%;margin-top:8px}
+.stc-kind{margin:6px 0 0;font-size:12px;color:var(--muted)}
+.stc-later .stc-t{opacity:.75}
+.st-empty{margin:32px 0 0;font-size:18px;color:var(--muted)}
+@media (max-width:980px){.st-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.st-list{grid-template-columns:minmax(0,1fr);gap:18px}.stc-t{font-size:24px}}
+
+/* Story page */
+.sp-hero-in{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:40px;align-items:end}
+.sp-hero-in>.crumbs{grid-column:1/-1}
+.sp-kicker{margin:0 0 10px;font-size:13px;letter-spacing:var(--ls-label);text-transform:uppercase;color:var(--red-ink)}
+.sp-title{margin:0;overflow-wrap:anywhere;hyphens:auto}
+.sp-lead{margin:18px 0 0;max-width:640px}
+.st-kindnote{margin:20px 0 0;font-size:13px;color:var(--muted)}
+.sp-art{display:flex;justify-content:center}.sp-art>svg,.sp-art>img{width:180px;height:auto;max-height:180px}
+.sp-cols{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:56px;align-items:start}
+.sp-body{max-width:680px}
+.sp-body p{margin:0 0 20px;font-size:19px;line-height:31px;color:var(--color-text)}
+.sp-side{position:sticky;top:96px;display:flex;flex-direction:column;gap:10px;padding:24px;border-radius:20px;background:var(--card)}
+.sp-side-h{margin:0;font-size:24px;line-height:30px}
+.st-where{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:10px}
+.st-where a{display:flex;flex-direction:column;gap:2px;min-height:44px;color:var(--navy);text-decoration:none}
+.st-where a .serif{font-size:19px;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:3px}
+.st-where a .mono{font-size:13px;color:var(--muted)}
+.sp-listen{margin-top:18px;display:flex;flex-direction:column;gap:8px}
+.st-player audio{width:100%}.st-kind{margin:0 0 8px;font-size:12px;color:var(--muted)}
+.st-tr summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:600}
+.st-sources{margin:28px 0 0;padding-left:22px;display:flex;flex-direction:column;gap:10px;font-size:17px}
+.st-sources a{color:var(--navy)}
+.sp-final{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+@media (max-width:980px){.sp-cols{grid-template-columns:minmax(0,1fr);gap:32px}.sp-side{position:static}}
+@media (max-width:640px){.sp-hero-in{grid-template-columns:minmax(0,1fr);gap:20px}.sp-art{display:none}.sp-body p{font-size:18px;line-height:29px}}
+
+/* How it works: six-step journey, platform vs per-tour features */
+.hw-steps6{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:40px}
+.hw-steps4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.hw-grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.hw-grid4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.hw-feats{margin-top:40px}
+.hw-feat{display:flex;flex-direction:column;gap:8px}
+.hw-feat-ico>svg{width:48px;height:48px}
+.hw-feat h3,.hw-feat p{margin:0}
+.hw-feat-on{margin-top:auto !important;padding-top:10px;border-top:1px dashed var(--border-strong);font-size:13px;line-height:19px}
+.hw-feat.is-on .hw-feat-on{color:var(--navy)}
+.hw-feat.is-on .hw-feat-on::before{content:"";display:inline-block;width:9px;height:9px;margin-right:8px;border-radius:50%;background:var(--teal);vertical-align:1px}
+.hw-feat.is-on .hw-feat-on a{color:inherit;font-weight:700}
+.hw-feat.is-off .hw-feat-on,.hw-feat.is-none .hw-feat-on{color:var(--muted)}
+.ab-more{margin:28px 0 0;font-size:17px;line-height:26px;color:var(--muted)}
+.ab-more a{color:var(--navy)}
+@media (max-width:980px){.hw-steps6,.hw-grid4,.hw-steps4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.hw-steps6,.hw-grid3,.hw-grid4,.hw-steps4{grid-template-columns:minmax(0,1fr)}}
+
+/* Help: topic tags on answers about one tour or city; two contact routes */
+.faq-scope{display:block;margin:0 0 8px;font-size:12px;letter-spacing:var(--ls-label);text-transform:uppercase;color:var(--red-ink)}
+.faq-scope a{color:inherit}
+.ct-grid2{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:640px){.ct-grid2{grid-template-columns:minmax(0,1fr)}}
+
+/* Get the app: generic and tour journeys; stores not yet linked */
+.ga-journey{margin:22px 0 0}
+.ga-steps{margin:12px 0 0;padding-left:22px;display:flex;flex-direction:column;gap:6px;font-size:17px;line-height:25px}
+.sbadge.is-pending{opacity:.45;pointer-events:none}
+.ga-pending{margin:8px 0 0;font-size:13px;line-height:19px;color:var(--muted)}
+
+/* Press: real downloads only */
+.kit-img{max-width:70%;max-height:140px}.kit-img.kit-wide{max-width:92%}
+.kit-type{flex-direction:column;gap:6px}
+.kit-t1{font-size:24px;font-weight:700}.kit-t2{font-size:20px}.kit-t3{font-size:30px}
+.kit-later .kit-prev{background:transparent;border:1.5px dashed var(--border-strong)}
+.kit-empty{font-family:var(--font-mono);font-size:13px;color:var(--muted)}
+.kit-note{margin:0;font-size:15px;color:var(--muted)}
+.pr-short{font-size:20px;line-height:29px}

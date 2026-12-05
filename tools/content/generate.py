@@ -30,7 +30,9 @@ def registry(cat):
     for p in cat.pages['static']:
         pages[p['name']] = {'path': p['path'], 'script': p['script'], 'template': p['template'], 'kind': 'static'}
     routes = cat.site['routes']
-    for kind, coll in (('destination', cat.destinations), ('tour', cat.tours)):
+    for kind, coll in (('destination', cat.destinations), ('tour', cat.tours), ('story', cat.stories)):
+        if kind not in routes:          # Task 10: story pages exist only where the content defines their route
+            continue
         r = routes[kind]
         for rec in coll:
             if not rec.get('_page'):
@@ -38,6 +40,9 @@ def registry(cat):
             name = page_name(r['canvas_prefix'], rec['slug'])
             pages[name] = {'path': r['path'].format(slug=rec['slug']), 'script': r['script'].format(slug=rec['slug']),
                            'template': r['template'], 'kind': kind, 'id': rec['id']}
+            if rec.get('locales'):          # Task 10: a story written in some languages only has pages in those
+                pages[name]['locales'] = rec['locales']
+                pages[name]['fallback'] = r.get('fallback', '/')
     seen = {}
     for name, p in pages.items():
         for key in ('path', 'script'):
@@ -97,6 +102,8 @@ def generate(content, templates, out, quiet=False, base=None):
         tpl = (templates / p['template']).read_text(encoding='utf-8')
         rec = cat.get(p['kind'], p['id']) if p['kind'] != 'static' else None
         for loc in cat.locs:
+            if p.get('locales') and loc not in p['locales']:
+                continue
             r = Renderer(cat, fmt, loc, {'kind': p['kind'], 'rec': rec, 'name': name})
             html = r.render(tpl, f'{p["template"]} → {name} ({loc})')
             dest = canvas / f'{name}.dc.html' if loc == cat.default_loc else canvas / loc / f'{name}.dc.html'
@@ -111,7 +118,9 @@ def generate(content, templates, out, quiet=False, base=None):
             new = paths[(t['redirect_to']['kind'], t['redirect_to']['id'])]
             redirects.append({'from': old, 'to': new})
     reg = {'dataset': cat.dataset, 'locales': cat.locs, 'default_locale': cat.default_loc, 'redirects': redirects,
-           'pages': {n: {'path': p['path'], 'script': p['script'], 'kind': p['kind']} for n, p in pages.items()}}
+           'pages': {n: {'path': p['path'], 'script': p['script'], 'kind': p['kind'],
+                         **({'locales': p['locales'], 'fallback': p['fallback']} if p.get('locales') else {})}
+                     for n, p in pages.items()}}
     (canvas / 'pages.json').write_text(json.dumps(reg, indent=1, ensure_ascii=False) + '\n', encoding='utf-8')
     if not quiet:
         n = len([p for p in pages.values() if not only or p['kind'] == only])

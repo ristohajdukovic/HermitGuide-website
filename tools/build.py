@@ -46,8 +46,11 @@ PAGES = {
 # content-driven builds (tools/content/generate.py) write the page registry next to the generated canvas pages:
 # every static page plus one page per published tour and destination. Without it, the list above is used.
 REGISTRY = SRC / 'canvas' / 'pages.json'
+PAGE_LOCS = {}       # Task 10: pages that exist in some languages only (a story written in one language) -> (locales, fallback)
 if REGISTRY.exists():
-    PAGES = {n: (p['path'], p['script']) for n, p in json.loads(REGISTRY.read_text(encoding='utf-8'))['pages'].items()}
+    _REG = json.loads(REGISTRY.read_text(encoding='utf-8'))['pages']
+    PAGES = {n: (p['path'], p['script']) for n, p in _REG.items()}
+    PAGE_LOCS = {n: (p['locales'], p.get('fallback', '/')) for n, p in _REG.items() if p.get('locales')}
 TITLES = {  # pages whose canvas file has no SEO title/description of its own
     'PM-Home': ('Hermit Guide — GPS self-guided walking audio tours',
                 'Self-guided GPS walking audio tours. Stories where they happened, and between the stops too. Ask your guide, take detours and walk at your own pace. Start in Vienna.'),
@@ -138,10 +141,12 @@ def qr_svg(url):
     return n, d
 
 
-def head(lang, title, desc, path, extra=''):
+def head(lang, title, desc, path, extra='', locs=None, og_type='website'):
     url = SITE + LANGS[lang] + path
-    alts = ''.join(f'<link rel="alternate" hreflang="{l}" href="{SITE}{p}{path}">\n' for l, p in LANGS.items())
-    alts += f'<link rel="alternate" hreflang="x-default" href="{SITE}{LANGS[DEFAULT]}{path}">\n'
+    locs = locs or list(LANGS)       # Task 10: alternates only for languages the page exists in
+    alts = ''.join(f'<link rel="alternate" hreflang="{l}" href="{SITE}{p}{path}">\n' for l, p in LANGS.items() if l in locs)
+    if DEFAULT in locs:
+        alts += f'<link rel="alternate" hreflang="x-default" href="{SITE}{LANGS[DEFAULT]}{path}">\n'
     return f'''<!doctype html>
 <html lang="{lang}">
 <head>
@@ -151,7 +156,7 @@ def head(lang, title, desc, path, extra=''):
 <title>{html.escape(title)}</title>
 <meta name="description" content="{html.escape(desc)}">
 <link rel="canonical" href="{url}">
-{alts}<meta property="og:type" content="website">
+{alts}<meta property="og:type" content="{og_type}">
 <meta property="og:site_name" content="Hermit Guide">
 <meta property="og:locale" content="{LCFG[lang].get('og_locale', lang)}">
 <meta property="og:title" content="{html.escape(title)}">
@@ -174,7 +179,7 @@ def head(lang, title, desc, path, extra=''):
 '''
 
 
-def lang_switch(body, lang, path):
+def lang_switch(body, lang, path, locs=None, fallback='/'):
     """Rebuild every language switcher (header, menu, footer) for this page and language: every language of
     locales.json in its order, the current one marked, each linking to the same page in that language. The group
     name is the (already translated) one of the placeholder."""
@@ -185,14 +190,30 @@ def lang_switch(body, lang, path):
             cur = ' aria-current="true"' if l == lang else ''
             name = html.escape(c['native_name'])
             text, label = (html.escape(c['code']), f' aria-label="{name}"') if kind == 'hdr' else (name, '')
-            links += f'<a href="{LANGS[l]}{path}" lang="{l}" hreflang="{l}"{label}{cur}>{text}</a>'
+            target = path if not locs or l in locs else fallback     # Task 10: no page in that language: its section
+            links += f'<a href="{LANGS[l]}{target}" lang="{l}" hreflang="{l}"{label}{cur}>{text}</a>'
         return f'<div class="{cls}" role="group" aria-label="{group}" data-ls="{kind}">{links}</div>'
     return re.sub(r'<div class="(lang-sw[^"]*)" role="group" aria-label="([^"]*)" data-ls="(\w+)">.*?</div>', rep, body)
 
 
+PENDING = 'The store link is added here when the app is listed.'
+
+
 def store_links(body, lang):
-    """Store badges: real store URLs once they exist (site.config.json), otherwise the Get the app page."""
+    """Store badges: real store URLs once they exist (site.config.json), otherwise the Get the app page.
+    Task 10: on the Get the app page (marked data-hg-stores="pending-aware") a store without a URL is shown as not yet
+    linked, instead of a badge that leads back to the same page."""
     fallback = LANGS[lang] + '/get-app/'
+    if 'data-hg-stores="pending-aware"' in body:
+        def pend(m):
+            grid = m.group(0)
+            for key, url in (('app-store', CFG.get('app_store_url')), ('google-play', CFG.get('play_store_url'))):
+                if not url:
+                    grid = re.sub(rf'<a class="sbadge" href="#{key}">(.*?)</a>',
+                                  lambda mm: f'<span class="sbadge is-pending" aria-hidden="true">{mm.group(1)}</span>'
+                                             f'<p class="ga-pending mono">{html.escape(tr(PENDING, lang))}</p>', grid, flags=re.S)
+            return grid
+        body = re.sub(r'<ul class="ga-grid" data-hg-stores="pending-aware">.*?</ul>', pend, body, flags=re.S)
     body = body.replace('href="#app-store"', f'href="{CFG.get("app_store_url") or fallback}"')
     return body.replace('href="#google-play"', f'href="{CFG.get("play_store_url") or fallback}"')
 
@@ -223,7 +244,8 @@ def build_page(name, lang, qr):
     if name in ('PM-Contact', 'PM-Partner'):
         body = real_forms(body, 'contact' if name == 'PM-Contact' else 'partner')
     body = translate_markup(body, lang)
-    body = store_links(lang_switch(body, lang, path), lang)
+    locs, fallback = PAGE_LOCS.get(name, (None, '/'))
+    body = store_links(lang_switch(body, lang, path, locs, fallback), lang)
     script = re.search(r'<script type="text/x-dc" data-dc-script data-props=\'([^\']*)\'>(.*?)</script>', raw, re.S)
     props = {k: v.get('default') for k, v in json.loads(script.group(1)).items() if not k.startswith('$')}
     js_name = slug + ('' if lang == DEFAULT else '.' + lang)
@@ -245,7 +267,11 @@ def build_page(name, lang, qr):
              "address": {"@type": "PostalAddress", "addressLocality": "Vienna", "addressCountry": "AT"}},
             {"@type": "WebSite", "name": "Hermit Guide", "url": SITE + '/', "inLanguage": list(LANGS)}]}
         extra += f'\n<script type="application/ld+json">{json.dumps(ld)}</script>'
-    page = (head(lang, title, desc, path, extra) +
+    hd = raw.split('<body>', 1)[0]
+    for m in re.finditer(r'<script type="application/ld\+json" data-hg-ld>(.*?)</script>', hd, re.S):   # Task 10: page data
+        extra += '\n<script type="application/ld+json">' + m.group(1).replace('__HG_PAGE_URL__', SITE + prefix + path) + '</script>'
+    og_type = 'article' if '<meta property="og:type" content="article">' in hd else 'website'
+    page = (head(lang, title, desc, path, extra, locs, og_type) +
             f'<body>\n<div id="dc-root">\n{body}\n</div>\n'
             f'<template id="dc-tpl">\n{body}\n</template>\n'
             f'<script type="module" src="/assets/js/pages/{js_name}.js"></script>\n</body>\n</html>\n')
@@ -298,7 +324,11 @@ def build():
 
     qr = qr_svg(SITE + '/app')
     # a demonstration build may render only some pages (Task 09 handoff demo); the default build renders every page
-    sitemap = [build_page(name, lang, qr) for lang in LANGS for name in PAGES if (SRC / 'canvas' / f'{name}.dc.html').exists() or not REGISTRY.exists()]
+    def exists(name, lang):
+        if name in PAGE_LOCS and lang not in PAGE_LOCS[name][0]:
+            return False
+        return (SRC / 'canvas' / f'{name}.dc.html').exists() or (SRC / 'canvas' / lang / f'{name}.dc.html').exists() or not REGISTRY.exists()
+    sitemap = [build_page(name, lang, qr) for lang in LANGS for name in PAGES if exists(name, lang)]
     audio = SRC / 'content/media/audio'           # Task 09: recorded samples referenced by tour records
     if audio.is_dir():
         (OUT / 'assets/audio').mkdir(parents=True, exist_ok=True)

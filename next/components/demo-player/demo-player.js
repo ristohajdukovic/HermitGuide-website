@@ -1,0 +1,91 @@
+/* ---- Demo player (src/components/demo-player/demo-player.js): the phone demos on Home, How it works and tour pages ----
+ * Reads the demo sentences (SENT, rendered from the demo tour record) with the device's voice. One implementation for every phone:
+ * - starts only on request (play button or "Try the audio demo"), never on load or scroll;
+ * - one voice at a time: starting a demo stops any other demo, and a playing <audio>/<video> stops the demo;
+ * - leaving the page (a link, the language switch, closing the tab) stops the voice (pagehide);
+ * - a missing or failing voice ends with a message and the How it works link (noVoice);
+ * - a polite status line announces play / pause / end / failure only; the caption itself is not a live region,
+ *   so screen readers do not read each sentence over the device voice.
+ * Usage in a page component: constructor → HG_DEMO.init(this); renderVals → ...HG_DEMO.vals(this, {play: '…', end: '…'}).
+ */
+const HG_DEMO = (function () {
+  const live = [];
+  const STARTS = []; (function () { let n = 0; SENT.forEach((s) => { STARTS.push(n); n += s.length + 1; }); })();
+  const TOTAL = Math.max(1, SENT.join(' ').length);
+  const synthOf = () => { try { return (typeof window !== 'undefined' && window.speechSynthesis) || null; } catch (e) { return null; } };
+  function halt(c, status) { c._u = null; if (c.state.playing) c.setState({ playing: false, status: status || 'paused' }); }
+  function stopAll(except) {
+    live.forEach((c) => { if (c !== except) halt(c); });
+    if (!except) { const s = synthOf(); try { if (s) s.cancel(); } catch (e) {} }
+  }
+  if (typeof window !== 'undefined') {
+    window.addEventListener('pagehide', () => stopAll(null));
+    // another sound on the page (a sample, a video) takes over: the demo pauses
+    document.addEventListener('play', (e) => { if (e.target && /^(AUDIO|VIDEO)$/.test(e.target.tagName)) stopAll(null); }, true);
+  }
+  function speakFrom(c, idx) {
+    const synth = synthOf();
+    c._u = null;
+    if (!synth || typeof SpeechSynthesisUtterance === 'undefined') { c.setState({ playing: false, noVoice: true, status: 'novoice', sent: idx, prog: STARTS[idx] / TOTAL }); return; }
+    stopAll(c);
+    synth.cancel();
+    const text = SENT.slice(idx).join(' ');
+    const base = STARTS[idx];
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'en-GB'; u.rate = 0.96; u.pitch = 0.95;
+    const voices = synth.getVoices() || [];
+    const v = voices.find((x) => /en-GB/i.test(x.lang) && /natural|google|daniel|serena|arthur/i.test(x.name)) || voices.find((x) => /en-GB/i.test(x.lang)) || voices.find((x) => /^en/i.test(x.lang));
+    if (v) u.voice = v;
+    u.onboundary = (e) => {
+      if (c._u !== u) return;
+      const abs = base + (e.charIndex || 0);
+      let si = 0;
+      for (let k = 0; k < STARTS.length; k++) if (abs >= STARTS[k]) si = k;
+      if (si !== c.state.sent || Math.abs(abs / TOTAL - c.state.prog) > 0.004) c.setState({ sent: si, prog: abs / TOTAL });
+    };
+    u.onend = () => { if (c._u !== u) return; c._u = null; c.setState({ playing: false, status: 'ended', sent: -1, prog: 1 }); };
+    // a voice that fails to play (no voices, blocked audio) ends the demo with a way on; a stop by the visitor is no failure
+    u.onerror = (e) => { if (c._u !== u || (e && (e.error === 'interrupted' || e.error === 'canceled'))) return; c._u = null; c.setState({ playing: false, noVoice: true, status: 'novoice' }); };
+    c._u = u;
+    c.setState({ playing: true, status: 'playing', sent: idx, prog: base / TOTAL });
+    synth.speak(u);
+  }
+  // Task 06.1: the device voice cannot reliably resume mid-sentence, so a pause goes back to the start of the sentence
+  // and the controls say so (status line, button label); the bar shows that place too
+  function stop(c) {
+    c._u = null;
+    const s = synthOf(); try { if (s) s.cancel(); } catch (e) {}
+    const i = c.state.sent < 0 ? 0 : c.state.sent;
+    c.setState({ playing: false, status: 'paused', prog: c.state.prog >= 1 ? 1 : STARTS[i] / TOTAL });
+  }
+  return {
+    init(c) {
+      Object.assign(c.state, { playing: false, sent: -1, prog: 0, status: '' });
+      live.push(c);
+    },
+    speakFrom: speakFrom,
+    stop: stop,
+    from(c) { return (c.state.sent < 0 || c.state.prog >= 1) ? 0 : c.state.sent; },
+    vals(c, t) {
+      const s = c.state;
+      const cur = s.sent < 0 ? 0 : s.sent;
+      const prog = Math.min(1, Math.max(0, s.prog || 0));
+      return {
+        playing: s.playing,
+        paused: !s.playing,
+        playLabel: s.playing ? 'Pause the story' : (s.sent >= 0 && s.prog < 1 && !s.noVoice ? 'Continue from the start of sentence {i}'.replace('{i}', String(cur + 1)) : t.play),
+        togglePlay: () => { if (c.state.playing) stop(c); else speakFrom(c, HG_DEMO.from(c)); },
+        // previous / next sentence: while playing they jump and keep playing; while paused they only move the place
+        back: () => { const i = Math.max(0, cur - 1); if (c.state.playing) speakFrom(c, i); else c.setState({ sent: i, prog: STARTS[i] / TOTAL }); },
+        fwd: () => { const i = Math.min(SENT.length - 1, cur + 1); if (c.state.playing) speakFrom(c, i); else c.setState({ sent: i, prog: STARTS[i] / TOTAL }); },
+        progPct: Math.round(prog * 100),
+        // where the story is: a sentence count, not a clock (the device voice sets the real length)
+        posLabel: 'Sentence {i} of {n}'.replace('{i}', String(s.sent < 0 ? (prog >= 1 ? SENT.length : 1) : cur + 1)).replace('{n}', String(SENT.length)),
+        noVoice: !!s.noVoice,
+        caption: s.noVoice ? (t.fail || 'Your browser cannot read the demo aloud. How it works shows what the app does.') : s.sent >= 0 ? SENT[s.sent] : (prog >= 1 ? t.end : 'Press play to hear stop 1.'),
+        demoStatus: s.status === 'playing' ? 'Playing the demo.' : s.status === 'paused' ? 'Demo paused. Play continues from the start of this sentence.' : s.status === 'ended' ? 'Demo finished.' : s.status === 'novoice' ? 'Your browser cannot read the demo aloud.' : ''
+      };
+    }
+  };
+})();
+/* ---- end Demo player ---- */

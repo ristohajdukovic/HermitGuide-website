@@ -73,37 +73,55 @@
       "fixture-free-preview"
     ]
   },
-  "help.vienna": {
+  "help.start": {
     "kind": "faq",
     "ids": [
       "fixture-what-is-this"
     ]
   },
-  "help.audio": {
+  "help.choosing": {
     "kind": "faq",
     "ids": [
       "fixture-what-is-this"
     ]
   },
-  "help.tours": {
+  "help.listening": {
     "kind": "faq",
     "ids": [
       "fixture-what-is-this"
     ]
   },
-  "help.price": {
+  "help.modes": {
+    "kind": "faq",
+    "ids": [
+      "fixture-what-is-this"
+    ]
+  },
+  "help.companion": {
+    "kind": "faq",
+    "ids": [
+      "fixture-what-is-this"
+    ]
+  },
+  "help.pricing": {
     "kind": "faq",
     "ids": [
       "fixture-free-preview"
     ]
   },
-  "help.app": {
+  "help.offline": {
     "kind": "faq",
     "ids": [
       "fixture-what-is-this"
     ]
   },
-  "help.walk": {
+  "help.access": {
+    "kind": "faq",
+    "ids": [
+      "fixture-what-is-this"
+    ]
+  },
+  "help.technical": {
     "kind": "faq",
     "ids": [
       "fixture-what-is-this"

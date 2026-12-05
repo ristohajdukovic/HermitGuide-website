@@ -1,0 +1,246 @@
+{
+  "_doc": "Task 10 §15 website-wide claims register. state: Verified | Corrected | Unsupported | Unresolved | Flagged (legal pages are only flagged). scope: Global (true of the product) | Tour | Destination. Maintain with every copy change; the Vienna destination claims have their own register (verification.json).",
+  "checked": "2026-12-05",
+  "entries": [
+    {
+      "claim": "Every tour: 2 phones included",
+      "pages": "About, How it works, Get the app",
+      "evidence": "One tour on sale (Imperial Vienna, entitlement 2 devices, provisional)",
+      "state": "Corrected",
+      "scope": "Tour",
+      "correction": "Claim engine \"single\" form names the tour; with several tours: \"every tour on sale today\". How it works lists companion listening per tour."
+    },
+    {
+      "claim": "First 2 stops free (on every tour) / Try any tour before you buy it",
+      "pages": "How it works, Get the app",
+      "evidence": "Imperial Vienna preview 2 stops (provisional)",
+      "state": "Corrected",
+      "scope": "Tour",
+      "correction": "“Imperial Vienna: First 2 stops free. Every tour page shows whether it has a free preview.”"
+    },
+    {
+      "claim": "Short, Balanced or Full stories (as a platform feature)",
+      "pages": "How it works, Press",
+      "evidence": "Modes exist on Imperial Vienna only",
+      "state": "Corrected",
+      "scope": "Tour",
+      "correction": "Per-tour feature “A choice of lengths”; Help: “Does every tour come in several lengths? No.”"
+    },
+    {
+      "claim": "Start at the first stop, or join anywhere on the route",
+      "pages": "How it works",
+      "evidence": "No record supports joining anywhere",
+      "state": "Corrected",
+      "scope": "Tour",
+      "correction": "Removed: “The tour page shows where the walk starts.”"
+    },
+    {
+      "claim": "Stories, photos and the map are on your phone; no data needed on the walk (offline maps)",
+      "pages": "How it works, Get the app",
+      "evidence": "Offline feature recorded per tour; map offline not confirmed",
+      "state": "Corrected",
+      "scope": "Tour",
+      "correction": "“What works without a connection depends on the tour: its page shows it.”"
+    },
+    {
+      "claim": "Ask by voice or text (every walk)",
+      "pages": "How it works, Press, About",
+      "evidence": "Q&A recorded per tour (Imperial Vienna: provisional)",
+      "state": "Corrected",
+      "scope": "Tour",
+      "correction": "“On tours that offer it”; voice/text detail removed. Home “Ask the city” still flagged (editorial_claims warning)."
+    },
+    {
+      "claim": "Every Hermit Guide tour has stories at the stops and between them",
+      "pages": "Stories",
+      "evidence": "Editorial intent, not a recorded fact for future tours",
+      "state": "Corrected",
+      "scope": "Global",
+      "correction": "“We write our tours with stories at the stops and on the way between them. Each tour page lists its stories.”"
+    },
+    {
+      "claim": "Most audio tours: “In 300 metres, turn left.” Then silence",
+      "pages": "Stories",
+      "evidence": "No comparison of other products",
+      "state": "Corrected",
+      "scope": "Global",
+      "correction": "Label changed to “Directions only”."
+    },
+    {
+      "claim": "Every tour we publish has stories (FAQ)",
+      "pages": "Stories",
+      "evidence": "As above",
+      "state": "Corrected",
+      "scope": "Global",
+      "correction": "“Where do I find a tour’s stories? On its tour page.”"
+    },
+    {
+      "claim": "Hermit Guide is available for iPhone and Android",
+      "pages": "Help",
+      "evidence": "No store URL configured (site.config.json)",
+      "state": "Corrected",
+      "scope": "Global",
+      "correction": "“An app for iPhone and Android. The Get the app page shows where to download it.”"
+    },
+    {
+      "claim": "Scan the code to download",
+      "pages": "Get the app",
+      "evidence": "QR encodes /app, which redirects to /get-app/",
+      "state": "Corrected",
+      "scope": "Global",
+      "correction": "“Scan … to open this page there.”"
+    },
+    {
+      "claim": "Store badges on Get the app link to the stores",
+      "pages": "Get the app",
+      "evidence": "Badges fell back to the same page",
+      "state": "Corrected",
+      "scope": "Global",
+      "correction": "Shown as not yet linked with a note until URLs exist."
+    },
+    {
+      "claim": "You buy it once and keep it / Pay once for a tour and keep it. No subscription.",
+      "pages": "Help, About",
+      "evidence": "Lasting access not a confirmed commercial term",
+      "state": "Corrected",
+      "scope": "Tour",
+      "correction": "Removed from Help and About."
+    },
+    {
+      "claim": "WhatsApp support, Monday to Friday 9:00–17:00; “A real person answers”",
+      "pages": "Help, How it works, Contact",
+      "evidence": "No support number, email or hours confirmed",
+      "state": "Corrected",
+      "scope": "Global",
+      "correction": "Removed; customer help routes to Help and the contact form. Support channel: product owner to confirm."
+    },
+    {
+      "claim": "Founder story, team, “Why Hermit?”, founded year, founder, press coverage logos, company address, partner email, support email",
+      "pages": "About, Press, Contact, Partners, Help",
+      "evidence": "Visible placeholders",
+      "state": "Corrected",
+      "scope": "Global",
+      "correction": "Removed from public pages (no invented biography or contacts). Content needed from the product owner."
+    },
+    {
+      "claim": "As featured in [publication logos]",
+      "pages": "Press",
+      "evidence": "No coverage exists",
+      "state": "Corrected",
+      "scope": "Global",
+      "correction": "Section removed."
+    },
+    {
+      "claim": "Do I need tickets? No. The walk stays outside.",
+      "pages": "Help",
+      "evidence": "True for Imperial Vienna only",
+      "state": "Corrected",
+      "scope": "Tour",
+      "correction": "Scoped to Imperial Vienna; general answer points to tour pages."
+    },
+    {
+      "claim": "Give your guests a walk they can start from your door",
+      "pages": "Partners",
+      "evidence": "Routes do not start at partner premises",
+      "state": "Corrected",
+      "scope": "Global",
+      "correction": "Removed; “a city walk they can start any time”."
+    },
+    {
+      "claim": "Access for a whole class (schools) / early access (travel writers)",
+      "pages": "Partners",
+      "evidence": "Offers not confirmed",
+      "state": "Corrected",
+      "scope": "Global",
+      "correction": "Removed; audiences: hotels, hostels, apartments, tourism businesses."
+    },
+    {
+      "claim": "Which Vienna tour can I walk today?",
+      "pages": "Vienna, Help",
+      "evidence": "Catalogue state",
+      "state": "Verified",
+      "scope": "Destination",
+      "correction": "Answer generated from the records (0, 1, several, upcoming-only, paused)."
+    },
+    {
+      "claim": "Vienna tips and headings (14 claims)",
+      "pages": "Vienna",
+      "evidence": "See editorial/verification.json (16 entries, sources and access dates)",
+      "state": "Corrected",
+      "scope": "Destination",
+      "correction": "See the verification register."
+    },
+    {
+      "claim": "From famous landmarks to the little things most visitors walk past.",
+      "pages": "Home",
+      "evidence": "No data on visitors",
+      "state": "Unsupported",
+      "scope": "Global",
+      "correction": "Flagged: Home is outside Task 10 scope; proposed “the little things you might walk past”."
+    },
+    {
+      "claim": "Stories play where they happened (GPS); stories between the stops; no group, no booked time; pause and carry on",
+      "pages": "How it works, About, Partners",
+      "evidence": "Product concept as described since Task 01; app not inspected (application repository off limits)",
+      "state": "Unresolved",
+      "scope": "Global",
+      "correction": "Kept as platform description; product owner to confirm against the app."
+    },
+    {
+      "claim": "What if I leave the route? The stories play again when you are back near them.",
+      "pages": "How it works",
+      "evidence": "App behaviour, not inspected",
+      "state": "Unresolved",
+      "scope": "Global",
+      "correction": "Product owner to confirm."
+    },
+    {
+      "claim": "Stories between the stops are timed to fit the walk",
+      "pages": "Stories",
+      "evidence": "Editorial practice, not inspected",
+      "state": "Unresolved",
+      "scope": "Global",
+      "correction": "Softened from “a few minutes”; product owner to confirm."
+    },
+    {
+      "claim": "Are the stories true? Most are history; legends are told as legends.",
+      "pages": "Stories, About",
+      "evidence": "Editorial policy",
+      "state": "Unresolved",
+      "scope": "Global",
+      "correction": "Kept; story pages now label history/legend/mixed per article."
+    },
+    {
+      "claim": "Imperial Vienna €6.99 / 6,99 €, 2 free stops, 2 phones, English and German narration",
+      "pages": "Tour page, Press, Help, Get the app",
+      "evidence": "Tour record (provisional)",
+      "state": "Verified",
+      "scope": "Tour",
+      "correction": "Unchanged (provisional product facts not confirmed or replaced)."
+    },
+    {
+      "claim": "Typefaces under an open licence (Plus Jakarta Sans, Courier Prime, Caveat)",
+      "pages": "Press",
+      "evidence": "Google Fonts; licence not re-checked in this task",
+      "state": "Unresolved",
+      "scope": "Global",
+      "correction": "Product owner to confirm before press use."
+    },
+    {
+      "claim": "Terms: “First 2 stops free” and “2 phones included with each tour”",
+      "pages": "Terms",
+      "evidence": "Legal page; one tour on sale",
+      "state": "Flagged",
+      "scope": "Global",
+      "correction": "Only flagged (Task 10): legal review needed."
+    },
+    {
+      "claim": "Privacy and Imprint placeholders (company, address, contacts)",
+      "pages": "Privacy, Imprint",
+      "evidence": "Legal pages",
+      "state": "Flagged",
+      "scope": "Global",
+      "correction": "Only flagged: legal details needed."
+    }
+  ]
+}

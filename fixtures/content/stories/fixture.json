@@ -12,7 +12,57 @@
     "excerpt": {
       "en": "A fictional keeper wrote down every ship for forty years. This is test text for the fixture catalogue.",
       "de": "Ein erfundener Wärter notierte vierzig Jahre lang jedes Schiff. Dies ist Testtext für den Fixture-Katalog."
-    }
+    },
+    "visibility": "editorial",
+    "slug": "the-lighthouse-keepers-ledger",
+    "audio_sample": {
+      "status": "provisional",
+      "kind": "representative",
+      "src": "audio/long-shore-sample.wav",
+      "duration_seconds": 3,
+      "language": "en",
+      "title": {
+        "en": "Fixture sample",
+        "de": "Fixture-Hörprobe"
+      },
+      "transcript": {
+        "en": "Fictional transcript of a fixture sample.",
+        "de": "Fiktives Transkript einer Fixture-Hörprobe."
+      }
+    },
+    "article": {
+      "status": "approved",
+      "kind": "history",
+      "body": {
+        "en": [
+          "Fictional fixture text. Paragraph 1 of a story about a lighthouse keeper. It exists to test the story page: how paragraphs wrap, how long text reads on a phone and how a page holds up when a story runs to several hundred words, as an approved article must. None of it describes a real place, person or event, and none of it may be copied into the real catalogue.",
+          "Fictional fixture text. Paragraph 2 of a story about a lighthouse keeper. It exists to test the story page: how paragraphs wrap, how long text reads on a phone and how a page holds up when a story runs to several hundred words, as an approved article must. None of it describes a real place, person or event, and none of it may be copied into the real catalogue.",
+          "Fictional fixture text. Paragraph 3 of a story about a lighthouse keeper. It exists to test the story page: how paragraphs wrap, how long text reads on a phone and how a page holds up when a story runs to several hundred words, as an approved article must. None of it describes a real place, person or event, and none of it may be copied into the real catalogue.",
+          "Fictional fixture text. Paragraph 4 of a story about a lighthouse keeper. It exists to test the story page: how paragraphs wrap, how long text reads on a phone and how a page holds up when a story runs to several hundred words, as an approved article must. None of it describes a real place, person or event, and none of it may be copied into the real catalogue."
+        ],
+        "de": [
+          "Fiktiver Testtext. Absatz 1 einer Geschichte über einen Leuchtturmwärter. Er prüft die Geschichtenseite: wie Absätze umbrechen, wie langer Text auf dem Handy wirkt und wie eine Seite mit mehreren hundert Wörtern aussieht, wie sie ein freigegebener Artikel braucht. Nichts davon beschreibt einen echten Ort, eine echte Person oder ein echtes Ereignis.",
+          "Fiktiver Testtext. Absatz 2 einer Geschichte über einen Leuchtturmwärter. Er prüft die Geschichtenseite: wie Absätze umbrechen, wie langer Text auf dem Handy wirkt und wie eine Seite mit mehreren hundert Wörtern aussieht, wie sie ein freigegebener Artikel braucht. Nichts davon beschreibt einen echten Ort, eine echte Person oder ein echtes Ereignis.",
+          "Fiktiver Testtext. Absatz 3 einer Geschichte über einen Leuchtturmwärter. Er prüft die Geschichtenseite: wie Absätze umbrechen, wie langer Text auf dem Handy wirkt und wie eine Seite mit mehreren hundert Wörtern aussieht, wie sie ein freigegebener Artikel braucht. Nichts davon beschreibt einen echten Ort, eine echte Person oder ein echtes Ereignis.",
+          "Fiktiver Testtext. Absatz 4 einer Geschichte über einen Leuchtturmwärter. Er prüft die Geschichtenseite: wie Absätze umbrechen, wie langer Text auf dem Handy wirkt und wie eine Seite mit mehreren hundert Wörtern aussieht, wie sie ein freigegebener Artikel braucht. Nichts davon beschreibt einen echten Ort, eine echte Person oder ein echtes Ereignis.",
+          "Fiktiver Testtext. Absatz 5 einer Geschichte über einen Leuchtturmwärter. Er prüft die Geschichtenseite: wie Absätze umbrechen, wie langer Text auf dem Handy wirkt und wie eine Seite mit mehreren hundert Wörtern aussieht, wie sie ein freigegebener Artikel braucht. Nichts davon beschreibt einen echten Ort, eine echte Person oder ein echtes Ereignis.",
+          "Fiktiver Testtext. Absatz 6 einer Geschichte über einen Leuchtturmwärter. Er prüft die Geschichtenseite: wie Absätze umbrechen, wie langer Text auf dem Handy wirkt und wie eine Seite mit mehreren hundert Wörtern aussieht, wie sie ein freigegebener Artikel braucht. Nichts davon beschreibt einen echten Ort, eine echte Person oder ein echtes Ereignis."
+        ]
+      },
+      "sources": [
+        {
+          "title": "Fictional source: Port Aster harbour ledger (fixture)",
+          "url": "https://example.org/fixture-ledger"
+        },
+        {
+          "title": "Fictional source without a link (fixture)"
+        }
+      ],
+      "author": "Fixture Editor",
+      "published": "2026-11-01",
+      "reviewed": "2026-11-20"
+    },
+    "_task10_edit": "Task 10: editorial article (fixture)"
   },
   {
     "fixture": true,
@@ -130,7 +180,50 @@
     "excerpt": {
       "en": "A fictional excerpt about knots that were never tied.",
       "de": "Ein fiktiver Auszug about knots that were never tied. (DE)"
-    }
+    },
+    "visibility": "editorial",
+    "slug": "nets-and-knots",
+    "audio_sample": {
+      "status": "provisional",
+      "kind": "test",
+      "src": "audio/long-shore-sample.wav",
+      "duration_seconds": 3,
+      "language": "en",
+      "title": {
+        "en": "Fixture sample",
+        "de": "Fixture-Hörprobe"
+      },
+      "transcript": {
+        "en": "Fictional transcript of a fixture sample.",
+        "de": "Fiktives Transkript einer Fixture-Hörprobe."
+      }
+    },
+    "article": {
+      "status": "approved",
+      "kind": "legend",
+      "body": {
+        "en": [
+          "Fictional fixture text. Paragraph 1 of a story about net makers. It exists to test the story page: how paragraphs wrap, how long text reads on a phone and how a page holds up when a story runs to several hundred words, as an approved article must. None of it describes a real place, person or event, and none of it may be copied into the real catalogue.",
+          "Fictional fixture text. Paragraph 2 of a story about net makers. It exists to test the story page: how paragraphs wrap, how long text reads on a phone and how a page holds up when a story runs to several hundred words, as an approved article must. None of it describes a real place, person or event, and none of it may be copied into the real catalogue.",
+          "Fictional fixture text. Paragraph 3 of a story about net makers. It exists to test the story page: how paragraphs wrap, how long text reads on a phone and how a page holds up when a story runs to several hundred words, as an approved article must. None of it describes a real place, person or event, and none of it may be copied into the real catalogue.",
+          "Fictional fixture text. Paragraph 4 of a story about net makers. It exists to test the story page: how paragraphs wrap, how long text reads on a phone and how a page holds up when a story runs to several hundred words, as an approved article must. None of it describes a real place, person or event, and none of it may be copied into the real catalogue."
+        ],
+        "de": [
+          "Fiktiver Testtext. Absatz 1 einer Geschichte über Netzmacher. Er prüft die Geschichtenseite: wie Absätze umbrechen, wie langer Text auf dem Handy wirkt und wie eine Seite mit mehreren hundert Wörtern aussieht, wie sie ein freigegebener Artikel braucht. Nichts davon beschreibt einen echten Ort, eine echte Person oder ein echtes Ereignis.",
+          "Fiktiver Testtext. Absatz 2 einer Geschichte über Netzmacher. Er prüft die Geschichtenseite: wie Absätze umbrechen, wie langer Text auf dem Handy wirkt und wie eine Seite mit mehreren hundert Wörtern aussieht, wie sie ein freigegebener Artikel braucht. Nichts davon beschreibt einen echten Ort, eine echte Person oder ein echtes Ereignis.",
+          "Fiktiver Testtext. Absatz 3 einer Geschichte über Netzmacher. Er prüft die Geschichtenseite: wie Absätze umbrechen, wie langer Text auf dem Handy wirkt und wie eine Seite mit mehreren hundert Wörtern aussieht, wie sie ein freigegebener Artikel braucht. Nichts davon beschreibt einen echten Ort, eine echte Person oder ein echtes Ereignis.",
+          "Fiktiver Testtext. Absatz 4 einer Geschichte über Netzmacher. Er prüft die Geschichtenseite: wie Absätze umbrechen, wie langer Text auf dem Handy wirkt und wie eine Seite mit mehreren hundert Wörtern aussieht, wie sie ein freigegebener Artikel braucht. Nichts davon beschreibt einen echten Ort, eine echte Person oder ein echtes Ereignis.",
+          "Fiktiver Testtext. Absatz 5 einer Geschichte über Netzmacher. Er prüft die Geschichtenseite: wie Absätze umbrechen, wie langer Text auf dem Handy wirkt und wie eine Seite mit mehreren hundert Wörtern aussieht, wie sie ein freigegebener Artikel braucht. Nichts davon beschreibt einen echten Ort, eine echte Person oder ein echtes Ereignis.",
+          "Fiktiver Testtext. Absatz 6 einer Geschichte über Netzmacher. Er prüft die Geschichtenseite: wie Absätze umbrechen, wie langer Text auf dem Handy wirkt und wie eine Seite mit mehreren hundert Wörtern aussieht, wie sie ein freigegebener Artikel braucht. Nichts davon beschreibt einen echten Ort, eine echte Person oder ein echtes Ereignis."
+        ]
+      },
+      "sources": [
+        {
+          "title": "Fictional source without a link (fixture)"
+        }
+      ]
+    },
+    "_task10_edit": "Task 10: editorial article (fixture)"
   },
   {
     "fixture": true,
@@ -191,5 +284,388 @@
       "en": "A fictional excerpt about a season that came late.",
       "de": "Ein fiktiver Auszug about a season that came late. (DE)"
     }
+  },
+  {
+    "id": "the-weavers-strike",
+    "destination": "vellenstadt",
+    "visibility": "editorial",
+    "slug": "the-weavers-strike",
+    "locales": [
+      "en"
+    ],
+    "title": {
+      "en": "The weavers’ strike (English only)"
+    },
+    "excerpt": {
+      "en": "Fictional: an English-only editorial story with no tour."
+    },
+    "article": {
+      "status": "approved",
+      "kind": "mixed",
+      "body": {
+        "en": [
+          "Fictional fixture text. Paragraph 1 of a story about a strike. It exists to test the story page: how paragraphs wrap, how long text reads on a phone and how a page holds up when a story runs to several hundred words, as an approved article must. None of it describes a real place, person or event, and none of it may be copied into the real catalogue.",
+          "Fictional fixture text. Paragraph 2 of a story about a strike. It exists to test the story page: how paragraphs wrap, how long text reads on a phone and how a page holds up when a story runs to several hundred words, as an approved article must. None of it describes a real place, person or event, and none of it may be copied into the real catalogue.",
+          "Fictional fixture text. Paragraph 3 of a story about a strike. It exists to test the story page: how paragraphs wrap, how long text reads on a phone and how a page holds up when a story runs to several hundred words, as an approved article must. None of it describes a real place, person or event, and none of it may be copied into the real catalogue.",
+          "Fictional fixture text. Paragraph 4 of a story about a strike. It exists to test the story page: how paragraphs wrap, how long text reads on a phone and how a page holds up when a story runs to several hundred words, as an approved article must. None of it describes a real place, person or event, and none of it may be copied into the real catalogue."
+        ]
+      },
+      "sources": [
+        {
+          "title": "Fictional source: Port Aster harbour ledger (fixture)",
+          "url": "https://example.org/fixture-ledger"
+        },
+        {
+          "title": "Fictional source without a link (fixture)"
+        }
+      ]
+    },
+    "publication": "published",
+    "availability": "available",
+    "_task10": true,
+    "fixture": true
+  },
+  {
+    "id": "die-glocke-von-kiyora",
+    "destination": "kiyora",
+    "locales": [
+      "de"
+    ],
+    "title": {
+      "de": "Die Glocke von Kiyora (nur Deutsch)"
+    },
+    "excerpt": {
+      "de": "Fiktiv: eine Geschichte nur auf Deutsch, ohne Seite."
+    },
+    "publication": "published",
+    "availability": "available",
+    "_task10": true,
+    "fixture": true
+  },
+  {
+    "id": "a-chronicle-under-review",
+    "destination": "port-aster",
+    "visibility": "editorial",
+    "slug": "a-chronicle-under-review",
+    "title": {
+      "en": "A chronicle under review",
+      "de": "Eine Chronik in Prüfung"
+    },
+    "excerpt": {
+      "en": "Fictional: a draft article, so no page yet.",
+      "de": "Fiktiv: ein Artikelentwurf, daher noch keine Seite."
+    },
+    "article": {
+      "status": "draft",
+      "kind": "history"
+    },
+    "publication": "published",
+    "availability": "available",
+    "_task10": true,
+    "fixture": true
+  },
+  {
+    "id": "the-narrators-private-script",
+    "destination": "port-aster",
+    "visibility": "private",
+    "title": {
+      "en": "Private narration (never on the website)",
+      "de": "Private Erzählung (nie auf der Website)"
+    },
+    "publication": "published",
+    "availability": "available",
+    "_task10": true,
+    "fixture": true
+  },
+  {
+    "id": "the-elm-that-fell",
+    "destination": "elmbridge",
+    "title": {
+      "en": "The elm that fell",
+      "de": "Die Ulme, die fiel"
+    },
+    "excerpt": {
+      "en": "Fictional: told only on an archived tour.",
+      "de": "Fiktiv: nur auf einer archivierten Tour erzählt."
+    },
+    "publication": "published",
+    "availability": "available",
+    "_task10": true,
+    "fixture": true
+  },
+  {
+    "id": "a-very-long-story-title",
+    "destination": "saint-aubrelle",
+    "title": {
+      "en": "The cartographer who drew every lane of Saint-Aubrelle twice because the first map was eaten by a goat in the market square",
+      "de": "Der Kartograf, der jede Gasse von Saint-Aubrelle zweimal zeichnete, weil eine Ziege auf dem Marktplatz die erste Karte gefressen hatte"
+    },
+    "publication": "published",
+    "availability": "available",
+    "_task10": true,
+    "fixture": true
+  },
+  {
+    "id": "an-excerpt-with-sample",
+    "destination": "kiyora",
+    "title": {
+      "en": "Lanterns over the canal",
+      "de": "Laternen über dem Kanal"
+    },
+    "excerpt": {
+      "en": "Fictional: an excerpt card with a listening sample and no page.",
+      "de": "Fiktiv: eine Auszugskarte mit Hörprobe, ohne Seite."
+    },
+    "audio_sample": {
+      "status": "provisional",
+      "kind": "representative",
+      "src": "audio/long-shore-sample.wav",
+      "duration_seconds": 3,
+      "language": "en",
+      "title": {
+        "en": "Fixture sample",
+        "de": "Fixture-Hörprobe"
+      },
+      "transcript": {
+        "en": "Fictional transcript of a fixture sample.",
+        "de": "Fiktives Transkript einer Fixture-Hörprobe."
+      }
+    },
+    "art": "cards/prague.svg",
+    "publication": "published",
+    "availability": "available",
+    "_task10": true,
+    "fixture": true
+  },
+  {
+    "id": "fixture-story-01",
+    "destination": "kiyora",
+    "title": {
+      "en": "Fixture story 01",
+      "de": "Fixture-Geschichte 01"
+    },
+    "publication": "published",
+    "availability": "available",
+    "_task10": true,
+    "fixture": true
+  },
+  {
+    "id": "fixture-story-02",
+    "destination": "vellenstadt",
+    "title": {
+      "en": "Fixture story 02",
+      "de": "Fixture-Geschichte 02"
+    },
+    "publication": "published",
+    "availability": "available",
+    "_task10": true,
+    "fixture": true
+  },
+  {
+    "id": "fixture-story-03",
+    "destination": "saint-aubrelle",
+    "title": {
+      "en": "Fixture story 03",
+      "de": "Fixture-Geschichte 03"
+    },
+    "publication": "published",
+    "availability": "available",
+    "_task10": true,
+    "fixture": true
+  },
+  {
+    "id": "fixture-story-04",
+    "destination": "elmbridge",
+    "title": {
+      "en": "Fixture story 04",
+      "de": "Fixture-Geschichte 04"
+    },
+    "publication": "published",
+    "availability": "available",
+    "_task10": true,
+    "fixture": true
+  },
+  {
+    "id": "fixture-story-05",
+    "destination": "oldmere",
+    "title": {
+      "en": "Fixture story 05",
+      "de": "Fixture-Geschichte 05"
+    },
+    "art": "cards/vienna.svg",
+    "publication": "published",
+    "availability": "available",
+    "_task10": true,
+    "fixture": true
+  },
+  {
+    "id": "fixture-story-06",
+    "destination": "port-aster",
+    "title": {
+      "en": "Fixture story 06",
+      "de": "Fixture-Geschichte 06"
+    },
+    "publication": "published",
+    "availability": "available",
+    "_task10": true,
+    "fixture": true
+  },
+  {
+    "id": "fixture-story-07",
+    "destination": "kiyora",
+    "title": {
+      "en": "Fixture story 07",
+      "de": "Fixture-Geschichte 07"
+    },
+    "availability": "coming_soon",
+    "publication": "published",
+    "_task10": true,
+    "fixture": true
+  },
+  {
+    "id": "fixture-story-08",
+    "destination": "vellenstadt",
+    "title": {
+      "en": "Fixture story 08",
+      "de": "Fixture-Geschichte 08"
+    },
+    "publication": "published",
+    "availability": "available",
+    "_task10": true,
+    "fixture": true
+  },
+  {
+    "id": "fixture-story-09",
+    "destination": "saint-aubrelle",
+    "title": {
+      "en": "Fixture story 09",
+      "de": "Fixture-Geschichte 09"
+    },
+    "publication": "published",
+    "availability": "available",
+    "_task10": true,
+    "fixture": true
+  },
+  {
+    "id": "fixture-story-10",
+    "destination": "elmbridge",
+    "title": {
+      "en": "Fixture story 10",
+      "de": "Fixture-Geschichte 10"
+    },
+    "art": "cards/vienna.svg",
+    "publication": "published",
+    "availability": "available",
+    "_task10": true,
+    "fixture": true
+  },
+  {
+    "id": "fixture-story-11",
+    "destination": "oldmere",
+    "title": {
+      "en": "Fixture story 11",
+      "de": "Fixture-Geschichte 11"
+    },
+    "publication": "published",
+    "availability": "available",
+    "_task10": true,
+    "fixture": true
+  },
+  {
+    "id": "fixture-story-12",
+    "destination": "port-aster",
+    "title": {
+      "en": "Fixture story 12",
+      "de": "Fixture-Geschichte 12"
+    },
+    "publication": "published",
+    "availability": "available",
+    "_task10": true,
+    "fixture": true
+  },
+  {
+    "id": "fixture-story-13",
+    "destination": "kiyora",
+    "title": {
+      "en": "Fixture story 13",
+      "de": "Fixture-Geschichte 13"
+    },
+    "publication": "published",
+    "availability": "available",
+    "_task10": true,
+    "fixture": true
+  },
+  {
+    "id": "fixture-story-14",
+    "destination": "vellenstadt",
+    "title": {
+      "en": "Fixture story 14",
+      "de": "Fixture-Geschichte 14"
+    },
+    "availability": "coming_soon",
+    "publication": "published",
+    "_task10": true,
+    "fixture": true
+  },
+  {
+    "id": "fixture-story-15",
+    "destination": "saint-aubrelle",
+    "title": {
+      "en": "Fixture story 15",
+      "de": "Fixture-Geschichte 15"
+    },
+    "art": "cards/vienna.svg",
+    "publication": "published",
+    "availability": "available",
+    "_task10": true,
+    "fixture": true
+  },
+  {
+    "id": "fixture-story-16",
+    "destination": "elmbridge",
+    "title": {
+      "en": "Fixture story 16",
+      "de": "Fixture-Geschichte 16"
+    },
+    "publication": "published",
+    "availability": "available",
+    "_task10": true,
+    "fixture": true
+  },
+  {
+    "id": "fixture-story-17",
+    "destination": "oldmere",
+    "title": {
+      "en": "Fixture story 17",
+      "de": "Fixture-Geschichte 17"
+    },
+    "publication": "published",
+    "availability": "available",
+    "_task10": true,
+    "fixture": true
+  },
+  {
+    "id": "fixture-story-18",
+    "destination": "port-aster",
+    "title": {
+      "en": "Fixture story 18",
+      "de": "Fixture-Geschichte 18"
+    },
+    "publication": "published",
+    "availability": "available",
+    "_task10": true,
+    "fixture": true
+  },
+  {
+    "id": "fixture-story-19",
+    "destination": "kiyora",
+    "title": {
+      "en": "Fixture story 19",
+      "de": "Fixture-Geschichte 19"
+    },
+    "publication": "published",
+    "availability": "available",
+    "_task10": true,
+    "fixture": true
   }
 ]

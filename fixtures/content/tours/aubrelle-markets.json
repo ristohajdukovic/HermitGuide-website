@@ -110,6 +110,10 @@
         "role": "core"
       },
       {
+        "id": "w01",
+        "story": "the-cormorant-census"
+      },
+      {
         "id": "s02",
         "stop": "saint-aubrelle-saint-aubrelle-stop-b",
         "role": "core"

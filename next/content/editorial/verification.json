@@ -1,0 +1,498 @@
+{
+  "_doc": "Editorial verification register (CONTENT.md “Editorial verification”). One entry per checked claim in destination copy. claim: the wording now published, verbatim in the English text of the field (tests check this); original: the wording that was checked; outcome: Verified | Verified with qualification | Incorrect | Outdated | Unsupported | Unresolved (Task 10 §13); status: unverified | verified | corrected | suppressed (verified = published wording unchanged, corrected = rewritten). sources: what was consulted, with the date accessed and how it was inspected (a page that could not be opened is never reported as read). The German text carries the same correction. Listed in the content report (npm run content:report).",
+  "entries": [
+    {
+      "destination": "vienna",
+      "record": "destinations/vienna.json",
+      "field": "page.local.tips[0].text",
+      "claim": "without a single pump",
+      "original": "reaches the city in about 36 hours, without a single pump",
+      "kind": "figure",
+      "outcome": "Verified with qualification",
+      "status": "corrected",
+      "sources": [
+        {
+          "title": "[wien.gv.at page on the route of the water]",
+          "url": "https://www.wien.gv.at/wienwasser/versorgung/weg/",
+          "publisher": "Stadt Wien – Wiener Wasser (MA 31)",
+          "published": null,
+          "accessed": "2026-12-05",
+          "inspected": "search snippet (page fetch refused: robots.txt unreachable)",
+          "evidence": "Water from the springs reaches Vienna “im freien Gefälle ohne eine einzige Pumpe”."
+        },
+        {
+          "title": "[wien.gv.at page on the Kläfferquelle]",
+          "url": "https://www.wien.gv.at/wienwasser/versorgung/klaefferquelle/",
+          "publisher": "Stadt Wien – Wiener Wasser (MA 31)",
+          "published": null,
+          "accessed": "2026-12-05",
+          "inspected": "search snippet (page fetch refused: robots.txt unreachable)",
+          "evidence": "Water of the II. Wiener Hochquellenleitung needs about 36 hours to Vienna."
+        },
+        {
+          "title": "[wien.gv.at video on the spring-water pipelines]",
+          "url": "https://www.wien.gv.at/video/116520",
+          "publisher": "Stadt Wien",
+          "published": null,
+          "accessed": "2026-12-05",
+          "inspected": "search snippet (page fetch refused: robots.txt unreachable)",
+          "evidence": "The I. Hochquellenleitung takes about 24 hours, the II. about 36 hours."
+        }
+      ],
+      "review": "About 36 hours is the II. Hochquellenleitung; the I. takes about 24 hours. Rewritten as “about one to one and a half days”.",
+      "source": "https://www.wien.gv.at/wienwasser/versorgung/weg/"
+    },
+    {
+      "destination": "vienna",
+      "record": "destinations/vienna.json",
+      "field": "page.local.tips[0].text",
+      "claim": "takes about one to one and a half days to arrive",
+      "original": "reaches the city in about 36 hours, without a single pump",
+      "kind": "figure",
+      "outcome": "Verified with qualification",
+      "status": "corrected",
+      "sources": [
+        {
+          "title": "[wien.gv.at page on the Kläfferquelle]",
+          "url": "https://www.wien.gv.at/wienwasser/versorgung/klaefferquelle/",
+          "publisher": "Stadt Wien – Wiener Wasser (MA 31)",
+          "published": null,
+          "accessed": "2026-12-05",
+          "inspected": "search snippet (page fetch refused: robots.txt unreachable)",
+          "evidence": "Water of the II. Wiener Hochquellenleitung needs about 36 hours to Vienna."
+        },
+        {
+          "title": "[wien.gv.at video on the spring-water pipelines]",
+          "url": "https://www.wien.gv.at/video/116520",
+          "publisher": "Stadt Wien",
+          "published": null,
+          "accessed": "2026-12-05",
+          "inspected": "search snippet (page fetch refused: robots.txt unreachable)",
+          "evidence": "The I. Hochquellenleitung takes about 24 hours, the II. about 36 hours."
+        }
+      ],
+      "review": "Range covers both spring-water pipelines.",
+      "source": "https://www.wien.gv.at/wienwasser/versorgung/klaefferquelle/"
+    },
+    {
+      "destination": "vienna",
+      "record": "destinations/vienna.json",
+      "field": "page.local.tips[0].text",
+      "claim": "Around 1,800 public drinking fountains are free to use; many are turned off in winter",
+      "original": "around 1,800 drinking fountains are free to use",
+      "kind": "figure",
+      "outcome": "Verified with qualification",
+      "status": "corrected",
+      "sources": [
+        {
+          "title": "[wien.gv.at page on the water supply]",
+          "url": "https://www.wien.gv.at/wienwasser/versorgung/",
+          "publisher": "Stadt Wien – Wiener Wasser (MA 31)",
+          "published": null,
+          "accessed": "2026-12-05",
+          "inspected": "search snippet (page fetch refused: robots.txt unreachable)",
+          "evidence": "“Rund 1.800 Trinkbrunnen sowie 55 Monumental- und Denkmalbrunnen”."
+        },
+        {
+          "title": "[ORF Wien report on drinking fountains]",
+          "url": "https://wien.orf.at/stories/3349606/",
+          "publisher": "ORF Wien",
+          "published": null,
+          "accessed": "2026-12-05",
+          "inspected": "search snippet",
+          "evidence": "Reports about 1,800 drinking fountains in Vienna."
+        },
+        {
+          "title": "[wien.gv.at page on the fountains’ winter break]",
+          "url": "https://www.wien.gv.at/umwelt/brunnen-winterpause",
+          "publisher": "Stadt Wien",
+          "published": null,
+          "accessed": "2026-12-05",
+          "inspected": "search snippet (page fetch refused: robots.txt unreachable)",
+          "evidence": "Many public fountains are switched off over the winter."
+        }
+      ],
+      "review": "Figure changes over time and fountains are seasonal: “public” and the winter note added. Recheck the figure yearly.",
+      "source": "https://www.wien.gv.at/wienwasser/versorgung/"
+    },
+    {
+      "destination": "vienna",
+      "record": "destinations/vienna.json",
+      "field": "page.local.tips[1].text",
+      "claim": "Unusually for a big city, Vienna grows wine inside its own limits",
+      "original": "No other city has more vineyards within its limits",
+      "kind": "superlative",
+      "outcome": "Unsupported",
+      "status": "corrected",
+      "sources": [
+        {
+          "title": "Wiener Wein",
+          "url": "https://www.wien.gv.at/freizeit/essen/wein/",
+          "publisher": "Stadt Wien",
+          "published": null,
+          "accessed": "2026-12-05",
+          "inspected": "search snippet (page fetch refused: robots.txt unreachable)",
+          "evidence": "Vienna has, “für Großstädte sonst eher ungewöhnlich”, significant viticulture; the page gives 700 hectares."
+        },
+        {
+          "title": "Bürgermeister-Weinlese am Schwarzenbergplatz",
+          "url": "https://wien.lko.at/bürgermeister-weinlese-am-schwarzenbergplatz-stolz-auf-unseren-weinbau+2400+4089043",
+          "publisher": "Landwirtschaftskammer Wien",
+          "published": null,
+          "accessed": "2026-12-05",
+          "inspected": "search snippet",
+          "evidence": "Quotes the claim that Vienna holds the only wine region lying entirely within a metropolis: a promotional statement, not a comparison of vineyard areas."
+        }
+      ],
+      "review": "No independent comparison of cities found; the official sources say “unusual for a big city”. Superlative removed.",
+      "source": "https://www.wien.gv.at/freizeit/essen/wein/"
+    },
+    {
+      "destination": "vienna",
+      "record": "destinations/vienna.json",
+      "field": "page.local.tips[1].text",
+      "claim": "on several hundred hectares of vineyards",
+      "original": "about 700 hectares",
+      "kind": "figure",
+      "outcome": "Outdated",
+      "status": "corrected",
+      "sources": [
+        {
+          "title": "Wiener Wein",
+          "url": "https://www.wien.gv.at/freizeit/essen/wein/",
+          "publisher": "Stadt Wien",
+          "published": null,
+          "accessed": "2026-12-05",
+          "inspected": "search snippet (page fetch refused: robots.txt unreachable)",
+          "evidence": "Vienna has, “für Großstädte sonst eher ungewöhnlich”, significant viticulture; the page gives 700 hectares."
+        },
+        {
+          "title": "Wiener Stadtlandwirtschaft",
+          "url": "https://www.wien.info/de/lebenswertes-wien/nachhaltiges-wien/stadtlandwirtschaft-425384",
+          "publisher": "WienTourismus",
+          "published": null,
+          "accessed": "2026-12-05",
+          "inspected": "search snippet",
+          "evidence": "“Rund 600 Hektar werden bewirtschaftet, durch 176 Weinbaubetriebe.”"
+        },
+        {
+          "title": "Weinbau in Wien",
+          "url": "https://austria-forum.org/af/AustriaWiki/Weinbau_in_Wien",
+          "publisher": "Austria-Forum",
+          "published": null,
+          "accessed": "2026-12-05",
+          "inspected": "search snippet",
+          "evidence": "Vineyard area given as 588 hectares (2025 figures)."
+        },
+        {
+          "title": "Weinlese: So wird der Wiener Wein",
+          "url": "https://wien.orf.at/stories/3175957/",
+          "publisher": "ORF Wien",
+          "published": null,
+          "accessed": "2026-12-05",
+          "inspected": "search snippet",
+          "evidence": "More than 650 hectares of vineyards in Vienna."
+        }
+      ],
+      "review": "Sources disagree (700 ha on wien.gv.at; about 600 ha in more recent tourism-board and chamber figures). Precise figure removed.",
+      "source": "https://www.wien.gv.at/freizeit/essen/wein/"
+    },
+    {
+      "destination": "vienna",
+      "record": "destinations/vienna.json",
+      "field": "page.local.tips[1].text",
+      "claim": "A bundle of pine branches over a wine tavern’s door, often with a sign saying “Ausg’steckt”, means it is open",
+      "original": "A branch hung above a wine tavern’s door means it is open",
+      "kind": "custom",
+      "outcome": "Verified with qualification",
+      "status": "corrected",
+      "sources": [
+        {
+          "title": "[wien.info page on Viennese wine and Heurige]",
+          "url": "https://www.wien.info/de/essen-trinken/wiener-wein-heurige/beschreibung-341182",
+          "publisher": "WienTourismus",
+          "published": null,
+          "accessed": "2026-12-05",
+          "inspected": "search snippet",
+          "evidence": "A Heuriger shows it is open with a “Föhrenbuschen” over the door and the sign “Ausg’steckt”."
+        },
+        {
+          "title": "[wien.gv.at English page on wine taverns]",
+          "url": "https://www.wien.gv.at/en/leisure/wine-tavern",
+          "publisher": "Stadt Wien",
+          "published": null,
+          "accessed": "2026-12-05",
+          "inspected": "search snippet",
+          "evidence": "Explains the Heuriger tradition and how open taverns are marked."
+        }
+      ],
+      "review": "The custom is a bundle of pine branches (Föhrenbuschen), usually with the “Ausg’steckt” sign, at a Heuriger or Buschenschank.",
+      "source": "https://www.wien.info/de/essen-trinken/wiener-wein-heurige/beschreibung-341182"
+    },
+    {
+      "destination": "vienna",
+      "record": "destinations/vienna.json",
+      "field": "page.local.tips[2].text",
+      "claim": "you are welcome to linger over one cup, and a glass of water usually comes with it",
+      "original": "In a coffee house you can stay all afternoon on one cup. The water comes free.",
+      "kind": "custom",
+      "outcome": "Unsupported",
+      "status": "corrected",
+      "sources": [
+        {
+          "title": "Das Wiener Kaffeehaus (press article)",
+          "url": "https://b2b.wien.info/resource/blob/321960/b607e8b4ec04693ee9e0e73646eab06d/artikel-db-kaffeehaus-de-de-data.docx",
+          "publisher": "WienTourismus",
+          "published": null,
+          "accessed": "2026-12-05",
+          "inspected": "search snippet",
+          "evidence": "The small glass of water served free with the coffee is a tradition of the classic coffee house. Describes custom, not a rule for every café."
+        }
+      ],
+      "review": "Custom, not a rule for every café: “all afternoon” and the unconditional free water removed. Tip title changed from “One coffee, three hours”.",
+      "source": "https://b2b.wien.info/resource/blob/321960/b607e8b4ec04693ee9e0e73646eab06d/artikel-db-kaffeehaus-de-de-data.docx"
+    },
+    {
+      "destination": "vienna",
+      "record": "destinations/vienna.json",
+      "field": "page.local.tips[2].text",
+      "claim": "Austria’s UNESCO inventory describes it as a place where time and space are consumed, “but only the coffee is listed on the bill”",
+      "original": "UNESCO calls it a place where “only the coffee is found on the bill”",
+      "kind": "quotation",
+      "outcome": "Verified with qualification",
+      "status": "corrected",
+      "sources": [
+        {
+          "title": "Viennese coffee house culture",
+          "url": "https://www.unesco.at/en/culture/intangible-cultural-heritage/inventory/element/article/viennese-coffee-house-culture",
+          "publisher": "Österreichische UNESCO-Kommission",
+          "published": "2011 (inscription in the national inventory)",
+          "accessed": "2026-12-05",
+          "inspected": "search snippet",
+          "evidence": "Describes the coffee house as a place “in which time and space are consumed, but only the coffee is listed on the bill”."
+        }
+      ],
+      "review": "Quotation corrected to the published English wording and attributed to the Austrian national inventory of intangible heritage (inscribed 2011), not to UNESCO as such.",
+      "source": "https://www.unesco.at/en/culture/intangible-cultural-heritage/inventory/element/article/viennese-coffee-house-culture"
+    },
+    {
+      "destination": "vienna",
+      "record": "destinations/vienna.json",
+      "field": "page.local.tips[3].text",
+      "claim": "The usual story says it was made for carriage drivers",
+      "original": "first made so carriage drivers’ coffee stayed warm on the coach box",
+      "kind": "origin story",
+      "outcome": "Unsupported",
+      "status": "corrected",
+      "sources": [
+        {
+          "title": "[wien.info: fun facts about the Viennese coffee house]",
+          "url": "https://www.wien.info/de/essen-trinken/cafes/wiener-kaffeehaus-fun-facts-433154",
+          "publisher": "WienTourismus",
+          "published": null,
+          "accessed": "2026-12-05",
+          "inspected": "search snippet",
+          "evidence": "Tells the carriage-driver origin of the Einspänner as a popular account."
+        }
+      ],
+      "review": "Only popular accounts found, no historical evidence: presented as the usual story, not as fact.",
+      "source": "https://www.wien.info/de/essen-trinken/cafes/wiener-kaffeehaus-fun-facts-433154"
+    },
+    {
+      "destination": "vienna",
+      "record": "destinations/vienna.json",
+      "field": "page.local.tips[4].text",
+      "claim": "Every Saturday from 6:30",
+      "original": "Every Saturday from 6:30",
+      "kind": "schedule",
+      "outcome": "Verified",
+      "status": "verified",
+      "sources": [
+        {
+          "title": "Flohmarkt beim Naschmarkt",
+          "url": "https://www.wien.gv.at/freizeit/einkaufen/maerkte/flohmarkt/",
+          "publisher": "Stadt Wien",
+          "published": "2026-06-30 (last update shown on the page)",
+          "accessed": "2026-12-05",
+          "inspected": "search snippet (page fetch refused: robots.txt unreachable)",
+          "evidence": "Saturday 6.30 to 15.00 at most, with holiday exceptions; “Rund 400 Privatpersonen sowie professionelle Händler*innen”."
+        },
+        {
+          "title": "Flohmarkt beim Naschmarkt",
+          "url": "https://www.wien.info/de/sehen-erleben/shopping/antik-maerkte-339122",
+          "publisher": "WienTourismus",
+          "published": null,
+          "accessed": "2026-12-05",
+          "inspected": "search snippet",
+          "evidence": "“Jeden Samstag bieten hier von 6.30 bis 14 Uhr etwa 400 Verkäufer:innen ihre Waren an.”"
+        }
+      ],
+      "review": "Opening hours can change: link editors to the Marktamt page and recheck before each season.",
+      "source": "https://www.wien.gv.at/freizeit/einkaufen/maerkte/flohmarkt/"
+    },
+    {
+      "destination": "vienna",
+      "record": "destinations/vienna.json",
+      "field": "page.local.tips[4].text",
+      "claim": "around 400 sellers",
+      "original": "around 400 sellers",
+      "kind": "figure",
+      "outcome": "Verified with qualification",
+      "status": "verified",
+      "sources": [
+        {
+          "title": "Flohmarkt beim Naschmarkt",
+          "url": "https://www.wien.info/de/sehen-erleben/shopping/antik-maerkte-339122",
+          "publisher": "WienTourismus",
+          "published": null,
+          "accessed": "2026-12-05",
+          "inspected": "search snippet",
+          "evidence": "“Jeden Samstag bieten hier von 6.30 bis 14 Uhr etwa 400 Verkäufer:innen ihre Waren an.”"
+        }
+      ],
+      "review": "Tourist-board figure (“etwa 400”); the number varies week to week. Kept as “around”.",
+      "source": "https://www.wien.info/de/sehen-erleben/shopping/antik-maerkte-339122"
+    },
+    {
+      "destination": "vienna",
+      "record": "destinations/vienna.json",
+      "field": "page.local.tips[5].text",
+      "claim": "From 1918, tram 71 also carried coffins to the Central Cemetery for some years",
+      "original": "Tram 71 once carried coffins to the Central Cemetery",
+      "kind": "history",
+      "outcome": "Verified with qualification",
+      "status": "corrected",
+      "sources": [
+        {
+          "title": "Geh-Café Zentralfriedhof (map)",
+          "url": "https://www.wienzufuss.at/wp-content/uploads/sites/3/2025/11/251030_Geh-Cafe_Zentralfriedhof_Karte.pdf",
+          "publisher": "Mobilitätsagentur Wien (wienzufuss.at)",
+          "published": "2025-10-30",
+          "accessed": "2026-12-05",
+          "inspected": "search snippet",
+          "evidence": "“Ab 1918 fuhr die Straßenbahnlinie 71 als Transportlinie, die sogenannte ‘Leichenbim’”; explains “den 71er zu nehmen”."
+        },
+        {
+          "title": "Die letzte Fahrt (photo story on the Bestattungsmuseum)",
+          "url": "https://www.derstandard.at/story/3188235/schene-leichen-ein-gang-durchs-bestattungsmuseum",
+          "publisher": "Der Standard",
+          "published": null,
+          "accessed": "2026-12-05",
+          "inspected": "search snippet",
+          "evidence": "“Zwischen 1918 und 1928 gab es ein besonderes Service: die Leichen-Tramway.”"
+        }
+      ],
+      "review": "Corpse transport by tram from 1918 (Der Standard: 1918–1928). Dates added.",
+      "source": "https://www.wienzufuss.at/wp-content/uploads/sites/3/2025/11/251030_Geh-Cafe_Zentralfriedhof_Karte.pdf"
+    },
+    {
+      "destination": "vienna",
+      "record": "destinations/vienna.json",
+      "field": "page.local.tips[5].text",
+      "claim": "older Viennese may say someone who has died “has taken the 71”",
+      "original": "so locals still say it of someone who has died",
+      "kind": "custom",
+      "outcome": "Outdated",
+      "status": "corrected",
+      "sources": [
+        {
+          "title": "Central Cemetery Vienna",
+          "url": "https://www.spottedbylocals.com/vienna/central-cemetery",
+          "publisher": "Spotted by Locals",
+          "published": null,
+          "accessed": "2026-12-05",
+          "inspected": "search snippet",
+          "evidence": "Among older Viennese “er hat den 71er genommen” means someone has died."
+        },
+        {
+          "title": "Das Ende ist nah",
+          "url": "https://www.falter.at/zeitung/20251021/das-ende-ist-nah",
+          "publisher": "Falter",
+          "published": "2025-10-21",
+          "accessed": "2026-12-05",
+          "inspected": "search snippet",
+          "evidence": "The saying was used “noch eine Zeitlang”, i.e. it is not presented as current everyday usage."
+        },
+        {
+          "title": "Geh-Café Zentralfriedhof (map)",
+          "url": "https://www.wienzufuss.at/wp-content/uploads/sites/3/2025/11/251030_Geh-Cafe_Zentralfriedhof_Karte.pdf",
+          "publisher": "Mobilitätsagentur Wien (wienzufuss.at)",
+          "published": "2025-10-30",
+          "accessed": "2026-12-05",
+          "inspected": "search snippet",
+          "evidence": "“Ab 1918 fuhr die Straßenbahnlinie 71 als Transportlinie, die sogenannte ‘Leichenbim’”; explains “den 71er zu nehmen”."
+        }
+      ],
+      "review": "Sources describe the saying as older or historical usage, not as what locals “still” say.",
+      "source": "https://www.spottedbylocals.com/vienna/central-cemetery"
+    },
+    {
+      "destination": "vienna",
+      "record": "destinations/vienna.json",
+      "field": "page.local.tips[5].text",
+      "claim": "Beethoven and Schubert were reburied there in 1888",
+      "original": "Beethoven and Schubert were moved there in 1888",
+      "kind": "date",
+      "outcome": "Verified",
+      "status": "corrected",
+      "sources": [
+        {
+          "title": "Ludwig van Beethoven",
+          "url": "https://www.geschichtewiki.wien.gv.at/Ludwig_van_Beethoven",
+          "publisher": "Wien Geschichte Wiki (Stadt Wien)",
+          "published": null,
+          "accessed": "2026-12-05",
+          "inspected": "page",
+          "evidence": "“1888 überführte man seine Gebeine in ein Ehrengrab auf den Zentralfriedhof.” (Gruppe 32A, Nr. 29)"
+        },
+        {
+          "title": "Franz Schubert",
+          "url": "https://www.geschichtewiki.wien.gv.at/Franz_Schubert",
+          "publisher": "Wien Geschichte Wiki (Stadt Wien)",
+          "published": null,
+          "accessed": "2026-12-05",
+          "inspected": "page",
+          "evidence": "“Nach der Auflassung des Währinger Ortsfriedhofes im September 1888 wurde Schubert in ein Ehrengrab auf den Zentralfriedhof überführt.”"
+        },
+        {
+          "title": "Beethovens Grabstätte auf dem Wiener Zentralfriedhof (photograph, B 709)",
+          "url": "https://www.beethoven.de/en/media/view/6703741243752448/scan/0",
+          "publisher": "Beethoven-Haus Bonn",
+          "published": null,
+          "accessed": "2026-12-05",
+          "inspected": "search snippet",
+          "evidence": "Shows the honorary grave erected in 1888 at the Zentralfriedhof."
+        }
+      ],
+      "review": "Year verified for both (Schubert after the Währing cemetery closed in September 1888). Wording: “reburied”.",
+      "source": "https://www.geschichtewiki.wien.gv.at/Ludwig_van_Beethoven"
+    },
+    {
+      "destination": "vienna",
+      "record": "destinations/vienna.json",
+      "field": "page.local.heading",
+      "claim": "Six local tips.",
+      "original": "Six things most visitors miss.",
+      "kind": "generalisation",
+      "outcome": "Unsupported",
+      "status": "corrected",
+      "sources": [],
+      "review": "No data on what most visitors notice. Heading rewritten without the claim.",
+      "source": null
+    },
+    {
+      "destination": "vienna",
+      "record": "destinations/vienna.json",
+      "field": "page.stories_heading",
+      "claim": "The Vienna you might walk past.",
+      "original": "The Vienna most visitors walk past.",
+      "kind": "generalisation",
+      "outcome": "Unsupported",
+      "status": "corrected",
+      "sources": [],
+      "review": "No data on visitor behaviour. Heading rewritten without the claim.",
+      "source": null
+    }
+  ],
+  "checked": "2026-12-05"
+}
