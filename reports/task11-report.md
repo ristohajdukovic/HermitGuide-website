@@ -358,7 +358,7 @@ In `reports/task11/screens/`, before on the left, after on the right:
 - Chromium only, no screen reader.
 - Right-to-left layout is neither implemented nor tested.
 - Browser-native form validation bubbles appear in the browser's language.
-- The deployed preview has not been fetched yet: GitHub Pages is reachable only through the fetch tool from this environment.
+- The deployed site was checked through the fetch tool only, because the shell cannot reach github.io. Pages run 47565873536 succeeded. `/preview/de/stories/` shows the new sentence ("Entdecke acht Geschichten auf verfügbaren Touren in Wien …"), while the live `/de/stories/` still shows the approved one ("Acht Geschichten auf Touren, die du heute gehen kannst …").
 - German review is by Claude, not by a native Austrian editor.
 
 ---
