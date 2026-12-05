@@ -286,8 +286,10 @@ class Catalog:
         if only is not None and (not isinstance(only, list) or not only or any(l not in self.locs for l in only)):
             self.err(s, 'locales', f'a non-empty list of website locales ({", ".join(self.locs)})', f'got {only!r}')
         shown_locs = only or self.locs
+        if 'label_public' in s and (vis != 'private' or not isinstance(s['label_public'], bool)):
+            self.err(s, 'label_public', 'true or false, on a private story only', 'it says whether a private story\'s title may appear as a label in its tour route')
         if vis == 'private':
-            for k in ('excerpt', 'article', 'audio_sample'):
+            for k in ('excerpt', 'article', 'audio_sample', 'slug', 'art'):
                 if s.get(k) is not None:
                     self.err(s, k, 'nothing public on a private story (only its title, inside its tour route)',
                              'private narration must never reach the website')
@@ -318,17 +320,27 @@ class Catalog:
             if art.get('kind') not in ('history', 'legend', 'mixed'):
                 self.err(s, 'article.kind', 'history | legend | mixed (readers always know which is which)', f'got {art.get("kind")!r}')
             if art['status'] == 'approved':
+                # Task 10.1: the length is an editorial guideline (site.json story_page), not a hard rule. A shorter article
+                # is published only when its approval says so (article.length_exception: who approved it and why); below
+                # floor_words nothing is published: no empty articles, no padding
                 rule = (self.site.get('story_page') or {})
-                need_p, need_w = rule.get('min_paragraphs', 3), rule.get('min_words', 250)
+                need_p, need_w, floor = rule.get('min_paragraphs', 3), rule.get('min_words', 250), rule.get('floor_words', 60)
+                exc = art.get('length_exception')
+                if exc is not None and not (isinstance(exc, str) and exc.strip()):
+                    self.err(s, 'article.length_exception', 'who approved the shorter article and why', f'got {exc!r}')
                 for loc in shown_locs:
                     body = (art.get('body') or {}).get(loc)
-                    if not isinstance(body, list) or not all(isinstance(x, str) and x.strip() for x in body):
-                        self.err(s, f'article.body.{loc}', 'a list of paragraphs', f'got {body!r:.60}')
+                    if not isinstance(body, list) or not body or not all(isinstance(x, str) and x.strip() for x in body):
+                        self.err(s, f'article.body.{loc}', 'a list of non-empty paragraphs', f'got {body!r:.60}')
                         continue
                     words = sum(len(x.split()) for x in body)
-                    if len(body) < need_p or words < need_w:
-                        self.err(s, f'article.body.{loc}', f'at least {need_p} paragraphs and {need_w} words (site.json story_page)',
-                                 f'{len(body)} paragraphs, {words} words: not enough substance for a story page')
+                    if words < floor:
+                        self.err(s, f'article.body.{loc}', f'at least {floor} words (site.json story_page.floor_words)',
+                                 f'{words} words: too little to publish as an article, even with an approved exception')
+                    elif (len(body) < need_p or words < need_w) and not (isinstance(exc, str) and exc.strip()):
+                        self.err(s, f'article.body.{loc}', f'the editorial guideline of {need_p} paragraphs and {need_w} words, '
+                                 'or article.length_exception recording an approved shorter article',
+                                 f'{len(body)} paragraphs, {words} words')
                 if not art.get('sources'):
                     self.err(s, 'article.sources', 'at least one source the editors checked', 'an approved article names its sources')
                 for i, src in enumerate(art.get('sources') or []):
@@ -783,6 +795,9 @@ class Catalog:
             d['_status'] = 'available' if d['_available'] else 'coming_soon'
         for s in self.stories:
             s['_tours'] = [(t, a, b) for t in pub if t['_page'] for (sid, a, b) in t['_stories'] if sid == s['id']]
+            # Task 10.1: published coming-soon tours that will tell it (never linked; only for honest counts and labels)
+            s['_upcoming'] = [t for t in self.tours if t.get('publication') == 'published' and t.get('availability') == 'coming_soon'
+                              and any(e.get('story') == s['id'] for e in ((t.get('route') or {}).get('entries') or []))]
             vis = s.get('visibility', 'excerpt')
             # Task 10: public = may appear on cards; a page only for an approved editorial article that can be read today
             s['_public'] = s.get('publication') == 'published' and vis in ('editorial', 'excerpt')
@@ -809,6 +824,10 @@ class Catalog:
             'qa': (lambda t: shown(t.get('qa')) and t['qa'].get('available') is True, lambda t: True),
         }
         rules['preview_qa'] = (lambda t: rules['preview'][0](t) and rules['qa'][0](t), rules['preview'][1])
+        # Task 10.1: the record state behind each claim; only "confirmed" lets copy speak of it as settled
+        status_of = {'preview': lambda t: t['preview'].get('status'), 'devices': lambda t: t['commercial'].get('status'),
+                     'qa': lambda t: (t.get('qa') or {}).get('status'),
+                     'preview_qa': lambda t: 'confirmed' if t['preview'].get('status') == (t.get('qa') or {}).get('status') == 'confirmed' else 'provisional'}
         self.claims = {}
         for name, (has, value) in rules.items():
             having = [t for t in sell if has(t)]
@@ -822,7 +841,9 @@ class Catalog:
             self.claims[name] = {'state': state, 'value': vals.pop() if len(vals) == 1 else None,
                                  'min': min((value(t) for t in having), default=None),
                                  # Task 10: one tour available: copy with a "single" form names it, never "every tour"
-                                 'single': having[0] if state == 'uniform' and len(sell) == 1 else None}
+                                 'single': having[0] if state == 'uniform' and len(sell) == 1 else None,
+                                 # Task 10.1: a single-tour catalogue never turns provisional facts into confirmed ones
+                                 'confirmed': bool(having) and all(status_of[name](t) == 'confirmed' for t in having)}
         self.single_tour = sell[0] if len(sell) == 1 else None
         for key, val in self.ui.items():
             if isinstance(val, dict) and val.get('claim'):

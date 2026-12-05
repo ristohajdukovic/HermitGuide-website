@@ -106,7 +106,9 @@ check('stories index (real): no "Read the story" and no listening action without
 check('stories index (real): every available story links to its tour anchor', body(S).count('href="PM-Tour-Imperial-Vienna.dc.html#story-') == 8)
 check('stories index (real): coming soon is a label, not a link', re.search(r'stc-later.*?<span class="pmc-soon">Coming soon</span>', body(S), re.S))
 check('stories index (real): hero card says "A story on the way" (no "Now playing" without audio)', 'Now playing' not in S and 'A story on the way' in S)
-check('stories index (real): lead counts stories from the data', 'Nine stories from Vienna, told on the walk.' in S and 'Neun Geschichten aus Wien' in Sd)
+check('stories index (10.1): lead counts only stories on walkable tours; the coming-soon one is counted separately',
+      'Eight stories on tours you can walk today, from Vienna. One more comes with an upcoming tour.' in S
+      and 'Acht Geschichten auf Touren, die du heute gehen kannst, aus Wien. Eine weitere kommt mit einer kommenden Tour.' in Sd and 'Nine stories' not in S)
 check('stories (real): no "every tour we publish" or "Most audio tours" assurance', 'Every Hermit Guide tour has stories' not in S and 'Most audio tours' not in S and 'Every tour we publish' not in S)
 
 # caption everywhere a phone demo appears
@@ -128,7 +130,7 @@ check('how: per-tour features name the tour that has them (data-driven)', set(fe
 check('how: unconfirmed detours are not presented as available', 'Not confirmed' in feats.get('detours', ''), feats.get('detours'))
 check('how: no "every tour" assurance for phones, free stops, modes or offline maps', not re.search(r'[Ee]very tour: 2 phones|2 phones included with every tour|First 2 stops free on every tour|join anywhere', text(body(H))))
 check('how: the restore placeholder is no longer published', 'Placeholder' not in H and 'restore' not in body(H).lower())
-check('how: single tour claim names it ("Imperial Vienna: First 2 stops free")', 'Imperial Vienna: First 2 stops free.' in H)
+check('how (10.1): provisional preview is "planned", never confirmed', 'Planned for Imperial Vienna: First 2 stops free.' in H and 'Every tour on sale today' not in H)
 
 # About
 A = P['PM-About']
@@ -203,7 +205,12 @@ check('register: all 14 claims of the Task 08 register are verified and recorded
       [o for o in ORIG14 if not any(o in e['original'] for e in R['entries'])])
 check('register: every outcome uses the Task 10 vocabulary', all(e['outcome'] in OUT for e in R['entries']))
 check('register: every source has a URL, accessed date and how it was inspected', all(s.get('url') and s.get('accessed') and s.get('inspected') for e in R['entries'] for s in e['sources']))
-check('register: no source claims a full read of a page the fetch refused', all('refused' in s['inspected'] or s['inspected'] in ('page', 'search snippet') or 'snippet' in s['inspected'] for e in R['entries'] for s in e['sources']))
+check('register (10.1): every source says how it was inspected: full page or snippet only (refused fetches never "full")',
+      all(s['inspected'] in ('full page, fetched 2026-12-05', 'search-result snippet only', 'page fetch refused (robots.txt); search-result snippet only') for e in R['entries'] for s in e['sources'])
+      and all(not ('refused' in s['inspected'] and 'full' in s['inspected']) for e in R['entries'] for s in e['sources']))
+check('register (10.1): evidence level recorded; a claim kept as verified rests on at least one fully inspected source',
+      all(e.get('evidence_level') in ('full', 'snippet-only', 'none') for e in R['entries'])
+      and all(e['evidence_level'] == 'full' for e in R['entries'] if e['outcome'] in ('Verified', 'Verified with qualification')))
 def field_en(path):
     v = vien['page']
     for part in re.findall(r'[a-z_]+|\[\d+\]', path.replace('page.', '', 1)):
@@ -218,7 +225,7 @@ fcat, FP, freg = gen(FIX, CONTENT)
 FS, FSd = FP['PM-Stories'], FP['de/PM-Stories']
 n_en = len(re.findall(r'<li data-dest=', sec(FS, 'all-stories')))
 n_de = len(re.findall(r'<li data-dest=', sec(FSd, 'all-stories')))
-check('fixtures: 30–50 stories on the index (EN 38, DE 38: language-only stories counted in their language)', 30 <= n_en <= 50 and n_en == 38 and n_de == 38, (n_en, n_de))
+check('fixtures: 30–50 stories on the index (EN 39, DE 39: language-only stories counted in their language, private never)', 30 <= n_en <= 50 and n_en == 39 and n_de == 39, (n_en, n_de))
 check('fixtures: filter appears (several places, many stories) with one chip per place', 'class="st-filter"' in FS and FS.count('class="chip"') == 7, FS.count('class="chip"'))
 check('fixtures: private narration never on the index, a page or a card', not any('Private narration' in body(v) and 'tour' not in k.lower() for k, v in FP.items()) and 'the-narrators-private-script' not in FS)
 check('fixtures: draft article has no page; approved articles do', 'PM-Story-A-Chronicle-Under-Review' not in FP and 'PM-Story-The-Lighthouse-Keepers-Ledger' in FP and 'PM-Story-Nets-And-Knots' in FP)
@@ -263,7 +270,7 @@ def keep(n):
         for s in st:
             if n and s['id'] == 'the-lighthouse-keepers-ledger':
                 continue
-            for k in ('excerpt', 'article', 'audio_sample', 'slug', 'locales'):
+            for k in ('excerpt', 'article', 'audio_sample', 'slug', 'locales', 'art', 'label_public'):
                 s.pop(k, None)
             s['visibility'] = 'private'
             s['title'] = {'en': s['title'].get('en') or s['title'].get('de'), 'de': s['title'].get('de') or s['title'].get('en')}
@@ -288,7 +295,7 @@ for n in (0, 1):
         if n == 0:
             check('stories index with 0 stories: empty state, no hero card, no filter', k == 0 and 'No stories to show yet.' in SS and 'st-card' not in body(SS) and 'st-filter' not in body(SS))
         else:
-            check('stories index with 1 story: one card, singular lead, no filter', k == 1 and 'One story from Port Aster' in SS and 'st-filter' not in body(SS))
+            check('stories index with 1 story: one card, singular lead, no filter', k == 1 and 'One story on a tour you can walk today, from Port Aster.' in SS and 'st-filter' not in body(SS))
     except AssertionError as e:
         check(f'stories index with {n} stories generates', False, e)
     finally:

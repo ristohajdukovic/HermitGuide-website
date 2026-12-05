@@ -497,7 +497,7 @@ class TourPage:
                 s = self.cat.get('story', e['story'])
                 ex = f'<p class="it-ex">{_esc(self.L(s["excerpt"]))}</p>' if s.get('excerpt') else ''
                 out.append(f'<li class="rt-story it-story" id="story-{pos:02d}-{pos + 1:02d}"><span class="sr">{_esc(self.ui("route.story_sr"))}</span>'
-                           f'<span class="hand">{_esc(self.L(s["title"]))}</span>{ex}</li>')
+                           f'<span class="hand">{_esc(self.story_label(s))}</span>{ex}</li>')
         cls = 'it' + (' it-long' if len(t['_stops']) > 8 else '')
         return f'<ol class="{cls}" id="itinerary">' + ''.join(out) + '</ol>'
 
@@ -560,7 +560,7 @@ class TourPage:
             for e in b.get('entries', []):
                 if 'story' in e:
                     s = self.cat.get('story', e['story'])
-                    lab = self.L(s['title'])
+                    lab = self.story_label(s)
                     if e['story'] in core_stories:
                         lab = self.ui('tp.br.story_also', title=lab)
                     stories.append(lab)

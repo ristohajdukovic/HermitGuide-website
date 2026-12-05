@@ -34,6 +34,7 @@ run('Task 07: catalogue engine, data and sizes', [sys.executable, str(ROOT / 'to
 run('Task 08: destination directory and pages', [sys.executable, str(ROOT / 'tools/content/tests/test_task08.py')])
 run('Task 09: tour page (purchase, route, itinerary, FAQs, handoff demo)', [sys.executable, str(ROOT / 'tools/content/tests/test_task09.py')])
 run('Task 10: stories, story page, informational pages, verified copy', [sys.executable, str(ROOT / 'tools/content/tests/test_task10.py')])
+run('Task 10.1: verification states, story privacy and length, listenable counts, registers', [sys.executable, str(ROOT / 'tools/content/tests/test_task10_1.py')])
 run('counts and currency formats', [sys.executable, str(ROOT / 'tools/content/tests/test_counts.py')])
 with tempfile.TemporaryDirectory() as a, tempfile.TemporaryDirectory() as b:
     for d in (a, b):

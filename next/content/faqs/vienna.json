@@ -41,9 +41,10 @@
       "de": "Brauche ich mobile Daten in Wien?"
     },
     "a": {
-      "en": "Download the tour on wifi before you go. What works without a connection depends on the tour: its page lists what it includes.",
-      "de": "Lade die Tour vorher im WLAN herunter. Was ohne Verbindung funktioniert, hängt von der Tour ab: Ihre Seite zeigt, was enthalten ist."
-    }
+      "en": "What works without a connection depends on the tour: its page lists what it includes.",
+      "de": "Was ohne Verbindung funktioniert, hängt von der Tour ab: Ihre Seite zeigt, was enthalten ist."
+    },
+    "_task10_1": "App behaviour not asserted beyond the intended concept (Task 10.1 §4)."
   },
   {
     "id": "audio-guide-or-guided-tour-in-vienna",
@@ -56,8 +57,9 @@
       "de": "Audioguide oder Führung in Wien?"
     },
     "a": {
-      "en": "A guided tour sets the time and the pace; an audio guide lets you pause and continue when you like. Each tour page shows what else it includes, such as questions to the guide where a tour offers them.",
-      "de": "Eine Führung gibt Zeit und Tempo vor, mit einem Audioguide pausierst du und gehst weiter, wann du willst. Jede Tourseite zeigt, was sonst enthalten ist, etwa Fragen an den Guide, wo eine Tour sie anbietet."
-    }
+      "en": "A guided tour sets the time and the pace; with an audio tour you start and stop when you like. Each tour page shows what else it includes, such as questions to the guide where a tour offers them.",
+      "de": "Eine Führung gibt Zeit und Tempo vor, mit einer Audiotour startest und stoppst du, wann du willst. Jede Tourseite zeigt, was sonst enthalten ist, etwa Fragen an den Guide, wo eine Tour sie anbietet."
+    },
+    "_task10_1": "App behaviour not asserted beyond the intended concept (Task 10.1 §4)."
   }
 ]

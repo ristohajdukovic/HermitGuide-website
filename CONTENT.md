@@ -843,7 +843,7 @@ Recordings are never shown as "stories". Flexible stops are part of the advertis
 
 `fixtures/handoff/` is a separate dataset (`site.dataset: "handoff"`, every record `demonstration: true`, `proposed_handoff: true`), built to `/preview/handoff/` (tour page only, `site.demonstration.only_kind: "tour"`). Only there may `proposed` values be shown, each marked "Proposed". A `proposed_handoff` record in production content fails validation. Values come only from the Task 09 brief §14 and the stop order in the Task 09.1 brief §7 (from the earlier handoff summary; the original handoff was not available to reconcile). Unknown values stay unknown (price, preview, companion, story titles, number of distinct editorial stories, branch points, geometry, German text, audio files).
 
-## 20. Stories, informational pages and verified copy (Task 10, review preview)
+## 20. Stories, informational pages and verified copy (Tasks 10 and 10.1)
 
 ### 20.1 Story publication states (`content/stories/*.json`)
 
@@ -873,3 +873,43 @@ Placements `help.start`, `help.choosing`, `help.listening`, `help.modes`, `help.
 
 ### 20.5 Left for Task 11 (localization)
 Template text is still translated through `i18n/de.json` (0 missing strings for the Task 10 pages); the new pages follow the existing mechanism. Moving template text into records, a third language and German editorial review of the new copy belong to Task 11.
+
+### 20.6 Task 10.1 rules
+
+**Private stories**
+- A private story is never public. Its title appears inside its tour route only when the record says `label_public: true`, which makes the title an explicitly permitted public label. Otherwise the route shows “A story on the way”.
+- A private story may not carry `excerpt`, `article`, `audio_sample`, `slug` or `art`. It is never in placements, cards, search, the sitemap, social metadata or structured data. `test_task10_1.py` scans every HTML, JS, JSON and XML file of the built fixture site to confirm this.
+
+**Article length**
+- `site.json` `story_page` sets an editorial guideline: `min_paragraphs` 3 and `min_words` 250, in every language the story is shown in.
+- A shorter approved article is published only with `article.length_exception`, which records who approved it and why.
+- Below `floor_words` (60) nothing is published. Empty articles and padding are refused.
+- None of the 9 Vienna stories may become an article without explicit editorial approval.
+
+**Claim states**
+- Each claim records `confirmed`: true only when every tour that has the feature has it with status `confirmed`.
+- Strings may add `single_provisional` (one tour on sale) and `provisional` (several) forms. These are used whenever the records are not confirmed, so a single-tour catalogue never turns provisional facts into confirmed availability.
+- How it works per-tour list: “On …” for confirmed, “Planned for … · not yet confirmed” for provisional, “Not confirmed …” for unknown or proposed.
+
+**Story counts**
+- Listenable: an available story told on a tour you can walk today.
+- Upcoming: a coming-soon story, or a story told only on coming-soon tours (`_upcoming`, never linked).
+- Other: everything else.
+- A story never links to a coming-soon or paused tour (cards, Home and destination story cards, story pages).
+
+**App behaviour**
+- Copy describes the intended concept: a GPS audio walking tour whose stories belong to places.
+- There are no assurances about trigger mechanics, replay, pause and resume, story length, offline audio or download requirements. Those questions are in `content/editorial/launch-readiness.json`.
+
+**Verification register**
+- `evidence_level` is `full` (at least one source fetched and read in full), `snippet-only` or `none`.
+- `inspected` says, per source, whether it was a full page or a search-result snippet; a refused fetch is always recorded as a snippet.
+- Any claim kept as Verified or Verified with qualification rests on at least one fully inspected source.
+
+**Changing practical details**
+- A tip may carry `source: {url, checked, label}`. The page shows “Checked <date>” and links to the official page. Recheck the date with every content review.
+
+**Launch readiness**
+- `content/editorial/launch-readiness.json` covers product verification, commercial and operational, and brand and editorial items. Every item is open.
+- It records what the website shows today and whether the item blocks website promotion (none does).
+- It is never a launch approval.

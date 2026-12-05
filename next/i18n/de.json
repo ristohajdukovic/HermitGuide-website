@@ -829,7 +829,35 @@
     "Why Hermit Guide exists: self-guided walking audio tours from Vienna that follow your curiosity, with stories told where they happened.": "Warum es Hermit Guide gibt: selbstgeführte Audio-Stadtspaziergänge aus Wien, die deiner Neugier folgen, mit Geschichten dort, wo sie passiert sind.",
     "One form for everything": "Ein Formular für alles",
     "The form is the way to reach us about partnerships.": "Über das Formular erreichst du uns zu Partnerschaften.",
-    "Logos, artwork and brand.": "Logos, Illustrationen und Marke."
+    "Logos, artwork and brand.": "Logos, Illustrationen und Marke.",
+    "Choose a tour, walk to where it starts and let the city talk.": "Wähl eine Tour, geh zu ihrem Start und lass die Stadt erzählen.",
+    "Buy the tour in the Hermit Guide app. Before you set off, its tour page shows what to prepare.": "Kauf die Tour in der Hermit-Guide-App. Was du vorbereiten solltest, zeigt ihre Tourseite.",
+    "Hermit Guide is built around your location: each story belongs to a place on the route, including the walk between the stops.": "Hermit Guide ist auf deinen Standort ausgelegt: Jede Geschichte gehört zu einem Ort der Route, auch auf dem Weg zwischen den Stationen.",
+    "Start when you are ready, walk at your own pace and stop whenever you like.": "Starte, wann du bereit bist, geh in deinem Tempo und halt an, wann du willst.",
+    "From famous landmarks to the little things you might otherwise walk past.": "Von berühmten Sehenswürdigkeiten bis zu den kleinen Dingen, an denen du sonst vielleicht vorbeigehst.",
+    "Make the walk your own: stop and carry on whenever you like.": "Mach den Spaziergang zu deinem: Halt an und geh weiter, wann du willst.",
+    "Curious about something? On tours that offer it, ask your guide about the place in front of you.": "Neugierig? Bei Touren, die das anbieten, fragst du deinen Guide nach dem Ort vor dir.",
+    "Take your time": "Lass dir Zeit",
+    "Stop for a coffee or a photo whenever you like. There is no group to keep up with.": "Halt für einen Kaffee oder ein Foto an, wann du willst. Es gibt keine Gruppe, mit der du Schritt halten musst.",
+    "Stories where they happened": "Geschichten dort, wo sie passiert sind",
+    "A GPS audio walking tour: each story belongs to the place it is about.": "Ein GPS-Audio-Stadtspaziergang: Jede Geschichte gehört zu ihrem Ort.",
+    "Prepare on wifi": "Im WLAN vorbereiten",
+    "Open the tour on hotel or home wifi before you go. Its page shows what works without a connection.": "Öffne die Tour vorher im WLAN im Hotel oder zu Hause. Ihre Seite zeigt, was ohne Verbindung funktioniert.",
+    "Hermit Guide is built around where you are, so keep location services on during the walk.": "Hermit Guide ist darauf ausgelegt, wo du bist: Lass die Standortfreigabe während des Spaziergangs an.",
+    "What works without a connection depends on the tour: its page shows it. Questions to the guide, where a tour offers them, need a connection.": "Was ohne Verbindung funktioniert, hängt von der Tour ab: Ihre Seite zeigt es. Fragen an den Guide brauchen eine Verbindung, wo eine Tour sie anbietet.",
+    "It uses your phone’s location. The tours are designed so that each story belongs to a place on the route.": "Sie nutzt den Standort deines Handys. Die Touren sind so angelegt, dass jede Geschichte zu einem Ort der Route gehört.",
+    "Wander off as you like: there is no group waiting for you. The stories belong to places on the route.": "Weich ab, so viel du willst: Niemand wartet auf dich. Die Geschichten gehören zu Orten der Route.",
+    "Before you walk, check the tour page for what to prepare.": "Schau vor dem Spaziergang auf der Tourseite, was du vorbereiten solltest.",
+    "Prepare before you go": "Vorher vorbereiten",
+    "What works without a connection depends on the tour: its page shows what is included.": "Was ohne Verbindung funktioniert, hängt von der Tour ab: Ihre Seite zeigt, was enthalten ist.",
+    "It depends on the story and the stretch of the walk it belongs to.": "Das hängt von der Geschichte und dem Wegstück ab, zu dem sie gehört.",
+    "Put on your headphones, follow the stories on your phone and explore on your own terms. From famous landmarks to the little things you might otherwise walk past.": "Kopfhörer auf, den Geschichten auf deinem Handy folgen und die Stadt auf deine Art erkunden. Von den großen Sehenswürdigkeiten bis zu den kleinen Dingen, an denen du sonst vielleicht vorbeigehst.",
+    "Between the landmarks, many tours only give you directions. We tell stories: short stories about a forgotten character, a strange coincidence, a local legend or an event that happened in the street you are walking down. You arrive at each stop already curious, and a city starts to feel familiar.": "Zwischen den Sehenswürdigkeiten gibt es bei vielen Touren nur Wegbeschreibungen. Wir erzählen Geschichten: kurze Geschichten über eine vergessene Figur, einen seltsamen Zufall, eine Legende oder ein Ereignis in der Straße, durch die du gerade gehst. So kommst du an jeder Station schon neugierig an, und eine Stadt wird dir vertraut.",
+    "This form is not connected yet, so nothing was sent. Please try again later.": "Dieses Formular ist noch nicht verbunden, daher wurde nichts gesendet. Bitte versuch es später noch einmal.",
+    "Used on hermitguide.com": "Verwendet auf hermitguide.com",
+    "Not included in this kit. They are available from": "Nicht in diesem Kit enthalten. Erhältlich bei",
+    "; check each typeface’s licence there before using it.": "; prüf dort vor der Verwendung die Lizenz jeder Schrift.",
+    "Not every tour has every feature. Each tour page lists what it includes; here is the current state for the tours on sale.": "Nicht jede Tour hat jede Funktion. Jede Tourseite listet, was enthalten ist; hier siehst du den aktuellen Stand für die erhältlichen Touren."
   },
   "js": {
     " result": " Ergebnis",
@@ -852,6 +880,7 @@
     "Sentence {i} of {n}": "Satz {i} von {n}",
     "Continue from the start of sentence {i}": "Ab dem Anfang von Satz {i} weiterhören",
     "Demo paused. Play continues from the start of this sentence.": "Demo pausiert. Weiter geht es am Anfang dieses Satzes.",
-    "Press play to hear stop 1.": "Drück auf Play, um Station 1 zu hören."
+    "Press play to hear stop 1.": "Drück auf Play, um Station 1 zu hören.",
+    "This form is not connected yet, so nothing was sent. Please try again later.": "Dieses Formular ist noch nicht verbunden, daher wurde nichts gesendet. Bitte versuch es später noch einmal."
   }
 }

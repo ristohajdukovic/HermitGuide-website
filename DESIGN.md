@@ -840,9 +840,9 @@ Features use `.inc.tp-inc` (icon left 64px, text right; 3 columns ≥981px). Sho
 
 `.tp-prop`: small dashed mustard pill "Proposed" after the value, plus a page note at the top. Never rendered outside the handoff dataset.
 
-## 22. Informational pages and stories (Task 10, review preview)
+## 22. Informational pages and stories (Tasks 10 and 10.1)
 
-Status: built in `next/` and served at `/preview/`; the default site and canvas are unchanged until the product owner approves promotion.
+Status: promoted in Task 10.1 (rollback reference `ee3f7e8`).
 
 | Page | Purpose | Main action | Structure |
 |---|---|---|---|
@@ -864,3 +864,18 @@ Components (CSS in `site.css`, “Task 10” block):
 - **FAQ scope tag** (`.faq-scope`): mono label “About the tour / About” with a link.
 - **Pending store badge** (`.sbadge.is-pending`, 45% opacity, not focusable) with a note.
 - Shared phone caption (Home, How it works, tour page): “This demonstration uses your device's voice to illustrate the listening experience. It is not the finished narration.”
+
+### 22.1 Task 10.1 refinements
+- **Per-tour feature card** status line now follows the record state:
+
+  | Record state | Status line | Marker |
+  |---|---|---|
+  | confirmed | “On <tours>” | filled teal dot |
+  | provisional | “Planned for <tours> · not yet confirmed” | outlined teal dot, navy text |
+  | unknown or proposed | “Not confirmed for the tours on sale today” | muted |
+
+  “On every tour on sale today” only with two or more tours, all confirmed.
+- **Stories index lead** counts only stories told on a tour you can walk today. Then: “N more come with upcoming tours” and “N more are not part of a tour you can walk today”. The card for a story told only on a coming-soon tour shows the label “Coming with an upcoming tour” and no link.
+- **Vienna tip source line** (`.tip-src`): mono 12px, “Checked 5 December 2026 · Current opening hours (City of Vienna)”, used for changing practical details.
+- **Press typefaces card**: no licence claim and no font files; points to Google Fonts and asks readers to check each licence.
+- **Form status message** (`.cf-msg`) when no submission service exists: “This form is not connected yet, so nothing was sent. Please try again later.” There is never a success message.

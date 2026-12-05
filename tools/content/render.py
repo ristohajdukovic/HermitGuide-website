@@ -70,7 +70,14 @@ class Renderer(TourPage, StoryPage, InfoPages):
         if isinstance(val, dict) and entry.get('claim'):      # site-wide copy: one text per catalogue state
             claim = self.cat.claims[entry['claim']]
             # Task 10: exactly one tour available and a "single" form exists: name the tour, never "every tour"
-            val = val['single'] if claim.get('single') and 'single' in val else val[claim['state']]
+            # Task 10.1: provisional record states use the "*_provisional" forms where the string has them
+            conf = claim.get('confirmed', True)
+            if claim.get('single') and 'single' in val:
+                val = val['single_provisional'] if not conf and 'single_provisional' in val else val['single']
+            elif claim['state'] in ('uniform', 'all') and not conf and 'provisional' in val:
+                val = val['provisional']
+            else:
+                val = val[claim['state']]
             if n is None and isinstance(claim['value'], int) and not isinstance(claim['value'], bool):
                 n = claim['value']
         if isinstance(val, dict):
@@ -791,6 +798,27 @@ class Renderer(TourPage, StoryPage, InfoPages):
         return [s for s in self.cat.stories if s.get('destination') == d['id'] and s.get('publication', 'published') == 'published'
                 and self.story_shown_here(s)][:cap]
 
+    def tip_source(self, x):
+        """Task 10.1: a practical detail that changes (opening hours) names where to check it and when we last did."""
+        src = x.get('source')
+        if not src:
+            return ''
+        from datetime import date as _d
+        d = _d.fromisoformat(src['checked'])
+        months = {'en': 'January February March April May June July August September October November December',
+                  'de': 'Januar Februar März April Mai Juni Juli August September Oktober November Dezember'}
+        m = months.get(self.loc, months['en']).split()[d.month - 1]
+        when = f'{d.day}. {m} {d.year}' if self.loc == 'de' else f'{d.day} {m} {d.year}'
+        return (f'<p class="tip-src mono">{esc(self.ui("tip.checked", date=when))} · '
+                f'<a href="{esc_attr(src["url"])}" rel="noopener">{esc(self.L(src["label"]))}</a></p>')
+
+    def story_label(self, s):
+        """Task 10.1: the name a story shows inside a tour route. Public stories: their title. A private story shows its
+        title only when the record explicitly permits it as a public label (label_public: true); otherwise a neutral label."""
+        if s.get('visibility') == 'private' and s.get('label_public') is not True:
+            return self.ui('story.label.private')
+        return self.L(s['title'])
+
     def story_shown_here(self, s):
         """Task 10: private narration never appears; a story written in some languages only appears in those."""
         return s.get('visibility', 'excerpt') != 'private' and (not s.get('locales') or self.loc in s['locales'])
@@ -834,10 +862,12 @@ class Renderer(TourPage, StoryPage, InfoPages):
         return self.ui(f'seo.dest.{part}.{key}', name=self.L(d['name']), country=self.dest_view(d, 'country'))
 
     def story_link(self, s):
-        """A story links to the route anchor of the first tour that tells it (none: no link)."""
-        if not s['_tours']:
+        """A story links to the route anchor of the first tour that tells it and can be walked today (none: no link).
+        Task 10.1: never to a coming-soon or paused tour."""
+        walk = [x for x in s['_tours'] if x[0].get('availability') == 'available']
+        if not walk:
             return None
-        t, a, b = s['_tours'][0]
+        t, a, b = walk[0]
         return self.href('tour', t['id'], f'#story-{a:02d}-{b:02d}')
 
     def story_card(self, s):
@@ -920,7 +950,7 @@ class Renderer(TourPage, StoryPage, InfoPages):
             elif 'story' in e:
                 s = self.cat.get('story', e['story'])
                 cols[cur].append(f'<li class="rt-story" id="story-{pos:02d}-{pos + 1:02d}"><span class="sr">{esc(self.ui("route.story_sr"))}</span>'
-                                 f'<span class="hand">{esc(self.L(s["title"]))}</span></li>')
+                                 f'<span class="hand">{esc(self.story_label(s))}</span></li>')
                 prev_stop = False
         out = f'<ol class="rt-col" start="1">{"".join(cols[0])}</ol>'
         if cols[1]:
@@ -1702,7 +1732,8 @@ class Renderer(TourPage, StoryPage, InfoPages):
             return self.stamp_art(self.dest_art(p, 'stamp'))
         if name == 'local_tips':
             tips = p['page']['local']['tips']
-            return '<ul class="hw-grid">' + ''.join(f'<li class="hw-card">{media(self.cat, x["icon"])}<h3>{esc(self.L(x["title"]))}</h3><p>{esc(self.L(x["text"]))}</p></li>' for x in tips) + '</ul>'
+            return '<ul class="hw-grid">' + ''.join(f'<li class="hw-card">{media(self.cat, x["icon"])}<h3>{esc(self.L(x["title"]))}</h3><p>{esc(self.L(x["text"]))}</p>{self.tip_source(x)}</li>' for x in tips) + '</ul>'
+
         if name == 'plan':
             t = self.cat.get('tour', p['page']['plan_tour'])
             rows = [('plan.start', self.tour_view(t, 'start')), ('plan.end', self.tour_view(t, 'end'))]

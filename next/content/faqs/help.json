@@ -128,9 +128,10 @@
       "de": "Was unterscheidet Hermit Guide von anderen Audioguide-Apps?"
     },
     "a": {
-      "en": "Stories play between the stops too, not only at the landmarks. On supported tours you can also ask your guide questions, take detours and choose a shorter or longer walk.",
-      "de": "Geschichten laufen auch zwischen den Stationen, nicht nur bei den Sehenswürdigkeiten. Bei unterstützten Touren kannst du deinem Guide außerdem Fragen stellen, Umwege nehmen und einen kürzeren oder längeren Spaziergang wählen."
-    }
+      "en": "Stories are told between the stops too, not only at the landmarks. On supported tours you can also ask your guide questions, take detours and choose a shorter or longer walk.",
+      "de": "Geschichten werden auch zwischen den Stationen erzählt, nicht nur bei den Sehenswürdigkeiten. Bei unterstützten Touren kannst du deinem Guide außerdem Fragen stellen, Umwege nehmen und einen kürzeren oder längeren Spaziergang wählen."
+    },
+    "_task10_1": "App behaviour not asserted beyond the intended concept (Task 10.1 §4)."
   },
   {
     "id": "does-it-work-on-iphone-and-android",
@@ -172,10 +173,11 @@
       "de": "Wie lange dauert ein Spaziergang?"
     },
     "a": {
-      "en": "{tour:imperial-vienna.title}: {tour:imperial-vienna.duration_modes}. Pause any time and finish another day.",
-      "de": "{tour:imperial-vienna.title}: {tour:imperial-vienna.duration_modes}. Mach jederzeit Pause und beende ihn an einem anderen Tag."
+      "en": "{tour:imperial-vienna.title}: {tour:imperial-vienna.duration_modes}.",
+      "de": "{tour:imperial-vienna.title}: {tour:imperial-vienna.duration_modes}."
     },
-    "on_tour_page": false
+    "on_tour_page": false,
+    "_task10_1": "App behaviour not asserted beyond the intended concept (Task 10.1 §4)."
   },
   {
     "id": "which-cities-can-i-walk",
@@ -246,9 +248,10 @@
       "de": "Funktioniert die Tour offline?"
     },
     "a": {
-      "en": "Once a tour is downloaded, its stories play without a connection; each tour page shows what works offline. On tours that offer questions to the guide, asking needs a connection.",
-      "de": "Sobald eine Tour heruntergeladen ist, laufen ihre Geschichten ohne Verbindung; jede Tourseite zeigt, was offline funktioniert. Bei Touren mit Fragen an den Guide brauchst du dafür eine Verbindung."
-    }
+      "en": "It depends on the tour: each tour page shows what works without a connection. Questions to the guide, where a tour offers them, need a connection.",
+      "de": "Das hängt von der Tour ab: Jede Tourseite zeigt, was ohne Verbindung funktioniert. Fragen an den Guide brauchen eine Verbindung, wo eine Tour sie anbietet."
+    },
+    "_task10_1": "App behaviour not asserted beyond the intended concept (Task 10.1 §4)."
   },
   {
     "id": "which-languages-are-available",
@@ -352,9 +355,10 @@
       "de": "Wie lange dauert ein Spaziergang?"
     },
     "a": {
-      "en": "It depends on the tour: each tour page shows how long it takes and, where a tour offers several lengths, the time for each. You can pause whenever you like.",
-      "de": "Das hängt von der Tour ab: Jede Tourseite zeigt die Dauer und, wo eine Tour mehrere Längen hat, die Zeit für jede. Du kannst pausieren, wann du willst."
-    }
+      "en": "It depends on the tour: each tour page shows how long it takes and, where a tour offers several lengths, the time for each. There is no set time: stop whenever you like.",
+      "de": "Das hängt von der Tour ab: Jede Tourseite zeigt die Dauer und, wo eine Tour mehrere Längen hat, die Zeit für jede. Es gibt keine feste Zeit: Halt an, wann du willst."
+    },
+    "_task10_1": "App behaviour not asserted beyond the intended concept (Task 10.1 §4)."
   },
   {
     "id": "how-does-the-audio-start",
@@ -366,9 +370,10 @@
       "de": "Wie starten die Geschichten?"
     },
     "a": {
-      "en": "By GPS. In the app, each story starts when you reach the place it is about, so you can look around instead of at your screen.",
-      "de": "Per GPS. In der App startet jede Geschichte, sobald du an ihrem Ort ankommst, so schaust du dich um statt aufs Handy."
-    }
+      "en": "Hermit Guide is a GPS audio walking tour: it is designed around your location, so each story belongs to the place it is about and you can look around instead of at your screen.",
+      "de": "Hermit Guide ist ein GPS-Audio-Stadtspaziergang: Er ist auf deinen Standort ausgelegt, jede Geschichte gehört zu ihrem Ort, und du schaust dich um statt aufs Handy."
+    },
+    "_task10_1": "App behaviour not asserted beyond the intended concept (Task 10.1 §4)."
   },
   {
     "id": "do-i-need-to-book-a-time",
@@ -395,9 +400,10 @@
       "de": "Kann ich in meinem eigenen Tempo gehen?"
     },
     "a": {
-      "en": "Yes. Stop for a coffee, pause the story and carry on when you are ready. Where a tour offers several lengths, you also choose how much of it to walk; the tour page shows its options.",
-      "de": "Ja. Mach eine Kaffeepause, halte die Geschichte an und geh weiter, wann du willst. Wo eine Tour mehrere Längen hat, wählst du auch, wie viel du gehst; die Tourseite zeigt die Möglichkeiten."
-    }
+      "en": "Yes. There is no group and no set time: stop for a coffee whenever you like. Where a tour offers several lengths, you also choose how much of it to walk; the tour page shows its options.",
+      "de": "Ja. Es gibt keine Gruppe und keine feste Zeit: Mach eine Kaffeepause, wann du willst. Wo eine Tour mehrere Längen hat, wählst du auch, wie viel du gehst; die Tourseite zeigt die Möglichkeiten."
+    },
+    "_task10_1": "App behaviour not asserted beyond the intended concept (Task 10.1 §4)."
   },
   {
     "id": "does-every-tour-have-several-lengths",
@@ -438,8 +444,9 @@
       "de": "Welche Einstellungen braucht die App?"
     },
     "a": {
-      "en": "Keep location on, so stories start where they should. Mobile data can be off for the stories of a downloaded tour; questions to the guide, where a tour offers them, need a connection.",
-      "de": "Lass die Standortfreigabe an, damit die Geschichten am richtigen Ort starten. Mobile Daten kannst du für die Geschichten einer heruntergeladenen Tour ausschalten; Fragen an den Guide brauchen eine Verbindung, wo eine Tour sie anbietet."
-    }
+      "en": "Keep location services on: Hermit Guide is built around where you are. What works without mobile data depends on the tour; its page shows it.",
+      "de": "Lass die Standortfreigabe an: Hermit Guide ist darauf ausgelegt, wo du bist. Was ohne mobile Daten funktioniert, hängt von der Tour ab; ihre Seite zeigt es."
+    },
+    "_task10_1": "App behaviour not asserted beyond the intended concept (Task 10.1 §4)."
   }
 ]

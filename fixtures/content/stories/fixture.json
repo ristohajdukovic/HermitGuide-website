@@ -667,5 +667,35 @@
     "availability": "available",
     "_task10": true,
     "fixture": true
+  },
+  {
+    "id": "a-private-story-with-public-label",
+    "fixture": true,
+    "_task10": true,
+    "destination": "saint-aubrelle",
+    "publication": "published",
+    "availability": "available",
+    "visibility": "private",
+    "label_public": true,
+    "title": {
+      "en": "Permitted public label (fixture)",
+      "de": "Erlaubtes öffentliches Etikett (Fixture)"
+    }
+  },
+  {
+    "id": "a-story-on-an-upcoming-tour",
+    "fixture": true,
+    "_task10": true,
+    "destination": "oldmere",
+    "publication": "published",
+    "availability": "available",
+    "title": {
+      "en": "A story on an upcoming tour",
+      "de": "Eine Geschichte auf einer kommenden Tour"
+    },
+    "excerpt": {
+      "en": "Fictional: told only on a coming-soon tour.",
+      "de": "Fiktiv: nur auf einer kommenden Tour erzählt."
+    }
   }
 ]

@@ -43,5 +43,26 @@
   },
   "detours": {
     "status": "unknown"
+  },
+  "route": {
+    "type": "point_to_point",
+    "status": "provisional",
+    "entries": [
+      {
+        "id": "s01",
+        "stop": "oldmere-oldmere-stop-a",
+        "role": "core"
+      },
+      {
+        "id": "w01",
+        "story": "a-story-on-an-upcoming-tour"
+      },
+      {
+        "id": "s02",
+        "stop": "oldmere-oldmere-stop-b",
+        "role": "core"
+      }
+    ],
+    "branches": []
   }
 }

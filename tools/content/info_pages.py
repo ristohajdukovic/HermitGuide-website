@@ -13,40 +13,51 @@ class InfoPages:
         return [t for t in self.cat.listed_tours if t['availability'] == 'available' and t.get('_page')]
 
     def info_feature_tests(self):
+        """(feature, has(tour), record state of that feature on the tour). Task 10.1: the state decides the wording."""
         shown = self.shown
-        feats = lambda t: {f['id'] for f in (t.get('features') or []) if shown(f)}
+        st = lambda v: (v or {}).get('status') if isinstance(v, dict) else None
+        feat = lambda t, fid: next((f for f in (t.get('features') or []) if f.get('id') == fid), None)
         return [
-            ('preview', lambda t: self.has_preview(t)),
-            ('companion', lambda t: (t.get('commercial') or {}).get('entitlement', {}).get('devices', 1) >= 2),
-            ('modes', lambda t: self.tp_has_modes(t)),
-            ('qa', lambda t: shown(t.get('qa')) and t['qa'].get('available') is True),
-            ('detours', lambda t: shown(t.get('detours')) and bool(self.tp_branches(t))),
-            ('offline', lambda t: 'offline' in feats(t)),
+            ('preview', lambda t: self.has_preview(t), lambda t: st(t.get('preview'))),
+            ('companion', lambda t: (t.get('commercial') or {}).get('entitlement', {}).get('devices', 1) >= 2, lambda t: st(t.get('commercial'))),
+            ('modes', lambda t: self.tp_has_modes(t), lambda t: st(t.get('durations'))),
+            ('qa', lambda t: shown(t.get('qa')) and t['qa'].get('available') is True, lambda t: st(t.get('qa'))),
+            ('detours', lambda t: shown(t.get('detours')) and bool(self.tp_branches(t)), lambda t: st(t.get('detours'))),
+            ('offline', lambda t: shown(feat(t, 'offline')), lambda t: st(feat(t, 'offline'))),
         ]
 
+    def info_tour_links(self, tours):
+        links = [f'<a href="{self.href("tour", t["id"])}">{_esc(self.L(t["title"]))}</a>' for t in tours[:3]]
+        rest = len(tours) - len(links)
+        return self.f.join(links + ([_esc(self.ui('how.f.more', n=rest))] if rest > 0 else []), self.loc)
+
     def info_tour_features(self):
+        """Confirmed on every tour on sale (2+): "On every tour on sale today"; confirmed: "On <tours>"; provisional:
+        "Planned for <tours> · not yet confirmed"; otherwise "Not confirmed for the tours on sale today"."""
         sale = self.info_on_sale()
         icons = {'preview': 'icons/feature-pace.svg', 'companion': 'icons/feature-stops-stories.svg', 'modes': 'icons/feature-pace.svg',
                  'qa': 'icons/feature-qa.svg', 'detours': 'icons/feature-detours.svg', 'offline': 'icons/feature-offline.svg'}
         out = []
-        for key, has in self.info_feature_tests():
+        for key, has, state in self.info_feature_tests():
             having = [t for t in sale if has(t)]
+            confirmed = [t for t in having if state(t) == 'confirmed']
+            planned = [t for t in having if state(t) != 'confirmed']
+            parts = []
             if not sale:
-                state, line = 'none', self.ui('how.f.nothing')
+                cls, parts = 'none', [_esc(self.ui('how.f.nothing'))]
             elif not having:
-                state, line = 'off', self.ui('how.f.off')
-            elif len(having) == len(sale) and len(sale) > 1:
-                state, line = 'on', self.ui('how.f.on_all')
+                cls, parts = 'off', [_esc(self.ui('how.f.off'))]
             else:
-                links = [f'<a href="{self.href("tour", t["id"])}">{_esc(self.L(t["title"]))}</a>' for t in having[:3]]
-                rest = len(having) - len(links)
-                joined = self.f.join(links + ([self.ui('how.f.more', n=rest)] if rest > 0 else []), self.loc)
-                state, line = 'on', None
-                line_html = _esc(self.ui('how.f.on', tours='\x00')).replace('\x00', joined)
+                cls = 'on' if confirmed else 'planned'
+                if confirmed:
+                    parts.append(_esc(self.ui('how.f.on_all')) if len(confirmed) == len(sale) > 1
+                                 else _esc(self.ui('how.f.on', tours='\x00')).replace('\x00', self.info_tour_links(confirmed)))
+                if planned:
+                    parts.append(_esc(self.ui('how.f.planned', tours='\x00')).replace('\x00', self.info_tour_links(planned)))
             icon = self.cat.media_path(icons[key])
             svg = icon.read_text(encoding='utf-8').strip() if icon else ''
-            status = line_html if state == 'on' and line is None else _esc(line)
-            out.append(f'<li class="hw-card hw-feat is-{state}" data-feature="{key}"><span class="hw-feat-ico" aria-hidden="true">{svg}</span>'
+            status = '<br>'.join(parts)
+            out.append(f'<li class="hw-card hw-feat is-{cls}" data-feature="{key}"><span class="hw-feat-ico" aria-hidden="true">{svg}</span>'
                        f'<h3>{_esc(self.ui(f"how.f.{key}.t"))}</h3><p>{_esc(self.ui(f"how.f.{key}.d"))}</p>'
                        f'<p class="mono hw-feat-on">{status}</p></li>')
         return ''.join(out)

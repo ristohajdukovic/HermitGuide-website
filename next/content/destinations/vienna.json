@@ -65,8 +65,8 @@
             "de": "Trink aus den Brunnen"
           },
           "text": {
-            "en": "Vienna’s tap water is Alpine spring water. It runs to the city downhill all the way, without a single pump, and takes about one to one and a half days to arrive. Around 1,800 public drinking fountains are free to use; many are turned off in winter.",
-            "de": "Wiens Leitungswasser ist Quellwasser aus den Alpen. Es fließt im natürlichen Gefälle, ohne eine einzige Pumpe, in die Stadt und ist rund ein bis eineinhalb Tage unterwegs. Rund 1.800 öffentliche Trinkbrunnen sind gratis; viele sind im Winter abgestellt."
+            "en": "Vienna’s tap water is Alpine spring water. It runs to the city downhill all the way, without a single pump, and takes about one to one and a half days to arrive. Around 1,800 public drinking fountains are free to use; some are turned off in winter.",
+            "de": "Wiens Leitungswasser ist Quellwasser aus den Alpen. Es fließt im natürlichen Gefälle, ohne eine einzige Pumpe, in die Stadt und ist rund ein bis eineinhalb Tage unterwegs. Rund 1.800 öffentliche Trinkbrunnen sind gratis; einige sind im Winter abgestellt."
           }
         },
         {
@@ -111,6 +111,14 @@
           "text": {
             "en": "Every Saturday from 6:30, around 400 sellers fill the flea market by U4 Kettenbrückengasse. Come early for the best finds.",
             "de": "Jeden Samstag ab 6:30 füllen rund 400 Händlerinnen und Händler den Flohmarkt bei der U4 Kettenbrückengasse. Komm früh für die besten Funde."
+          },
+          "source": {
+            "url": "https://www.wien.gv.at/freizeit/einkaufen/maerkte/flohmarkt/",
+            "checked": "2026-12-05",
+            "label": {
+              "en": "Current opening hours (City of Vienna)",
+              "de": "Aktuelle Öffnungszeiten (Stadt Wien)"
+            }
           }
         },
         {

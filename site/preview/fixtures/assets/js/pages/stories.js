@@ -29,7 +29,7 @@ const HG_NAV = {
   },
 };
 const HG_ST = {
-  labels: {"all": "38 stories", "port-aster": "13 stories from Port Aster", "elmbridge": "5 stories from Elmbridge", "saint-aubrelle": "5 stories from Saint-Aubrelle-sur-la-Grande-Rivière-des-Cormorans", "vellenstadt": "5 stories from Vellenstadt", "kiyora": "6 stories from Kiyora", "oldmere": "4 stories from Oldmere"},
+  labels: {"all": "39 stories", "port-aster": "13 stories from Port Aster", "elmbridge": "5 stories from Elmbridge", "saint-aubrelle": "5 stories from Saint-Aubrelle-sur-la-Grande-Rivière-des-Cormorans", "vellenstadt": "5 stories from Vellenstadt", "kiyora": "6 stories from Kiyora", "oldmere": "5 stories from Oldmere"},
   keys: ["all", "port-aster", "elmbridge", "saint-aubrelle", "vellenstadt", "kiyora", "oldmere"],
   vals(c) {
     if (typeof document !== 'undefined') document.documentElement.classList.add('st-js');

@@ -89,7 +89,9 @@
   },
   "story_page": {
     "min_paragraphs": 3,
-    "min_words": 250
+    "min_words": 250,
+    "floor_words": 60,
+    "_doc": "Task 10.1: editorial guideline for an approved article (every language it is shown in). A shorter article is published only with article.length_exception (who approved it and why); below floor_words nothing is published."
   },
   "stories_index": {
     "filter_min": 8,

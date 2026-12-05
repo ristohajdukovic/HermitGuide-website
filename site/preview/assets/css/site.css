@@ -1560,6 +1560,9 @@ html.st-js .st-filter{display:flex}html.st-js .st-count{display:block}   /* filt
 .hw-feat.is-on .hw-feat-on{color:var(--navy)}
 .hw-feat.is-on .hw-feat-on::before{content:"";display:inline-block;width:9px;height:9px;margin-right:8px;border-radius:50%;background:var(--teal);vertical-align:1px}
 .hw-feat.is-on .hw-feat-on a{color:inherit;font-weight:700}
+.hw-feat.is-planned .hw-feat-on{color:var(--navy)}
+.hw-feat.is-planned .hw-feat-on::before{content:"";display:inline-block;width:9px;height:9px;margin-right:8px;border-radius:50%;border:1.5px solid var(--teal);vertical-align:0}
+.hw-feat.is-planned .hw-feat-on a{color:inherit;font-weight:700}
 .hw-feat.is-off .hw-feat-on,.hw-feat.is-none .hw-feat-on{color:var(--muted)}
 .ab-more{margin:28px 0 0;font-size:17px;line-height:26px;color:var(--muted)}
 .ab-more a{color:var(--navy)}
@@ -1586,3 +1589,7 @@ html.st-js .st-filter{display:flex}html.st-js .st-count{display:block}   /* filt
 .kit-empty{font-family:var(--font-mono);font-size:13px;color:var(--muted)}
 .kit-note{margin:0;font-size:15px;color:var(--muted)}
 .pr-short{font-size:20px;line-height:29px}
+
+/* Task 10.1: where to check a changing practical detail */
+.tip-src{margin:10px 0 0;font-size:12px;line-height:18px;color:var(--muted)}
+.tip-src a{color:var(--navy);display:inline-block;min-height:24px}

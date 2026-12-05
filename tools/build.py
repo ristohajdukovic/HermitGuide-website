@@ -61,7 +61,7 @@ TITLES = {  # pages whose canvas file has no SEO title/description of its own
 HW_ART = ('__HW_ART__', '/_blob/dd7bf3e1fe878e7cd01bf0a0cc4cdda5', '/_blob/5020b519fdf0ad78a6e92fb08615cc73', '/_blob/7b4611e2b95730090f251eb7a48a4f15')   # last: the street (Task 06.1)
 LOGO_BLOBS = ('/_blob/f6d2cc9449ef749007c3cc0f6ff7d0ec', '/_blob/772d5becbd8ed4de3e480e780a5aaabc')
 ATTRS = ('aria-label', 'alt', 'placeholder', 'title', 'data-offline', 'data-l')
-OFFLINE_MSG = 'This form is not connected yet. Please write to us by email for now.'
+OFFLINE_MSG = 'This form is not connected yet, so nothing was sent. Please try again later.'   # Task 10.1: no email address exists to point to; never imply the message arrived
 
 
 def tr(text, lang):

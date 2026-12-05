@@ -53,14 +53,21 @@ class StoryPage:
     def st_dest(self, s):
         return self.cat.get('destination', s['destination'])
 
-    def st_tours(self, s):
-        """One entry per tour (its first telling): a story told twice on one route is still one tour."""
+    def st_tours(self, s, availability='available'):
+        """One entry per tour (its first telling): a story told twice on one route is still one tour. Task 10.1: only
+        tours that can be walked today are linked; a story is never linked to a tour that is coming soon or paused."""
         seen, out = set(), []
         for t, a, b in s.get('_tours') or []:
+            if t.get('availability') != availability:
+                continue
             if t['id'] not in seen:
                 seen.add(t['id'])
                 out.append((t, a, b))
         return out
+
+    def st_upcoming(self, s):
+        """Coming-soon tours that will tell the story (with or without a page): never linked."""
+        return bool(s.get('_upcoming')) or bool(self.st_tours(s, 'coming_soon'))
 
     def st_tour_link(self, t, a, b):
         return self.href('tour', t['id'], f'#story-{a:02d}-{b:02d}')
@@ -84,6 +91,8 @@ class StoryPage:
         elif len(tours) > 1:
             links = ''.join(f'<li><a href="{self.st_tour_link(t, a, b)}">{_esc(self.L(t["title"]))}</a></li>' for t, a, b in tours)
             acts.append(f'<div class="stc-tours"><span class="stc-tours-h">{_esc(self.ui("st.act.tours", n=len(tours)))}</span><ul>{links}</ul></div>')
+        if not tours and self.st_upcoming(s):
+            acts.append(f'<span class="pmc-soon">{_esc(self.ui("st.act.upcoming"))}</span>')
         if not acts:
             return ''
         return '<div class="stc-acts">' + ''.join(acts) + '</div>'
@@ -153,13 +162,38 @@ class StoryPage:
                 "    for (const k of HG_ST.keys) { const id = k.replace(/-/g, '_'); v['stOn_' + id] = f === k ? 'true' : 'false'; v['stPick_' + id] = () => c.setState({ stF: k }); }\n"
                 '    return v;\n  },\n};')
 
+    def st_groups(self):
+        """Task 10.1: what the index may claim. listenable: available stories told on a tour you can walk today;
+        upcoming: coming-soon stories or stories only on coming-soon tours; other: the rest (no walkable tour)."""
+        listen, upcoming, other = [], [], []
+        for s in self.st_public():
+            if s.get('availability', 'available') == 'available' and self.st_tours(s):
+                listen.append(s)
+            elif s.get('availability', 'available') != 'available' or self.st_upcoming(s):
+                upcoming.append(s)
+            else:
+                other.append(s)
+        return listen, upcoming, other
+
     def st_index_lead(self):
-        stories = self.st_public()
-        dests, _ = self.st_filter_dests()
-        if not stories:
+        if not self.st_public():
             return _esc(self.ui('st.index.lead.none'))
-        names = self.f.join([self.L(d['name']) for d in dests], self.loc)
-        return _esc(self.ui('st.index.lead', n=len(stories), places=names))
+        listen, upcoming, other = self.st_groups()
+        out = []
+        if listen:
+            places = []
+            for s in listen:
+                d = self.st_dest(s)
+                if d not in places:
+                    places.append(d)
+            out.append(self.ui('st.index.lead', n=len(listen), places=self.f.join([self.L(d['name']) for d in places], self.loc)))
+        else:
+            out.append(self.ui('st.index.lead.nolisten'))
+        if upcoming:
+            out.append(self.ui('st.index.lead.upcoming', n=len(upcoming)))
+        if other:
+            out.append(self.ui('st.index.lead.other', n=len(other)))
+        return _esc(' '.join(out))
 
     # ------------------------------------------------------------------------------------------------ hero
     def st_hero(self):
@@ -194,7 +228,8 @@ class StoryPage:
     def st_where(self, s):
         tours = self.st_tours(s)
         if not tours:
-            return f'<p>{_esc(self.ui("st.where.none"))}</p>'
+            key = 'st.where.upcoming' if self.st_upcoming(s) else 'st.where.none'
+            return f'<p>{_esc(self.ui(key))}</p>'
         rows = ''.join(f'<li><a href="{self.st_tour_link(t, a, b)}"><span class="serif">{_esc(self.L(t["title"]))}</span>'
                        f'<span class="mono">{_esc(self.ui("st.where.between", a=f"{a:02d}", b=f"{b:02d}"))}</span></a></li>' for t, a, b in tours)
         return f'<ul class="st-where">{rows}</ul>'

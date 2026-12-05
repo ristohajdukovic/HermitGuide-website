@@ -120,6 +120,10 @@
         "role": "core"
       },
       {
+        "id": "w21",
+        "story": "the-narrators-private-script"
+      },
+      {
         "id": "s03",
         "stop": "saint-aubrelle-saint-aubrelle-stop-c",
         "role": "core"

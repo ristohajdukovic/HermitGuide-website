@@ -133,10 +133,17 @@ else:
 cat, errors, P = scenario('all', lambda c: add(c, tour_like(iv, 'group-walk', **{'commercial.entitlement': {'devices': 3}})))
 check('B all: devices state "all", preview stays "uniform"', cat.claims['devices']['state'] == 'all' and cat.claims['preview']['state'] == 'uniform')
 _pg = 'PM-About' if '[[hg:t:claim.every_tour_devices' in (TEMPLATES / 'pages/PM-About.dc.html').read_text(encoding='utf-8') else 'PM-GetApp'
-_en = 'Every tour on sale today: at least 2 phones included.' if _pg == 'PM-GetApp' else 'Every tour: at least 2 phones included.'
-_de = 'Jede Tour, die es heute gibt: mindestens 2 Handys inklusive.' if _pg == 'PM-GetApp' else 'Jede Tour: mindestens 2 Handys inklusive.'
-check('B all: "at least 2 phones" wording', _en in P[_pg] and _de in P['de/' + _pg])
-check('B all: preview claim keeps "First 2 stops free on every tour"', 'First 2 stops free on every tour' in P['PM-GetApp'])
+# Task 10.1: the records in this scenario are provisional, so the "all" sentences use their provisional forms and never
+# assert "every tour" (with confirmed records they would read "Every tour on sale today: at least 2 phones included.")
+_prov = cat.claims['devices'].get('confirmed') is False
+if _pg == 'PM-GetApp' and _prov:
+    _en, _de = 'On tours that include a second phone, a companion listens on their own.', 'Bei Touren mit zweitem Handy hört deine Begleitung auf dem eigenen mit.'
+else:
+    _en = 'Every tour on sale today: at least 2 phones included.' if _pg == 'PM-GetApp' else 'Every tour: at least 2 phones included.'
+    _de = 'Jede Tour, die es heute gibt: mindestens 2 Handys inklusive.' if _pg == 'PM-GetApp' else 'Jede Tour: mindestens 2 Handys inklusive.'
+check('B all: "at least 2 phones" wording (provisional records: conditional wording)', _en in P[_pg] and _de in P['de/' + _pg])
+check('B all: preview claim: "First 2 stops free on every tour" only with confirmed records',
+      ('First 2 stops free on every tour' in P['PM-GetApp']) == bool(cat.claims['preview'].get('confirmed')) or '[[hg:t:getapp.lead' not in (TEMPLATES / 'pages/PM-GetApp.dc.html').read_text(encoding='utf-8'))
 
 # ------------------------------------------------------------------------------------------------- C. nothing available now
 def paused(c):

@@ -119,6 +119,10 @@
         "role": "core"
       },
       {
+        "id": "w22",
+        "story": "a-private-story-with-public-label"
+      },
+      {
         "id": "s03",
         "stop": "saint-aubrelle-saint-aubrelle-stop-c",
         "role": "core"
