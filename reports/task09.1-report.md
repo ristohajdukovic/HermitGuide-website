@@ -184,7 +184,7 @@ Fixture configurations from Task 09 still pass, plus the 09.1 mutations: `micro_
 | Contrast, tour components | 535 samples expanded, 462 overview: 0 failures | 462: 0 failures |
 | Catalogue `qa71` / `qa7` | 80/80, 61/61 | 80/80, 61/61 |
 | Destinations `qa8` · widths `widths8` · breakpoints `widths8bp` · contrast | 64/64 · 80 · 96 · 237 samples, 0 bad | 64/64 · 80 · 237 samples, 0 bad |
-| Homepage, walk, board, demo `qa6` | 217 passed, 0 failed before an interruption (I rebuilt the site under it) | see the note below |
+| Homepage, walk, board, demo `qa6` | 217 passed, 0 failed before an interruption (I rebuilt the site under it) | **358/358** (`qa/qa6-promoted.json`) |
 | Promoted build = reviewed preview | – | 94/94 files equal after normalizing `/preview/` and noindex |
 
 Legacy tests adjusted, with intent kept:
@@ -227,7 +227,7 @@ Legacy tests adjusted, with intent kept:
 | | |
 |---|---|
 | Review commit | `5ca2dfd` |
-| Promotion commit | see `git log` (this report is committed with it) |
+| Promotion commit | `6388930`; GitHub Pages run 47502883395 succeeded |
 | Published | https://ristohajdukovic.github.io/HermitGuide-website/tours/imperial-vienna/ · `/de/tours/imperial-vienna/` · `/get-app/?tour=imperial-vienna` · `/de/get-app/?tour=imperial-vienna` |
 | Rollback | `f31324e` |
 
@@ -240,3 +240,18 @@ Legacy tests adjusted, with intent kept:
 | L3 | The handoff stop names come from the 09.1 brief's summary of the earlier handoff, which I couldn't reconcile with the original. German handoff text was not supplied. |
 | L4 | Desktop height fell 11.5% (the two-column itinerary already used less height); the phone target was met. |
 | L5 | The editorial register's 14 unverified Vienna claims (Task 08.1) are unchanged. |
+
+## Deployed check (GitHub Pages, Chrome, after `6388930`)
+
+| Check | Result |
+|---|---|
+| `/tours/imperial-vienna/` price · struck price | €6.99 · none |
+| DE price | 6,99 € |
+| Actions (ticket, final, bar) | all `/HermitGuide-website/get-app/?tour=imperial-vienna`; DE `/HermitGuide-website/de/get-app/?tour=imperial-vienna` |
+| FAQ | What does one purchase include? / Can I try it first? / Do I need entrance tickets? / Can I walk it in the evening? (new answer, EN and DE) |
+| Itinerary on load | stop-01, stop-02, stop-03, summary row, stop-12 · "Show complete itinerary (12 stops)" |
+| Listen | "How the audio tour works" · "Device-voice demonstration · not the finished narration" |
+| Features | Listen offline only |
+| Help EN/DE | general accessibility answer; no step-free assurance; evening answer corrected |
+| Get-app EN/DE | "You are getting the app for Imperial Vienna. / Back to Imperial Vienna" → `/tours/imperial-vienna/`; "Du holst dir die App für Kaiserliches Wien." → `/de/tours/imperial-vienna/` |
+| Sitemap | no preview, handoff or fixture URL |
