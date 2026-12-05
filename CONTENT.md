@@ -20,7 +20,7 @@ Never edit a generated page to change a fact.
 | a price, duration, language, stop, story, route, availability | `src/content/tours/<id>.json`, `stops/…`, `stories/…` | `src/canvas/*.dc.html`, `src/canvas/de/`, `site/` |
 | which tours or stories a page features | `src/content/placements.json` | the page |
 | wording produced by a component ("Duration", "First {n} stops free") | `src/content/ui.json` | `src/i18n/de.json` |
-| static page copy that is not a product fact (headlines, legal text) | `src/templates/pages/<Page>.dc.html` and its German line in `src/i18n/de.json` | — |
+| static page copy that is not a product fact (headlines, legal text) | `src/templates/pages/<Page>.dc.html` and its German line in `src/i18n/de.json` (after Task 11: `content/copy/<page>.json`, section 21) | — |
 | layout or styling | `src/templates/…`, `src/css/site.css` (DESIGN.md) | — |
 
 ## 2. Directory structure
@@ -872,7 +872,7 @@ All public stories of published destinations in the page language: `stories.inde
 Placements `help.start`, `help.choosing`, `help.listening`, `help.modes`, `help.companion`, `help.pricing`, `help.offline`, `help.access`, `help.technical`, in page order; answers scoped to a tour or destination are tagged and linked. Refund, purchase restoration and support procedures are not written until the product owner supplies them.
 
 ### 20.5 Left for Task 11 (localization)
-Template text is still translated through `i18n/de.json` (0 missing strings for the Task 10 pages); the new pages follow the existing mechanism. Moving template text into records, a third language and German editorial review of the new copy belong to Task 11.
+Template text is still translated through `i18n/de.json` (0 missing strings for the Task 10 pages); the new pages follow the existing mechanism. Task 11 moves template text to keys (section 21).
 
 ### 20.6 Task 10.1 rules
 
@@ -913,3 +913,120 @@ Template text is still translated through `i18n/de.json` (0 missing strings for 
 - `content/editorial/launch-readiness.json` covers product verification, commercial and operational, and brand and editorial items. Every item is open.
 - It records what the website shows today and whether the item blocks website promotion (none does).
 - It is never a launch approval.
+
+## 21. Terminology, translation keys and languages (Task 11)
+
+Task 11 is under review in `next/` (served at `/preview/`). Until it is promoted, the live site still uses the earlier mechanism described in sections 1 and 2 (`src/i18n/de.json`). After promotion, the rules below replace those lines.
+
+### 21.1 Where text lives
+
+| Text | File | Notes |
+|---|---|---|
+| Product facts: prices, durations, counts, stops, features and their verification state | `content/tours/…`, `stops/…`, `stories/…`, `destinations/…` | Never repeated in a text file |
+| Shared interface strings and dynamic sentence patterns | `content/ui.json` | Count texts, claim forms, labels used by components |
+| Page-specific editorial copy | `content/copy/<page>.json` | `page.<page>.…` keys. Metadata is under `page.<page>.meta.…` and accessible names under `page.<page>.a11y.…` |
+| Text shared by several templates | `content/copy/common.json` | `common.…` keys, plus FAQ numbering, store badges and postmark words |
+| Text scripts create in the browser | `content/copy/runtime.json` | `runtime.…` keys, read with `HG_RT.t(key, values)` |
+| Text the build adds | `content/copy/system.json` | 404 page, store link not yet available, form not connected |
+| Terminology | `content/glossary.json` | The authority for product terms (21.3) |
+| Text the same in every language | `content/l10n.json` | Names, legal citations and language names written in their own language |
+
+Every key holds one text per website language (`{"en": "…", "de": "…"}`), and each language is edited independently. Templates refer to keys:
+- `[[hg:t:KEY]]` for text.
+- `[[hg:a:KEY]]` for an attribute value.
+
+Keys are semantic and stable (`page.home.featured_tours`, `cat.results`), never the English sentence. Changing English wording or punctuation does not touch the German. Record ids, slugs, schema values and URL parameters keep their names when display terms change.
+
+### 21.2 Placeholders and plurals
+
+- **Placeholders:**
+  - `{name}`, `{n}`, `{tour.title}`, `{ui:key}` for record and catalogue values.
+  - `{{binding}}` for a value the page script fills.
+  - `[n]`, `[q]`, `[label]` in catalogue and directory browser texts.
+  - Every language must use the same placeholders as English. Validation names the file, key and language when they differ.
+- **Count texts** (any text containing `{n}` or `[n]`) are objects of plural forms. They must give every form the language's `plural_rule` needs: English and German need `one` and `other`. `zero` is optional in any language ("No results").
+- **A text that switches between none and some** without showing the number needs only `other`, with an optional `zero`.
+- **Plural rules** are in `tools/content/fmt.py` (`PLURAL_RULES`), with a JavaScript twin for the browser (`PLURAL_RULES_JS`). Available rules:
+  - `one_other`
+  - `one_few_other`
+  - `one_few_many_other`
+  - `zero_one_two_few_many_other`
+- **Grammar:** write each sentence whole in each language. Do not build a sentence from translated fragments when case or word order depends on the number. German example: "Inklusive 1 kurzem Zwischenstopp" / "Inklusive 3 kurzen Zwischenstopps".
+
+### 21.3 Terminology
+
+`content/glossary.json` lists every product concept with its English and German term, a note on how it differs from neighbouring concepts, and an `avoid` list of variants. `tests/test_task11.py` fails if an avoided variant appears on any generated page. Key distinctions:
+- **Estimated duration** (the whole walk, an estimate) vs **listening time** (measured audio).
+- **Narration mode** (the same route told at different lengths) vs a different route.
+- **Stop** vs **brief stop** vs **optional detour**.
+- **Free preview** (the first stops of a paid tour) vs a completely free tour.
+- **Listen together** (a set number of phones, stated exactly) vs any group size.
+- **Website language** vs **narration language**.
+
+**Spelling:**
+- English is British (en-GB).
+- German is Austrian standard with informal *du*: "Jänner", "Handy", „…“ quotes.
+
+**German voice:**
+- Write it as German, not as a translation.
+- Use a natural verb over a literal one: "eine Tour machen", not "eine Tour gehen".
+- Say "derzeit verfügbar", not "die es heute gibt".
+- Write "Station", "Abstecher" and "Erzählvariante", never English product words.
+
+### 21.4 Formats (`content/locales.json`)
+
+| Locale field | Used for | EN | DE |
+|---|---|---|---|
+| `decimal`, `group` | numbers, large counts | 6.1 · 1,000 | 6,1 · 1.000 |
+| `units` | distance, estimated duration, listening time | 6.1 km · 1 h 30 min · 45–60 min · 54 min 8 s | 6,1 km · 1 Std. 30 Min. · 45–60 Min. · 54 Min. 8 Sek. |
+| `months`, `date_pattern` | dates | 5 December 2026 | 5. Dezember 2026 (Jänner) |
+| `currencies.json` | prices | €6.99 | 6,99 € |
+
+- A no-break space joins a number and its unit, and keeps an hour-and-minutes duration together.
+- A range writes the unit once: "1 h 30 – 2 h 30 min".
+- Stored minutes, seconds, prices and filter boundaries never change.
+- EUR, CHF, CZK and JPY keep their own patterns and are never converted or compared.
+
+### 21.5 Missing translations
+
+There is no silent English on a translated page:
+- **Validation** fails when any key lacks a configured language, when placeholders differ, or when a count text lacks a plural form. It names the file, the key and the language.
+- **The generator** compares every translated page with the English page and stops when it finds identical text that no record, key or `content/l10n.json` entry declares identical. In practice that is English produced by code or a template literal. It names the page and the text, and generates nothing.
+- **The build** stops when a build-time text (`copy/system.json`) lacks the page's language.
+- **The browser** logs `[HG_RT] missing text …` if a script asks for a runtime key that does not exist. Validation prevents that from reaching a build.
+
+### 21.6 Language-specific content
+
+- A story with `locales` (Task 10) has pages only in those languages. Other languages get no page and no link: no sitemap entry, no hreflang and no language-switch target.
+- The language switch on such a page leads to the stories index in the other language. That is the same section, not an unrelated page.
+- A new website language never adds narration languages: the narration-language filter reads the tours' `narration.languages`.
+
+### 21.7 Interface language and narration language
+
+The language switch changes the website interface and keeps the page's query string and hash.
+- **Narration languages** are tour facts, named in the interface language ("English, German" / "Englisch, Deutsch").
+- **Device voice:** the audio demo speaks with the device voice of the page language (`speech`: en-GB, de-AT), reading sentences in that language.
+- **Native names:** a destination's native name (Wien) is shown as itself in every language.
+
+### 21.8 Adding a website language
+
+1. **Configure the locale.** Add it to `content/locales.json`:
+   - `order`, `name` and `native_name`
+   - `code`, `prefix`, `og_locale`, `speech`
+   - `decimal` and `group`
+   - `list_and`, `number_words`, `months` and `date_pattern`
+   - `units` (copy the English patterns and translate the unit words)
+   - `plural_rule` (pick from `PLURAL_RULES`)
+2. **Interface text.** Give every key in `content/ui.json` and `content/copy/*.json` a text in the new language, including every plural form its rule needs.
+3. **Editorial content.** Translate every localized field of the records: destinations, tours, stops, stories, FAQs, countries, themes and narration-language names. A story you do not translate gets `locales` without the new language.
+4. **Metadata.** Translate the page keys under `page.<page>.meta.…`, plus `seo.*` in `ui.json`.
+5. **Validate.** Run `python3 tools/content/generate.py validate --content next/content`. It reports missing texts, placeholders and plural forms by file, key and language.
+6. **Language-only stories.** Check that each untranslated story has `locales` without the new language, so it gets no page there.
+7. **Build and review in isolation.**
+   - Run `npm run build`.
+   - The language appears under its prefix in `/preview/`, with language switches, hreflang, sitemap, breadcrumbs and JSON-LD all from `locales.json`.
+   - Read every page in the browser at 320–2560 px.
+8. **Test.** Run `npm run test:content` (including `test_task11.py` and `test_locales.py`) and the browser suites.
+9. **Publish only after approval.** A language is published only after product-owner approval.
+
+No rendering code changes. `tools/content/l10n_pseudo.py` builds a pseudo language for tests: three plural categories, different number and date formats and word order, and text about 50 % longer. It is never published.

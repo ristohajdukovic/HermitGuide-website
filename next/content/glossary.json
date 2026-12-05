@@ -170,11 +170,10 @@
       "concept": "Conversational questions",
       "en": "Ask your guide",
       "de": "Frag deinen Guide",
-      "note": "The one name for asking questions about the place in front of you.",
+      "note": "The one name for asking questions about the place in front of you. A human guide in the comparison table is \"Ask the guide in person\" / \"Den Guide direkt fragen\", a different thing.",
       "avoid": {
         "en": [
-          "Ask the city",
-          "Ask the guide"
+          "Ask the city"
         ],
         "de": [
           "Frag die Stadt",

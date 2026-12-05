@@ -73,9 +73,10 @@
     "de": "Frag den Guide"
    },
    "after": {
-    "en": "Ask your guide",
-    "de": "Frag deinen Guide"
-   }
+    "en": "Ask the guide in person",
+    "de": "Den Guide direkt fragen"
+   },
+   "note": "Comparison table, guided-tour column: a human guide, kept distinct from the feature name \"Ask your guide\"."
   },
   "page.home.ask_city_planned_online_only": {
    "file": "copy/home.json",

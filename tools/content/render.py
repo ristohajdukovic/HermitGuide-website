@@ -113,6 +113,13 @@ class Renderer(TourPage, StoryPage, InfoPages):
             return 'LIVE' if kind == 'live' else f'STOP {num:02d}'
         return esc(self.ui(f'art.stamp.{kind}', num=num) if num is not None else self.ui(f'art.stamp.{kind}'))
 
+    def meta_join(self, parts):
+        """Short facts on one line ("1 h 30 · 12 stops"). Task 11 sources keep each fact unbroken (no-break spaces inside a
+        fact), so a longer language wraps between facts, never inside "12 Stationen"."""
+        if self.f.U(self.loc):
+            parts = [re.sub(r'(\d) (?=[^\W\d_])', '\\1\u00a0', str(x)) for x in parts]
+        return ' · '.join(parts)
+
     def L_cfg(self):
         return self.cat.locales['locales'][self.loc]
 
@@ -623,7 +630,7 @@ class Renderer(TourPage, StoryPage, InfoPages):
         length.append(self.ui('count.stops', n=t['_counts']['stops']))
         return (f'{li}<a class="stamp lc" href="{self.href("tour", t["id"])}"><div class="stamp-in"><div class="stamp-art">{art}{badge}</div>'
                 f'<span class="mono lc-tags">{tags}</span><h3 class="lc-t">{title}</h3><p class="lc-p">{summ}</p>'
-                f'<div class="lc-foot"><span class="mono lc-len">{esc(" · ".join(length))}</span>{self.price(t)}</div></div></a></li>')
+                f'<div class="lc-foot"><span class="mono lc-len">{esc(self.meta_join(length))}</span>{self.price(t)}</div></div></a></li>')
 
     def catalogue(self):
         return ''.join(self.lc_card(t, i) for i, t in enumerate(self.cat.listed_tours))
@@ -637,7 +644,7 @@ class Renderer(TourPage, StoryPage, InfoPages):
                 parts.append(self.ui('count.coming', n=len(d['_soon'])))
             return (f'<li class="lc-li"><a class="stamp lc" href="{self.href("destination", d["id"])}"><div class="stamp-in"><div class="stamp-art">{art}</div>'
                     f'<span class="mono lc-tags">{country}</span><h3 class="lc-t">{name}</h3><div class="lc-foot">'
-                    f'<span class="mono lc-len">{esc(" · ".join(parts))}</span><span class="cc-go">{esc(self.ui("city.explore", name=self.L(d["name"])))} '
+                    f'<span class="mono lc-len">{esc(self.meta_join(parts))}</span><span class="cc-go">{esc(self.ui("city.explore", name=self.L(d["name"])))} '
                     f'<span aria-hidden="true">→</span></span></div></div></a></li>')
         soon = esc(self.ui('status.coming_soon'))
         return (f'<li class="lc-li" id="{d["slug"]}"><div class="stamp lc lc-soon-card" aria-label="{esc_attr(self.ui("card.soon_label", name=self.L(d["name"])))}">'
@@ -1256,7 +1263,7 @@ class Renderer(TourPage, StoryPage, InfoPages):
             meta.append(self.tour_view(t, 'duration_range'))
         if t['_page'] and t['_counts'].get('stops'):
             meta.append(self.ui('count.stops', n=t['_counts']['stops']))
-        lines = f'<span class="mono lc-len">{esc(" · ".join(meta))}</span>' if meta else ''
+        lines = f'<span class="mono lc-len">{esc(self.meta_join(meta))}</span>' if meta else ''
         if self.shown(t['narration']):
             lines += f'<span class="cx-lang">{esc(self.ui("cat.card.audio", langs=self.tour_view(t, "languages")))}</span>'
         match = f'<span class="cx-match">{{{{m{i}}}}}</span>' if bound else ''

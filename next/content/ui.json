@@ -1049,13 +1049,11 @@
   "cat.results": {
     "en": {
       "one": "[n] tour",
-      "other": "[n] tours",
-      "zero": "No tours"
+      "other": "[n] tours"
     },
     "de": {
       "one": "[n] Tour",
-      "other": "[n] Touren",
-      "zero": "Keine Touren"
+      "other": "[n] Touren"
     }
   },
   "cat.available": {
@@ -1315,13 +1313,11 @@
   "dir.count": {
     "en": {
       "one": "[n] destination",
-      "other": "[n] destinations",
-      "zero": "No destinations"
+      "other": "[n] destinations"
     },
     "de": {
       "one": "[n] Reiseziel",
-      "other": "[n] Reiseziele",
-      "zero": "Keine Reiseziele"
+      "other": "[n] Reiseziele"
     }
   },
   "dir.none_q": {
@@ -1396,7 +1392,7 @@
   },
   "dest.themes.kicker": {
     "en": "Explore by interest",
-    "de": "Nach Interesse entdecken"
+    "de": "Nach Interessen entdecken"
   },
   "dest.themes.heading": {
     "en": "What are you curious about in {destination.name}?",
@@ -2580,12 +2576,10 @@
   },
   "st.count": {
     "en": {
-      "zero": "No stories",
       "one": "{n} story",
       "other": "{n} stories"
     },
     "de": {
-      "zero": "Keine Geschichten",
       "one": "{n} Geschichte",
       "other": "{n} Geschichten"
     }

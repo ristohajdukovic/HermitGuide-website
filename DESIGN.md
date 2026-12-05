@@ -879,3 +879,56 @@ Components (CSS in `site.css`, “Task 10” block):
 - **Vienna tip source line** (`.tip-src`): mono 12px, “Checked 5 December 2026 · Current opening hours (City of Vienna)”, used for changing practical details.
 - **Press typefaces card**: no licence claim and no font files; points to Google Fonts and asks readers to check each licence.
 - **Form status message** (`.cf-msg`) when no submission service exists: “This form is not connected yet, so nothing was sent. Please try again later.” There is never a success message.
+
+## 23. Terminology and localization (Task 11)
+
+This task is under review in `next/` (served at `/preview/`). It changes no layout, component or brand rule. The full editor guide is CONTENT.md §21; this section records the design-side rules.
+
+### 23.1 Approved terminology (from `content/glossary.json`)
+
+| Concept | English | German |
+|---|---|---|
+| Product category | self-guided GPS audio walking tour | selbstgeführter GPS-Audio-Spaziergang |
+| Destination | destination | Reiseziel |
+| Experience | tour | Tour |
+| Main stop / brief stop | stop / brief stop | Station / kurzer Zwischenstopp |
+| Walking story | walking story | Geschichte unterwegs |
+| Estimated duration / listening time | estimated duration / listening time | voraussichtliche Dauer / Hördauer |
+| Narration mode (Short · Balanced · Full) | narration mode | Erzählvariante (Kurz · Ausgewogen · Vollständig) |
+| Optional detour | optional detour | optionaler Abstecher |
+| Companion listening | listen together | gemeinsam hören |
+| Conversational questions | Ask your guide | Frag deinen Guide |
+| Free preview / audio sample / audio demo | free preview / audio sample / audio demo | kostenlose Vorschau / Hörprobe / Audio-Demo |
+| Download | Get the app | App herunterladen |
+| Availability | Available now · Coming soon · Temporarily unavailable · Not yet confirmed | Jetzt verfügbar · Demnächst verfügbar · Vorübergehend nicht verfügbar · Noch nicht bestätigt |
+
+**Deviations from the starting table**
+- **"Stadtspaziergang"** stays in German FAQ questions that mirror search phrasing.
+- **Phone count:** the entitlement fact keeps "{n} phones included" / "{n} Handys inklusive", because it states the exact number.
+- **"Cities" in navigation:** the navigation already said "Destinations"; the earlier "See all cities" links now match it.
+
+**Action labels**
+- Short, each naming its destination: Explore tours · Explore this tour · Browse all tours · Try the audio demo · Read the story · Get the app.
+- A label changes only if its target or behaviour stays true.
+
+### 23.2 Writing
+
+- **English:** British spelling, conversational, no unsupported superlatives.
+- **German:** Austrian standard, informal *du*, written as German. Use natural verbs and readable compounds ("Audio-Spaziergang", not "Audio-Stadtspaziergang"), and the right case after numbers.
+- **Verification state:** a translation never changes a feature's verification state. English and German show the same "Planned for … · not yet confirmed" / "Geplant für … · noch nicht bestätigt" markers, and a test counts them.
+
+### 23.3 Formats and longer text
+
+- **Numbers and units** come from `locales.json`. A no-break space joins number and unit and keeps "1 h 30 min" / "1 Std. 30 Min." on one line. A range writes the unit once.
+- **Longer German** must never clip or overlap. At ≤560 px, the mode table's repeated column label wraps instead of running into the mode name (`site.css`, Task 11 block). Browser QA checks 320–2560 px in EN and DE, with default and one-font.
+- **Right-to-left** layout is not implemented or tested. It is a future requirement.
+
+### 23.4 Runtime texts
+
+Scripts carry no English literals and no two-form plural. Every page defines `HG_RT`:
+- the page language and device-voice language;
+- the locale's plural rule;
+- `num()` for grouped counts;
+- the `runtime.*` texts.
+
+Components call `HG_RT.t(key, values)` and `HG_RT.pick(forms, n)`.

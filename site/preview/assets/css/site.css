@@ -1593,3 +1593,7 @@ html.st-js .st-filter{display:flex}html.st-js .st-count{display:block}   /* filt
 /* Task 10.1: where to check a changing practical detail */
 .tip-src{margin:10px 0 0;font-size:12px;line-height:18px;color:var(--muted)}
 .tip-src a{color:var(--navy);display:inline-block;min-height:24px}
+
+/* Task 11: longer translated labels. Mode table cards (≤560px): the mode name keeps its width (German "Ausgewogen",
+   "Vollständig"), the repeated column label ("Voraussichtliche Dauer") wraps instead of running into it. */
+@media (max-width:560px){.tp-modes tr{grid-template-columns:minmax(min-content,1fr) minmax(0,auto)}.tp-modes td::before{white-space:normal;max-width:16ch;text-align:right}}

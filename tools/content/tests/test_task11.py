@@ -110,10 +110,10 @@ check('runtime: catalogue and directory counts pick forms by the locale rule (no
 
 # ======================================================================================= 3. formats
 F = Formatter(cat.locales['locales'], cat.currencies, cat.languages)
-check('duration EN / DE (no-break space between number and unit)', F.minutes(90, 'en') == f'1{NB}h 30{NB}min' and F.minutes(90, 'de') == f'1{NB}Std. 30{NB}Min.'
+check('duration EN / DE (no-break space between number and unit)', F.minutes(90, 'en') == f'1{NB}h{NB}30{NB}min' and F.minutes(90, "de") == f'1{NB}Std.{NB}30{NB}Min.'
       and F.minutes(45, 'de') == f'45{NB}Min.' and F.minutes(120, 'en') == f'2{NB}h')
 check('duration ranges: compact under an hour and across hours', F.minutes_range(45, 60, 'en') == f'45–60{NB}min'
-      and F.minutes_range(90, 150, 'de') == f'1{NB}Std. 30 – 2{NB}Std. 30{NB}Min.')
+      and F.minutes_range(90, 150, 'de') == f'1{NB}Std.{NB}30 – 2{NB}Std.{NB}30{NB}Min.')
 check('listening time is measured audio, its own format', F.audio(3248, 'en') == f'54{NB}min 8{NB}s' and F.audio(3725, 'de') == f'1{NB}Std. 2{NB}Min. 5{NB}Sek.')
 check('distance EN / DE', F.distance(6100, 'en') == f'6.1{NB}km' and F.distance(6100, 'de') == f'6,1{NB}km' and F.distance(350, 'de') == f'350{NB}m')
 check('dates: locale month names and order (Austrian Jänner)', F.date('2026-12-05', 'en') == '5 December 2026' and F.date('2026-12-05', 'de') == '5. Dezember 2026'

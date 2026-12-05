@@ -72,7 +72,7 @@ Do the same for `www.hermitguide.com` inside the hermitguide.com zone (rule: *Ho
    ```
 3. Commit and push. Cloudflare deploys it.
 
-**German text:** new or changed English text stays English on `/de/` until it is added to `src/i18n/de.json` (key = the exact English text, value = German). The test prints any page that still shows English.
+**German text:** new or changed English text stays English on `/de/` until it is added to `src/i18n/de.json` (key = the exact English text, value = German). The test prints any page that still shows English. *Task 11 (in review in `next/`) replaces this with semantic keys in `content/copy/*.json`; the build then refuses any translated page that shows English text (CONTENT.md §21).*
 
 `npm run dev` previews the built site locally with Cloudflare's own server.
 

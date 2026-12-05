@@ -127,7 +127,7 @@ check('real Vienna (08.1): no tour start, end, duration modes or ticket facts on
 # Task 09: the tour page words the start point in its own components (practical information, FAQ), from the same stop record
 _st = cat.get('stop', IV['_stops'][0])
 check('real Vienna (08.1): those facts remain on the tour page (start point, durations)', (tour_facts[0] in body(P['PM-Tour-Imperial-Vienna'])
-      or (rr.L(_st['location']).lower() in body(P['PM-Tour-Imperial-Vienna']).lower() and rr.L(_st['access']).lower() in body(P['PM-Tour-Imperial-Vienna']).lower())) and ('1\u00a0h 30' if T11 else '1 h 30') in body(P['PM-Tour-Imperial-Vienna']))
+      or (rr.L(_st['location']).lower() in body(P['PM-Tour-Imperial-Vienna']).lower() and rr.L(_st['access']).lower() in body(P['PM-Tour-Imperial-Vienna']).lower())) and ('1\u00a0h\u00a030' if T11 else '1 h 30') in body(P['PM-Tour-Imperial-Vienna']))
 check('real Vienna: FAQ, final action to the filtered catalogue, no duplicate download band',
       'id="faq"' in V and 'id="get-app"' not in V and 'class="ft3-dl"' in V and V.count('href="PM-Tours.dc.html?city=vienna"') == 2)
 claims = ['ask your guide anything', 'a guide you can ask', 'free audio guide', 'best self-guided', 'start where you like', 'questions to the guide.',

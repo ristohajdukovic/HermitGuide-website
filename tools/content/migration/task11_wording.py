@@ -59,7 +59,7 @@ KEYS = {
     'page.home.detours': {'en': 'Optional detours', 'de': 'Optionale Abstecher'},
     # ask your guide (one name for the conversational-questions feature; "Ask the city" was a second name for it)
     'page.home.ask_city': {'en': 'Ask your guide', 'de': 'Frag deinen Guide'},
-    'page.home.ask_guide': {'en': 'Ask your guide', 'de': 'Frag deinen Guide'},
+    'page.home.ask_guide': {'en': 'Ask the guide in person', 'de': 'Den Guide direkt fragen'},   # comparison table: a human guide, not the feature
     'page.home.ask_city_planned_online_only': {'en': 'Ask your guide: planned · online only', 'de': 'Frag deinen Guide: geplant · nur online'},
     # listen together
     'page.home.listening_together': {'en': 'Listen together'},

@@ -61,11 +61,11 @@
         "km": "{n} km",
         "min": "{m} min",
         "h": "{h} h",
-        "hm": "{h} h {m} min",
+        "hm": "{h} h {m} min",
         "s": "{s} s",
         "min_range": "{lo}–{hi} min",
         "range": "{lo} – {hi}",
-        "hm_open": "{h} h {m}"
+        "hm_open": "{h} h {m}"
       }
     },
     "de": {
@@ -123,11 +123,11 @@
         "km": "{n} km",
         "min": "{m} Min.",
         "h": "{h} Std.",
-        "hm": "{h} Std. {m} Min.",
+        "hm": "{h} Std. {m} Min.",
         "s": "{s} Sek.",
         "min_range": "{lo}–{hi} Min.",
         "range": "{lo} – {hi}",
-        "hm_open": "{h} Std. {m}"
+        "hm_open": "{h} Std. {m}"
       }
     }
   }
