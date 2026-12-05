@@ -199,7 +199,15 @@ Two errors in the Task 10 register are now fixed:
 
 ## 11. Promotion status, published URL, commit and rollback
 
-Promoted: `src/` = reviewed preview; `next/` retired; default site rebuilt; showcase (`/design-system/`), fixture catalogue (`/preview/fixtures/`) and `font=one` preserved. Production sitemap: 32 URLs, no story, preview or fixture URL. The promotion commit, published URL and deployed checks are recorded in the deployed-check section below. Rollback: `ee3f7e8` (and canvas stylesheet `5c520c43…`).
+| | |
+|---|---|
+| Status | **Promoted**: `src/` = reviewed preview; `next/` retired; default site rebuilt |
+| Preserved | showcase (`/design-system/`), fixture catalogue (`/preview/fixtures/`), `font=one` |
+| Reviewed preview commit | `5634444` |
+| Promotion commit | `04e7317`; GitHub Pages run 47537678340 succeeded |
+| Published | https://ristohajdukovic.github.io/HermitGuide-website/ (informational pages: `/stories/`, `/how-it-works/`, `/about/`, `/help/`, `/get-app/`, `/partners/`, `/press/`, `/contact/`, `/cities/vienna/`, each with `/de/…`) |
+| Production sitemap | 32 URLs; no story, preview or fixture URL |
+| Rollback | `ee3f7e8` (canvas stylesheet `5c520c43…` kept) |
 
 ## 12. Remaining limitations
 
@@ -213,3 +221,17 @@ Promoted: `src/` = reviewed preview; `next/` retired; default site rebuilt; show
    - Terms, Privacy and Imprint were not edited.
    - Home layout and copy outside the two corrections are unchanged.
 6. **Task 11:** template text still uses `de.json`; the localization migration is Task 11.
+
+## Deployed check (GitHub Pages, after `04e7317`)
+
+The shell cannot reach github.io (the egress proxy refused it), so these checks used fetched pages, which are summarised rather than byte-compared. The plain `/stories/` URL first returned the previous copy from a cache; with a cache-busting query it served the new page.
+
+| Page | Result |
+|---|---|
+| `/stories/?v=04e7317` | “Eight stories on tours you can walk today, from Vienna. One more comes with an upcoming tour.”; no “Now playing”, “Nine stories”, private or fictional text |
+| `/de/stories/?v=04e7317` | “Acht Geschichten auf Touren, die du heute gehen kannst, aus Wien. Eine weitere kommt mit einer kommenden Tour.” |
+| `/de/how-it-works/` | five features “Geplant für Kaiserliches Wien · noch nicht bestätigt”, detours “Für die heute erhältlichen Touren nicht bestätigt”; German demonstration caption present |
+| `/` | Ask the city: “Curious about something? On tours that offer it, ask your guide about the place in front of you.” |
+| `/de/cities/vienna/` | “Sechs Tipps aus Wien.”; “Geprüft am 5. Dezember 2026 · Aktuelle Öffnungszeiten (Stadt Wien)”; “Heute kannst du Kaiserliches Wien gehen: …” |
+| `/contact/?v=04e7317` | Customer help, Press, Partnerships, General questions; no email address or phone number |
+| `/sitemap.xml` | 32 URLs; no `/preview/`; no story page |
