@@ -255,3 +255,16 @@ Not tested:
 
 - **Rollback:** `f31324e`. Promotion has not happened, so there is nothing to roll back on the default site.
 - The default website and the canvas are unchanged: the build diff is limited to `site/preview/`, and canvas `1796405915-b637` was not republished.
+
+### Deployed check (GitHub Pages, Chrome, after commit `b42b3a5`)
+
+| Check | Result |
+|---|---|
+| Preview EN price, struck price | €6.99, none |
+| Preview DE price | 6,99 € |
+| Red action | `/HermitGuide-website/preview/get-app/?tour=imperial-vienna`, "Try 2 stops free in the app" |
+| FAQ order | start, end, time, buy, try, languages, pace, tickets |
+| Stops, detour section, Proposed markers | 12, none, none |
+| Handoff page | title present, 42 Proposed markers, no purchase action |
+| Fixture audio file under the nested path | 200 audio/wav |
+| Default `/tours/imperial-vienna/` | unchanged (old markup, "First 2 stops free") |
