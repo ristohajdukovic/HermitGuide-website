@@ -20,6 +20,9 @@ from fmt import Formatter                      # noqa: E402
 from render import Renderer, check_template    # noqa: E402
 
 
+import l10n
+
+
 def page_name(prefix, slug):
     return prefix + '-'.join(w.capitalize() for w in slug.split('-'))
 
@@ -88,6 +91,9 @@ def generate(content, templates, out, quiet=False, base=None):
     _render.COMPONENTS = templates.parent / 'components'   # Task 06: [[hg:js:component name=…]]
     for tpl in sorted(templates.rglob('*.dc.html')):
         problems += check_template(tpl.read_text(encoding='utf-8'), tpl.relative_to(templates).as_posix())
+    v2 = l10n.is_v2(cat)                                  # Task 11: text under keys; check the key store first
+    if v2:
+        problems += l10n.validate(cat)
     if report_issues(cat, problems):
         return None
     out = Path(out)
@@ -95,6 +101,7 @@ def generate(content, templates, out, quiet=False, base=None):
     canvas.mkdir(parents=True, exist_ok=True)
     for old in list(canvas.glob('*.dc.html')) + list(canvas.glob('*/*.dc.html')):
         old.unlink()
+    rendered = {}
     only = (cat.site.get('demonstration') or {}).get('only_kind')    # Task 09 handoff demo: render its tour page only
     for name, p in pages.items():
         if only and p['kind'] != only:
@@ -109,6 +116,16 @@ def generate(content, templates, out, quiet=False, base=None):
             dest = canvas / f'{name}.dc.html' if loc == cat.default_loc else canvas / loc / f'{name}.dc.html'
             dest.parent.mkdir(exist_ok=True)
             dest.write_text(html, encoding='utf-8')
+            rendered.setdefault(name, {})[loc] = html
+    if v2:                                                 # Task 11: no default-language text left on a translated page
+        gate = l10n.gate(cat, rendered)
+        if gate:
+            for e in gate:
+                print(e, file=sys.stderr)
+            print(f'localization: {len(gate)} untranslated text(s); nothing was generated', file=sys.stderr)
+            for f in list(canvas.glob('*.dc.html')) + list(canvas.glob('*/*.dc.html')):
+                f.unlink()
+            return None
     # archived tours: 404 by default; an explicit redirect_to sends the old URL to a relevant replacement
     paths = {(p['kind'], p.get('id')): p['path'] for p in pages.values()}
     redirects = []
@@ -251,7 +268,7 @@ def main():
     a = ap.parse_args()
     if a.cmd == 'validate':
         cat, _ = load(a.content, a.base)
-        sys.exit(1 if report_issues(cat) else 0)
+        sys.exit(1 if report_issues(cat, l10n.validate(cat) if l10n.is_v2(cat) else ()) else 0)
     if a.cmd == 'report':
         sys.stdout.write(report(a.content, a.base))
         return

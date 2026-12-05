@@ -61,6 +61,8 @@ class TourPage:
         """Measured narration length: '58 min', '54 min 08 s', '1 h 02'."""
         if not self.tp_shown(au):
             return ''
+        if au.get('seconds') and self.f.U(self.loc):          # Task 11: locale units
+            return self.f.audio(au['seconds'], self.loc)
         if au.get('seconds'):
             m, s = divmod(au['seconds'], 60)
             h, mm = divmod(m, 60)
@@ -722,7 +724,7 @@ class TourPage:
         out = []
         for i, it in enumerate(items):
             o = ' open' if i == 0 else ''
-            out.append(f'<details{o} data-faq="{it["_id"]}"><summary><span class="qn">Q.{i + 1:02d}</span><span class="qt">{_esc(it["q"][self.loc])}</span>'
+            out.append(f'<details{o} data-faq="{it["_id"]}"><summary><span class="qn">{self.faq_no(i + 1)}</span><span class="qt">{_esc(it["q"][self.loc])}</span>'
                        f'<span class="pm-i" aria-hidden="true"></span></summary><p>{_esc(it["a"][self.loc])}</p></details>')
         return ''.join(out) + self.faq(authored, start=len(items) + 1, open_first=not items)
 

@@ -1,0 +1,452 @@
+[
+  {
+    "id": "what-is-the-best-walking-tour-in-vienna-for-a-first-visit",
+    "scope": {
+      "type": "destination",
+      "id": "vienna"
+    },
+    "q": {
+      "en": "What is the best walking tour in Vienna for a first visit?",
+      "de": "Welcher Stadtspaziergang in Wien ist der beste für den ersten Besuch?"
+    },
+    "a": {
+      "en": "A walk from the State Opera to the Hofburg covers the Ringstrasse, St. Stephen’s Cathedral, the Graben and the imperial palace in one afternoon. {tour:imperial-vienna.title} does it in {tour:imperial-vienna.stops} stops, at your own pace.",
+      "de": "Ein Spaziergang von der Staatsoper zur Hofburg verbindet Ringstraße, Stephansdom, Graben und Kaiserpalast an einem Nachmittag. {tour:imperial-vienna.title} schafft das in {tour:imperial-vienna.stops} Stationen, in deinem Tempo."
+    }
+  },
+  {
+    "id": "can-i-do-a-self-guided-walking-tour-of-vienna",
+    "scope": {
+      "type": "destination",
+      "id": "vienna"
+    },
+    "q": {
+      "en": "Can I do a self-guided walking tour of Vienna?",
+      "de": "Kann ich Wien auf eigene Faust zu Fuß erkunden?"
+    },
+    "a": {
+      "en": "Yes. The old town is compact and easy to walk. With Hermit Guide you start when you like, and your phone tells the stories as you arrive.",
+      "de": "Ja. Die Innenstadt ist kompakt und gut zu Fuß machbar. Mit Hermit Guide startest du, wann du willst, und dein Handy erzählt die Geschichten, sobald du ankommst."
+    }
+  },
+  {
+    "id": "are-there-free-walking-tours-in-vienna",
+    "scope": {
+      "type": "destination",
+      "id": "vienna"
+    },
+    "q": {
+      "en": "Are there free walking tours in Vienna?",
+      "de": "Gibt es kostenlose Stadtführungen in Wien?"
+    },
+    "a": {
+      "en": "Several groups run tip-based group walks. With Hermit Guide, {tour:imperial-vienna.title}: {tour:imperial-vienna.preview}, with no group and no fixed start time.",
+      "de": "Einige Anbieter machen Gruppenführungen auf Trinkgeldbasis. Bei Hermit Guide gilt für {tour:imperial-vienna.title}: {tour:imperial-vienna.preview}, ohne Gruppe und ohne feste Startzeit."
+    }
+  },
+  {
+    "id": "where-do-walking-tours-in-vienna-start",
+    "scope": {
+      "type": "destination",
+      "id": "vienna"
+    },
+    "q": {
+      "en": "Where do walking tours in Vienna start?",
+      "de": "Wo starten Stadtspaziergänge in Wien?"
+    },
+    "a": {
+      "en": "{tour:imperial-vienna.start}",
+      "de": "{tour:imperial-vienna.start}"
+    }
+  },
+  {
+    "id": "how-long-does-it-take-to-see-viennas-old-town-on-foot",
+    "scope": {
+      "type": "destination",
+      "id": "vienna"
+    },
+    "q": {
+      "en": "How long does it take to see Vienna’s old town on foot?",
+      "de": "Wie lange dauert es, die Wiener Innenstadt zu Fuß zu sehen?"
+    },
+    "a": {
+      "en": "Most of the main sights are within a short walk of St. Stephen’s Cathedral. A relaxed walk past the highlights takes two to three hours.",
+      "de": "Die meisten Sehenswürdigkeiten liegen nur ein paar Minuten vom Stephansdom entfernt. Ein entspannter Spaziergang zu den Highlights dauert zwei bis drei Stunden."
+    }
+  },
+  {
+    "id": "when-is-the-best-time-for-a-walking-tour-in-vienna",
+    "scope": {
+      "type": "destination",
+      "id": "vienna"
+    },
+    "q": {
+      "en": "When is the best time for a walking tour in Vienna?",
+      "de": "Wann ist die beste Zeit für einen Stadtspaziergang in Wien?"
+    },
+    "a": {
+      "en": "Mornings are quieter around the cathedral and the Hofburg. The stops are outdoors, but we haven't checked the route after dark.",
+      "de": "Morgens ist es rund um den Dom und die Hofburg ruhiger. Die Stationen liegen im Freien, abends haben wir die Route aber nicht geprüft."
+    },
+    "_task091": "Removed the evening assurance (Task 09.1 §4)."
+  },
+  {
+    "id": "what-is-a-self-guided-audio-walking-tour",
+    "scope": {
+      "type": "global"
+    },
+    "q": {
+      "en": "What is a self-guided GPS audio tour?",
+      "de": "Was ist eine selbstgeführte GPS-Audiotour?"
+    },
+    "a": {
+      "en": "A walk you take on your own, with stories on your phone instead of a guide beside you. There is no group and no fixed meeting time, and you walk at your own pace.",
+      "de": "Ein Spaziergang auf eigene Faust, mit Geschichten auf deinem Handy statt einem Guide neben dir. Es gibt keine Gruppe und keinen festen Treffpunkt, und du gehst in deinem eigenen Tempo."
+    }
+  },
+  {
+    "id": "audio-tour-or-guided-tour-which-is-better",
+    "scope": {
+      "type": "global"
+    },
+    "q": {
+      "en": "Audio tour or guided tour: which is better?",
+      "de": "Audiotour oder Führung: Was ist besser?"
+    },
+    "a": {
+      "en": "They are different. A guided tour sets the time and pace; an audio tour lets you start and stop when you like. On tours that support questions, Hermit Guide also answers them, like a guide would.",
+      "de": "Sie sind verschieden. Eine Führung gibt Zeit und Tempo vor, eine Audiotour lässt dich starten und stoppen, wann du willst. Bei Touren mit Fragefunktion beantwortet Hermit Guide deine Fragen außerdem, wie ein Guide."
+    }
+  },
+  {
+    "id": "how-is-hermit-guide-different-from-other-audio-guide-apps",
+    "scope": {
+      "type": "global"
+    },
+    "q": {
+      "en": "How is Hermit Guide different from other audio guide apps?",
+      "de": "Was unterscheidet Hermit Guide von anderen Audioguide-Apps?"
+    },
+    "a": {
+      "en": "Stories are told between the stops too, not only at the landmarks. On supported tours you can also ask your guide questions, take detours and choose a shorter or longer walk.",
+      "de": "Geschichten werden auch zwischen den Stationen erzählt, nicht nur bei den Sehenswürdigkeiten. Bei unterstützten Touren kannst du deinem Guide außerdem Fragen stellen, Abstecher nehmen und einen kürzeren oder längeren Spaziergang wählen."
+    },
+    "_task10_1": "App behaviour not asserted beyond the intended concept (Task 10.1 §4)."
+  },
+  {
+    "id": "does-it-work-on-iphone-and-android",
+    "scope": {
+      "type": "global"
+    },
+    "q": {
+      "en": "Does it work on iPhone and Android?",
+      "de": "Funktioniert es auf iPhone und Android?"
+    },
+    "a": {
+      "en": "Hermit Guide is an app for iPhone and Android. The Get the app page shows where to download it.",
+      "de": "Hermit Guide ist eine App für iPhone und Android. Die Seite „App herunterladen“ zeigt, wo du sie bekommst."
+    },
+    "_task10": "Store availability is not confirmed on the website (no store URLs configured): no “available” assurance."
+  },
+  {
+    "id": "can-i-listen-without-headphones",
+    "scope": {
+      "type": "global"
+    },
+    "q": {
+      "en": "Can I listen without headphones?",
+      "de": "Kann ich ohne Kopfhörer zuhören?"
+    },
+    "a": {
+      "en": "Yes, through your phone’s speaker. In busy streets, headphones or a single earbud are more comfortable.",
+      "de": "Ja, über den Lautsprecher deines Handys. In belebten Straßen sind Kopfhörer oder ein einzelner Ohrstöpsel angenehmer."
+    }
+  },
+  {
+    "id": "how-long-does-a-walk-take",
+    "scope": {
+      "type": "tour",
+      "id": "imperial-vienna"
+    },
+    "q": {
+      "en": "How long does a walk take?",
+      "de": "Wie lange dauert ein Spaziergang?"
+    },
+    "a": {
+      "en": "{tour:imperial-vienna.title}: {tour:imperial-vienna.duration_modes}.",
+      "de": "{tour:imperial-vienna.title}: {tour:imperial-vienna.duration_modes}."
+    },
+    "on_tour_page": false,
+    "_task10_1": "App behaviour not asserted beyond the intended concept (Task 10.1 §4)."
+  },
+  {
+    "id": "which-cities-can-i-walk",
+    "scope": {
+      "type": "global"
+    },
+    "q": {
+      "en": "Which cities can I walk?",
+      "de": "In welchen Städten kann ich spazieren?"
+    },
+    "a": {
+      "en": "{ui:faq.cities}",
+      "de": "{ui:faq.cities}"
+    }
+  },
+  {
+    "id": "can-i-try-it-for-free",
+    "scope": {
+      "type": "global"
+    },
+    "q": {
+      "en": "Can I try a tour before buying?",
+      "de": "Kann ich eine Tour vor dem Kauf ausprobieren?"
+    },
+    "a": {
+      "en": "{ui:faq.try_free}",
+      "de": "{ui:faq.try_free}"
+    }
+  },
+  {
+    "id": "how-much-does-a-tour-cost",
+    "scope": {
+      "type": "tour",
+      "id": "imperial-vienna"
+    },
+    "q": {
+      "en": "How much does a tour cost?",
+      "de": "Was kostet eine Tour?"
+    },
+    "a": {
+      "en": "Each tour page shows its price. {tour:imperial-vienna.title} costs {tour:imperial-vienna.price}, {tour:imperial-vienna.devices_included}.",
+      "de": "Jede Tourseite zeigt ihren Preis. {tour:imperial-vienna.title} kostet {tour:imperial-vienna.price}, {tour:imperial-vienna.devices_included}."
+    },
+    "on_tour_page": false,
+    "_task10": "“You buy it once and keep it” removed: lasting access is not a confirmed commercial term."
+  },
+  {
+    "id": "can-two-of-us-listen-together",
+    "scope": {
+      "type": "global"
+    },
+    "q": {
+      "en": "Can I walk with a companion?",
+      "de": "Kann ich mit Begleitung gehen?"
+    },
+    "a": {
+      "en": "{ui:faq.companion}",
+      "de": "{ui:faq.companion}"
+    }
+  },
+  {
+    "id": "does-it-work-without-internet",
+    "scope": {
+      "type": "global"
+    },
+    "q": {
+      "en": "Does the tour work offline?",
+      "de": "Funktioniert die Tour offline?"
+    },
+    "a": {
+      "en": "It depends on the tour: each tour page shows what works without a connection. Questions to the guide, where a tour offers them, need a connection.",
+      "de": "Das hängt von der Tour ab: Jede Tourseite zeigt, was ohne Verbindung funktioniert. Fragen an den Guide brauchen eine Verbindung, wo eine Tour sie anbietet."
+    },
+    "_task10_1": "App behaviour not asserted beyond the intended concept (Task 10.1 §4)."
+  },
+  {
+    "id": "which-languages-are-available",
+    "scope": {
+      "type": "tour",
+      "id": "imperial-vienna"
+    },
+    "q": {
+      "en": "Which languages are available?",
+      "de": "Welche Sprachen gibt es?"
+    },
+    "a": {
+      "en": "{tour:imperial-vienna.languages_and}.",
+      "de": "{tour:imperial-vienna.languages_and}."
+    },
+    "on_tour_page": false
+  },
+  {
+    "id": "do-i-have-to-join-a-group",
+    "scope": {
+      "type": "global"
+    },
+    "q": {
+      "en": "Do I have to join a group?",
+      "de": "Muss ich mich einer Gruppe anschließen?"
+    },
+    "a": {
+      "en": "No meeting point and no start time. Start when you are ready and go at your own pace.",
+      "de": "Kein Treffpunkt und keine Startzeit. Starte, wenn du bereit bist, und geh in deinem Tempo."
+    }
+  },
+  {
+    "id": "can-i-ask-the-guide-questions",
+    "scope": {
+      "type": "global"
+    },
+    "q": {
+      "en": "Can I ask the guide questions?",
+      "de": "Kann ich dem Guide Fragen stellen?"
+    },
+    "a": {
+      "en": "On tours that support questions, yes: ask about the place in front of you. Asking needs a connection; each tour page shows whether the tour offers it.",
+      "de": "Bei Touren mit Fragefunktion, ja: Frag zum Ort vor dir. Fragen brauchen eine Verbindung; jede Tourseite zeigt, ob die Tour das anbietet."
+    }
+  },
+  {
+    "id": "is-the-route-step-free",
+    "scope": {
+      "type": "tour",
+      "id": "imperial-vienna"
+    },
+    "q": {
+      "en": "Are the routes step-free?",
+      "de": "Sind die Routen stufenlos?"
+    },
+    "a": {
+      "en": "Accessibility information varies by tour. Check the practical information on the individual tour page. Where step-free access has not been verified, we cannot guarantee it.",
+      "de": "Die Angaben zur Barrierefreiheit unterscheiden sich von Tour zu Tour. Sieh dir die praktischen Informationen auf der jeweiligen Tourseite an. Wo ein stufenloser Zugang nicht geprüft ist, können wir ihn nicht garantieren."
+    },
+    "on_tour_page": false,
+    "_task091": "Unsupported step-free assurance replaced (Task 09.1 §4)."
+  },
+  {
+    "id": "do-i-need-tickets-for-the-sights",
+    "scope": {
+      "type": "global"
+    },
+    "q": {
+      "en": "Do I need tickets for the sights?",
+      "de": "Brauche ich Tickets für die Sehenswürdigkeiten?"
+    },
+    "a": {
+      "en": "Each tour page says whether you need any. {tour:imperial-vienna.title} stays outside, so you need none; going in is up to you.",
+      "de": "Jede Tourseite sagt, ob du welche brauchst. {tour:imperial-vienna.title} bleibt im Freien, du brauchst also keine; hineingehen kannst du, wenn du magst."
+    },
+    "_task10": "“The walk stays outside” held for one tour only: now scoped to it."
+  },
+  {
+    "id": "can-i-walk-it-in-the-evening",
+    "scope": {
+      "type": "tour",
+      "id": "imperial-vienna"
+    },
+    "q": {
+      "en": "Can I walk it in the evening?",
+      "de": "Kann ich ihn auch am Abend machen?"
+    },
+    "a": {
+      "en": "All {tour:imperial-vienna.stops|word} stops are outdoors, in public squares and streets. We haven't checked the route after dark, so we can't promise how lighting, crowds or access differ in the evening.",
+      "de": "Alle {tour:imperial-vienna.stops|word} Stationen liegen im Freien, auf öffentlichen Plätzen und Straßen. Abends haben wir die Route nicht geprüft; wie Beleuchtung, Andrang oder Zugang dann sind, können wir nicht zusagen."
+    },
+    "_task091": "Outdoor stops do not establish suitability after dark (Task 09.1 §4)."
+  },
+  {
+    "id": "how-long-does-a-walk-take-2",
+    "scope": {
+      "type": "global"
+    },
+    "q": {
+      "en": "How long does a walk take?",
+      "de": "Wie lange dauert ein Spaziergang?"
+    },
+    "a": {
+      "en": "It depends on the tour: each tour page shows how long it takes and, where a tour offers several lengths, the time for each. There is no set time: stop whenever you like.",
+      "de": "Das hängt von der Tour ab: Jede Tourseite zeigt die Dauer und, wo eine Tour mehrere Längen hat, die Zeit für jede. Es gibt keine feste Zeit: Halt an, wann du willst."
+    },
+    "_task10_1": "App behaviour not asserted beyond the intended concept (Task 10.1 §4)."
+  },
+  {
+    "id": "how-does-the-audio-start",
+    "scope": {
+      "type": "global"
+    },
+    "q": {
+      "en": "How does the audio start?",
+      "de": "Wie starten die Geschichten?"
+    },
+    "a": {
+      "en": "Hermit Guide is a GPS audio walking tour: it is designed around your location, so each story belongs to the place it is about and you can look around instead of at your screen.",
+      "de": "Hermit Guide ist ein GPS-Audio-Spaziergang: Er ist auf deinen Standort ausgelegt, jede Geschichte gehört zu ihrem Ort, und du schaust dich um statt aufs Handy."
+    },
+    "_task10_1": "App behaviour not asserted beyond the intended concept (Task 10.1 §4)."
+  },
+  {
+    "id": "do-i-need-to-book-a-time",
+    "scope": {
+      "type": "global"
+    },
+    "q": {
+      "en": "Do I need to book a time?",
+      "de": "Muss ich einen Termin buchen?"
+    },
+    "a": {
+      "en": "No. There are no time slots, no group and no meeting point: start whenever you are ready.",
+      "de": "Nein. Es gibt keine Zeitfenster, keine Gruppe und keinen Treffpunkt: Du startest, wann du bereit bist."
+    },
+    "_task10": "Consolidates “Do I have to join a group?” (same answer), which Help no longer lists."
+  },
+  {
+    "id": "can-i-walk-at-my-own-pace",
+    "scope": {
+      "type": "global"
+    },
+    "q": {
+      "en": "Can I walk at my own pace?",
+      "de": "Kann ich in meinem eigenen Tempo gehen?"
+    },
+    "a": {
+      "en": "Yes. There is no group and no set time: stop for a coffee whenever you like. Where a tour offers several lengths, you also choose how much of it to walk; the tour page shows its options.",
+      "de": "Ja. Es gibt keine Gruppe und keine feste Zeit: Mach eine Kaffeepause, wann du willst. Wo eine Tour mehrere Längen hat, wählst du auch, wie viel du gehst; die Tourseite zeigt die Möglichkeiten."
+    },
+    "_task10_1": "App behaviour not asserted beyond the intended concept (Task 10.1 §4)."
+  },
+  {
+    "id": "does-every-tour-have-several-lengths",
+    "scope": {
+      "type": "global"
+    },
+    "q": {
+      "en": "Does every tour come in several lengths?",
+      "de": "Gibt es jede Tour in mehreren Längen?"
+    },
+    "a": {
+      "en": "No. Some tours offer a shorter and a longer version of the same route; others have one length. Each tour page shows its options.",
+      "de": "Nein. Manche Touren gibt es in einer kürzeren und einer längeren Fassung derselben Route, andere in einer Länge. Jede Tourseite zeigt ihre Möglichkeiten."
+    },
+    "_task10": "Corrects the assurance that every tour has Short, Balanced and Full (Task 10 §8)."
+  },
+  {
+    "id": "can-i-take-detours",
+    "scope": {
+      "type": "global"
+    },
+    "q": {
+      "en": "Can I take detours?",
+      "de": "Kann ich Abstecher machen?"
+    },
+    "a": {
+      "en": "Where a tour has optional detours, its tour page lists them. Not every tour has them.",
+      "de": "Wo eine Tour optionale Abstecher hat, listet ihre Tourseite sie auf. Nicht jede Tour hat welche."
+    }
+  },
+  {
+    "id": "which-phone-settings-does-the-app-need",
+    "scope": {
+      "type": "global"
+    },
+    "q": {
+      "en": "Which phone settings does the app need?",
+      "de": "Welche Einstellungen braucht die App?"
+    },
+    "a": {
+      "en": "Keep location services on: Hermit Guide is built around where you are. What works without mobile data depends on the tour; its page shows it.",
+      "de": "Lass die Standortfreigabe an: Hermit Guide ist darauf ausgelegt, wo du bist. Was ohne mobile Daten funktioniert, hängt von der Tour ab; ihre Seite zeigt es."
+    },
+    "_task10_1": "App behaviour not asserted beyond the intended concept (Task 10.1 §4)."
+  }
+]

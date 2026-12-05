@@ -1,0 +1,111 @@
+{
+  "_doc": "Task 11: page copy of the static templates under stable semantic keys (same format as ui.json). Edit the English and German texts here; templates refer to them as [[hg:t:KEY]] (text) or [[hg:a:KEY]] (attribute).",
+  "page.imprint.meta.imprint_impressum_hermit_guide": {
+    "en": "Imprint (Impressum) — Hermit Guide",
+    "de": "Impressum — Hermit Guide"
+  },
+  "page.imprint.company_details": {
+    "en": "Company details",
+    "de": "Angaben zum Unternehmen"
+  },
+  "page.imprint.disclosure_under_media_act": {
+    "en": "Disclosure under the Media Act",
+    "de": "Offenlegung gemäß Mediengesetz"
+  },
+  "page.imprint.image_credits": {
+    "en": "Image credits",
+    "de": "Bildnachweise"
+  },
+  "page.imprint.company": {
+    "en": "Company",
+    "de": "Unternehmen"
+  },
+  "page.imprint.address": {
+    "en": "Address",
+    "de": "Anschrift"
+  },
+  "page.imprint.street_number": {
+    "en": "[Street and number]",
+    "de": "[Straße und Hausnummer]"
+  },
+  "page.imprint.postcode": {
+    "en": "[Postcode]",
+    "de": "[PLZ]"
+  },
+  "page.imprint.business_purpose": {
+    "en": "Business purpose",
+    "de": "Unternehmensgegenstand"
+  },
+  "page.imprint.e_g_development_sale_digital": {
+    "en": "[e.g. development and sale of digital audio tours]",
+    "de": "[z. B. Entwicklung und Verkauf digitaler Audiotouren]"
+  },
+  "page.imprint.company_register_no": {
+    "en": "Company register no.",
+    "de": "Firmenbuchnummer"
+  },
+  "page.imprint.register_court": {
+    "en": "Register court",
+    "de": "Firmenbuchgericht"
+  },
+  "page.imprint.vat_id_uid": {
+    "en": "VAT ID (UID)",
+    "de": "UID-Nummer"
+  },
+  "page.imprint.managing_director": {
+    "en": "Managing director",
+    "de": "Geschäftsführung"
+  },
+  "page.imprint.email_phone": {
+    "en": "Email and phone",
+    "de": "E-Mail und Telefon"
+  },
+  "page.imprint.email": {
+    "en": "[email]",
+    "de": "[E-Mail]"
+  },
+  "page.imprint.phone": {
+    "en": "[phone]",
+    "de": "[Telefon]"
+  },
+  "page.imprint.chamber_membership": {
+    "en": "Chamber membership",
+    "de": "Kammerzugehörigkeit"
+  },
+  "page.imprint.wirtschaftskammer_wien_trade_group": {
+    "en": "[Wirtschaftskammer Wien, trade group]",
+    "de": "[Wirtschaftskammer Wien, Fachgruppe]"
+  },
+  "page.imprint.trade_regulations": {
+    "en": "Trade regulations",
+    "de": "Gewerberechtliche Vorschriften"
+  },
+  "page.imprint.trade_authority": {
+    "en": "Trade authority",
+    "de": "Aufsichtsbehörde"
+  },
+  "page.imprint.magistratisches_bezirksamt_district": {
+    "en": "[Magistratisches Bezirksamt, district]",
+    "de": "[Magistratisches Bezirksamt, Bezirk]"
+  },
+  "page.imprint.media_owner": {
+    "en": "Media owner",
+    "de": "Medieninhaber"
+  },
+  "page.imprint.basic_direction": {
+    "en": "Basic direction",
+    "de": "Grundlegende Richtung"
+  },
+  "page.imprint.information_about_hermit_guide_its": {
+    "en": "Information about Hermit Guide, its self-guided audio walking tours and the cities they cover.",
+    "de": "Informationen über Hermit Guide, seine selbstgeführten Audio-Spaziergänge und die Städte, in denen sie stattfinden."
+  },
+  "page.imprint.photographers_sources_if_any": {
+    "en": "[Photographers and sources, if any]",
+    "de": "[Fotografinnen, Fotografen und Quellen, falls vorhanden]"
+  },
+  "page.imprint.meta.imprint_disclosure_under_austrian_media": {
+    "en": "Imprint and disclosure under the Austrian Media Act for Hermit Guide.",
+    "de": "Impressum und Offenlegung gemäß österreichischem Mediengesetz für Hermit Guide."
+  }
+}

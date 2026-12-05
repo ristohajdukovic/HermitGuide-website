@@ -1,0 +1,203 @@
+{
+  "_doc": "Task 11: page copy of the static templates under stable semantic keys (same format as ui.json). Edit the English and German texts here; templates refer to them as [[hg:t:KEY]] (text) or [[hg:a:KEY]] (attribute).",
+  "page.how.meta.how_works_hermit_guide": {
+    "en": "How it works — Hermit Guide",
+    "de": "So funktioniert’s — Hermit Guide"
+  },
+  "page.how.choose_tour_walk_where_starts": {
+    "en": "Choose a tour, walk to where it starts and let the city talk.",
+    "de": "Wähl eine Tour, geh zu ihrem Start und lass die Stadt erzählen."
+  },
+  "page.how.walk_six_steps": {
+    "en": "Your walk in six steps",
+    "de": "Dein Spaziergang in sechs Schritten"
+  },
+  "page.how.from_choosing_tour_last_story": {
+    "en": "From choosing a tour to the last story.",
+    "de": "Von der Tourwahl bis zur letzten Geschichte."
+  },
+  "page.how.choose_tour": {
+    "en": "Choose a tour",
+    "de": "Tour auswählen"
+  },
+  "page.how.browse_tours_by_city_theme": {
+    "en": "Browse tours by city or theme. Each tour page shows its route, length, price and what it includes.",
+    "de": "Stöbere in Touren nach Stadt oder Thema. Jede Tourseite zeigt Route, Länge, Preis und was enthalten ist."
+  },
+  "page.how.try_first": {
+    "en": "Try it first",
+    "de": "Zuerst ausprobieren"
+  },
+  "page.how.get_app": {
+    "en": "Get it in the app",
+    "de": "Hol sie dir in der App"
+  },
+  "page.how.buy_tour_hermit_guide_app": {
+    "en": "Buy the tour in the Hermit Guide app. Before you set off, its tour page shows what to prepare.",
+    "de": "Kauf die Tour in der Hermit-Guide-App. Was du vorbereiten solltest, zeigt ihre Tourseite."
+  },
+  "page.how.walk_start": {
+    "en": "Walk to the start",
+    "de": "Zum Start gehen"
+  },
+  "page.how.tour_page_shows_where_walk": {
+    "en": "The tour page shows where the walk starts. There is no meeting point and no booked time.",
+    "de": "Die Tourseite zeigt, wo der Spaziergang beginnt. Es gibt keinen Treffpunkt und keine feste Zeit."
+  },
+  "page.how.step_05": {
+    "en": "Step 05",
+    "de": "Schritt 05"
+  },
+  "page.how.listen_as_walk": {
+    "en": "Listen as you walk",
+    "de": "Beim Gehen hören"
+  },
+  "page.how.hermit_guide_built_around_location": {
+    "en": "Hermit Guide is built around your location: each story belongs to a place on the route, including the walk between the stops.",
+    "de": "Hermit Guide ist auf deinen Standort ausgelegt: Jede Geschichte gehört zu einem Ort der Route, auch auf dem Weg zwischen den Stationen."
+  },
+  "page.how.step_06": {
+    "en": "Step 06",
+    "de": "Schritt 06"
+  },
+  "page.how.take_time": {
+    "en": "Take your time",
+    "de": "Lass dir Zeit"
+  },
+  "page.how.stop_coffee_photo_whenever_like": {
+    "en": "Stop for a coffee or a photo whenever you like. There is no group to keep up with.",
+    "de": "Halt für einen Kaffee oder ein Foto an, wann du willst. Es gibt keine Gruppe, mit der du Schritt halten musst."
+  },
+  "page.how.every_walk": {
+    "en": "On every walk",
+    "de": "Bei jedem Spaziergang"
+  },
+  "page.how.what_app_does": {
+    "en": "What the app does.",
+    "de": "Was die App macht."
+  },
+  "page.how.how_every_hermit_guide_walk": {
+    "en": "How every Hermit Guide walk works, whichever tour you choose.",
+    "de": "So funktioniert jeder Hermit-Guide-Spaziergang, egal welche Tour du wählst."
+  },
+  "page.how.stories_where_they_happened": {
+    "en": "Stories where they happened",
+    "de": "Geschichten dort, wo sie passiert sind"
+  },
+  "page.how.gps_audio_walking_tour_each": {
+    "en": "A GPS audio walking tour: each story belongs to the place it is about.",
+    "de": "Ein GPS-Audio-Spaziergang: Jede Geschichte gehört zu ihrem Ort."
+  },
+  "page.how.walk_between_landmarks_part_tour": {
+    "en": "The walk between landmarks is part of the tour: that is where we tell the street you are on.",
+    "de": "Der Weg zwischen den Sehenswürdigkeiten gehört zur Tour: Dort erzählen wir von der Straße, in der du gerade bist."
+  },
+  "page.how.no_group_no_booked_time": {
+    "en": "No group, no booked time",
+    "de": "Keine Gruppe, keine feste Zeit"
+  },
+  "page.how.start_when_ready_walk_at": {
+    "en": "Start when you are ready, walk at your own pace and stop whenever you like.",
+    "de": "Starte, wann du bereit bist, geh in deinem Tempo und halt an, wann du willst."
+  },
+  "page.how.depends_tour": {
+    "en": "Depends on the tour",
+    "de": "Hängt von der Tour ab"
+  },
+  "page.how.what_each_tour_includes": {
+    "en": "What each tour includes.",
+    "de": "Was jede Tour enthält."
+  },
+  "page.how.not_every_tour_has_every": {
+    "en": "Not every tour has every feature. Each tour page lists what it includes; here is the current state for the tours on sale.",
+    "de": "Nicht jede Tour hat jede Funktion. Jede Tourseite listet, was enthalten ist; hier siehst du den aktuellen Stand für die erhältlichen Touren."
+  },
+  "page.how.hear": {
+    "en": "Hear it",
+    "de": "Reinhören"
+  },
+  "page.how.listen_before_go": {
+    "en": "Listen before you go.",
+    "de": "Hör rein, bevor du losgehst."
+  },
+  "page.how.four_things_check": {
+    "en": "Four things to check.",
+    "de": "Vier Dinge zum Prüfen."
+  },
+  "page.how.prepare_wifi": {
+    "en": "Prepare on wifi",
+    "de": "Im WLAN vorbereiten"
+  },
+  "page.how.open_tour_hotel_home_wifi": {
+    "en": "Open the tour on hotel or home wifi before you go. Its page shows what works without a connection.",
+    "de": "Öffne die Tour vorher im WLAN im Hotel oder zu Hause. Ihre Seite zeigt, was ohne Verbindung funktioniert."
+  },
+  "page.how.charge_phone": {
+    "en": "Charge your phone",
+    "de": "Lade dein Handy"
+  },
+  "page.how.gps_audio_long_walk_use": {
+    "en": "GPS and audio for a long walk use battery. Start full, or bring a power bank.",
+    "de": "GPS und Audio verbrauchen auf einem langen Spaziergang Akku. Starte voll geladen oder nimm eine Powerbank mit."
+  },
+  "page.how.bring_headphones": {
+    "en": "Bring headphones",
+    "de": "Nimm Kopfhörer mit"
+  },
+  "page.how.one_earbud_enough_hear_story": {
+    "en": "One earbud is enough. You hear the story and the street.",
+    "de": "Ein Ohrstöpsel reicht. So hörst du die Geschichte und die Straße."
+  },
+  "page.how.keep_location": {
+    "en": "Keep location on",
+    "de": "Lass den Standort an"
+  },
+  "page.how.hermit_guide_built_around_where": {
+    "en": "Hermit Guide is built around where you are, so keep location services on during the walk.",
+    "de": "Hermit Guide ist darauf ausgelegt, wo du bist: Lass die Standortfreigabe während des Spaziergangs an."
+  },
+  "page.how.using_app": {
+    "en": "Using the app",
+    "de": "Die App nutzen"
+  },
+  "page.how.short_answers_questions_hear_most": {
+    "en": "Short answers to the questions we hear most.",
+    "de": "Kurze Antworten auf die häufigsten Fragen."
+  },
+  "page.how.do_i_need_mobile_data": {
+    "en": "Do I need mobile data?",
+    "de": "Brauche ich mobile Daten?"
+  },
+  "page.how.what_works_without_connection_depends": {
+    "en": "What works without a connection depends on the tour: its page shows it. Questions to the guide, where a tour offers them, need a connection.",
+    "de": "Was ohne Verbindung funktioniert, hängt von der Tour ab: Ihre Seite zeigt es. Fragen an den Guide brauchen eine Verbindung, wo eine Tour sie anbietet."
+  },
+  "page.how.how_does_app_know_where": {
+    "en": "How does the app know where I am?",
+    "de": "Woher weiß die App, wo ich bin?"
+  },
+  "page.how.uses_phones_location_tours_designed": {
+    "en": "It uses your phone’s location. The tours are designed so that each story belongs to a place on the route.",
+    "de": "Sie nutzt den Standort deines Handys. Die Touren sind so angelegt, dass jede Geschichte zu einem Ort der Route gehört."
+  },
+  "page.how.what_if_i_leave_route": {
+    "en": "What if I leave the route?",
+    "de": "Was, wenn ich die Route verlasse?"
+  },
+  "page.how.wander_off_as_like_there": {
+    "en": "Wander off as you like: there is no group waiting for you. The stories belong to places on the route.",
+    "de": "Weich ab, so viel du willst: Niemand wartet auf dich. Die Geschichten gehören zu Orten der Route."
+  },
+  "page.how.trouble_app": {
+    "en": "Trouble with the app?",
+    "de": "Probleme mit der App?"
+  },
+  "page.how.most_answers_help_if_yours": {
+    "en": "Most answers are in Help. If yours is not, write to us with the contact form.",
+    "de": "Die meisten Antworten stehen in der Hilfe. Wenn deine fehlt, schreib uns über das Kontaktformular."
+  },
+  "page.how.meta.how_hermit_guide_self_guided": {
+    "en": "How Hermit Guide self-guided audio walking tours work: choose a tour, try it, download it and walk. Stories start where they happened; each tour page shows what it includes.",
+    "de": "So funktionieren die selbstgeführten Audio-Spaziergänge von Hermit Guide: Tour wählen, ausprobieren, herunterladen und losgehen. Geschichten starten dort, wo sie passiert sind; jede Tourseite zeigt, was enthalten ist."
+  }
+}

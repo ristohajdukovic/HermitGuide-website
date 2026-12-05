@@ -1,0 +1,30 @@
+[
+  {
+    "id": "history",
+    "name": {
+      "en": "History",
+      "de": "Geschichte"
+    }
+  },
+  {
+    "id": "food",
+    "name": {
+      "en": "Food & drink",
+      "de": "Essen & Trinken"
+    }
+  },
+  {
+    "id": "nature",
+    "name": {
+      "en": "Nature",
+      "de": "Natur"
+    }
+  },
+  {
+    "id": "music",
+    "name": {
+      "en": "Music",
+      "de": "Musik"
+    }
+  }
+]

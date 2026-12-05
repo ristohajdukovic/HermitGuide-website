@@ -1,0 +1,351 @@
+{
+  "_doc": "Task 11: page copy of the static templates under stable semantic keys (same format as ui.json). Edit the English and German texts here; templates refer to them as [[hg:t:KEY]] (text) or [[hg:a:KEY]] (attribute).",
+  "page.home.meta.hermit_guide_self_guided_gps": {
+    "en": "Hermit Guide — Self-guided GPS audio walking tours",
+    "de": "Hermit Guide — Selbstgeführte GPS-Audio-Spaziergänge"
+  },
+  "page.home.self_guided_gps_audio_walking": {
+    "en": "Self-guided GPS audio walking tours",
+    "de": "Selbstgeführte GPS-Audio-Spaziergänge"
+  },
+  "page.home.discover_cities_through_stories_at": {
+    "en": "Discover cities through stories, at your own pace.",
+    "de": "Entdecke Städte durch ihre Geschichten, in deinem eigenen Tempo."
+  },
+  "page.home.put_headphones_follow_stories_phone": {
+    "en": "Put on your headphones, follow the stories on your phone and explore on your own terms. From famous landmarks to the little things you might otherwise walk past.",
+    "de": "Kopfhörer auf, den Geschichten auf deinem Handy folgen und die Stadt auf deine Art erkunden. Von den großen Sehenswürdigkeiten bis zu den kleinen Dingen, an denen du sonst vielleicht vorbeigehst."
+  },
+  "page.home.try_audio_demo": {
+    "en": "Try the audio demo",
+    "de": "Audio-Demo ausprobieren"
+  },
+  "page.home.own_pace": {
+    "en": "Your own pace",
+    "de": "Dein eigenes Tempo"
+  },
+  "page.home.supported_tours_can_ask_guide": {
+    "en": "On supported tours, you can ask your guide about what you discover.",
+    "de": "Bei unterstützten Touren kannst du deinen Guide nach dem fragen, was du entdeckst."
+  },
+  "page.home.featured_tours": {
+    "en": "Featured tours",
+    "de": "Ausgewählte Touren"
+  },
+  "page.home.adventure_starts_here": {
+    "en": "Your adventure starts here.",
+    "de": "Dein Abenteuer beginnt hier."
+  },
+  "page.home.few_walks_would_start_catalogue": {
+    "en": "A few walks we would start with. The catalogue has every tour, including the ones coming soon.",
+    "de": "Ein paar Spaziergänge, mit denen wir anfangen würden. Im Katalog findest du alle Touren, auch die, die bald kommen."
+  },
+  "page.home.new_tours_their_way_catalogue": {
+    "en": "New tours are on their way. The catalogue shows what is coming soon.",
+    "de": "Neue Touren sind unterwegs. Im Katalog siehst du, was bald kommt."
+  },
+  "page.home.explore_all_tours": {
+    "en": "Explore all tours",
+    "de": "Alle Touren entdecken"
+  },
+  "page.home.best_stories_arent_always_at": {
+    "en": "The best stories aren't always at the landmarks.",
+    "de": "Die besten Geschichten liegen nicht immer bei den Sehenswürdigkeiten."
+  },
+  "page.home.between_landmarks_many_tours_only": {
+    "en": "Between the landmarks, many tours only give you directions. We tell stories: short stories about a forgotten character, a strange coincidence, a local legend or an event that happened in the street you are walking down. You arrive at each stop already curious, and a city starts to feel familiar.",
+    "de": "Zwischen den Sehenswürdigkeiten gibt es bei vielen Touren nur Wegbeschreibungen. Wir erzählen Geschichten: kurze Geschichten über eine vergessene Figur, einen seltsamen Zufall, eine Legende oder ein Ereignis in der Straße, durch die du gerade gehst. So kommst du an jeder Station schon neugierig an, und eine Stadt wird dir vertraut."
+  },
+  "page.home.more_about_stories": {
+    "en": "More about our stories",
+    "de": "Mehr über unsere Geschichten"
+  },
+  "page.home.personal_guide": {
+    "en": "Your personal guide",
+    "de": "Dein persönlicher Guide"
+  },
+  "page.home.ask_city_planned_online_only": {
+    "en": "Ask your guide: planned · online only",
+    "de": "Frag deinen Guide: geplant · nur online"
+  },
+  "page.home.guide_that_fits_around_curiosity": {
+    "en": "A guide that fits around your curiosity.",
+    "de": "Ein Guide, der sich nach deiner Neugier richtet."
+  },
+  "page.home.every_walk_yours_shape_what": {
+    "en": "Every walk is yours to shape. What you can change depends on the tour, and each tour page shows its options. Scroll on and follow the Hermit down an example street.",
+    "de": "Jeden Spaziergang gestaltest du selbst. Was du anpassen kannst, hängt von der Tour ab; jede Tourseite zeigt ihre Möglichkeiten. Scroll weiter und folge dem Eremiten durch eine Beispielstraße."
+  },
+  "page.home.share_walk_not_headphones_companion": {
+    "en": "Share the walk, not your headphones: a companion listens along on their own phone.",
+    "de": "Teil den Spaziergang, nicht die Kopfhörer: Deine Begleitung hört auf dem eigenen Handy mit."
+  },
+  "page.home.set_pace": {
+    "en": "Set your pace",
+    "de": "Wähle dein Tempo"
+  },
+  "page.home.make_walk_own_stop_carry": {
+    "en": "Make the walk your own: stop and carry on whenever you like.",
+    "de": "Mach den Spaziergang zu deinem: Bleib stehen und geh weiter, wann du willst."
+  },
+  "page.home.narration_lengths_vary_by_tour": {
+    "en": "Narration modes vary by tour: on supported tours they range from the essentials to the complete experience.",
+    "de": "Die Erzählvarianten hängen von der Tour ab: Bei unterstützten Touren reichen sie vom Wesentlichen bis zum ganzen Erlebnis."
+  },
+  "page.home.take_detour": {
+    "en": "Take an optional detour",
+    "de": "Mach einen Abstecher"
+  },
+  "page.home.something_catch_eye_guide_suggests": {
+    "en": "Something catch your eye? Your guide suggests a detour, with its own story and the time it adds.",
+    "de": "Fällt dir etwas ins Auge? Dein Guide schlägt einen Abstecher vor, mit eigener Geschichte und der Zeit, die er dauert."
+  },
+  "page.home.optional_detours_supported_tours": {
+    "en": "Optional detours on supported tours.",
+    "de": "Optionale Abstecher bei unterstützten Touren."
+  },
+  "page.home.ask_city": {
+    "en": "Ask your guide",
+    "de": "Frag deinen Guide"
+  },
+  "page.home.curious_about_something_tours_that": {
+    "en": "Curious about something? On tours that offer it, ask your guide about the place in front of you.",
+    "de": "Neugierig? Bei Touren, die das anbieten, fragst du deinen Guide nach dem Ort vor dir."
+  },
+  "page.home.available_supported_tours": {
+    "en": "Available on supported tours.",
+    "de": "Bei unterstützten Touren verfügbar."
+  },
+  "page.home.why_hermit_guide": {
+    "en": "Why Hermit Guide",
+    "de": "Warum Hermit Guide"
+  },
+  "page.home.not_just_another_audio_tour": {
+    "en": "Not just another audio tour.",
+    "de": "Nicht einfach noch eine Audiotour."
+  },
+  "page.home.guided_group_tours_run_schedule": {
+    "en": "Guided group tours run on a schedule. Many audio tours play a fixed recording along a fixed route.",
+    "de": "Geführte Gruppentouren haben feste Zeiten. Viele Audiotouren spielen eine feste Aufnahme entlang einer festen Route ab."
+  },
+  "page.home.hermit_guide_built_around_stories": {
+    "en": "Hermit Guide is built around stories, and around your own way of walking.",
+    "de": "Bei Hermit Guide stehen die Geschichten im Mittelpunkt, und deine eigene Art, eine Stadt zu erkunden."
+  },
+  "page.home.how_hermit_guide_compares_guided": {
+    "en": "How Hermit Guide compares with a guided group tour and a standard audio tour",
+    "de": "Hermit Guide im Vergleich mit einer Gruppenführung und einer klassischen Audiotour"
+  },
+  "page.home.guided_group_tour": {
+    "en": "Guided group tour",
+    "de": "Gruppenführung"
+  },
+  "page.home.guided_tour": {
+    "en": "Guided tour",
+    "de": "Führung"
+  },
+  "page.home.standard_audio_tour": {
+    "en": "Standard audio tour",
+    "de": "Klassische Audiotour"
+  },
+  "page.home.audio_tour": {
+    "en": "Audio tour",
+    "de": "Audiotour"
+  },
+  "page.home.when_start": {
+    "en": "When you start",
+    "de": "Wann du startest"
+  },
+  "page.home.booking_departure_times": {
+    "en": "Booking and departure times",
+    "de": "Buchung und Startzeiten"
+  },
+  "page.home.whenever_like": {
+    "en": "Whenever you like",
+    "de": "Wann du willst"
+  },
+  "page.home.at_set_times": {
+    "en": "At set times",
+    "de": "Zu festen Zeiten"
+  },
+  "page.home.usually_whenever_like": {
+    "en": "Usually whenever you like",
+    "de": "Meist, wann du willst"
+  },
+  "page.home.stopping_pausing_lingering": {
+    "en": "Stopping, pausing, lingering",
+    "de": "Anhalten, pausieren, verweilen"
+  },
+  "page.home.own": {
+    "en": "Your own",
+    "de": "Dein eigenes"
+  },
+  "page.home.groups": {
+    "en": "The group’s",
+    "de": "Das der Gruppe"
+  },
+  "page.home.usually_own": {
+    "en": "Usually your own",
+    "de": "Meist dein eigenes"
+  },
+  "page.home.how_stories_start": {
+    "en": "How the stories start",
+    "de": "Wie die Geschichten starten"
+  },
+  "page.home.at_each_place": {
+    "en": "At each place",
+    "de": "An jedem Ort"
+  },
+  "page.home.by_gps_where_they_happened": {
+    "en": "By GPS, where they happened",
+    "de": "Per GPS, dort, wo sie passiert sind"
+  },
+  "page.home.when_guide_tells_them": {
+    "en": "When the guide tells them",
+    "de": "Wenn der Guide sie erzählt"
+  },
+  "page.home.gps_play_button_by_provider": {
+    "en": "GPS or play button, by provider",
+    "de": "GPS oder Play-Taste, je nach Anbieter"
+  },
+  "page.home.between_landmarks": {
+    "en": "Between the landmarks",
+    "de": "Zwischen den Sehenswürdigkeiten"
+  },
+  "page.home.what_hear_way": {
+    "en": "What you hear on the way",
+    "de": "Was du unterwegs hörst"
+  },
+  "page.home.stories_written_walk": {
+    "en": "Stories written for the walk",
+    "de": "Geschichten, für den Weg geschrieben"
+  },
+  "page.home.depends_guide": {
+    "en": "Depends on the guide",
+    "de": "Hängt vom Guide ab"
+  },
+  "page.home.depends_provider": {
+    "en": "Depends on the provider",
+    "de": "Je nach Anbieter"
+  },
+  "page.home.story_length": {
+    "en": "Narration modes",
+    "de": "Erzählvarianten"
+  },
+  "page.home.shorter_longer_narration": {
+    "en": "Shorter or longer narration",
+    "de": "Kürzer oder ausführlicher erzählt"
+  },
+  "page.home.several_lengths_supported_tours": {
+    "en": "Several narration modes on supported tours",
+    "de": "Mehrere Erzählvarianten bei unterstützten Touren"
+  },
+  "page.home.usually_fixed": {
+    "en": "Usually fixed",
+    "de": "Meist festgelegt"
+  },
+  "page.home.usually_one_version": {
+    "en": "Usually one version",
+    "de": "Meist eine Fassung"
+  },
+  "page.home.detours": {
+    "en": "Optional detours",
+    "de": "Optionale Abstecher"
+  },
+  "page.home.adding_side_trip": {
+    "en": "Adding a side trip",
+    "de": "Einen Abstecher machen"
+  },
+  "page.home.optional_supported_tours": {
+    "en": "Optional, on supported tours",
+    "de": "Optional, bei unterstützten Touren"
+  },
+  "page.home.set_by_guide": {
+    "en": "Set by the guide",
+    "de": "Vom Guide festgelegt"
+  },
+  "page.home.typically_fixed": {
+    "en": "Typically fixed",
+    "de": "Meist festgelegt"
+  },
+  "page.home.questions": {
+    "en": "Questions",
+    "de": "Fragen"
+  },
+  "page.home.about_what_front": {
+    "en": "About what is in front of you",
+    "de": "Zu dem, was vor dir liegt"
+  },
+  "page.home.supported_tours": {
+    "en": "On supported tours",
+    "de": "Bei unterstützten Touren"
+  },
+  "page.home.ask_guide": {
+    "en": "Ask your guide",
+    "de": "Frag deinen Guide"
+  },
+  "page.home.listening_together": {
+    "en": "Listen together",
+    "de": "Gemeinsam hören"
+  },
+  "page.home.companion_their_own_phone": {
+    "en": "A companion on their own phone",
+    "de": "Begleitung auf dem eigenen Handy"
+  },
+  "page.home.tours_companion_listening": {
+    "en": "On tours that support listening together",
+    "de": "Bei Touren, die gemeinsames Hören unterstützen"
+  },
+  "page.home.whole_group_listens": {
+    "en": "The whole group listens",
+    "de": "Die ganze Gruppe hört zu"
+  },
+  "page.home.compared_how_these_formats_usually": {
+    "en": "Compared with how these formats usually work. Individual tours, guides and apps vary.",
+    "de": "Verglichen damit, wie diese Formate meist funktionieren. Einzelne Touren, Guides und Apps unterscheiden sich."
+  },
+  "page.home.explore_by_interest": {
+    "en": "Explore by interest",
+    "de": "Nach Interessen entdecken"
+  },
+  "page.home.what_curious_about": {
+    "en": "What are you curious about?",
+    "de": "Worauf bist du neugierig?"
+  },
+  "page.home.tours_grouped_by_what_they": {
+    "en": "Tours grouped by what they are about. Every tour page shows its themes.",
+    "de": "Touren nach ihren Themen geordnet. Jede Tourseite zeigt ihre Themen."
+  },
+  "page.home.layout_preview_stop_hidden_live": {
+    "en": "Layout preview stop. Hidden on the live site until verified store reviews exist stop. Nothing here is a real review stop.",
+    "de": "Layout-Vorschau. Auf der Live-Seite ausgeblendet, bis es geprüfte Store-Bewertungen gibt. Nichts hier ist eine echte Bewertung."
+  },
+  "page.home.postcards_from_walkers": {
+    "en": "Postcards from walkers.",
+    "de": "Postkarten von unterwegs."
+  },
+  "page.home.verified_store_review_quoted_full": {
+    "en": "[A verified store review, quoted in full]",
+    "de": "[Eine geprüfte Store-Bewertung, vollständig zitiert]"
+  },
+  "page.home.questions_hear_most_price_offline": {
+    "en": "The questions we hear most. Price, offline use, accessibility and more are on the FAQ page.",
+    "de": "Die häufigsten Fragen. Preis, Offline-Nutzung, Barrierefreiheit und mehr findest du auf der FAQ-Seite."
+  },
+  "page.home.next_walk_starts_here": {
+    "en": "Your next walk starts here.",
+    "de": "Dein nächster Spaziergang beginnt hier."
+  },
+  "page.home.pick_tour_then_take_hermit": {
+    "en": "Pick a tour, then take it with you in the Hermit Guide app.",
+    "de": "Such dir eine Tour aus und nimm sie in der Hermit Guide App mit."
+  },
+  "page.home.a11y.illustration_hermit_wearing_headphones_walks": {
+    "en": "Illustration: the Hermit, wearing headphones, walks along an old European street. A companion joins him with her own headphones, they stop at a café, take a detour through a park past a bandstand, and ask about a domed building at the end of the street.",
+    "de": "Illustration: Der Hermit geht mit Kopfhörern eine alte europäische Straße entlang. Eine Begleiterin mit eigenen Kopfhörern schließt sich ihm an, sie halten an einem Café, machen einen Abstecher durch einen Park mit Musikpavillon und fragen am Ende der Straße nach einem Kuppelbau."
+  },
+  "page.home.meta.discover_cities_through_stories_hermit": {
+    "en": "Discover cities through stories with Hermit Guide. Explore at your own pace, hear the stories behind landmarks and discover what lies between the stops.",
+    "de": "Entdecke Städte durch ihre Geschichten mit Hermit Guide. Erkunde sie in deinem eigenen Tempo, hör die Geschichten hinter den Sehenswürdigkeiten und entdecke, was zwischen den Stationen liegt."
+  }
+}

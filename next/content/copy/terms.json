@@ -1,0 +1,155 @@
+{
+  "_doc": "Task 11: page copy of the static templates under stable semantic keys (same format as ui.json). Edit the English and German texts here; templates refer to them as [[hg:t:KEY]] (text) or [[hg:a:KEY]] (attribute).",
+  "page.terms.meta.terms_conditions_hermit_guide": {
+    "en": "Terms and conditions — Hermit Guide",
+    "de": "AGB — Hermit Guide"
+  },
+  "page.terms.rules_using_hermit_guide_plain": {
+    "en": "The rules for using Hermit Guide, in plain words.",
+    "de": "Die Regeln für die Nutzung von Hermit Guide, in klaren Worten."
+  },
+  "page.terms.about_these_terms": {
+    "en": "About these terms",
+    "de": "Über diese Bedingungen"
+  },
+  "page.terms.free_stops_buying_tour": {
+    "en": "Free stops and buying a tour",
+    "de": "Kostenlose Stationen und Kauf einer Tour"
+  },
+  "page.terms.what_get": {
+    "en": "What you get",
+    "de": "Was du bekommst"
+  },
+  "page.terms.right_withdrawal": {
+    "en": "Right of withdrawal",
+    "de": "Rücktrittsrecht"
+  },
+  "page.terms.walking_safely": {
+    "en": "Walking safely",
+    "de": "Sicher unterwegs"
+  },
+  "page.terms.content": {
+    "en": "Our content",
+    "de": "Unsere Inhalte"
+  },
+  "page.terms.liability": {
+    "en": "Liability",
+    "de": "Haftung"
+  },
+  "page.terms.changes_these_terms": {
+    "en": "Changes to these terms",
+    "de": "Änderungen dieser Bedingungen"
+  },
+  "page.terms.law_disputes": {
+    "en": "Law and disputes",
+    "de": "Recht und Streitigkeiten"
+  },
+  "page.terms.these_terms_apply_when_use": {
+    "en": "These terms apply when you use the Hermit Guide app and website. They are an agreement between you and",
+    "de": "Diese Bedingungen gelten, wenn du die Hermit Guide App und Website nutzt. Sie sind eine Vereinbarung zwischen dir und"
+  },
+  "page.terms.vienna_austria": {
+    "en": ", Vienna, Austria.",
+    "de": ", Wien, Österreich."
+  },
+  "page.terms.tour_digital_audio_content_route": {
+    "en": "A tour is digital audio content with a route, played on your phone. Stories, stops and routes can change over time, for example when a place closes or a street is rebuilt.",
+    "de": "Eine Tour ist digitaler Audioinhalt mit einer Route, abgespielt auf deinem Handy. Geschichten, Stationen und Routen können sich mit der Zeit ändern, etwa wenn ein Ort schließt oder eine Straße umgebaut wird."
+  },
+  "page.terms.their_terms_apply_payment_refund": {
+    "en": "Their terms apply to payment, and refund requests go to them.",
+    "de": "Für die Zahlung gelten deren Bedingungen, und Anfragen zur Rückerstattung gehen an sie."
+  },
+  "page.terms.tour_buy_stays_yours": {
+    "en": "A tour you buy stays yours",
+    "de": "Eine gekaufte Tour bleibt deine"
+  },
+  "page.terms.define_lifetime_e_g_as": {
+    "en": "[define “lifetime”, e.g. for as long as the app is offered]",
+    "de": "[„für immer“ definieren, z. B. solange die App angeboten wird]"
+  },
+  "page.terms.how_companion_joins_any_limits": {
+    "en": "[How the companion joins, and any limits]",
+    "de": "[Wie die Begleitung beitritt, und etwaige Grenzen]"
+  },
+  "page.terms.as_consumer_eu_can_normally": {
+    "en": "As a consumer in the EU you can normally withdraw from an online purchase within 14 days.",
+    "de": "Als Verbraucherin oder Verbraucher in der EU kannst du normalerweise innerhalb von 14 Tagen von einem Online-Kauf zurücktreten."
+  },
+  "page.terms.digital_content_this_right_ends": {
+    "en": "For digital content, this right ends once the download starts, if you agreed to the immediate start and confirmed that you lose the right. The purchase screen asks for this.",
+    "de": "Bei digitalen Inhalten erlischt dieses Recht, sobald der Download beginnt, wenn du dem sofortigen Beginn zugestimmt und bestätigt hast, dass du das Recht verlierst. Der Kaufbildschirm fragt das ab."
+  },
+  "page.terms.refunds_contact_apple_google_write": {
+    "en": "For refunds, contact Apple or Google, or write to us at",
+    "de": "Für Rückerstattungen wende dich an Apple oder Google, oder schreib uns an"
+  },
+  "page.terms.support_email": {
+    "en": "[support email]",
+    "de": "[Support-E-Mail]"
+  },
+  "page.terms.take_part_public_streets_at": {
+    "en": "You take part on public streets and at your own risk.",
+    "de": "Du bist auf öffentlichen Straßen unterwegs, auf eigene Gefahr."
+  },
+  "page.terms.keep_eyes_street_not_phone": {
+    "en": "Keep your eyes on the street, not your phone.",
+    "de": "Schau auf die Straße, nicht aufs Handy."
+  },
+  "page.terms.follow_traffic_rules_cross_at": {
+    "en": "Follow traffic rules and cross at crossings.",
+    "de": "Halte dich an die Verkehrsregeln und quere an Übergängen."
+  },
+  "page.terms.keep_volume_low_enough_hear": {
+    "en": "Keep the volume low enough to hear traffic.",
+    "de": "Halte die Lautstärke so niedrig, dass du den Verkehr hörst."
+  },
+  "page.terms.respect_private_property_churches_during": {
+    "en": "Respect private property, churches during services and other people.",
+    "de": "Respektiere Privatgrund, Kirchen während des Gottesdienstes und andere Menschen."
+  },
+  "page.terms.cannot_guarantee_that_every_place": {
+    "en": "We cannot guarantee that every place on a route is open or accessible on the day you walk.",
+    "de": "Wir können nicht garantieren, dass jeder Ort einer Route an deinem Tag geöffnet oder zugänglich ist."
+  },
+  "page.terms.answers_generated_automatically_can_be": {
+    "en": "Answers are generated automatically and can be wrong. Do not rely on them for safety, health, legal or travel decisions such as opening times or transport.",
+    "de": "Antworten werden automatisch erstellt und können falsch sein. Verlass dich nicht darauf bei Entscheidungen zu Sicherheit, Gesundheit, Recht oder Reise, etwa Öffnungszeiten oder Verkehrsmitteln."
+  },
+  "page.terms.stories_audio_text_maps_design": {
+    "en": "Stories, audio, text, maps and design belong to us or our licensors. Use them for your own walks. Do not copy, publish or resell them.",
+    "de": "Geschichten, Audio, Texte, Karten und Design gehören uns oder unseren Lizenzgebern. Nutze sie für deine eigenen Spaziergänge. Kopiere, veröffentliche oder verkaufe sie nicht weiter."
+  },
+  "page.terms.fully_liable_intent_gross_negligence": {
+    "en": "We are fully liable for intent, gross negligence and personal injury. For slight negligence",
+    "de": "Wir haften uneingeschränkt für Vorsatz, grobe Fahrlässigkeit und Personenschäden. Bei leichter Fahrlässigkeit"
+  },
+  "page.terms.be_drafted_by_lawyer": {
+    "en": "[to be drafted by your lawyer]",
+    "de": "[von deiner Anwältin oder deinem Anwalt zu formulieren]"
+  },
+  "page.terms.statutory_rights_as_consumer_including": {
+    "en": "Your statutory rights as a consumer, including the legal guarantee (Gewährleistung), are not affected.",
+    "de": "Deine gesetzlichen Rechte als Verbraucher, einschließlich der Gewährleistung, bleiben unberührt."
+  },
+  "page.terms.may_update_these_terms_if": {
+    "en": "We may update these terms. If a change affects tours you already bought, we tell you in the app before it applies.",
+    "de": "Wir können diese Bedingungen aktualisieren. Betrifft eine Änderung Touren, die du schon gekauft hast, informieren wir dich in der App, bevor sie gilt."
+  },
+  "page.terms.austrian_law_applies_excluding_its": {
+    "en": "Austrian law applies, excluding its conflict-of-law rules and the UN Convention on Contracts for the International Sale of Goods. As a consumer, you keep the protection of the mandatory laws of the country where you live.",
+    "de": "Es gilt österreichisches Recht unter Ausschluss der Verweisungsnormen und des UN-Kaufrechts. Als Verbraucher behältst du den Schutz der zwingenden Bestimmungen des Landes, in dem du lebst."
+  },
+  "page.terms.alternative_dispute_resolution_state_whether": {
+    "en": "[Alternative dispute resolution: state whether you take part, e.g. Internet Ombudsstelle]",
+    "de": "[Alternative Streitbeilegung: angeben, ob ihr teilnehmt, z. B. Internet Ombudsstelle]"
+  },
+  "page.terms.contact_page": {
+    "en": "Contact page",
+    "de": "Kontaktseite"
+  },
+  "page.terms.meta.terms_conditions_hermit_guide_app": {
+    "en": "Terms and conditions for the Hermit Guide app and its self-guided audio walking tours.",
+    "de": "Allgemeine Geschäftsbedingungen für die Hermit Guide App und ihre selbstgeführten Audio-Spaziergänge."
+  }
+}

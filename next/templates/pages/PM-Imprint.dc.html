@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>[[hg:t:page.imprint.meta.imprint_impressum_hermit_guide]]</title>
+<meta name="description" content="[[hg:a:page.imprint.meta.imprint_disclosure_under_austrian_media]]">
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/ce303f348c6ec68bb233f440cd07604c">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&amp;family=Caveat:wght@500..700&amp;family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&amp;display=swap">
+<style>
+body{margin:0}
+:where(a){color:inherit}
+</style>
+</helmet>
+<div class="{{pmCls}}">
+[[hg:header]]
+<main id="top" tabindex="-1" inert="{{menuOpen}}">
+<section class="sec tours-top pg-hero lg-hero" aria-labelledby="im-h">
+<div class="wrap">
+[[hg:crumbs]]
+<div class="sbs-head pg-head"><span class="mono">Impressum</span><h1 id="im-h" class="serif d1">[[hg:t:footer.imprint]]</h1><p class="mono lg-meta">[[hg:t:common.last_updated]] <span class="ph">[[hg:t:common.date]]</span></p></div>
+<p class="lg-note"><b>[[hg:t:common.draft]]</b> [[hg:t:common.text_brackets_needs_details_have]]</p>
+</div>
+</section>
+<section class="lg-wrap" aria-label="[[hg:a:footer.imprint]]">
+<div class="wrap lg">
+<details class="lg-toc" open><summary>[[hg:t:common.this_page]]</summary><ol><li><a href="#company"><span>01</span>[[hg:t:page.imprint.company_details]]</a></li><li><a href="#media"><span>02</span>[[hg:t:page.imprint.disclosure_under_media_act]]</a></li><li><a href="#credits"><span>03</span>[[hg:t:page.imprint.image_credits]]</a></li></ol></details>
+<div class="lg-body"><section id="company" class="lg-sec" aria-labelledby="company-h"><h2 id="company-h"><span class="mono">01</span>[[hg:t:page.imprint.company_details]]</h2><p class="mono lg-sub">§ 5 ECG · § 14 UGB</p><dl class="kv"><div><dt>[[hg:t:page.imprint.company]]</dt><dd><span class="ph">[[hg:t:common.company_name_gmbh]]</span></dd></div><div><dt>[[hg:t:page.imprint.address]]</dt><dd><span class="ph">[[hg:t:page.imprint.street_number]]</span>, <span class="ph">[[hg:t:page.imprint.postcode]]</span> [[hg:t:common.vienna_austria]]</dd></div><div><dt>[[hg:t:page.imprint.business_purpose]]</dt><dd><span class="ph">[[hg:t:page.imprint.e_g_development_sale_digital]]</span></dd></div><div><dt>[[hg:t:page.imprint.company_register_no]]</dt><dd><span class="ph">[FN 000000x]</span></dd></div><div><dt>[[hg:t:page.imprint.register_court]]</dt><dd><span class="ph">[Handelsgericht Wien]</span></dd></div><div><dt>[[hg:t:page.imprint.vat_id_uid]]</dt><dd><span class="ph">[ATU00000000]</span></dd></div><div><dt>[[hg:t:page.imprint.managing_director]]</dt><dd><span class="ph">[Name]</span></dd></div><div><dt>[[hg:t:page.imprint.email_phone]]</dt><dd><span class="ph">[[hg:t:page.imprint.email]]</span> · <span class="ph">[[hg:t:page.imprint.phone]]</span></dd></div><div><dt>[[hg:t:page.imprint.chamber_membership]]</dt><dd><span class="ph">[[hg:t:page.imprint.wirtschaftskammer_wien_trade_group]]</span></dd></div><div><dt>[[hg:t:page.imprint.trade_regulations]]</dt><dd>Gewerbeordnung (GewO), <a href="https://www.ris.bka.gv.at">ris.bka.gv.at</a></dd></div><div><dt>[[hg:t:page.imprint.trade_authority]]</dt><dd><span class="ph">[[hg:t:page.imprint.magistratisches_bezirksamt_district]]</span></dd></div></dl></section><section id="media" class="lg-sec" aria-labelledby="media-h"><h2 id="media-h"><span class="mono">02</span>[[hg:t:page.imprint.disclosure_under_media_act]]</h2><p class="mono lg-sub">§ 25 MedienG</p><dl class="kv"><div><dt>[[hg:t:page.imprint.media_owner]]</dt><dd><span class="ph">[[hg:t:common.company_name_gmbh]]</span>, <span class="ph">[[hg:t:common.address]]</span></dd></div><div><dt>[[hg:t:page.imprint.basic_direction]]</dt><dd>[[hg:t:page.imprint.information_about_hermit_guide_its]]</dd></div></dl></section><section id="credits" class="lg-sec" aria-labelledby="credits-h"><h2 id="credits-h"><span class="mono">03</span>[[hg:t:page.imprint.image_credits]]</h2><p><span class="ph">[[hg:t:page.imprint.photographers_sources_if_any]]</span></p></section></div>
+</div>
+</section>
+</main>
+[[hg:footer]]
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"askPlanned": {"editor": "boolean", "default": false, "section": "Content"}, "showReviews": {"editor": "boolean", "default": false, "section": "Content"}, "oneFont": {"editor": "boolean", "default": false, "section": "Typography"}, "$preview": {"width": 1440, "height": 2300}}'>
+[[hg:js:nav]]
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    HG_NAV.init(this);
+    this.state = { menuOpen: false };
+  }
+  renderVals() {
+    const s = this.state;
+    return {
+      ...HG_NAV.vals(this),
+      askPlanned: !!this.props.askPlanned, pmCls: this.props.oneFont ? 'pm one-font' : 'pm',
+      showReviews: !!this.props.showReviews
+    };
+  }
+}
+</script>
+</body>
+</html>

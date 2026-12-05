@@ -1,0 +1,182 @@
+{
+  "_doc": "Task 10.1 launch-readiness register. Website-design completion is not commercial launch readiness: every item is open until the product owner records evidence. Items block website promotion only if they cause a misleading public claim, a privacy problem or a functional regression; none does in the Task 10.1 build. Never describe the website or the app as launch-ready from this file.",
+  "checked": "2026-12-05",
+  "categories": [
+    {
+      "category": "Product verification",
+      "items": [
+        {
+          "item": "Final tour configurations",
+          "status": "open",
+          "current_state": "Imperial Vienna record is provisional (price, preview, devices, modes, durations, narration); other tours coming soon",
+          "website_today": "Tour pages show the provisional record; How it works says “Planned for … · not yet confirmed”",
+          "blocks_website_promotion": false
+        },
+        {
+          "item": "GPS-trigger behaviour",
+          "status": "open",
+          "current_state": "Not inspected (application repository off limits)",
+          "website_today": "Described as the intended concept: stories belong to places on the route",
+          "blocks_website_promotion": false
+        },
+        {
+          "item": "Pause, resume and replay behaviour",
+          "status": "open",
+          "current_state": "Not inspected",
+          "website_today": "No pause/resume/replay assurances; “stop whenever you like” describes the walk, not an app function",
+          "blocks_website_promotion": false
+        },
+        {
+          "item": "Story lengths",
+          "status": "open",
+          "current_state": "Not inspected",
+          "website_today": "No duration per story stated; Stories FAQ: “depends on the story”",
+          "blocks_website_promotion": false
+        },
+        {
+          "item": "Offline behaviour",
+          "status": "open",
+          "current_state": "Imperial Vienna offline feature provisional; tour page shows the record wording",
+          "website_today": "Help and How it works: “depends on the tour: its page shows it”",
+          "blocks_website_promotion": false
+        },
+        {
+          "item": "Actual recorded narration",
+          "status": "open",
+          "current_state": "No recorded narration on the website; samples are “coming soon”",
+          "website_today": "Device-voice demonstration with the approved disclaimer",
+          "blocks_website_promotion": false
+        },
+        {
+          "item": "Companion functionality",
+          "status": "open",
+          "current_state": "Entitlement of 2 devices is provisional; how sharing works is not confirmed",
+          "website_today": "Planned for Imperial Vienna · not yet confirmed",
+          "blocks_website_promotion": false
+        },
+        {
+          "item": "Conversational questions (Q&A)",
+          "status": "open",
+          "current_state": "Record: provisional, available; the proposed Vienna handoff has Q&A disabled (not imported)",
+          "website_today": "Planned for Imperial Vienna · not yet confirmed; conditional wording everywhere",
+          "blocks_website_promotion": false
+        },
+        {
+          "item": "Purchase restoration",
+          "status": "open",
+          "current_state": "No procedure supplied",
+          "website_today": "Not described anywhere (placeholder removed in Task 10)",
+          "blocks_website_promotion": false
+        }
+      ]
+    },
+    {
+      "category": "Commercial and operational",
+      "items": [
+        {
+          "item": "Store URLs",
+          "status": "open",
+          "current_state": "site.config.json app_store_url and play_store_url are empty",
+          "website_today": "Get the app shows both stores as not yet linked; other badges lead to Get the app",
+          "blocks_website_promotion": false
+        },
+        {
+          "item": "Customer-support channels and hours",
+          "status": "open",
+          "current_state": "None supplied",
+          "website_today": "No channel or hours shown; customer help goes to Help and the contact form",
+          "blocks_website_promotion": false
+        },
+        {
+          "item": "Contact and partner form service",
+          "status": "open",
+          "current_state": "form_endpoint is empty",
+          "website_today": "Forms validate but say “not connected yet, so nothing was sent”; no success message",
+          "blocks_website_promotion": false
+        },
+        {
+          "item": "Refund procedures",
+          "status": "open",
+          "current_state": "None supplied",
+          "website_today": "Not described",
+          "blocks_website_promotion": false
+        },
+        {
+          "item": "Partner commercial terms",
+          "status": "open",
+          "current_state": "None supplied",
+          "website_today": "No commission, terms or dashboard shown",
+          "blocks_website_promotion": false
+        },
+        {
+          "item": "Company and registration information",
+          "status": "open",
+          "current_state": "Imprint placeholders",
+          "website_today": "Contact links to the imprint only",
+          "blocks_website_promotion": false
+        },
+        {
+          "item": "Legal documentation",
+          "status": "open",
+          "current_state": "Terms, Privacy, Imprint not reviewed (outside scope)",
+          "website_today": "Terms still says “2 phones included with each tour”: a universal companion entitlement that conflicts with the per-tour record; needs commercial and legal review",
+          "blocks_website_promotion": false
+        }
+      ]
+    },
+    {
+      "category": "Brand and editorial",
+      "items": [
+        {
+          "item": "Founder and team details",
+          "status": "open",
+          "current_state": "None supplied",
+          "website_today": "About has no biography or team section",
+          "blocks_website_promotion": false
+        },
+        {
+          "item": "Representative application screenshots",
+          "status": "open",
+          "current_state": "None exist",
+          "website_today": "Press marks them “not available yet”",
+          "blocks_website_promotion": false
+        },
+        {
+          "item": "Photographs",
+          "status": "open",
+          "current_state": "None exist",
+          "website_today": "Press marks them “not available yet”",
+          "blocks_website_promotion": false
+        },
+        {
+          "item": "Press contact",
+          "status": "open",
+          "current_state": "None supplied",
+          "website_today": "Press points to the contact form",
+          "blocks_website_promotion": false
+        },
+        {
+          "item": "Approved public editorial articles",
+          "status": "open",
+          "current_state": "No story has an approved article",
+          "website_today": "No production story page; the 9 Vienna stories stay excerpts",
+          "blocks_website_promotion": false
+        },
+        {
+          "item": "Outstanding factual verification",
+          "status": "open",
+          "current_state": "Vienna register: 14 claims with an outcome; 2 rest on snippet-level support for part of the wording (see verification.json); website-wide register lists 5 unresolved product statements",
+          "website_today": "Conservative wording published; recheck market hours (checked 5 Dec 2026) and fountain figures yearly",
+          "blocks_website_promotion": false
+        },
+        {
+          "item": "Font licensing for press use",
+          "status": "open",
+          "current_state": "Not reviewed",
+          "website_today": "Press does not distribute fonts; it points to Google Fonts and asks readers to check each licence",
+          "blocks_website_promotion": false
+        }
+      ]
+    }
+  ]
+}

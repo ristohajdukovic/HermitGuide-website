@@ -1,0 +1,195 @@
+{
+  "_doc": "Task 11: page copy of the static templates under stable semantic keys (same format as ui.json). Edit the English and German texts here; templates refer to them as [[hg:t:KEY]] (text) or [[hg:a:KEY]] (attribute).",
+  "page.press.meta.press_hermit_guide": {
+    "en": "Press — Hermit Guide",
+    "de": "Presse — Hermit Guide"
+  },
+  "page.press.writing_about_vienna_walking_tours": {
+    "en": "Writing about Vienna, walking tours or travel apps? Here is everything you need.",
+    "de": "Du schreibst über Wien, Stadtspaziergänge oder Reise-Apps? Hier findest du alles, was du brauchst."
+  },
+  "page.press.logos_artwork": {
+    "en": "Logos and artwork",
+    "de": "Logos und Illustrationen"
+  },
+  "page.press.one_sentence": {
+    "en": "In one sentence",
+    "de": "In einem Satz"
+  },
+  "page.press.one_paragraph": {
+    "en": "In one paragraph",
+    "de": "In einem Absatz"
+  },
+  "page.press.fact_sheet": {
+    "en": "Fact sheet",
+    "de": "Factsheet"
+  },
+  "page.press.product": {
+    "en": "Product",
+    "de": "Produkt"
+  },
+  "page.press.gps_self_guided_walking_audio": {
+    "en": "self-guided GPS audio walking tours, for iPhone and Android",
+    "de": "Selbstgeführte GPS-Audio-Spaziergänge, für iPhone und Android"
+  },
+  "page.press.based": {
+    "en": "Based in",
+    "de": "Sitz"
+  },
+  "page.press.cities": {
+    "en": "Cities",
+    "de": "Städte"
+  },
+  "page.press.first_tour": {
+    "en": "First tour",
+    "de": "Erste Tour"
+  },
+  "page.press.languages": {
+    "en": "Languages",
+    "de": "Sprachen"
+  },
+  "page.press.press_kit": {
+    "en": "Press kit",
+    "de": "Pressemappe"
+  },
+  "page.press.logos_artwork_brand": {
+    "en": "Logos, artwork and brand.",
+    "de": "Logos, Illustrationen und Marke."
+  },
+  "page.press.brand_assets_can_download_today": {
+    "en": "Brand assets you can download today, for coverage of Hermit Guide. Material that does not exist yet is marked as such.",
+    "de": "Markenmaterial, das du heute herunterladen kannst, für Berichte über Hermit Guide. Was es noch nicht gibt, ist als solches markiert."
+  },
+  "page.press.app_icon": {
+    "en": "App icon",
+    "de": "App-Icon"
+  },
+  "page.press.svg_png_512_px": {
+    "en": "SVG · PNG 512 px",
+    "de": "SVG · PNG 512 px"
+  },
+  "page.press.svg": {
+    "en": "SVG",
+    "de": "SVG"
+  },
+  "page.press.png": {
+    "en": "PNG",
+    "de": "PNG"
+  },
+  "page.press.hermit_figure": {
+    "en": "Hermit figure",
+    "de": "Eremiten-Figur"
+  },
+  "page.press.artwork_hermits_walk": {
+    "en": "Artwork: the hermit’s walk",
+    "de": "Illustration: der Spaziergang des Eremiten"
+  },
+  "page.press.sharing_image": {
+    "en": "Sharing image",
+    "de": "Vorschaubild zum Teilen"
+  },
+  "page.press.png_1200_630": {
+    "en": "PNG · 1200 × 630",
+    "de": "PNG · 1200 × 630"
+  },
+  "page.press.cream": {
+    "en": "Cream",
+    "de": "Creme"
+  },
+  "page.press.navy": {
+    "en": "Navy",
+    "de": "Marineblau"
+  },
+  "page.press.postbox_red": {
+    "en": "Postbox red",
+    "de": "Briefkastenrot"
+  },
+  "page.press.mustard": {
+    "en": "Mustard",
+    "de": "Senfgelb"
+  },
+  "page.press.teal": {
+    "en": "Teal",
+    "de": "Petrol"
+  },
+  "page.press.brand_colours": {
+    "en": "Brand colours",
+    "de": "Markenfarben"
+  },
+  "page.press.plus_jakarta_sans": {
+    "en": "Plus Jakarta Sans",
+    "de": "Plus Jakarta Sans"
+  },
+  "page.press.typefaces": {
+    "en": "Typefaces",
+    "de": "Schriften"
+  },
+  "page.press.used_hermitguide_com": {
+    "en": "Used on hermitguide.com",
+    "de": "Verwendet auf hermitguide.com"
+  },
+  "page.press.not_included_this_kit_they": {
+    "en": "Not included in this kit. They are available from",
+    "de": "Nicht in diesem Kit enthalten. Erhältlich bei"
+  },
+  "page.press.check_each_typefaces_licence_there": {
+    "en": "; check each typeface’s licence there before using it.",
+    "de": "; prüf dort vor der Verwendung die Lizenz jeder Schrift."
+  },
+  "page.press.not_available_yet": {
+    "en": "Not available yet",
+    "de": "Noch nicht verfügbar"
+  },
+  "page.press.app_screenshots_tour_photos_team": {
+    "en": "App screenshots, tour photos, team photos, fact sheet",
+    "de": "App-Screenshots, Tourfotos, Teamfotos, Faktenblatt"
+  },
+  "page.press.ask_us_contact_form": {
+    "en": "Ask us with the contact form.",
+    "de": "Frag uns über das Kontaktformular."
+  },
+  "page.press.story_ideas": {
+    "en": "Story ideas",
+    "de": "Themenideen"
+  },
+  "page.press.three_angles_can_help": {
+    "en": "Three angles we can help with.",
+    "de": "Drei Blickwinkel, bei denen wir helfen können."
+  },
+  "page.press.walk_between_stops": {
+    "en": "The walk between the stops",
+    "de": "Der Weg zwischen den Stationen"
+  },
+  "page.press.stories_told_at_landmarks_streets": {
+    "en": "Stories are told at the landmarks and on the streets in between.",
+    "de": "Geschichten werden an den Sehenswürdigkeiten und in den Straßen dazwischen erzählt."
+  },
+  "page.press.guide_can_ask": {
+    "en": "A guide you can ask",
+    "de": "Ein Guide, den du fragen kannst"
+  },
+  "page.press.tours_that_offer_walkers_ask": {
+    "en": "On tours that offer it, walkers ask about the place in front of them.",
+    "de": "Bei Touren, die das anbieten, fragen Spazierende nach dem Ort vor ihnen."
+  },
+  "page.press.from_vienna_outwards": {
+    "en": "From Vienna outwards",
+    "de": "Von Wien hinaus"
+  },
+  "page.press.press_contact": {
+    "en": "Press contact",
+    "de": "Pressekontakt"
+  },
+  "page.press.write_us_contact_form_choose": {
+    "en": "Write to us with the contact form and choose “Press” as the topic.",
+    "de": "Schreib uns über das Kontaktformular und wähle „Presse“ als Thema."
+  },
+  "page.press.a11y.press_contact": {
+    "en": "Press contact",
+    "de": "Pressekontakt"
+  },
+  "page.press.meta.press_kit_fact_sheet_press": {
+    "en": "Press kit, fact sheet and press contact for Hermit Guide, the self-guided GPS audio walking tour app from Vienna.",
+    "de": "Pressemappe, Factsheet und Pressekontakt für Hermit Guide, die App für selbstgeführte GPS-Audio-Spaziergänge aus Wien."
+  }
+}

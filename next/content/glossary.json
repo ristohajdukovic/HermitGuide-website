@@ -1,0 +1,243 @@
+{
+  "_doc": "Task 11: the Hermit Guide terminology glossary, the one authority for product terms in every website language. Each entry: the concept, its English and German term, where it is used and how it differs from neighbouring concepts, and \"avoid\": variants that must not appear on a published page in that language (tests/test_task11.py checks every built page). \"deviation\" records where the site departs from the Task 11 starting table and why. Display terms only: record ids, slugs, schema values and URL parameters keep their names (short, balanced, full, detour, micro…).",
+  "spelling": {
+    "en": "British English (en-GB, matches og_locale en_GB and the device voice): colour, centre, catalogue, travellers, licence, metres; -ise endings.",
+    "de": "Austrian standard German (de-AT), informal du throughout; Jänner for January; Handy for mobile phone; „…“ quotation marks; Station for a tour stop."
+  },
+  "terms": [
+    {
+      "concept": "Product category",
+      "en": "self-guided GPS audio walking tour",
+      "de": "selbstgeführter GPS-Audio-Spaziergang",
+      "note": "The category descriptor in metadata, press texts and leads; the short form \"audio walking tour\" / \"Audio-Spaziergang\" in titles. \"Audio tour\" / \"Audiotour\" names other providers' standard audio tours in comparisons only.",
+      "avoid": {
+        "en": [
+          "walking audio tour",
+          "GPS self-guided"
+        ],
+        "de": [
+          "Audio-Stadtspaziergang",
+          "Audio-Stadtspaziergänge",
+          "Audio-Stadtspaziergängen"
+        ]
+      },
+      "deviation": "\"Stadtspaziergang\" stays in German FAQ questions that mirror what people search for (\"Wann ist die beste Zeit für einen Stadtspaziergang in Wien?\").",
+      "exceptions": [
+        "tours/imperial-vienna.json seo_description (provisional tour record, not edited in Task 11)"
+      ]
+    },
+    {
+      "concept": "Destination",
+      "en": "destination",
+      "de": "Reiseziel",
+      "note": "Navigation item, directory and filters. A destination page is about one city; \"city\" / \"Stadt\" is used where the text means the city itself (its streets, its stories).",
+      "avoid": {
+        "en": [
+          "See all cities"
+        ],
+        "de": [
+          "Alle Städte ansehen"
+        ]
+      }
+    },
+    {
+      "concept": "Experience",
+      "en": "tour",
+      "de": "Tour (Plural: Touren)",
+      "note": "The purchasable walk with its route. \"Walk\" / \"Spaziergang\" describes the activity, not the product."
+    },
+    {
+      "concept": "Main stop",
+      "en": "stop",
+      "de": "Station",
+      "note": "Counted in the stop count. Postmark stamps print STOP 01 / STATION 01.",
+      "avoid": {
+        "de": [
+          "Haltestelle"
+        ]
+      }
+    },
+    {
+      "concept": "Brief stop",
+      "en": "brief stop",
+      "de": "kurzer Zwischenstopp",
+      "note": "A short pause on the route; counted or not as the tour record says, and the text says which.",
+      "avoid": {
+        "en": [
+          "short stop"
+        ],
+        "de": [
+          "kurzer Halt",
+          "Kurzer Halt",
+          "kurze Halte",
+          "kurzen Halten"
+        ]
+      }
+    },
+    {
+      "concept": "Walking story",
+      "en": "walking story",
+      "de": "Geschichte unterwegs",
+      "note": "A story told on the walk between two stops. A label for the concept; prose may say \"stories between the stops\" / \"Geschichten zwischen den Stationen\". One story is one editorial story, however often it is played."
+    },
+    {
+      "concept": "Estimated experience duration",
+      "en": "estimated duration",
+      "de": "voraussichtliche Dauer",
+      "note": "Walking, stops and listening together, an estimate. Filter and fact labels may shorten to \"Duration\" / \"Dauer\".",
+      "avoid": {
+        "en": [
+          "Estimated time"
+        ],
+        "de": [
+          "Geschätzte Dauer",
+          "geschätzte Dauer"
+        ]
+      }
+    },
+    {
+      "concept": "Audio playback duration",
+      "en": "listening time",
+      "de": "Hördauer",
+      "note": "Measured audio of a narration mode or sample. Never shown without its label, so it cannot be read as the walk's duration.",
+      "avoid": {
+        "en": [
+          "Narration length"
+        ],
+        "de": [
+          "Länge der Erzählung"
+        ]
+      }
+    },
+    {
+      "concept": "Narration mode",
+      "en": "narration mode",
+      "de": "Erzählvariante",
+      "note": "The same route told at different lengths. Not a different route.",
+      "avoid": {
+        "en": [
+          "Choose your mode",
+          "Tour modes"
+        ],
+        "de": [
+          "Modus",
+          "Erzähllängen",
+          "Tourvarianten"
+        ]
+      }
+    },
+    {
+      "concept": "Mode names",
+      "en": "Short · Balanced · Full",
+      "de": "Kurz · Ausgewogen · Vollständig",
+      "note": "ids short / balanced / full unchanged.",
+      "avoid": {
+        "de": [
+          "Voll"
+        ]
+      }
+    },
+    {
+      "concept": "Optional detour",
+      "en": "optional detour",
+      "de": "optionaler Abstecher",
+      "note": "An exploratory branch off the main route, not counted as a stop.",
+      "avoid": {
+        "de": [
+          "Umweg",
+          "Umwege",
+          "Umwegen"
+        ]
+      }
+    },
+    {
+      "concept": "Companion listening",
+      "en": "listen together",
+      "de": "gemeinsam hören",
+      "note": "Listening together on a set number of phones the tour includes (entitlement texts keep the exact number: \"2 phones included\" / \"2 Handys inklusive\"). Never \"the whole group\" or \"unlimited\".",
+      "avoid": {
+        "en": [
+          "Companion listening",
+          "companion listening"
+        ],
+        "de": [
+          "Begleitfunktion"
+        ]
+      },
+      "deviation": "The entitlement fact keeps \"{n} phones included\" / \"{n} Handys inklusive\": it states the exact number a purchase covers, which a softer phrase would lose."
+    },
+    {
+      "concept": "Conversational questions",
+      "en": "Ask your guide",
+      "de": "Frag deinen Guide",
+      "note": "The one name for asking questions about the place in front of you.",
+      "avoid": {
+        "en": [
+          "Ask the city",
+          "Ask the guide"
+        ],
+        "de": [
+          "Frag die Stadt",
+          "Frag den Guide"
+        ]
+      }
+    },
+    {
+      "concept": "Free preview",
+      "en": "free preview",
+      "de": "kostenlose Vorschau",
+      "note": "The first stops of a paid tour, free. Not a free tour (\"The whole tour is free\" / \"Die ganze Tour ist kostenlos\")."
+    },
+    {
+      "concept": "Recorded sample",
+      "en": "audio sample",
+      "de": "Hörprobe",
+      "note": "Recorded narration (from the tour or representative), labelled which."
+    },
+    {
+      "concept": "Device-voice demo",
+      "en": "audio demo",
+      "de": "Audio-Demo",
+      "note": "The browser reads sample text with the device voice in the page language; always with its disclaimer."
+    },
+    {
+      "concept": "Download CTA",
+      "en": "Get the app",
+      "de": "App herunterladen",
+      "avoid": {
+        "en": [
+          "Download the app"
+        ]
+      }
+    },
+    {
+      "concept": "Available",
+      "en": "Available now",
+      "de": "Jetzt verfügbar"
+    },
+    {
+      "concept": "Coming soon",
+      "en": "Coming soon",
+      "de": "Demnächst verfügbar",
+      "note": "Count texts: \"[n] coming soon\" / \"[n] demnächst verfügbar\".",
+      "deviation": "Inside a sentence the German may use \"demnächst\" alone where \"verfügbar\" would repeat (\"Weitere Städte: demnächst\")."
+    },
+    {
+      "concept": "Temporarily unavailable",
+      "en": "Temporarily unavailable",
+      "de": "Vorübergehend nicht verfügbar"
+    },
+    {
+      "concept": "Unconfirmed",
+      "en": "Not yet confirmed",
+      "de": "Noch nicht bestätigt",
+      "note": "With \"Planned for …\" / \"Geplant für …\" for a provisional feature."
+    },
+    {
+      "concept": "Website language",
+      "en": "language (of the website)",
+      "de": "Sprache (der Website)",
+      "note": "The switch changes the interface only. Narration languages are a property of each tour (\"Narration language\" filter / \"Sprache der Erzählung\")."
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "_doc": "Task 11: page copy of the static templates under stable semantic keys (same format as ui.json). Edit the English and German texts here; templates refer to them as [[hg:t:KEY]] (text) or [[hg:a:KEY]] (attribute).",
+  "page.contact.meta.contact_hermit_guide": {
+    "en": "Contact — Hermit Guide",
+    "de": "Kontakt — Hermit Guide"
+  },
+  "page.contact.get_touch": {
+    "en": "Get in touch.",
+    "de": "Schreib uns."
+  },
+  "page.contact.four_kinds_question_pick_yours": {
+    "en": "Four kinds of question. Pick yours: some are answered faster on another page, everything else goes through the form below.",
+    "de": "Vier Arten von Fragen. Wähle deine: Manche beantwortet eine andere Seite schneller, alles andere geht über das Formular unten."
+  },
+  "page.contact.customer_help": {
+    "en": "Customer help",
+    "de": "Hilfe für Kundinnen und Kunden"
+  },
+  "page.contact.questions_about_app_tour_purchase": {
+    "en": "Questions about the app, a tour or a purchase. Most answers are in Help; if yours is not, use the form below.",
+    "de": "Fragen zur App, zu einer Tour oder einem Kauf. Die meisten Antworten stehen in der Hilfe; wenn deine fehlt, nutz das Formular unten."
+  },
+  "page.contact.descriptions_logos_artwork_press_page": {
+    "en": "Descriptions, logos and artwork are on the press page. For anything else, choose “Press” in the form below.",
+    "de": "Beschreibungen, Logos und Illustrationen findest du auf der Presseseite. Für alles andere wähle „Presse“ im Formular unten."
+  },
+  "page.contact.press_page": {
+    "en": "Press page",
+    "de": "Zur Presseseite"
+  },
+  "page.contact.partnerships": {
+    "en": "Partnerships",
+    "de": "Partnerschaften"
+  },
+  "page.contact.hotels_hostels_apartments_tourism_businesses": {
+    "en": "Hotels, hostels, apartments and tourism businesses: the partner page has its own form.",
+    "de": "Hotels, Hostels, Ferienwohnungen und Tourismusbetriebe: Die Partnerseite hat ein eigenes Formular."
+  },
+  "page.contact.general_questions": {
+    "en": "General questions",
+    "de": "Allgemeine Fragen"
+  },
+  "page.contact.anything_else_write_us_form": {
+    "en": "Anything else: write to us with the form below.",
+    "de": "Alles andere: Schreib uns mit dem Formular unten."
+  },
+  "page.contact.send_us_message": {
+    "en": "Send us a message.",
+    "de": "Schick uns eine Nachricht."
+  },
+  "page.contact.topic": {
+    "en": "Topic",
+    "de": "Thema"
+  },
+  "page.contact.help_app_tour": {
+    "en": "Help with the app or a tour",
+    "de": "Hilfe zur App oder zu einer Tour"
+  },
+  "page.contact.purchase_refund": {
+    "en": "A purchase or refund",
+    "de": "Ein Kauf oder eine Rückerstattung"
+  },
+  "page.contact.message": {
+    "en": "Message",
+    "de": "Nachricht"
+  },
+  "page.contact.send_message": {
+    "en": "Send message",
+    "de": "Nachricht senden"
+  },
+  "page.contact.based_vienna_austria": {
+    "en": "Based in Vienna, Austria",
+    "de": "Mit Sitz in Wien, Österreich"
+  },
+  "page.contact.company_details_imprint": {
+    "en": "The company details are in the imprint.",
+    "de": "Die Firmenangaben stehen im Impressum."
+  },
+  "page.contact.a11y.topics": {
+    "en": "Topics",
+    "de": "Themen"
+  },
+  "page.contact.a11y.contact_form": {
+    "en": "Contact form",
+    "de": "Kontaktformular"
+  },
+  "page.contact.meta.contact_hermit_guide_help_app": {
+    "en": "Contact Hermit Guide: help with the app, press, partnerships and everything else.",
+    "de": "Kontakt zu Hermit Guide: Hilfe zur App, Presse, Partnerschaften und alles andere."
+  }
+}

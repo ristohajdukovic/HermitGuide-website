@@ -1,0 +1,103 @@
+{
+  "_doc": "Task 11: page copy of the static templates under stable semantic keys (same format as ui.json). Edit the English and German texts here; templates refer to them as [[hg:t:KEY]] (text) or [[hg:a:KEY]] (attribute).",
+  "page.about.meta.about_us_hermit_guide": {
+    "en": "About us — Hermit Guide",
+    "de": "Über uns — Hermit Guide"
+  },
+  "page.about.wanted_different_way_explore": {
+    "en": "We wanted a different way to explore.",
+    "de": "Wir wollten anders entdecken."
+  },
+  "page.about.hermit_guide_grew_from_simple": {
+    "en": "Hermit Guide grew from a simple idea: a guide should follow your curiosity, not the other way around.",
+    "de": "Hermit Guide ist aus einer einfachen Idee entstanden: Ein Guide sollte deiner Neugier folgen, nicht umgekehrt."
+  },
+  "page.about.what_make": {
+    "en": "What we make",
+    "de": "Was wir machen"
+  },
+  "page.about.stories_where_they_happened": {
+    "en": "Stories where they happened.",
+    "de": "Geschichten dort, wo sie passiert sind."
+  },
+  "page.about.hermit_guide_self_guided_walking": {
+    "en": "Hermit Guide is a self-guided audio walking tour app from Vienna. You walk on your own, at your own pace, and the stories come to you: at the landmarks and on the streets in between.",
+    "de": "Hermit Guide ist eine App für selbstgeführte Audio-Spaziergänge aus Wien. Du gehst allein, in deinem eigenen Tempo, und die Geschichten kommen zu dir: an den Sehenswürdigkeiten und in den Straßen dazwischen."
+  },
+  "page.about.how_tell_them": {
+    "en": "How we tell them",
+    "de": "Wie wir sie erzählen"
+  },
+  "page.about.like_friend_who_lives_there": {
+    "en": "Like a friend who lives there.",
+    "de": "Wie eine Freundin, die dort lebt."
+  },
+  "page.about.write_what_friend_who_knows": {
+    "en": "We write what a friend who knows the city would point out: forgotten characters, local legends and odd details, told as stories rather than directions.",
+    "de": "Wir schreiben, was dir eine Freundin zeigen würde, die die Stadt kennt: vergessene Figuren, lokale Legenden und seltsame Details, erzählt als Geschichten statt als Wegbeschreibung."
+  },
+  "page.about.what_believe": {
+    "en": "What we believe",
+    "de": "Woran wir glauben"
+  },
+  "page.about.four_ideas_behind_every_tour": {
+    "en": "Four ideas behind every tour we write.",
+    "de": "Vier Gedanken hinter jeder Tour, die wir schreiben."
+  },
+  "page.about.stories_not_directions": {
+    "en": "Stories, not directions",
+    "de": "Geschichten statt Wegbeschreibungen"
+  },
+  "page.about.walk_between_sights_where_city": {
+    "en": "The walk between the sights is where a city gets interesting. That is where we tell it.",
+    "de": "Zwischen den Sehenswürdigkeiten wird eine Stadt erst richtig spannend. Genau dort erzählen wir."
+  },
+  "page.about.local_point_view": {
+    "en": "A local point of view",
+    "de": "Der Blick von Einheimischen"
+  },
+  "page.about.details_characters_jokes_locals_share": {
+    "en": "The details, characters and jokes locals share, rather than the guidebook version.",
+    "de": "Die Details, Figuren und Witze, die Einheimische erzählen, statt der Reiseführer-Version."
+  },
+  "page.about.true_stories_legends_as_legends": {
+    "en": "True stories, legends as legends",
+    "de": "Wahre Geschichten, Legenden als Legenden"
+  },
+  "page.about.check_what_tell_when_legend": {
+    "en": "We check what we tell. When it is a legend, we say so.",
+    "de": "Wir prüfen, was wir erzählen. Ist es eine Legende, sagen wir das auch."
+  },
+  "page.about.curiosity_sets_pace": {
+    "en": "Your curiosity sets the pace",
+    "de": "Deine Neugier gibt das Tempo vor"
+  },
+  "page.about.start_when_ready_pause_when": {
+    "en": "Start when you are ready, pause when something catches your eye, carry on when you like.",
+    "de": "Starte, wann du bereit bist, halte an, wenn dir etwas auffällt, und geh weiter, wann du willst."
+  },
+  "page.about.what_particular_tour_includes_such": {
+    "en": "What a particular tour includes, such as its length options or listening together, is on its tour page.",
+    "de": "Was eine bestimmte Tour enthält, etwa verschiedene Längen oder gemeinsames Hören, steht auf ihrer Tourseite."
+  },
+  "page.about.explains_rest": {
+    "en": "explains the rest.",
+    "de": "erklärt den Rest."
+  },
+  "page.about.work_us": {
+    "en": "Work with us",
+    "de": "Arbeite mit uns"
+  },
+  "page.about.hotels_tourism_boards_storytellers_journalists": {
+    "en": "Hotels, tourism boards, storytellers and journalists: we would love to hear from you.",
+    "de": "Hotels, Tourismusverbände, Erzählerinnen und Journalisten: Wir freuen uns, von euch zu hören."
+  },
+  "page.about.a11y.work_us": {
+    "en": "Work with us",
+    "de": "Arbeite mit uns"
+  },
+  "page.about.meta.why_hermit_guide_exists_self": {
+    "en": "Why Hermit Guide exists: self-guided audio walking tours from Vienna that follow your curiosity, with stories told where they happened.",
+    "de": "Warum es Hermit Guide gibt: selbstgeführte Audio-Spaziergänge aus Wien, die deiner Neugier folgen, mit Geschichten dort, wo sie passiert sind."
+  }
+}

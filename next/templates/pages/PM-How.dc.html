@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>[[hg:t:page.how.meta.how_works_hermit_guide]]</title>
+<meta name="description" content="[[hg:a:page.how.meta.how_hermit_guide_self_guided]]">
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/ce303f348c6ec68bb233f440cd07604c">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&amp;family=Caveat:wght@500..700&amp;family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&amp;display=swap">
+<style>
+body{margin:0}
+:where(a){color:inherit}
+</style>
+</helmet>
+<div class="{{pmCls}}">
+[[hg:header]]
+<main id="top" tabindex="-1" inert="{{menuOpen}}">
+<section class="hero" aria-labelledby="how-h">
+<div class="wrap hero-grid">
+<div class="hero-copy">
+[[hg:crumbs]]
+<h1 id="how-h" class="serif d1">[[hg:t:nav.how]]</h1>
+<p class="lead">[[hg:t:page.how.choose_tour_walk_where_starts]]</p>
+<div class="hero-ctas"><a class="btn btn-red" href="PM-Tours.dc.html">[[hg:t:st.final.tours]]</a></div>
+[[hg:if:demo_page]]
+<p id="demo-note" class="hero-note">[[hg:t:demo.caption]]</p>
+[[hg:endif]]
+</div>
+[[hg:if:demo_page]]
+<div class="hero-media"><div class="phone hero-ph" role="group" aria-label="[[hg:a:common.a11y.audio_demo]]" aria-describedby="demo-note">
+<div class="screen light" style="height: 748px;"><span class="notch" aria-hidden="true"></span>
+<div class="sbar" aria-hidden="true"><span>9:41</span><svg width="44" height="14" viewBox="0 0 44 14" aria-hidden="true"><rect x="0" y="9" width="3" height="5" rx="1" fill="currentColor"></rect><rect x="5" y="6" width="3" height="8" rx="1" fill="currentColor"></rect><rect x="10" y="3" width="3" height="11" rx="1" fill="currentColor"></rect><rect x="15" y="0" width="3" height="14" rx="1" fill="currentColor"></rect><rect x="23" y="2" width="20" height="10" rx="3" fill="none" stroke="currentColor" stroke-width="1.5"></rect><rect x="25" y="4" width="14" height="6" rx="1.5" fill="currentColor"></rect></svg></div>
+<div class="np">
+<div style="display: flex; justify-content: space-between; align-items: center;"><span class="mono" style="font-size: 11px;">[[hg:phone part=tour]]</span><span class="pill" style="font-size: 11px; padding: 3px 9px;">[[hg:phone part=stop_of]]</span></div>
+<div class="np-art"><div class="stamp"><div class="stamp-in"><div class="stamp-art">[[hg:phone part=art]]</div><div class="stamp-row"><span class="stamp-name">[[hg:phone part=stamp_name]]</span><span class="stamp-val">N°01</span></div><span class="stamp-iss">[[hg:phone part=stamp_iss]]</span></div></div></div>
+<div style="display: flex; flex-direction: column; gap: 2px;">
+<div style="display: flex; align-items: center; gap: 10px;"><p class="serif" style="font-size: 28px; line-height: 1;">[[hg:phone part=stop_name]]</p><sc-if value="{{playing}}" hint-placeholder-val="{{ false }}"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span></sc-if></div>
+<span class="mono" style="font-size: 10px;">[[hg:phone part=here]]</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px;">
+<div class="np-bar" role="progressbar" aria-label="[[hg:a:common.a11y.story_progress]]" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{progPct}}" aria-valuetext="{{posLabel}}"><i style="width: {{progPct}}%;"></i></div>
+<div style="display: flex; justify-content: space-between;"><span class="mono" style="font-size: 10px;">{{posLabel}}</span><span class="mono" style="font-size: 10px;">[[hg:t:common.device_voice]]</span></div>
+</div>
+<div class="np-ctrl">
+<button type="button" class="sk" aria-label="[[hg:a:common.a11y.previous_sentence]]" onClick="{{back}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 18l-6-6 6-6M19 18l-6-6 6-6"></path></svg></button>
+<button type="button" class="pl" aria-label="{{playLabel}}" onClick="{{togglePlay}}"><sc-if value="{{playing}}" hint-placeholder-val="{{ false }}"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"></rect><rect x="14" y="5" width="4" height="14" rx="1"></rect></svg></sc-if><sc-if value="{{paused}}" hint-placeholder-val="{{ true }}"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"></path></svg></sc-if></button>
+<button type="button" class="sk" aria-label="[[hg:a:common.a11y.next_sentence]]" onClick="{{fwd}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 6l6 6-6 6M5 6l6 6-6 6"></path></svg></button>
+</div>
+<p class="np-cap">{{caption}}</p><p class="sr" role="status">{{demoStatus}}</p>
+[[hg:if:demo_qa]]
+<p class="np-ask-cap">[[hg:t:common.app_can_ask_about_this]]</p>
+[[hg:endif]]
+</div>
+</div></div></div>
+[[hg:endif]]
+</div>
+</section>
+
+<section id="steps" class="sec band" aria-labelledby="steps-h">
+<div class="wrap">
+<div class="sbs-head"><span class="mono">[[hg:t:page.how.walk_six_steps]]</span><h2 id="steps-h" class="serif d2">[[hg:t:page.how.from_choosing_tour_last_story]]</h2></div>
+<ol class="hw-steps hw-steps6"><li><span class="mono hw-n">[[hg:t:common.step_01]]</span><svg class="stico" viewBox="0 0 100 100" aria-hidden="true" style="--tilt:-5deg"><path d="M31 6h38l25 25v38L69 94H31L6 69V31z" fill="none" stroke="#2C6E60" stroke-width="3.2"></path><path d="M34 14h32l20 20v32L66 86H34L14 66V34z" fill="none" stroke="#2C6E60" stroke-width="1.4"></path><g fill="none" stroke="#2C6E60" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="64" r="5"></circle><circle cx="68" cy="36" r="5"></circle><path d="M36 60c10-4 6-14 14-16s8-6 14-6" stroke-dasharray="3 5"></path></g></svg><h3>[[hg:t:page.how.choose_tour]]</h3><p>[[hg:t:page.how.browse_tours_by_city_theme]]</p></li><li><span class="mono hw-n">[[hg:t:common.step_02]]</span><svg class="stico" viewBox="0 0 100 100" aria-hidden="true" style="--tilt:-6deg"><path d="M31 6h38l25 25v38L69 94H31L6 69V31z" fill="none" stroke="#2C6E60" stroke-width="3.2"></path><path d="M34 14h32l20 20v32L66 86H34L14 66V34z" fill="none" stroke="#2C6E60" stroke-width="1.4"></path><g fill="none" stroke="#2C6E60" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"><path d="M40 60V48a10 10 0 0 1 20 0v4a8 8 0 0 1-8 8h-2v8"></path></g></svg><h3>[[hg:t:page.how.try_first]]</h3><p>[[hg:t:how.j.try]]</p></li><li><span class="mono hw-n">[[hg:t:common.step_03]]</span><svg class="stico" viewBox="0 0 100 100" aria-hidden="true" style="--tilt:-6deg"><circle cx="50" cy="50" r="45" fill="none" stroke="#B0331E" stroke-width="3.2"></circle><circle cx="50" cy="50" r="37" fill="none" stroke="#B0331E" stroke-width="1.4"></circle><g fill="none" stroke="#B0331E" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"><path d="M50 28v30"></path><path d="M38 47l12 12 12-12"></path><path d="M32 70h36"></path></g></svg><h3>[[hg:t:page.how.get_app]]</h3><p>[[hg:t:page.how.buy_tour_hermit_guide_app]]</p></li><li><span class="mono hw-n">[[hg:t:common.step_04]]</span><svg class="stico" viewBox="0 0 100 100" aria-hidden="true" style="--tilt:5deg"><path d="M31 6h38l25 25v38L69 94H31L6 69V31z" fill="none" stroke="#2C6E60" stroke-width="3.2"></path><path d="M34 14h32l20 20v32L66 86H34L14 66V34z" fill="none" stroke="#2C6E60" stroke-width="1.4"></path><g fill="none" stroke="#2C6E60" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="54" cy="28" r="5"></circle><path d="M52 38l-6 16 8 8 2 12"></path><path d="M46 54l-6 18"></path><path d="M50 42l10 6"></path></g></svg><h3>[[hg:t:page.how.walk_start]]</h3><p>[[hg:t:page.how.tour_page_shows_where_walk]]</p></li><li><span class="mono hw-n">[[hg:t:page.how.step_05]]</span><svg class="stico" viewBox="0 0 100 100" aria-hidden="true" style="--tilt:-3deg"><rect x="5" y="13" width="90" height="74" rx="10" fill="none" stroke="#8A5D0C" stroke-width="3.2"></rect><rect x="13" y="21" width="74" height="58" rx="5" fill="none" stroke="#8A5D0C" stroke-width="1.4" stroke-dasharray="4 3"></rect><g fill="none" stroke="#8A5D0C" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"><rect x="38" y="28" width="24" height="40" rx="4"></rect><path d="M30 52c0 14 8 20 20 20s20-6 20-20"></path></g></svg><h3>[[hg:t:page.how.listen_as_walk]]</h3><p>[[hg:t:page.how.hermit_guide_built_around_location]]</p></li><li><span class="mono hw-n">[[hg:t:page.how.step_06]]</span><svg class="stico" viewBox="0 0 100 100" aria-hidden="true" style="--tilt:6deg"><ellipse cx="50" cy="50" rx="46" ry="38" fill="none" stroke="#33458A" stroke-width="3.2"></ellipse><ellipse cx="50" cy="50" rx="38" ry="30" fill="none" stroke="#33458A" stroke-width="1.4"></ellipse><g fill="none" stroke="#33458A" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"><path d="M34 40h32M34 50h22M34 60h28"></path><circle cx="66" cy="60" r="4"></circle></g></svg><h3>[[hg:t:page.how.take_time]]</h3><p>[[hg:t:page.how.stop_coffee_photo_whenever_like]]</p></li></ol>
+</div>
+</section>
+
+<section id="why-it-works" class="sec" aria-labelledby="feat-h">
+<div class="wrap">
+<div class="sbs-head"><span class="mono">[[hg:t:page.how.every_walk]]</span><h2 id="feat-h" class="serif d2">[[hg:t:page.how.what_app_does]]</h2><p class="lead">[[hg:t:page.how.how_every_hermit_guide_walk]]</p></div>
+<ul class="hw-grid hw-grid3"><li class="hw-card"><svg class="stico" viewBox="0 0 100 100" aria-hidden="true" style="--tilt:4deg"><circle cx="50" cy="50" r="45" fill="none" stroke="#B0331E" stroke-width="3.2"></circle><circle cx="50" cy="50" r="37" fill="none" stroke="#B0331E" stroke-width="1.4"></circle><g fill="none" stroke="#B0331E" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"><path d="M50 74s-16-16-16-28a16 16 0 0 1 32 0c0 12-16 28-16 28z"></path><circle cx="50" cy="46" r="5"></circle></g></svg><h3>[[hg:t:page.how.stories_where_they_happened]]</h3><p>[[hg:t:page.how.gps_audio_walking_tour_each]]</p></li><li class="hw-card"><svg class="stico" viewBox="0 0 100 100" aria-hidden="true" style="--tilt:-5deg"><path d="M31 6h38l25 25v38L69 94H31L6 69V31z" fill="none" stroke="#2C6E60" stroke-width="3.2"></path><path d="M34 14h32l20 20v32L66 86H34L14 66V34z" fill="none" stroke="#2C6E60" stroke-width="1.4"></path><g fill="none" stroke="#2C6E60" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="64" r="5"></circle><circle cx="68" cy="36" r="5"></circle><path d="M36 60c10-4 6-14 14-16s8-6 14-6" stroke-dasharray="3 5"></path></g></svg><h3>[[hg:t:dest.stories.between]]</h3><p>[[hg:t:page.how.walk_between_landmarks_part_tour]]</p></li><li class="hw-card"><svg class="stico" viewBox="0 0 100 100" aria-hidden="true" style="--tilt:-4deg"><ellipse cx="50" cy="50" rx="46" ry="38" fill="none" stroke="#33458A" stroke-width="3.2"></ellipse><ellipse cx="50" cy="50" rx="38" ry="30" fill="none" stroke="#33458A" stroke-width="1.4"></ellipse><g fill="none" stroke="#33458A" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="50" cy="52" r="20"></circle><path d="M50 40v12l8 6"></path><path d="M45 26h10"></path></g></svg><h3>[[hg:t:page.how.no_group_no_booked_time]]</h3><p>[[hg:t:page.how.start_when_ready_walk_at]]</p></li></ul>
+</div>
+</section>
+
+<section id="per-tour" class="sec band" aria-labelledby="pt-h">
+<div class="wrap">
+<div class="sbs-head"><span class="mono">[[hg:t:page.how.depends_tour]]</span><h2 id="pt-h" class="serif d2">[[hg:t:page.how.what_each_tour_includes]]</h2><p class="lead">[[hg:t:page.how.not_every_tour_has_every]]</p></div>
+<ul class="hw-grid hw-feats">[[hg:info:tour_features]]</ul>
+</div>
+</section>
+
+<section id="listen" class="sec" aria-labelledby="listen-h">
+<div class="wrap">
+<div class="sbs-head"><span class="mono">[[hg:t:page.how.hear]]</span><h2 id="listen-h" class="serif d2">[[hg:t:page.how.listen_before_go]]</h2><p class="lead">[[hg:samples_lead tour=@demo]]</p></div>
+<ul class="hw-samples">[[hg:samples tour=@demo]]</ul>
+</div>
+</section>
+
+<section id="tips" class="sec band" aria-labelledby="tips-h">
+<div class="wrap">
+<div class="sbs-head"><span class="mono">[[hg:t:tp.pr.h]]</span><h2 id="tips-h" class="serif d2">[[hg:t:page.how.four_things_check]]</h2></div>
+<ul class="hw-tips"><li><svg class="stico" viewBox="0 0 100 100" aria-hidden="true" style="--tilt:-4deg"><circle cx="50" cy="50" r="45" fill="none" stroke="#B0331E" stroke-width="3.2"></circle><circle cx="50" cy="50" r="37" fill="none" stroke="#B0331E" stroke-width="1.4"></circle><g fill="none" stroke="#B0331E" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"><path d="M28 44a32 32 0 0 1 44 0M35 52a22 22 0 0 1 30 0M42 60a12 12 0 0 1 16 0"></path><circle cx="50" cy="67" r="1.5"></circle></g></svg><h3>[[hg:t:page.how.prepare_wifi]]</h3><p>[[hg:t:page.how.open_tour_hotel_home_wifi]]</p></li><li><svg class="stico" viewBox="0 0 100 100" aria-hidden="true" style="--tilt:4deg"><rect x="5" y="13" width="90" height="74" rx="10" fill="none" stroke="#8A5D0C" stroke-width="3.2"></rect><rect x="13" y="21" width="74" height="58" rx="5" fill="none" stroke="#8A5D0C" stroke-width="1.4" stroke-dasharray="4 3"></rect><g fill="none" stroke="#8A5D0C" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"><rect x="28" y="38" width="40" height="24" rx="4"></rect><path d="M72 46v8"></path><path d="M34 44v12M42 44v12M50 44v12"></path></g></svg><h3>[[hg:t:page.how.charge_phone]]</h3><p>[[hg:t:page.how.gps_audio_long_walk_use]]</p></li><li><svg class="stico" viewBox="0 0 100 100" aria-hidden="true" style="--tilt:-6deg"><path d="M31 6h38l25 25v38L69 94H31L6 69V31z" fill="none" stroke="#2C6E60" stroke-width="3.2"></path><path d="M34 14h32l20 20v32L66 86H34L14 66V34z" fill="none" stroke="#2C6E60" stroke-width="1.4"></path><g fill="none" stroke="#2C6E60" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"><path d="M40 60V48a10 10 0 0 1 20 0v4a8 8 0 0 1-8 8h-2v8"></path></g></svg><h3>[[hg:t:page.how.bring_headphones]]</h3><p>[[hg:t:page.how.one_earbud_enough_hear_story]]</p></li><li><svg class="stico" viewBox="0 0 100 100" aria-hidden="true" style="--tilt:5deg"><ellipse cx="50" cy="50" rx="46" ry="38" fill="none" stroke="#33458A" stroke-width="3.2"></ellipse><ellipse cx="50" cy="50" rx="38" ry="30" fill="none" stroke="#33458A" stroke-width="1.4"></ellipse><g fill="none" stroke="#33458A" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"><path d="M50 74s-16-16-16-28a16 16 0 0 1 32 0c0 12-16 28-16 28z"></path><path d="M44 46h12"></path></g></svg><h3>[[hg:t:page.how.keep_location]]</h3><p>[[hg:t:page.how.hermit_guide_built_around_where]]</p></li></ul>
+</div>
+</section>
+
+<section id="faq" class="sec" aria-labelledby="hfaq-h">
+<div class="wrap two faq-two">
+<div class="faq-side"><span class="mono">FAQ</span><h2 id="hfaq-h" class="serif d2">[[hg:t:page.how.using_app]]</h2><p class="lead">[[hg:t:page.how.short_answers_questions_hear_most]]</p><a class="btn btn-line faq-all" href="PM-FAQ.dc.html">[[hg:t:common.see_all_questions]]</a></div>
+<div class="faq"><details open><summary><span class="qn">[[hg:t:faq.number num=1]]</span><span class="qt">[[hg:t:page.how.do_i_need_mobile_data]]</span><span class="pm-i" aria-hidden="true"></span></summary><p>[[hg:t:page.how.what_works_without_connection_depends]]</p></details><details><summary><span class="qn">[[hg:t:faq.number num=2]]</span><span class="qt">[[hg:t:page.how.how_does_app_know_where]]</span><span class="pm-i" aria-hidden="true"></span></summary><p>[[hg:t:page.how.uses_phones_location_tours_designed]]</p></details><details><summary><span class="qn">[[hg:t:faq.number num=3]]</span><span class="qt">[[hg:t:page.how.what_if_i_leave_route]]</span><span class="pm-i" aria-hidden="true"></span></summary><p>[[hg:t:page.how.wander_off_as_like_there]]</p></details></div>
+</div>
+</section>
+
+<section class="hw-help" aria-labelledby="help-h">
+<div class="wrap"><div class="hw-help-in">
+<h2 id="help-h" class="hw-help-h">[[hg:t:page.how.trouble_app]]</h2>
+<p>[[hg:t:page.how.most_answers_help_if_yours]]</p>
+<a class="btn btn-line" href="PM-FAQ.dc.html#faq">[[hg:t:common.go_help]]</a><a class="btn btn-line" href="PM-Contact.dc.html#form">[[hg:t:common.contact_us]]</a>
+</div></div>
+</section>
+
+<section id="get-app" class="getapp" aria-labelledby="dl-h">
+<div class="wrap getapp-in">
+<span class="getapp-icon"><img src="/_blob/772d5becbd8ed4de3e480e780a5aaabc" alt=""></span>
+<h2 id="dl-h" class="serif getapp-h">[[hg:t:common.download_hermit_guide_app]]</h2>
+<div class="getapp-btns"><a class="sbadge" href="#app-store"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"></rect><path d="M10.5 18.5h3"></path></svg><span><small>[[hg:t:common.download]]</small><b>App Store</b></span></a><a class="sbadge" href="#google-play"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 3v18l14.5-9z"></path></svg><span><small>[[hg:t:common.get]]</small><b>Google Play</b></span></a></div>
+</div>
+</section>
+</main>
+[[hg:footer]]
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"askPlanned": {"editor": "boolean", "default": false, "section": "Content"}, "showReviews": {"editor": "boolean", "default": false, "section": "Content"}, "oneFont": {"editor": "boolean", "default": false, "section": "Typography"}, "$preview": {"width": 1440, "height": 5200}}'>
+[[hg:js:demo]]
+[[hg:js:component name=demo-player/demo-player.js]]
+[[hg:js:nav]]
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    HG_NAV.init(this);
+    this.state = { menuOpen: false };
+    HG_DEMO.init(this);
+  }
+  renderVals() {
+    const s = this.state;
+    return {
+      ...HG_NAV.vals(this),
+      ...HG_DEMO.vals(this, { play: [[hg:js:text:phone.play]], end: [[hg:js:text:phone.caption_end]], fail: HG_RT.t('demo.fail_how') }),
+      askPlanned: !!this.props.askPlanned, pmCls: this.props.oneFont ? 'pm one-font' : 'pm',
+      showReviews: !!this.props.showReviews
+    };
+  }
+}
+</script>
+</body>
+</html>

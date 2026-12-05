@@ -1,0 +1,299 @@
+{
+  "_doc": "Task 11: page copy of the static templates under stable semantic keys (same format as ui.json). Edit the English and German texts here; templates refer to them as [[hg:t:KEY]] (text) or [[hg:a:KEY]] (attribute).",
+  "page.privacy.meta.privacy_policy_hermit_guide": {
+    "en": "Privacy policy — Hermit Guide",
+    "de": "Datenschutzerklärung — Hermit Guide"
+  },
+  "page.privacy.how_handle_data_app_this": {
+    "en": "How we handle your data in the app and on this website.",
+    "de": "Wie wir mit deinen Daten in der App und auf dieser Website umgehen."
+  },
+  "page.privacy.who_responsible": {
+    "en": "Who is responsible",
+    "de": "Wer verantwortlich ist"
+  },
+  "page.privacy.what_collect_why": {
+    "en": "What we collect and why",
+    "de": "Was wir erheben und warum"
+  },
+  "page.privacy.who_share": {
+    "en": "Who we share it with",
+    "de": "An wen wir Daten weitergeben"
+  },
+  "page.privacy.transfers_outside_eu": {
+    "en": "Transfers outside the EU",
+    "de": "Übermittlungen außerhalb der EU"
+  },
+  "page.privacy.rights": {
+    "en": "Your rights",
+    "de": "Deine Rechte"
+  },
+  "page.privacy.delete_data": {
+    "en": "Delete your data",
+    "de": "Deine Daten löschen"
+  },
+  "page.privacy.children": {
+    "en": "Children",
+    "de": "Kinder"
+  },
+  "page.privacy.changes_this_policy": {
+    "en": "Changes to this policy",
+    "de": "Änderungen dieser Erklärung"
+  },
+  "page.privacy.vienna_austria_responsible_data_hermit": {
+    "en": ", Vienna, Austria, is responsible for your data in the Hermit Guide app and on this website.",
+    "de": ", Wien, Österreich, ist verantwortlich für deine Daten in der Hermit Guide App und auf dieser Website."
+  },
+  "page.privacy.privacy_questions": {
+    "en": "Privacy questions:",
+    "de": "Fragen zum Datenschutz:"
+  },
+  "page.privacy.privacy_email": {
+    "en": "[privacy email]",
+    "de": "[Datenschutz-E-Mail]"
+  },
+  "page.privacy.collect_only_what_need_run": {
+    "en": "We collect only what we need to run your walk.",
+    "de": "Wir erheben nur, was wir für deinen Spaziergang brauchen."
+  },
+  "page.privacy.data": {
+    "en": "Data",
+    "de": "Daten"
+  },
+  "page.privacy.why": {
+    "en": "Why",
+    "de": "Warum"
+  },
+  "page.privacy.legal_basis": {
+    "en": "Legal basis",
+    "de": "Rechtsgrundlage"
+  },
+  "page.privacy.kept": {
+    "en": "Kept for",
+    "de": "Speicherdauer"
+  },
+  "page.privacy.location_app": {
+    "en": "Your location, in the app",
+    "de": "Dein Standort, in der App"
+  },
+  "page.privacy.start_each_story_when_reach": {
+    "en": "To start each story when you reach the place",
+    "de": "Um jede Geschichte zu starten, sobald du am Ort bist"
+  },
+  "page.privacy.consent_art_6_1_gdpr": {
+    "en": "Your consent (Art. 6(1)(a) GDPR). Turn it off any time in your phone’s settings.",
+    "de": "Deine Einwilligung (Art. 6 Abs. 1 lit. a DSGVO). Jederzeit in den Einstellungen deines Handys abschaltbar."
+  },
+  "page.privacy.only_phone_confirm": {
+    "en": "[Only on your phone? Confirm]",
+    "de": "[Nur auf deinem Handy? Bestätigen]"
+  },
+  "page.privacy.purchases": {
+    "en": "Your purchases",
+    "de": "Deine Käufe"
+  },
+  "page.privacy.unlock_tours_bought": {
+    "en": "To unlock the tours you bought",
+    "de": "Um die gekauften Touren freizuschalten"
+  },
+  "page.privacy.contract_art_6_1_b": {
+    "en": "Contract (Art. 6(1)(b) GDPR)",
+    "de": "Vertrag (Art. 6 Abs. 1 lit. b DSGVO)"
+  },
+  "page.privacy.period": {
+    "en": "[Period]",
+    "de": "[Zeitraum]"
+  },
+  "page.privacy.questions_ask_guide": {
+    "en": "Questions you ask your guide",
+    "de": "Fragen an deinen Guide"
+  },
+  "page.privacy.answer_them": {
+    "en": "To answer them",
+    "de": "Um sie zu beantworten"
+  },
+  "page.privacy.messages_us_whatsapp_email_forms": {
+    "en": "Messages to us (WhatsApp, email, forms)",
+    "de": "Nachrichten an uns (WhatsApp, E-Mail, Formulare)"
+  },
+  "page.privacy.reply": {
+    "en": "To reply to you",
+    "de": "Um dir zu antworten"
+  },
+  "page.privacy.contract_legitimate_interest_art_6": {
+    "en": "Contract or legitimate interest (Art. 6(1)(b), (f) GDPR)",
+    "de": "Vertrag oder berechtigtes Interesse (Art. 6 Abs. 1 lit. b, f DSGVO)"
+  },
+  "page.privacy.app_diagnostics": {
+    "en": "App diagnostics",
+    "de": "App-Diagnose"
+  },
+  "page.privacy.find_fix_crashes": {
+    "en": "To find and fix crashes",
+    "de": "Um Abstürze zu finden und zu beheben"
+  },
+  "page.privacy.legitimate_interest_art_6_1": {
+    "en": "Legitimate interest (Art. 6(1)(f) GDPR)",
+    "de": "Berechtigtes Interesse (Art. 6 Abs. 1 lit. f DSGVO)"
+  },
+  "page.privacy.website_statistics": {
+    "en": "Website statistics",
+    "de": "Website-Statistik"
+  },
+  "page.privacy.see_which_pages_help_visitors": {
+    "en": "To see which pages help visitors",
+    "de": "Um zu sehen, welche Seiten Besuchern helfen"
+  },
+  "page.privacy.consent_art_6_1_gdpr_2": {
+    "en": "Your consent (Art. 6(1)(a) GDPR)",
+    "de": "Deine Einwilligung (Art. 6 Abs. 1 lit. a DSGVO)"
+  },
+  "page.privacy.period_none_used": {
+    "en": "[Period, or “none used”]",
+    "de": "[Zeitraum, oder „nicht verwendet“]"
+  },
+  "page.privacy.payments_handled_by_apple_google": {
+    "en": "Payments are handled by Apple or Google. We never see your card details.",
+    "de": "Zahlungen wickeln Apple oder Google ab. Deine Kartendaten sehen wir nie."
+  },
+  "page.privacy.only_providers_who_help_us": {
+    "en": "Only with providers who help us run Hermit Guide, and only what they need:",
+    "de": "Nur mit Dienstleistern, die uns beim Betrieb von Hermit Guide helfen, und nur das, was sie brauchen:"
+  },
+  "page.privacy.apple_google_app_downloads_payments": {
+    "en": "Apple and Google, for app downloads and payments",
+    "de": "Apple und Google, für App-Downloads und Zahlungen"
+  },
+  "page.privacy.hosting_provider": {
+    "en": "[Hosting provider]",
+    "de": "[Hosting-Anbieter]"
+  },
+  "page.privacy.servers_this_website": {
+    "en": ", for our servers and this website",
+    "de": ", für unsere Server und diese Website"
+  },
+  "page.privacy.provider_ask_guide": {
+    "en": "[Provider for Ask your guide]",
+    "de": "[Anbieter für „Frag deinen Guide“]"
+  },
+  "page.privacy.answer_questions": {
+    "en": ", to answer your questions",
+    "de": ", um deine Fragen zu beantworten"
+  },
+  "page.privacy.crash_reporting_analytics_tool": {
+    "en": "[Crash reporting / analytics tool]",
+    "de": "[Tool für Absturzberichte / Statistik]"
+  },
+  "page.privacy.whatsapp_meta_if_message_us": {
+    "en": "WhatsApp (Meta), if you message us there",
+    "de": "WhatsApp (Meta), wenn du uns dort schreibst"
+  },
+  "page.privacy.do_not_sell_personal_data": {
+    "en": "We do not sell your personal data.",
+    "de": "Wir verkaufen deine personenbezogenen Daten nicht."
+  },
+  "page.privacy.some_providers_based_outside_eu": {
+    "en": "Some providers are based outside the EU, for example",
+    "de": "Manche Dienstleister haben ihren Sitz außerhalb der EU, zum Beispiel"
+  },
+  "page.privacy.country": {
+    "en": "[country]",
+    "de": "[Land]"
+  },
+  "page.privacy.use_them_only_gdpr_safeguards": {
+    "en": ". We use them only with GDPR safeguards, such as an adequacy decision or standard contractual clauses.",
+    "de": ". Wir nutzen sie nur mit Garantien nach der DSGVO, etwa einem Angemessenheitsbeschluss oder Standardvertragsklauseln."
+  },
+  "page.privacy.can_ask_us": {
+    "en": "You can ask us to:",
+    "de": "Du kannst von uns verlangen:"
+  },
+  "page.privacy.show_data_hold_about": {
+    "en": "show you the data we hold about you",
+    "de": "dir die Daten zu zeigen, die wir über dich haben"
+  },
+  "page.privacy.correct": {
+    "en": "correct it",
+    "de": "sie zu berichtigen"
+  },
+  "page.privacy.delete": {
+    "en": "delete it",
+    "de": "sie zu löschen"
+  },
+  "page.privacy.limit_how_use": {
+    "en": "limit how we use it",
+    "de": "ihre Nutzung einzuschränken"
+  },
+  "page.privacy.give_portable_format": {
+    "en": "give it to you in a portable format",
+    "de": "sie dir in einem übertragbaren Format zu geben"
+  },
+  "page.privacy.stop_using_where_rely_legitimate": {
+    "en": "stop using it, where we rely on legitimate interest",
+    "de": "sie nicht mehr zu nutzen, wo wir uns auf berechtigtes Interesse stützen"
+  },
+  "page.privacy.can_withdraw_consent_at_any": {
+    "en": "You can withdraw your consent at any time. Write to",
+    "de": "Du kannst deine Einwilligung jederzeit widerrufen. Schreib an"
+  },
+  "page.privacy.can_also_complain_austrian_data": {
+    "en": "You can also complain to the Austrian Data Protection Authority (Datenschutzbehörde), Barichgasse 40–42, 1030 Vienna,",
+    "de": "Du kannst dich auch bei der österreichischen Datenschutzbehörde beschweren, Barichgasse 40–42, 1030 Wien,"
+  },
+  "page.privacy.app": {
+    "en": "In the app:",
+    "de": "In der App:"
+  },
+  "page.privacy.settings_account_delete_if_app": {
+    "en": "[Settings → Account → Delete, if the app has accounts]",
+    "de": "[Einstellungen → Konto → Löschen, falls die App Konten hat]"
+  },
+  "page.privacy.email": {
+    "en": "Or email",
+    "de": "Oder per E-Mail an"
+  },
+  "page.privacy.from_address_use_us_delete": {
+    "en": "from the address you use with us. We delete your data within",
+    "de": "von der Adresse, die du bei uns verwendest. Wir löschen deine Daten innerhalb von"
+  },
+  "page.privacy.30_days": {
+    "en": "[30 days]",
+    "de": "[30 Tagen]"
+  },
+  "page.privacy.except_what_law_requires_us": {
+    "en": ", except what the law requires us to keep.",
+    "de": ", außer dem, was wir gesetzlich aufbewahren müssen."
+  },
+  "page.privacy.this_website_uses_only_cookies": {
+    "en": "This website uses only the cookies it needs to work.",
+    "de": "Diese Website verwendet nur die Cookies, die sie zum Funktionieren braucht."
+  },
+  "page.privacy.confirm_list_any_analytics_tool": {
+    "en": "[Confirm, or list any analytics tool used with your consent]",
+    "de": "[Bestätigen oder ein Statistik-Tool nennen, das mit deiner Einwilligung genutzt wird]"
+  },
+  "page.privacy.can_change_choice_at_any": {
+    "en": "You can change your choice at any time.",
+    "de": "Du kannst deine Wahl jederzeit ändern."
+  },
+  "page.privacy.cookie_settings": {
+    "en": "Cookie settings",
+    "de": "Cookie-Einstellungen"
+  },
+  "page.privacy.hermit_guide_not_aimed_at": {
+    "en": "Hermit Guide is not aimed at children under 14.",
+    "de": "Hermit Guide richtet sich nicht an Kinder unter 14 Jahren."
+  },
+  "page.privacy.confirm": {
+    "en": "[Confirm]",
+    "de": "[Bestätigen]"
+  },
+  "page.privacy.update_this_policy_when_app": {
+    "en": "We update this policy when our app or the law changes. The date at the top shows the current version.",
+    "de": "Wir aktualisieren diese Erklärung, wenn sich unsere App oder die Rechtslage ändert. Das Datum oben zeigt die aktuelle Fassung."
+  },
+  "page.privacy.meta.how_hermit_guide_handles_data": {
+    "en": "How Hermit Guide handles your data in the app and on this website, and the rights you have under the GDPR.",
+    "de": "Wie Hermit Guide mit deinen Daten in der App und auf dieser Website umgeht, und welche Rechte du nach der DSGVO hast."
+  }
+}

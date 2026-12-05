@@ -8,6 +8,7 @@ const SENT = [];
  * - a missing or failing voice ends with a message and the How it works link (noVoice);
  * - a polite status line announces play / pause / end / failure only; the caption itself is not a live region,
  *   so screen readers do not read each sentence over the device voice.
+ * Task 11: every text comes from HG_RT (content/copy/runtime.json, the page's locale); the voice language is HG_RT.speech.
  * Usage in a page component: constructor → HG_DEMO.init(this); renderVals → ...HG_DEMO.vals(this, {play: '…', end: '…'}).
  */
 const HG_DEMO = (function () {
@@ -34,9 +35,11 @@ const HG_DEMO = (function () {
     const text = SENT.slice(idx).join(' ');
     const base = STARTS[idx];
     const u = new SpeechSynthesisUtterance(text);
-    u.lang = 'de-AT'; u.rate = 0.96; u.pitch = 0.95;
+    u.lang = HG_RT.speech; u.rate = 0.96; u.pitch = 0.95;
     const voices = synth.getVoices() || [];
-    const v = voices.find((x) => /^de/i.test(x.lang) && /natural|google|daniel|serena|arthur/i.test(x.name)) || voices.find((x) => /^de/i.test(x.lang)) || voices.find((x) => /^de/i.test(x.lang));
+    // Task 11: the voice of the page language (locales.json "speech"): exact tag first, then any voice of that language
+    const tag = HG_RT.speech.toLowerCase(), primary = tag.split('-')[0];
+    const v = voices.find((x) => String(x.lang).toLowerCase().replace('_', '-') === tag && /natural|google|daniel|serena|arthur/i.test(x.name)) || voices.find((x) => String(x.lang).toLowerCase().replace('_', '-') === tag) || voices.find((x) => String(x.lang).toLowerCase().split(/[-_]/)[0] === primary);
     if (v) u.voice = v;
     u.onboundary = (e) => {
       if (c._u !== u) return;
@@ -75,17 +78,17 @@ const HG_DEMO = (function () {
       return {
         playing: s.playing,
         paused: !s.playing,
-        playLabel: s.playing ? 'Geschichte pausieren' : (s.sent >= 0 && s.prog < 1 && !s.noVoice ? 'Ab dem Anfang von Satz {i} weiterhören'.replace('{i}', String(cur + 1)) : t.play),
+        playLabel: s.playing ? HG_RT.t('demo.pause') : (s.sent >= 0 && s.prog < 1 && !s.noVoice ? HG_RT.t('demo.resume', { i: cur + 1 }) : t.play),
         togglePlay: () => { if (c.state.playing) stop(c); else speakFrom(c, HG_DEMO.from(c)); },
         // previous / next sentence: while playing they jump and keep playing; while paused they only move the place
         back: () => { const i = Math.max(0, cur - 1); if (c.state.playing) speakFrom(c, i); else c.setState({ sent: i, prog: STARTS[i] / TOTAL }); },
         fwd: () => { const i = Math.min(SENT.length - 1, cur + 1); if (c.state.playing) speakFrom(c, i); else c.setState({ sent: i, prog: STARTS[i] / TOTAL }); },
         progPct: Math.round(prog * 100),
         // where the story is: a sentence count, not a clock (the device voice sets the real length)
-        posLabel: 'Satz {i} von {n}'.replace('{i}', String(s.sent < 0 ? (prog >= 1 ? SENT.length : 1) : cur + 1)).replace('{n}', String(SENT.length)),
+        posLabel: HG_RT.t('demo.position', { i: s.sent < 0 ? (prog >= 1 ? SENT.length : 1) : cur + 1, n: SENT.length }),
         noVoice: !!s.noVoice,
-        caption: s.noVoice ? (t.fail || 'Dein Browser kann die Demo nicht vorlesen. Unter „So funktioniert’s“ siehst du, was die App kann.') : s.sent >= 0 ? SENT[s.sent] : (prog >= 1 ? t.end : 'Drück auf Play, um Station 1 zu hören.'),
-        demoStatus: s.status === 'playing' ? 'Die Demo läuft.' : s.status === 'paused' ? 'Demo pausiert. Weiter geht es am Anfang dieses Satzes.' : s.status === 'ended' ? 'Demo beendet.' : s.status === 'novoice' ? 'Dein Browser kann die Demo nicht vorlesen.' : ''
+        caption: s.noVoice ? (t.fail || HG_RT.t('demo.fail')) : s.sent >= 0 ? SENT[s.sent] : (prog >= 1 ? t.end : HG_RT.t('demo.idle')),
+        demoStatus: s.status ? HG_RT.t('demo.status.' + s.status) : ''
       };
     }
   };
@@ -222,6 +225,15 @@ const HG_TP = (function () {
   };
 })();
 /* ---- end Tour page ---- */
+const HG_RT = {
+  lang: "de", speech: "de-AT",
+  rule: (n) => n === 1 ? 'one' : 'other',
+  m: {"demo.fail": "Dein Browser kann die Demo nicht vorlesen. Unter „So funktioniert’s“ siehst du, was die App kann.", "demo.fail_how": "Dein Browser kann die Demo nicht vorlesen. Die Schritte auf dieser Seite zeigen, was die App kann.", "demo.idle": "Drück auf Play, um Station 1 zu hören.", "demo.pause": "Geschichte pausieren", "demo.position": "Satz {i} von {n}", "demo.resume": "Ab dem Anfang von Satz {i} weiterhören", "demo.status.ended": "Demo beendet.", "demo.status.novoice": "Dein Browser kann die Demo nicht vorlesen.", "demo.status.paused": "Demo pausiert. Weiter geht es am Anfang dieses Satzes.", "demo.status.playing": "Die Demo läuft."},
+  num(n) { return String(Math.trunc(Number(n) || 0)).replace(/\B(?=(\d{3})+(?!\d))/g, "."); },
+  plural(n) { return this.rule(Math.abs(Math.trunc(Number(n) || 0))); },
+  pick(forms, n) { if (typeof forms === 'string') return forms; const c = this.plural(n); if (c in forms) return forms[c]; console.error('[HG_RT] plural form ' + c + ' missing'); return forms.other || Object.values(forms)[0]; },
+  t(k, v) { const s = this.m[k]; if (s == null) { console.error('[HG_RT] missing text ' + k); return ''; } return String(typeof s === 'object' ? this.pick(s, v && v.n) : s).replace(/\{(\w+)\}/g, (m, x) => (v && x in v ? String(v[x]) : m)); }
+};
 const HG_NAV = {
   labels: {"menu": "Menü", "close": "Schließen"},
   init(c) {

@@ -10,6 +10,7 @@ from pathlib import Path
 
 from tour_page import TourPage
 from story_page import StoryPage
+from fmt import PLURAL_RULES_JS
 from info_pages import InfoPages
 
 DIRECTIVE = re.compile(r'\[\[hg:([\w.:-]+)((?:\s+[\w-]+=[^\s\]]+)*)\s*\]\]')
@@ -62,6 +63,7 @@ class Renderer(TourPage, StoryPage, InfoPages):
         if key not in self.cat.ui:
             raise KeyError(f'missing UI string {key!r} in content/ui.json')
         entry = self.cat.ui[key]
+        self.cat.__dict__.setdefault('ui_used', set()).add(key)       # Task 11: unused-key report
         if self.loc not in entry:
             raise KeyError(f'UI string {key!r} has no {self.loc} text')
         val = entry[self.loc]
@@ -88,6 +90,8 @@ class Renderer(TourPage, StoryPage, InfoPages):
         def rep(m):
             name, *filters = m.group(1).split('|')
             v = self.resolve(name, bind)
+            if name == 'n' and not filters and isinstance(v, int) and abs(v) >= 1000 and self.f.U(self.loc):
+                v = self.f.number(v, self.loc)        # Task 11: large counts with the locale's group separator
             for flt in filters:
                 if flt in ('word', 'Word'):
                     v = self.f.word(int(v), self.loc, cap=flt == 'Word')
@@ -96,7 +100,53 @@ class Renderer(TourPage, StoryPage, InfoPages):
                 elif flt == 'pad':
                     v = f'{int(v):02d}'
             return str(v)
-        return TOKEN.sub(rep, text)
+        out = TOKEN.sub(rep, text)
+        if self.f.U(self.loc):   # Task 11: a value ending in an abbreviation ("30 Min.") before the sentence's full stop
+            out = re.sub(r'(\u00a0[^\s\u00a0.]{1,4}\.)\.(?=\s|$|<)', r'\1', out)   # units follow a no-break space
+        return out
+
+    # ------------------------------------------------------------------------------------- Task 11: runtime text
+    def stamp_word(self, kind, num=None):
+        """The word on a postmark stamp ("LIVE", "STOP 01"); Task 11 sources keep it under art.stamp.*. The stamp's town
+        is the destination's own local name in every language (Wien), like a real postmark."""
+        if f'art.stamp.{kind}' not in self.cat.ui:
+            return 'LIVE' if kind == 'live' else f'STOP {num:02d}'
+        return esc(self.ui(f'art.stamp.{kind}', num=num) if num is not None else self.ui(f'art.stamp.{kind}'))
+
+    def L_cfg(self):
+        return self.cat.locales['locales'][self.loc]
+
+    def faq_no(self, i):
+        """Question number in FAQ lists ("Q.05" / "F.05"); Task 11 sources keep the pattern under faq.number."""
+        return esc(self.ui('faq.number', num=i)) if 'faq.number' in self.cat.ui else f'Q.{i:02d}'
+
+    def l10n2(self):
+        """Task 11 sources (content/copy, runtime.* strings, plural count texts for the browser)."""
+        return 'runtime.demo.pause' in self.cat.ui
+
+    def forms(self, key):
+        """The plural forms of a count text in this locale, placeholders kept for the browser ({n} or [n])."""
+        v = self.cat.ui[key][self.loc]
+        self.cat.__dict__.setdefault('ui_used', set()).add(key)
+        return v if isinstance(v, dict) else {'other': v}
+
+    def js_runtime(self):
+        """HG_RT: the page's runtime texts (content/copy/runtime.json, this locale only), the locale's plural rule and the
+        device-voice language, for every script on the page. JS never carries English literals or a two-form plural."""
+        cfg = self.cat.locales['locales'][self.loc]
+        msgs = {k[len('runtime.'):]: self.cat.ui[k][self.loc] for k in sorted(self.cat.ui) if k.startswith('runtime.')}
+        self.cat.__dict__.setdefault('ui_used', set()).update('runtime.' + k for k in msgs)
+        return ('const HG_RT = {\n'
+                f'  lang: {js(self.loc)}, speech: {js(cfg.get("speech", self.loc))},\n'
+                f'  rule: {PLURAL_RULES_JS[cfg.get("plural_rule", "one_other")]},\n'
+                f'  m: {js(msgs)},\n'
+                "  num(n) { return String(Math.trunc(Number(n) || 0)).replace(/\\B(?=(\\d{3})+(?!\\d))/g, " + js(cfg['group']) + "); },\n"
+                '  plural(n) { return this.rule(Math.abs(Math.trunc(Number(n) || 0))); },\n'
+                "  pick(forms, n) { if (typeof forms === 'string') return forms; const c = this.plural(n); "
+                "if (c in forms) return forms[c]; console.error('[HG_RT] plural form ' + c + ' missing'); return forms.other || Object.values(forms)[0]; },\n"
+                "  t(k, v) { const s = this.m[k]; if (s == null) { console.error('[HG_RT] missing text ' + k); return ''; } "
+                "return String(typeof s === 'object' ? this.pick(s, v && v.n) : s).replace(/\\{(\\w+)\\}/g, (m, x) => (v && x in v ? String(v[x]) : m)); }\n"
+                '};\n')
 
     def resolve(self, name, bind):
         if name in bind and not isinstance(bind[name], dict):
@@ -346,6 +396,8 @@ class Renderer(TourPage, StoryPage, InfoPages):
     def js_search(self):
         labels = {'popular': self.ui('search.popular'), 'one': self.ui('search.n_results', n=1).replace('1', '{n}', 1),
                   'other': self.ui('search.n_results', n=2).replace('2', '{n}', 1)}
+        if self.l10n2():
+            labels = {'popular': self.ui('search.popular'), 'results': self.forms('search.n_results')}
         return ('const HG_SEARCH = {\n'
                 f'  labels: {js(labels)},\n'
                 '  vals(c) {\n'
@@ -362,7 +414,7 @@ class Renderer(TourPage, StoryPage, InfoPages):
                 '      closePop: close,\n'
                 '      showPop: s.focus,\n'
                 "      showPopStr: s.focus ? 'true' : 'false',\n"
-                "      popLabel: t ? HG_SEARCH.labels[raw.length === 1 ? 'one' : 'other'].replace('{n}', raw.length) : HG_SEARCH.labels.popular,\n"
+                "      popLabel: t ? " + ("HG_RT.pick(HG_SEARCH.labels.results, raw.length).replace('{n}', HG_RT.num(raw.length))" if self.l10n2() else "HG_SEARCH.labels[raw.length === 1 ? 'one' : 'other'].replace('{n}', raw.length)") + " : HG_SEARCH.labels.popular,\n"
                 '      results: raw.map((r) => ({ ...r, go: close })),\n'
                 '      noResults: !!t && raw.length === 0,\n'
                 '    };\n'
@@ -427,6 +479,8 @@ class Renderer(TourPage, StoryPage, InfoPages):
     def js_search_v2(self, args):
         labels = {'popular': self.ui('search.popular'), 'one': self.ui('search.n_results', n=1).replace('1', '{n}', 1),
                   'other': self.ui('search.n_results', n=2).replace('2', '{n}', 1), 'all': self.ui('cat.search_for')}
+        if self.l10n2():
+            labels = {'popular': self.ui('search.popular'), 'results': self.forms('search.n_results'), 'all': self.ui('cat.search_for')}
         return ('const HG_SEARCH = {\n'
                 f'  labels: {js(labels)},\n'
                 f'  tours: {js(self.cat.static_link("PM-Tours"))},\n'
@@ -451,7 +505,7 @@ class Renderer(TourPage, StoryPage, InfoPages):
                 '      closePop: close,\n'
                 '      showPop: s.focus,\n'
                 "      showPopStr: s.focus ? 'true' : 'false',\n"
-                "      popLabel: t ? HG_SEARCH.labels[raw.length === 1 ? 'one' : 'other'].replace('{n}', raw.length) : HG_SEARCH.labels.popular,\n"
+                "      popLabel: t ? " + ("HG_RT.pick(HG_SEARCH.labels.results, raw.length).replace('{n}', HG_RT.num(raw.length))" if self.l10n2() else "HG_SEARCH.labels[raw.length === 1 ? 'one' : 'other'].replace('{n}', raw.length)") + " : HG_SEARCH.labels.popular,\n"
                 '      results: raw.slice(0, 8).map((r) => ({ ...r, go: close })),\n'
                 '      noResults: !!t && raw.length === 0,\n'
                 '      hasTerm: !!t, allHref: allHref, allLabel: HG_TEXT.fill(HG_SEARCH.labels.all, { q: term }),\n'
@@ -525,7 +579,7 @@ class Renderer(TourPage, StoryPage, InfoPages):
         d = t['_dest']
         art = self.stamp_art(self.art(t))
         if cancel and t['availability'] == 'available':
-            art += CANCEL.format(top=esc((d.get('local_name') or d['name']['en']).upper()), bottom='LIVE')
+            art += CANCEL.format(top=esc((d.get('local_name') or d['name']['en']).upper()), bottom=self.stamp_word('live'))
         return (f'<div class="tc-stamp"><div class="stamp"><div class="stamp-in"><div class="stamp-art">{art}</div>'
                 f'<div class="stamp-row"><span class="stamp-name">{esc(self.L(t["title"]))}</span></div>'
                 f'<span class="stamp-iss">{esc(self.ui("stamp.issued", year=t["issued"]))}</span></div></div></div>')
@@ -698,8 +752,9 @@ class Renderer(TourPage, StoryPage, InfoPages):
         useful = sum(1 for _, _, on in kinds if on) >= 2
         avail = [{'id': '', 'label': self.ui('dir.filter.all'), 'show': useful}] + [
             {'id': k, 'label': self.ui(lbl), 'show': useful and on} for k, lbl, on in kinds]
-        labels = {k.replace('.', '_').replace('-', '_'): self.ui('dir.' + k) for k in (
-            'count.one', 'count.other', 'none_q', 'none_filter', 'none_both', 'none_av.available', 'none_av.coming-soon', 'none_av.unavailable',
+        labels = {k.replace('.', '_').replace('-', '_'): self.forms('dir.' + k) if k == 'count' else self.ui('dir.' + k) for k in (
+            ('count',) if self.l10n2() else ('count.one', 'count.other')) + (
+            'none_q', 'none_filter', 'none_both', 'none_av.available', 'none_av.coming-soon', 'none_av.unavailable',
             'reset', 'reset_all', 'reset_filters', 'filter.label')}
         labels['placeholder'] = self.ui('dir.search.placeholder')
         data = {'dests': rows, 'groups': len(by) if grouped else 0, 'avail': avail, 'labels': labels}
@@ -803,6 +858,9 @@ class Renderer(TourPage, StoryPage, InfoPages):
         src = x.get('source')
         if not src:
             return ''
+        if 'date_pattern' in self.L_cfg():             # Task 11: month names and order come from locales.json
+            return (f'<p class="tip-src mono">{esc(self.ui("tip.checked", date=self.f.date(src["checked"], self.loc)))} · '
+                    f'<a href="{esc_attr(src["url"])}" rel="noopener">{esc(self.L(src["label"]))}</a></p>')
         from datetime import date as _d
         d = _d.fromisoformat(src['checked'])
         months = {'en': 'January February March April May June July August September October November December',
@@ -899,7 +957,7 @@ class Renderer(TourPage, StoryPage, InfoPages):
                 else:
                     name = esc(name)
                 tag = f'<span class="faq-scope mono">{esc(self.ui("faq.scope." + sc["type"]))} {name}</span>'
-            out.append(f'<details><summary><span class="qn">Q.{start + i:02d}</span><span class="qt">{esc(self.fill(self.L(q["q"])))}</span>'
+            out.append(f'<details><summary><span class="qn">{self.faq_no(start + i)}</span><span class="qt">{esc(self.fill(self.L(q["q"])))}</span>'
                        f'<span class="pm-i" aria-hidden="true"></span></summary>{tag}<p>{esc(self.fill(self.L(q["a"])))}</p></details>')
         return ''.join(out)
 
@@ -907,7 +965,7 @@ class Renderer(TourPage, StoryPage, InfoPages):
         out = []
         for i, q in enumerate(items):
             o = ' open' if open_first and i == 0 else ''
-            out.append(f'<details{o}><summary><span class="qn">Q.{start + i:02d}</span><span class="qt">{esc(self.fill(self.L(q["q"])))}</span>'
+            out.append(f'<details{o}><summary><span class="qn">{self.faq_no(start + i)}</span><span class="qt">{esc(self.fill(self.L(q["q"])))}</span>'
                        f'<span class="pm-i" aria-hidden="true"></span></summary><p>{esc(self.fill(self.L(q["a"])))}</p></details>')
         return ''.join(out)
 
@@ -1169,10 +1227,12 @@ class Renderer(TourPage, StoryPage, InfoPages):
             for m in ((t.get('durations') or {}).get('modes') or []) if self.known(t, 'durations') else []:
                 if m.get('label'):
                     mode_names.setdefault(m['id'], self.tp_mode_name(m))
-        labels = {k: self.ui('cat.' + k) for k in (
-            'results.one', 'results.other', 'available', 'soon', 'paused', 'none', 'search_for', 'chip.remove', 'chip.search', 'chip.sort',
+        v2 = self.l10n2()       # Task 11: one plural text per count (older sources: separate .one / .other strings)
+        labels = {k: self.forms('cat.' + k) if k in ('results', 'apply') else self.ui('cat.' + k) for k in (
+            ('results',) if v2 else ('results.one', 'results.other')) + (
+            'available', 'soon', 'paused', 'none', 'search_for', 'chip.remove', 'chip.search', 'chip.sort',
             'clear_all', 'clear_family', 'empty.catalogue', 'empty.search', 'empty.filters', 'invalid', 'conflict',
-            'remove', 'more', 'match', 'match.join', 'sort.needs_currency', 'apply.one', 'apply.other', 'apply.none', 'summary.only_soon',
+            'remove', 'more', 'match', 'match.join', 'sort.needs_currency') + (('apply',) if v2 else ('apply.one', 'apply.other')) + ('apply.none', 'summary.only_soon',
             'active', 'cancel', 'sort.cur_first', 'or_hint', 'cur_any', 'themes_label', 'clear_search', 'clear_filters', 'dismiss', 'clear_family_aria', 'cur_hint')}
         fams = {k: self.ui('cat.fam.' + k) for k in ('country', 'city', 'theme', 'duration', 'language', 'price', 'availability', 'currency')}
         sorts = {k: self.ui('cat.sort.' + k) for k in ('rec', 'price-asc', 'price-desc', 'short', 'long')}
@@ -1370,7 +1430,7 @@ class Renderer(TourPage, StoryPage, InfoPages):
             return esc(self.ui('phone.here', street=self.L(first['street'])))
         if part == 'art':
             d = t['_dest']
-            return self.stamp_art(first.get('art') or self.art(t)) + CANCEL.format(top=esc((d.get('local_name') or d['name']['en']).upper()), bottom='STOP 01')
+            return self.stamp_art(first.get('art') or self.art(t)) + CANCEL.format(top=esc((d.get('local_name') or d['name']['en']).upper()), bottom=self.stamp_word('stop', 1))
         raise KeyError(part)
 
     def js_demo(self):
@@ -1510,8 +1570,8 @@ class Renderer(TourPage, StoryPage, InfoPages):
             groups += f'<div class="ft4-g"><h2 class="ft4-gh">{esc(ui(g["label"]))}</h2><ul class="ft4-links">{lis}</ul></div>'
         # the download block repeats the get-app band, so it is shown only on pages without one
         dl = '' if 'id="get-app"' in getattr(self, '_tpl', '') else (
-            f'<div class="ft3-dl"><div class="ft3-qr">{media(self.cat, "nav/qr.svg")}</div>'
-            f'<div class="ft3-badges">{media(self.cat, "nav/store-badges.html")}</div></div>')
+            f'<div class="ft3-dl"><div class="ft3-qr">{self.fill(media(self.cat, "nav/qr.svg"))}</div>'
+            f'<div class="ft3-badges">{self.fill(media(self.cat, "nav/store-badges.html"))}</div></div>')
         soc = ''.join(f'<li><a href="{esc_attr(x["href"])}" class="ft3-soc" target="_blank" rel="noopener" '
                       f'aria-label="{esc_attr(ui("nav.social_label", name=x["name"]))}">{esc(x["name"])}</a></li>' for x in nav['social'])
         legal = ''.join(f'<li>{a(e)}</li>' for e in ft['legal'])
@@ -1534,7 +1594,7 @@ class Renderer(TourPage, StoryPage, InfoPages):
         binding, inert="{{menuOpen}}", so the morphing renderer keeps it; the page does not scroll (html.menu-open).
         Disclosure semantics: the header (logo, Close) stays available."""
         labels = {'menu': self.ui('nav.menu'), 'close': self.ui('nav.close')}
-        return ('const HG_NAV = {\n'
+        return ((self.js_runtime() if self.l10n2() else '') + 'const HG_NAV = {\n'
                 f'  labels: {js(labels)},\n'
                 '  init(c) {\n'
                 '    c.setMenu = (open, refocus) => {\n'
@@ -1567,7 +1627,7 @@ class Renderer(TourPage, StoryPage, InfoPages):
     def directive(self, name, args):
         p = self.page.get('rec')
         tour = lambda: self.cat.get('tour', args['tour']) if 'tour' in args else p
-        if name.startswith('t:'):
+        if name.startswith(('t:', 'a:')):        # Task 11: a: is the same text as an attribute value ([[hg:a:KEY]])
             # [[hg:t:KEY tour=ID destination=ID tour=@placement n=4|tour.stops other=literal]]
             bind = {p.kind: p} if p is not None else {}
             for k, v in args.items():
@@ -1580,7 +1640,7 @@ class Renderer(TourPage, StoryPage, InfoPages):
             n = None
             if 'n' in args:
                 n = int(args['n']) if args['n'].isdigit() else int(self.fill('{' + args['n'] + '}', **bind))
-            return esc(self.ui(name[2:], n=n, **bind))
+            return (esc_attr if name[0] == 'a' else esc)(self.ui(name[2:], n=n, **bind))
         if name == 'v':                       # one formatted field of the page record (or of tour=ID)
             rec = self.cat.get('tour', args['tour']) if 'tour' in args else p
             return esc(self.view(rec, args['field']))

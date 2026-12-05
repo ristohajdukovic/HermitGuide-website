@@ -1,0 +1,7 @@
+{
+  "_doc": "Task 11: page copy of the static templates under stable semantic keys (same format as ui.json). Edit the English and German texts here; templates refer to them as [[hg:t:KEY]] (text) or [[hg:a:KEY]] (attribute).",
+  "page.destination.good_know": {
+    "en": "Good to know.",
+    "de": "Gut zu wissen."
+  }
+}

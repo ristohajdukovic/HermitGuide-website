@@ -1,0 +1,131 @@
+{
+  "_doc": "Task 11: page copy of the static templates under stable semantic keys (same format as ui.json). Edit the English and German texts here; templates refer to them as [[hg:t:KEY]] (text) or [[hg:a:KEY]] (attribute).",
+  "page.stories.meta.stories_between_stops_hermit_guide": {
+    "en": "Stories between the stops — Hermit Guide",
+    "de": "Geschichten zwischen den Stationen — Hermit Guide"
+  },
+  "page.stories.stories_between_stops": {
+    "en": "The stories between the stops.",
+    "de": "Die Geschichten zwischen den Stationen."
+  },
+  "page.stories.every_place_hides_forgotten_characters": {
+    "en": "Every place hides forgotten characters, local legends, tidbits and jokes. We tell them where they happened, especially on the walk between the landmarks.",
+    "de": "Jeder Ort versteckt vergessene Figuren, lokale Legenden, Anekdoten und Witze. Wir erzählen sie dort, wo sie passiert sind, besonders auf dem Weg zwischen den Sehenswürdigkeiten."
+  },
+  "page.stories.browse_stories": {
+    "en": "Browse the stories",
+    "de": "Geschichten ansehen"
+  },
+  "page.stories.walk_between_stops": {
+    "en": "The walk between stops",
+    "de": "Der Weg zwischen den Stationen"
+  },
+  "page.stories.same_five_minutes_two_ways": {
+    "en": "Same five minutes. Two ways to spend them.",
+    "de": "Dieselben fünf Minuten. Zwei Arten, sie zu verbringen."
+  },
+  "page.stories.directions_only": {
+    "en": "Directions only",
+    "de": "Nur Wegbeschreibung"
+  },
+  "page.stories.300_metres_turn_left": {
+    "en": "“In 300 metres, turn left.”",
+    "de": "„In 300 Metern links abbiegen.“"
+  },
+  "page.stories.then_silence_until_next_stop": {
+    "en": "Then silence until the next stop.",
+    "de": "Dann Stille bis zur nächsten Station."
+  },
+  "page.stories.1781_mozart_left_service_prince": {
+    "en": "“In 1781 Mozart left the service of the Prince-Archbishop of Salzburg and stayed in Vienna. No court post, no salary: he lived on lessons, concerts and music he could sell.”",
+    "de": "„1781 verließ Mozart den Dienst des Salzburger Fürsterzbischofs und blieb in Wien. Keine Stelle bei Hof, kein Gehalt: Er lebte von Unterricht, Konzerten und Musik, die er verkaufen konnte.“"
+  },
+  "page.stories.story_about_street_walking_down": {
+    "en": "A story about the street you are walking down.",
+    "de": "Eine Geschichte über die Straße, durch die du gerade gehst."
+  },
+  "page.stories.why_stories": {
+    "en": "Why stories",
+    "de": "Warum Geschichten"
+  },
+  "page.stories.part_walk_other_tours_skip": {
+    "en": "The part of the walk other tours skip.",
+    "de": "Der Teil des Spaziergangs, den andere Touren auslassen."
+  },
+  "page.stories.not_directions_stories": {
+    "en": "Not directions. Stories.",
+    "de": "Keine Wegbeschreibungen. Geschichten."
+  },
+  "page.stories.other_tours_fill_walk_between": {
+    "en": "Other tours fill the walk between landmarks with “turn left in 300 metres”. We use it to tell you about the street you are on.",
+    "de": "Andere Touren füllen den Weg zwischen den Sehenswürdigkeiten mit „in 300 Metern links abbiegen“. Wir nutzen ihn, um dir von der Straße zu erzählen, in der du bist."
+  },
+  "page.stories.from_local_point_view": {
+    "en": "From a local point of view",
+    "de": "Aus dem Blick von Einheimischen"
+  },
+  "page.stories.forgotten_characters_local_legends_odd": {
+    "en": "Forgotten characters, local legends, odd coincidences, gossip and the jokes locals still tell. The things a friend who lives there would point out.",
+    "de": "Vergessene Figuren, lokale Legenden, seltsame Zufälle, Tratsch und die Witze, die Einheimische bis heute erzählen. Die Dinge, auf die dich ein Freund, der dort wohnt, hinweisen würde."
+  },
+  "page.stories.part_how_write_tours": {
+    "en": "Part of how we write tours",
+    "de": "So schreiben wir Touren"
+  },
+  "page.stories.write_tours_stories_at_stops": {
+    "en": "We write our tours with stories at the stops and on the way between them. Each tour page lists its stories.",
+    "de": "Wir schreiben unsere Touren mit Geschichten an den Stationen und auf dem Weg dazwischen. Jede Tourseite listet ihre Geschichten."
+  },
+  "page.stories.from_tours": {
+    "en": "From our tours",
+    "de": "Aus unseren Touren"
+  },
+  "page.stories.stories": {
+    "en": "The stories.",
+    "de": "Die Geschichten."
+  },
+  "page.stories.about_stories": {
+    "en": "About the stories",
+    "de": "Über die Geschichten"
+  },
+  "page.stories.short_answers_what_people_ask": {
+    "en": "Short answers to what people ask most.",
+    "de": "Kurze Antworten auf die häufigsten Fragen."
+  },
+  "page.stories.what_stories_between_stops": {
+    "en": "What are stories between the stops?",
+    "de": "Was sind Geschichten zwischen den Stationen?"
+  },
+  "page.stories.short_stories_that_play_while": {
+    "en": "Short stories that play while you walk from one stop to the next, about the street, the people and the moments behind it.",
+    "de": "Kurze Geschichten, die laufen, während du von einer Station zur nächsten gehst, über die Straße, die Menschen und die Momente dahinter."
+  },
+  "page.stories.stories_true": {
+    "en": "Are the stories true?",
+    "de": "Sind die Geschichten wahr?"
+  },
+  "page.stories.most_history_legends_told_as": {
+    "en": "Most are history. Legends are told as legends, so you always know which is which.",
+    "de": "Die meisten sind Geschichte. Legenden werden als Legenden erzählt, so weißt du immer, was was ist."
+  },
+  "page.stories.how_long_story": {
+    "en": "How long is a story?",
+    "de": "Wie lang ist eine Geschichte?"
+  },
+  "page.stories.depends_story_stretch_walk_belongs": {
+    "en": "It depends on the story and the stretch of the walk it belongs to.",
+    "de": "Das hängt von der Geschichte und dem Wegstück ab, zu dem sie gehört."
+  },
+  "page.stories.where_do_i_find_tours": {
+    "en": "Where do I find a tour’s stories?",
+    "de": "Wo finde ich die Geschichten einer Tour?"
+  },
+  "page.stories.its_tour_page_route_lists": {
+    "en": "On its tour page: the route lists the stories at the stops and between them.",
+    "de": "Auf ihrer Tourseite: Die Route listet die Geschichten an den Stationen und dazwischen."
+  },
+  "page.stories.meta.hermit_guide_tours_tell_stories": {
+    "en": "Hermit Guide tours tell stories between the landmarks: forgotten characters, local legends, tidbits and jokes, from a local point of view.",
+    "de": "Hermit Guide Touren erzählen Geschichten zwischen den Sehenswürdigkeiten: vergessene Figuren, lokale Legenden, Anekdoten und Witze, aus dem Blick von Einheimischen."
+  }
+}

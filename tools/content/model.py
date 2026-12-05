@@ -85,6 +85,18 @@ class Catalog:
         self.currencies = cfg('currencies')
         self.languages = cfg('languages')
         self.ui = cfg('ui')
+        # Task 11: page copy of the static templates (content/copy/*.json), same format as ui.json, merged into one key space
+        copy_dir = r / 'copy' if (r / 'copy').is_dir() or not self.base else self.base / 'copy'
+        self.ui_files = {k: 'ui.json' for k in self.ui}
+        self._copy_dupes = []
+        for f in sorted(copy_dir.glob('*.json')) if copy_dir.is_dir() else []:
+            for k, v in _read(f).items():
+                if k.startswith('_'):
+                    continue
+                if k in self.ui:
+                    self._copy_dupes.append((k, f.name, self.ui_files[k]))
+                self.ui[k] = v
+                self.ui_files[k] = f'copy/{f.name}'
         self.placements = _read(r / 'placements.json')
         self.pages = cfg('pages')
         # Task 04: shared navigation (header, menu, breadcrumbs, footer). Optional: older content sets have none.

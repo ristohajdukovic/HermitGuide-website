@@ -1,0 +1,43 @@
+{
+  "_doc": "Task 11: texts that scripts create in the browser (demo player status, labels). Placeholders {i}, {n}; read through HG_RT.t(key, values).",
+  "runtime.demo.pause": {
+    "en": "Pause the story",
+    "de": "Geschichte pausieren"
+  },
+  "runtime.demo.resume": {
+    "en": "Continue from the start of sentence {i}",
+    "de": "Ab dem Anfang von Satz {i} weiterhören"
+  },
+  "runtime.demo.position": {
+    "en": "Sentence {i} of {n}",
+    "de": "Satz {i} von {n}"
+  },
+  "runtime.demo.idle": {
+    "en": "Press play to hear stop 1.",
+    "de": "Drück auf Play, um Station 1 zu hören."
+  },
+  "runtime.demo.fail": {
+    "en": "Your browser cannot read the demo aloud. How it works shows what the app does.",
+    "de": "Dein Browser kann die Demo nicht vorlesen. Unter „So funktioniert’s“ siehst du, was die App kann."
+  },
+  "runtime.demo.status.playing": {
+    "en": "Playing the demo.",
+    "de": "Die Demo läuft."
+  },
+  "runtime.demo.status.paused": {
+    "en": "Demo paused. Play continues from the start of this sentence.",
+    "de": "Demo pausiert. Weiter geht es am Anfang dieses Satzes."
+  },
+  "runtime.demo.status.ended": {
+    "en": "Demo finished.",
+    "de": "Demo beendet."
+  },
+  "runtime.demo.status.novoice": {
+    "en": "Your browser cannot read the demo aloud.",
+    "de": "Dein Browser kann die Demo nicht vorlesen."
+  },
+  "runtime.demo.fail_how": {
+    "en": "Your browser cannot read the demo aloud. The steps on this page show what the app does.",
+    "de": "Dein Browser kann die Demo nicht vorlesen. Die Schritte auf dieser Seite zeigen, was die App kann."
+  }
+}

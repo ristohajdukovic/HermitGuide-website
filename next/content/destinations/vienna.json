@@ -1,0 +1,145 @@
+{
+  "id": "vienna",
+  "slug": "vienna",
+  "code": "VIE",
+  "country": "austria",
+  "publication": "published",
+  "order": 10,
+  "name": {
+    "en": "Vienna",
+    "de": "Wien"
+  },
+  "card_art": "cards/vienna.svg",
+  "search_keywords": {
+    "en": "wien vienna austria city",
+    "de": "wien vienna österreich austria stadt city"
+  },
+  "local_name": "Wien",
+  "stamp": {
+    "art": "stamps/imperial-vienna.svg",
+    "issued": 2026
+  },
+  "page": {
+    "hero_title": {
+      "en": "Vienna, story by story.",
+      "de": "Wien, Geschichte für Geschichte."
+    },
+    "hero_lead": {
+      "en": "Self-guided audio walking tours through Vienna. Hear the city's stories where they happened and walk at your own pace.",
+      "de": "Selbstgeführte Audio-Spaziergänge durch Wien. Hör die Geschichten der Stadt dort, wo sie passiert sind, und geh in deinem eigenen Tempo."
+    },
+    "tours_heading": {
+      "en": "Pick your walk.",
+      "de": "Such dir deinen Spaziergang aus."
+    },
+    "stories_heading": {
+      "en": "The Vienna you might walk past.",
+      "de": "Das Wien, an dem du vielleicht vorbeigehst."
+    },
+    "stories": [
+      "how-mozart-made-a-living",
+      "a-church-built-for-its-patron",
+      "from-meadows-to-the-citys-park",
+      "a-centre-of-jewish-learning",
+      "making-room-on-graben",
+      "pastry-from-bohemian-kitchens"
+    ],
+    "local": {
+      "kicker": {
+        "en": "Know Vienna like a local",
+        "de": "Wien kennen wie die Einheimischen"
+      },
+      "heading": {
+        "en": "Six local tips.",
+        "de": "Sechs Tipps aus Wien."
+      },
+      "lead": {
+        "en": "Small habits and odd facts that make the city easier, and more fun.",
+        "de": "Kleine Gewohnheiten und seltsame Fakten, die die Stadt leichter machen, und lustiger."
+      },
+      "tips": [
+        {
+          "icon": "icons/tip-vienna-fountains.svg",
+          "title": {
+            "en": "Drink from the fountains",
+            "de": "Trink aus den Brunnen"
+          },
+          "text": {
+            "en": "Vienna’s tap water is Alpine spring water. It runs to the city downhill all the way, without a single pump, and takes about one to one and a half days to arrive. Around 1,800 public drinking fountains are free to use; some are turned off in winter.",
+            "de": "Wiens Leitungswasser ist Quellwasser aus den Alpen. Es fließt im natürlichen Gefälle, ohne eine einzige Pumpe, in die Stadt und ist rund ein bis eineinhalb Tage unterwegs. Rund 1.800 öffentliche Trinkbrunnen sind gratis; einige sind im Winter abgestellt."
+          }
+        },
+        {
+          "icon": "icons/tip-vienna-wine.svg",
+          "title": {
+            "en": "Wine inside the city",
+            "de": "Wein mitten in der Stadt"
+          },
+          "text": {
+            "en": "Unusually for a big city, Vienna grows wine inside its own limits, on several hundred hectares of vineyards. A bundle of pine branches over a wine tavern’s door, often with a sign saying “Ausg’steckt”, means it is open.",
+            "de": "Ungewöhnlich für eine Großstadt: Wien baut innerhalb der Stadtgrenzen Wein an, auf mehreren hundert Hektar. Hängt ein Föhrenbuschen über der Tür eines Heurigen, oft mit dem Schild „Ausg’steckt“, hat er geöffnet."
+          }
+        },
+        {
+          "icon": "icons/tip-vienna-coffee.svg",
+          "title": {
+            "en": "Take your time",
+            "de": "Lass dir Zeit"
+          },
+          "text": {
+            "en": "In a traditional coffee house you are welcome to linger over one cup, and a glass of water usually comes with it. Austria’s UNESCO inventory describes it as a place where time and space are consumed, “but only the coffee is listed on the bill”.",
+            "de": "Im klassischen Kaffeehaus darfst du lange bei einer Tasse sitzen, und meist kommt ein Glas Wasser dazu. Das österreichische UNESCO-Verzeichnis beschreibt es als Ort, an dem Zeit und Raum konsumiert werden, „aber nur der Kaffee auf der Rechnung steht“."
+          }
+        },
+        {
+          "icon": "icons/tip-vienna-einspanner.svg",
+          "title": {
+            "en": "Order an Einspänner",
+            "de": "Bestell einen Einspänner"
+          },
+          "text": {
+            "en": "A mokka under a cap of whipped cream. The usual story says it was made for carriage drivers, whose coffee had to stay warm on the coach box.",
+            "de": "Ein Mokka unter einer Haube aus Schlagobers. Der Überlieferung nach war er für Kutscher gedacht, deren Kaffee auf dem Kutschbock warm bleiben sollte."
+          }
+        },
+        {
+          "icon": "icons/tip-vienna-naschmarkt.svg",
+          "title": {
+            "en": "Saturday at the Naschmarkt",
+            "de": "Samstag am Naschmarkt"
+          },
+          "text": {
+            "en": "Every Saturday from 6:30, around 400 sellers fill the flea market by U4 Kettenbrückengasse. Come early for the best finds.",
+            "de": "Jeden Samstag ab 6:30 füllen rund 400 Händlerinnen und Händler den Flohmarkt bei der U4 Kettenbrückengasse. Komm früh für die besten Funde."
+          },
+          "source": {
+            "url": "https://www.wien.gv.at/freizeit/einkaufen/maerkte/flohmarkt/",
+            "checked": "2026-12-05",
+            "label": {
+              "en": "Current opening hours (City of Vienna)",
+              "de": "Aktuelle Öffnungszeiten (Stadt Wien)"
+            }
+          }
+        },
+        {
+          "icon": "icons/tip-vienna-tram-71.svg",
+          "title": {
+            "en": "“Taking the 71”",
+            "de": "„Mit dem 71er fahren“"
+          },
+          "text": {
+            "en": "From 1918, tram 71 also carried coffins to the Central Cemetery for some years, which is why older Viennese may say someone who has died “has taken the 71”. Beethoven and Schubert were reburied there in 1888.",
+            "de": "Ab 1918 brachte die Straßenbahnlinie 71 einige Jahre lang auch Särge zum Zentralfriedhof. Deshalb sagen ältere Wiener über jemanden, der gestorben ist, mitunter: „Er hat den 71er genommen.“ Beethoven und Schubert wurden 1888 dorthin umgebettet."
+          }
+        }
+      ]
+    },
+    "plan_tour": "imperial-vienna",
+    "faqs": [
+      "is-there-a-free-audio-guide-for-vienna",
+      "whats-the-best-self-guided-walk-for-a-first-visit",
+      "do-i-need-mobile-data-in-vienna",
+      "audio-guide-or-guided-tour-in-vienna"
+    ]
+  }
+}

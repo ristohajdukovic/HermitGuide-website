@@ -1,0 +1,179 @@
+{
+  "_doc": "Task 11: page copy of the static templates under stable semantic keys (same format as ui.json). Edit the English and German texts here; templates refer to them as [[hg:t:KEY]] (text) or [[hg:a:KEY]] (attribute).",
+  "page.partners.meta.partner_us_hermit_guide": {
+    "en": "Partner with us — Hermit Guide",
+    "de": "Partner werden — Hermit Guide"
+  },
+  "page.partners.lets_walk_together": {
+    "en": "Let’s walk together.",
+    "de": "Lass uns gemeinsam gehen."
+  },
+  "page.partners.hotels_hostels_apartments_tourism_businesses": {
+    "en": "For hotels, hostels, apartments and tourism businesses who want to give their guests a better way to explore the city.",
+    "de": "Für Hotels, Hostels, Ferienwohnungen und Tourismusbetriebe, die ihren Gästen einen besseren Weg bieten wollen, die Stadt zu entdecken."
+  },
+  "page.partners.become_partner": {
+    "en": "Become a partner",
+    "de": "Partner werden"
+  },
+  "page.partners.who_work": {
+    "en": "Who we work with",
+    "de": "Mit wem wir arbeiten"
+  },
+  "page.partners.places_where_travellers_stay": {
+    "en": "Places where travellers stay.",
+    "de": "Orte, an denen Reisende wohnen."
+  },
+  "page.partners.hotels": {
+    "en": "Hotels",
+    "de": "Hotels"
+  },
+  "page.partners.walk_recommend_at_front_desk": {
+    "en": "A walk to recommend at the front desk, which guests take on their own schedule.",
+    "de": "Ein Spaziergang zum Empfehlen an der Rezeption, den Gäste nach ihrem eigenen Zeitplan gehen."
+  },
+  "page.partners.hostels": {
+    "en": "Hostels",
+    "de": "Hostels"
+  },
+  "page.partners.something_do_arrival_day_free": {
+    "en": "Something to do on arrival day or a free morning, with no group to book.",
+    "de": "Etwas für den Anreisetag oder einen freien Vormittag, ohne Gruppe und ohne Buchung."
+  },
+  "page.partners.apartments_short_term_rentals": {
+    "en": "Apartments and short-term rentals",
+    "de": "Ferienwohnungen und Kurzzeitvermietung"
+  },
+  "page.partners.way_show_guests_neighbourhood_when": {
+    "en": "A way to show guests the neighbourhood when you are not there to do it yourself.",
+    "de": "Eine Möglichkeit, Gästen die Nachbarschaft zu zeigen, wenn du nicht selbst vor Ort bist."
+  },
+  "page.partners.tourism_businesses": {
+    "en": "Tourism businesses",
+    "de": "Tourismusbetriebe"
+  },
+  "page.partners.tour_operators_tourist_offices_venues": {
+    "en": "Tour operators, tourist offices and venues: a self-guided option to offer next to your own.",
+    "de": "Reiseveranstalter, Tourismusinformationen und Veranstaltungsorte: ein selbstgeführtes Angebot neben eurem eigenen."
+  },
+  "page.partners.guests": {
+    "en": "For your guests",
+    "de": "Für deine Gäste"
+  },
+  "page.partners.city_walk_they_can_start": {
+    "en": "A city walk they can start any time.",
+    "de": "Ein Stadtspaziergang, den sie jederzeit beginnen können."
+  },
+  "page.partners.guests_walk_their_own_at": {
+    "en": "Your guests walk on their own, at their own pace, with stories told where they happened. There is no group, no meeting point and no booked time. Each tour page shows what that tour includes.",
+    "de": "Deine Gäste gehen allein, in ihrem eigenen Tempo, mit Geschichten dort, wo sie passiert sind. Es gibt keine Gruppe, keinen Treffpunkt und keine feste Zeit. Jede Tourseite zeigt, was die Tour enthält."
+  },
+  "page.partners.one_rule": {
+    "en": "Our one rule",
+    "de": "Unsere eine Regel"
+  },
+  "page.partners.stories_stay_independent": {
+    "en": "Stories stay independent.",
+    "de": "Geschichten bleiben unabhängig."
+  },
+  "page.partners.partner_places_marked_as_partners": {
+    "en": "Partner places are marked as partners and are never written into a story.",
+    "de": "Partnerorte sind als Partner gekennzeichnet und werden nie in eine Geschichte geschrieben."
+  },
+  "page.partners.four_steps_working_together": {
+    "en": "Four steps to working together.",
+    "de": "Vier Schritte zur Zusammenarbeit."
+  },
+  "page.partners.tell_us_about": {
+    "en": "Tell us about you",
+    "de": "Erzähl uns von dir"
+  },
+  "page.partners.send_form_below_few_lines": {
+    "en": "Send the form below. A few lines about your place and your guests are enough.",
+    "de": "Schick das Formular unten. Ein paar Zeilen über dein Haus und deine Gäste reichen."
+  },
+  "page.partners.talk_through": {
+    "en": "We talk it through",
+    "de": "Wir besprechen es"
+  },
+  "page.partners.get_back_understand_what_would": {
+    "en": "We get back to you to understand what would work for your guests.",
+    "de": "Wir melden uns, um zu verstehen, was für deine Gäste passt."
+  },
+  "page.partners.agree_what_fits": {
+    "en": "We agree what fits",
+    "de": "Wir vereinbaren, was passt"
+  },
+  "page.partners.together_choose_how_guests_hear": {
+    "en": "Together we choose how your guests hear about the walk. Nothing is set until we both agree.",
+    "de": "Gemeinsam wählen wir, wie deine Gäste vom Spaziergang erfahren. Nichts steht fest, bevor wir beide zustimmen."
+  },
+  "page.partners.guests_start_walking": {
+    "en": "Your guests start walking",
+    "de": "Deine Gäste gehen los"
+  },
+  "page.partners.they_get_app_pick_tour": {
+    "en": "They get the app, pick a tour and walk whenever they like.",
+    "de": "Sie holen sich die App, wählen eine Tour und gehen los, wann sie wollen."
+  },
+  "page.partners.get_touch": {
+    "en": "Get in touch",
+    "de": "Kontakt aufnehmen"
+  },
+  "page.partners.tell_us_about_2": {
+    "en": "Tell us about you.",
+    "de": "Erzähl uns von dir."
+  },
+  "page.partners.organisation": {
+    "en": "Organisation",
+    "de": "Organisation"
+  },
+  "page.partners.type_partner": {
+    "en": "Type of partner",
+    "de": "Art der Partnerschaft"
+  },
+  "page.partners.hotel": {
+    "en": "Hotel",
+    "de": "Hotel"
+  },
+  "page.partners.hostel": {
+    "en": "Hostel",
+    "de": "Hostel"
+  },
+  "page.partners.apartments_short_term_rental": {
+    "en": "Apartments or short-term rental",
+    "de": "Ferienwohnung oder Kurzzeitvermietung"
+  },
+  "page.partners.tourism_business": {
+    "en": "Tourism business",
+    "de": "Tourismusbetrieb"
+  },
+  "page.partners.idea": {
+    "en": "Your idea",
+    "de": "Deine Idee"
+  },
+  "page.partners.send": {
+    "en": "Send",
+    "de": "Senden"
+  },
+  "page.partners.one_form_everything": {
+    "en": "One form for everything",
+    "de": "Ein Formular für alles"
+  },
+  "page.partners.form_way_reach_us_about": {
+    "en": "The form is the way to reach us about partnerships.",
+    "de": "Über das Formular erreichst du uns zu Partnerschaften."
+  },
+  "page.partners.also_see": {
+    "en": "Also see",
+    "de": "Siehe auch"
+  },
+  "page.partners.a11y.partner_enquiry": {
+    "en": "Partner enquiry",
+    "de": "Partneranfrage"
+  },
+  "page.partners.meta.hotels_tourism_boards_local_businesses": {
+    "en": "Hotels, tourism boards, local businesses and storytellers: partner with Hermit Guide, self-guided audio walking tours.",
+    "de": "Hotels, Tourismusverbände, lokale Betriebe und Erzähler: Werde Partner von Hermit Guide, selbstgeführte Audio-Spaziergänge."
+  }
+}

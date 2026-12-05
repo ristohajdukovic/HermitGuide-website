@@ -1,0 +1,35 @@
+{
+  "_doc": "Task 11: text the site build adds outside the templates (404 page, store links not yet available, form status). Read by tools/build.py.",
+  "system.404.label": {
+    "en": "Error 404",
+    "de": "Fehler 404"
+  },
+  "system.404.title": {
+    "en": "You took a wrong turn.",
+    "de": "Da bist du falsch abgebogen."
+  },
+  "system.404.lead": {
+    "en": "This street doesn’t exist, but plenty of good ones do.",
+    "de": "Diese Straße gibt es nicht, aber viele gute andere schon."
+  },
+  "system.404.home": {
+    "en": "Back to the start",
+    "de": "Zurück zum Start"
+  },
+  "system.404.tours": {
+    "en": "Explore tours",
+    "de": "Touren entdecken"
+  },
+  "system.404.meta_title": {
+    "en": "Page not found — Hermit Guide",
+    "de": "Seite nicht gefunden — Hermit Guide"
+  },
+  "system.store.pending": {
+    "en": "The store link is added here when the app is listed.",
+    "de": "Der Store-Link erscheint hier, sobald die App gelistet ist."
+  },
+  "system.form.offline": {
+    "en": "This form is not connected yet, so nothing was sent. Please try again later.",
+    "de": "Dieses Formular ist noch nicht verbunden, daher wurde nichts gesendet. Bitte versuch es später noch einmal."
+  }
+}

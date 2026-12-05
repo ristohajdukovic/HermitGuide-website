@@ -1,0 +1,982 @@
+{
+ "keys": {
+  "page.home.story_length": {
+   "file": "copy/home.json",
+   "before": {
+    "en": "Story length",
+    "de": "Hördauer"
+   },
+   "after": {
+    "en": "Narration modes",
+    "de": "Erzählvarianten"
+   }
+  },
+  "page.home.narration_lengths_vary_by_tour": {
+   "file": "copy/home.json",
+   "before": {
+    "en": "Narration lengths vary by tour: supported tours range from the essentials to the complete experience.",
+    "de": "Die Erzähllängen sind je nach Tour verschieden: Unterstützte Touren reichen vom Wesentlichen bis zum ganzen Erlebnis."
+   },
+   "after": {
+    "en": "Narration modes vary by tour: on supported tours they range from the essentials to the complete experience.",
+    "de": "Die Erzählvarianten hängen von der Tour ab: Bei unterstützten Touren reichen sie vom Wesentlichen bis zum ganzen Erlebnis."
+   }
+  },
+  "page.home.several_lengths_supported_tours": {
+   "file": "copy/home.json",
+   "before": {
+    "en": "Several lengths on supported tours",
+    "de": "Mehrere Längen bei unterstützten Touren"
+   },
+   "after": {
+    "en": "Several narration modes on supported tours",
+    "de": "Mehrere Erzählvarianten bei unterstützten Touren"
+   }
+  },
+  "page.home.take_detour": {
+   "file": "copy/home.json",
+   "before": {
+    "en": "Take a detour",
+    "de": "Nimm einen Abstecher"
+   },
+   "after": {
+    "en": "Take an optional detour",
+    "de": "Mach einen Abstecher"
+   }
+  },
+  "page.home.detours": {
+   "file": "copy/home.json",
+   "before": {
+    "en": "Detours",
+    "de": "Abstecher"
+   },
+   "after": {
+    "en": "Optional detours",
+    "de": "Optionale Abstecher"
+   }
+  },
+  "page.home.ask_city": {
+   "file": "copy/home.json",
+   "before": {
+    "en": "Ask the city",
+    "de": "Frag die Stadt"
+   },
+   "after": {
+    "en": "Ask your guide",
+    "de": "Frag deinen Guide"
+   }
+  },
+  "page.home.ask_guide": {
+   "file": "copy/home.json",
+   "before": {
+    "en": "Ask the guide",
+    "de": "Frag den Guide"
+   },
+   "after": {
+    "en": "Ask your guide",
+    "de": "Frag deinen Guide"
+   }
+  },
+  "page.home.ask_city_planned_online_only": {
+   "file": "copy/home.json",
+   "before": {
+    "en": "Ask the city: planned · online only",
+    "de": "Frag die Stadt: geplant · nur online"
+   },
+   "after": {
+    "en": "Ask your guide: planned · online only",
+    "de": "Frag deinen Guide: geplant · nur online"
+   }
+  },
+  "page.home.listening_together": {
+   "file": "copy/home.json",
+   "before": {
+    "en": "Listening together"
+   },
+   "after": {
+    "en": "Listen together"
+   }
+  },
+  "page.home.tours_companion_listening": {
+   "file": "copy/home.json",
+   "before": {
+    "en": "On tours with listening together",
+    "de": "Bei Touren mit gemeinsamem Hören"
+   },
+   "after": {
+    "en": "On tours that support listening together",
+    "de": "Bei Touren, die gemeinsames Hören unterstützen"
+   }
+  },
+  "page.home.make_walk_own_stop_carry": {
+   "file": "copy/home.json",
+   "before": {
+    "de": "Mach den Spaziergang zu deinem: Halt an und geh weiter, wann du willst."
+   },
+   "after": {
+    "de": "Mach den Spaziergang zu deinem: Bleib stehen und geh weiter, wann du willst."
+   }
+  },
+  "page.how.listen_as_walk": {
+   "file": "copy/how.json",
+   "before": {
+    "de": "Hören beim Gehen"
+   },
+   "after": {
+    "de": "Beim Gehen hören"
+   }
+  },
+  "page.how.get_app": {
+   "file": "copy/how.json",
+   "before": {
+    "de": "In der App holen"
+   },
+   "after": {
+    "de": "Hol sie dir in der App"
+   }
+  },
+  "system.404.tours": {
+   "file": "copy/system.json",
+   "before": {
+    "en": "See our tours",
+    "de": "Unsere Touren ansehen"
+   },
+   "after": {
+    "en": "Explore tours",
+    "de": "Touren entdecken"
+   }
+  },
+  "tp.modes.h": {
+   "file": "ui.json",
+   "before": {
+    "en": "Choose your mode",
+    "de": "Wähle deinen Modus"
+   },
+   "after": {
+    "en": "Choose your narration mode",
+    "de": "Wähle deine Erzählvariante"
+   }
+  },
+  "tp.modes.col.mode": {
+   "file": "ui.json",
+   "before": {
+    "en": "Mode",
+    "de": "Modus"
+   },
+   "after": {
+    "en": "Narration mode",
+    "de": "Erzählvariante"
+   }
+  },
+  "tp.modes.col.audio": {
+   "file": "ui.json",
+   "before": {
+    "en": "Narration length",
+    "de": "Hördauer"
+   },
+   "after": {
+    "en": "Listening time",
+    "de": "Hördauer"
+   }
+  },
+  "tp.modes.note.audio": {
+   "file": "ui.json",
+   "before": {
+    "en": "Narration length is measured audio, not walking time.",
+    "de": "Die Hördauer ist gemessene Audiozeit, keine Gehzeit."
+   },
+   "after": {
+    "en": "Listening time is measured audio, not walking time.",
+    "de": "Die Hördauer ist gemessene Audiozeit, keine Gehzeit."
+   }
+  },
+  "tp.fact.time": {
+   "file": "ui.json",
+   "before": {
+    "en": "Estimated time"
+   },
+   "after": {
+    "en": "Estimated duration"
+   }
+  },
+  "tp.modes.col.time": {
+   "file": "ui.json",
+   "before": {
+    "en": "Estimated time"
+   },
+   "after": {
+    "en": "Estimated duration"
+   }
+  },
+  "tp.modes.note.total": {
+   "file": "ui.json",
+   "before": {
+    "en": "Estimated time for the whole experience: {time}."
+   },
+   "after": {
+    "en": "Estimated duration of the whole experience: {time}."
+   }
+  },
+  "tp.it.key.story": {
+   "file": "ui.json",
+   "before": {
+    "en": "Walking story between stops",
+    "de": "Geschichte zwischen den Stationen"
+   },
+   "after": {
+    "en": "Walking story",
+    "de": "Geschichte unterwegs"
+   }
+  },
+  "sample.kind.story": {
+   "file": "ui.json",
+   "before": {
+    "en": "Between the stops",
+    "de": "Zwischen den Stationen"
+   },
+   "after": {
+    "en": "Walking story",
+    "de": "Geschichte unterwegs"
+   }
+  },
+  "how.f.companion.t": {
+   "file": "ui.json",
+   "before": {
+    "en": "Companion listening"
+   },
+   "after": {
+    "en": "Listen together"
+   }
+  },
+  "fact.companion": {
+   "file": "ui.json",
+   "before": {
+    "en": "Companion",
+    "de": "Begleitung"
+   },
+   "after": {
+    "en": "Listen together",
+    "de": "Gemeinsam hören"
+   }
+  },
+  "status.coming_soon": {
+   "file": "ui.json",
+   "before": {
+    "de": "Demnächst"
+   },
+   "after": {
+    "de": "Demnächst verfügbar"
+   }
+  },
+  "dir.filter.soon": {
+   "file": "ui.json",
+   "before": {
+    "de": "Demnächst"
+   },
+   "after": {
+    "de": "Demnächst verfügbar"
+   }
+  },
+  "cat.soon": {
+   "file": "ui.json",
+   "before": {
+    "de": "[n] demnächst"
+   },
+   "after": {
+    "de": "[n] demnächst verfügbar"
+   }
+  },
+  "sample.play_soon": {
+   "file": "ui.json",
+   "before": {
+    "de": "Hörprobe anhören: {name} (demnächst)"
+   },
+   "after": {
+    "de": "Hörprobe abspielen: {name} (demnächst verfügbar)"
+   }
+  },
+  "st.index.lead": {
+   "file": "ui.json",
+   "before": {
+    "en": {
+     "one": "One story on a tour you can walk today, from {places}.",
+     "other": "{n|Word} stories on tours you can walk today, from {places}."
+    },
+    "de": {
+     "one": "Eine Geschichte auf einer Tour, die du heute gehen kannst, aus {places}.",
+     "other": "{n|Word} Geschichten auf Touren, die du heute gehen kannst, aus {places}."
+    }
+   },
+   "after": {
+    "en": {
+     "one": "Discover one story on a tour available now in {places}.",
+     "other": "Discover {n|word} stories on tours available now in {places}."
+    },
+    "de": {
+     "one": "Entdecke eine Geschichte auf einer verfügbaren Tour in {places}.",
+     "other": "Entdecke {n|word} Geschichten auf verfügbaren Touren in {places}."
+    }
+   }
+  },
+  "st.index.lead.upcoming": {
+   "file": "ui.json",
+   "before": {
+    "en": {
+     "one": "One more comes with an upcoming tour.",
+     "other": "{n|Word} more come with upcoming tours."
+    },
+    "de": {
+     "one": "Eine weitere kommt mit einer kommenden Tour.",
+     "other": "{n|Word} weitere kommen mit kommenden Touren."
+    }
+   },
+   "after": {
+    "en": {
+     "one": "One more is waiting on a future tour.",
+     "other": "{n|Word} more are waiting on future tours."
+    },
+    "de": {
+     "one": "Eine weitere erwartet dich auf einer zukünftigen Tour.",
+     "other": "{n|Word} weitere erwarten dich auf zukünftigen Touren."
+    }
+   }
+  },
+  "st.index.lead.other": {
+   "file": "ui.json",
+   "before": {
+    "en": {
+     "one": "One more is not part of a tour you can walk today.",
+     "other": "{n|Word} more are not part of a tour you can walk today."
+    },
+    "de": {
+     "one": "Eine weitere gehört zu keiner Tour, die du heute gehen kannst.",
+     "other": "{n|Word} weitere gehören zu keiner Tour, die du heute gehen kannst."
+    }
+   },
+   "after": {
+    "en": {
+     "one": "One more is not yet on a tour available now.",
+     "other": "{n|Word} more are not yet on a tour available now."
+    },
+    "de": {
+     "one": "Eine weitere gehört noch zu keiner verfügbaren Tour.",
+     "other": "{n|Word} weitere gehören noch zu keiner verfügbaren Tour."
+    }
+   }
+  },
+  "st.index.lead.nolisten": {
+   "file": "ui.json",
+   "before": {
+    "en": "No story is on a tour you can walk today yet.",
+    "de": "Noch gehört keine Geschichte zu einer Tour, die du heute gehen kannst."
+   },
+   "after": {
+    "en": "No story is on a tour available now yet.",
+    "de": "Noch gehört keine Geschichte zu einer verfügbaren Tour."
+   }
+  },
+  "st.act.upcoming": {
+   "file": "ui.json",
+   "before": {
+    "en": "Coming with an upcoming tour",
+    "de": "Kommt mit einer kommenden Tour"
+   },
+   "after": {
+    "en": "On a future tour",
+    "de": "Auf einer zukünftigen Tour"
+   }
+  },
+  "card.explore": {
+   "file": "ui.json",
+   "before": {
+    "en": "Explore this walk",
+    "de": "Diesen Spaziergang ansehen"
+   },
+   "after": {
+    "en": "Explore this tour",
+    "de": "Diese Tour entdecken"
+   }
+  },
+  "cat.card.view": {
+   "file": "ui.json",
+   "before": {
+    "en": "View tour",
+    "de": "Tour ansehen"
+   },
+   "after": {
+    "en": "Explore this tour",
+    "de": "Diese Tour entdecken"
+   }
+  },
+  "st.final.tours": {
+   "file": "ui.json",
+   "before": {
+    "en": "See all tours"
+   },
+   "after": {
+    "en": "Browse all tours"
+   }
+  },
+  "footer.download": {
+   "file": "ui.json",
+   "before": {
+    "en": "Download the app"
+   },
+   "after": {
+    "en": "Get the app"
+   }
+  },
+  "tp.listen.h.recorded": {
+   "file": "ui.json",
+   "before": {
+    "en": "Hear a sample",
+    "de": "Hör eine Probe"
+   },
+   "after": {
+    "en": "Listen to an audio sample",
+    "de": "Hörprobe anhören"
+   }
+  },
+  "tp.listen.h.representative": {
+   "file": "ui.json",
+   "before": {
+    "en": "Hear a sample",
+    "de": "Hör eine Probe"
+   },
+   "after": {
+    "en": "Listen to an audio sample",
+    "de": "Hörprobe anhören"
+   }
+  },
+  "st.filter.label": {
+   "file": "ui.json",
+   "before": {
+    "de": "Geschichten zeigen aus"
+   },
+   "after": {
+    "de": "Geschichten anzeigen aus"
+   }
+  }
+ },
+ "terms": [
+  {
+   "file": "copy/about.json",
+   "at": ".page.about.hermit_guide_self_guided_walking",
+   "loc": "en",
+   "before": "Hermit Guide is a self-guided walking audio tour app from Vienna. You walk on your own, at your own pace, and the stories come to you: at the landmarks and on the streets in between.",
+   "after": "Hermit Guide is a self-guided audio walking tour app from Vienna. You walk on your own, at your own pace, and the stories come to you: at the landmarks and on the streets in between."
+  },
+  {
+   "file": "copy/about.json",
+   "at": ".page.about.hermit_guide_self_guided_walking",
+   "loc": "de",
+   "before": "Hermit Guide ist eine App für selbstgeführte Audio-Stadtspaziergänge aus Wien. Du gehst allein, in deinem eigenen Tempo, und die Geschichten kommen zu dir: an den Sehenswürdigkeiten und in den Straßen dazwischen.",
+   "after": "Hermit Guide ist eine App für selbstgeführte Audio-Spaziergänge aus Wien. Du gehst allein, in deinem eigenen Tempo, und die Geschichten kommen zu dir: an den Sehenswürdigkeiten und in den Straßen dazwischen."
+  },
+  {
+   "file": "copy/about.json",
+   "at": ".page.about.what_particular_tour_includes_such",
+   "loc": "en",
+   "before": "What a particular tour includes, such as its length options or companion listening, is on its tour page.",
+   "after": "What a particular tour includes, such as its length options or listening together, is on its tour page."
+  },
+  {
+   "file": "copy/about.json",
+   "at": ".page.about.meta.why_hermit_guide_exists_self",
+   "loc": "en",
+   "before": "Why Hermit Guide exists: self-guided walking audio tours from Vienna that follow your curiosity, with stories told where they happened.",
+   "after": "Why Hermit Guide exists: self-guided audio walking tours from Vienna that follow your curiosity, with stories told where they happened."
+  },
+  {
+   "file": "copy/about.json",
+   "at": ".page.about.meta.why_hermit_guide_exists_self",
+   "loc": "de",
+   "before": "Warum es Hermit Guide gibt: selbstgeführte Audio-Stadtspaziergänge aus Wien, die deiner Neugier folgen, mit Geschichten dort, wo sie passiert sind.",
+   "after": "Warum es Hermit Guide gibt: selbstgeführte Audio-Spaziergänge aus Wien, die deiner Neugier folgen, mit Geschichten dort, wo sie passiert sind."
+  },
+  {
+   "file": "copy/help.json",
+   "at": ".page.help.meta.answers_about_hermit_guide_self",
+   "loc": "de",
+   "before": "Antworten zu den selbstgeführten Audio-Stadtspaziergängen von Hermit Guide, nach Thema: Einstieg, Tourwahl, Hören, Preise und Vorschau, Offline-Nutzung, Barrierefreiheit und technische Hilfe.",
+   "after": "Antworten zu den selbstgeführten Audio-Spaziergängen von Hermit Guide, nach Thema: Einstieg, Tourwahl, Hören, Preise und Vorschau, Offline-Nutzung, Barrierefreiheit und technische Hilfe."
+  },
+  {
+   "file": "copy/home.json",
+   "at": ".page.home.meta.hermit_guide_self_guided_gps",
+   "loc": "de",
+   "before": "Hermit Guide — Selbstgeführte GPS-Audio-Stadtspaziergänge",
+   "after": "Hermit Guide — Selbstgeführte GPS-Audio-Spaziergänge"
+  },
+  {
+   "file": "copy/home.json",
+   "at": ".page.home.take_detour",
+   "loc": "de",
+   "before": "Nimm einen Umweg",
+   "after": "Nimm einen Abstecher"
+  },
+  {
+   "file": "copy/home.json",
+   "at": ".page.home.something_catch_eye_guide_suggests",
+   "loc": "de",
+   "before": "Fällt dir etwas ins Auge? Dein Guide schlägt einen Umweg vor, mit eigener Geschichte und der Zeit, die er dauert.",
+   "after": "Fällt dir etwas ins Auge? Dein Guide schlägt einen Abstecher vor, mit eigener Geschichte und der Zeit, die er dauert."
+  },
+  {
+   "file": "copy/home.json",
+   "at": ".page.home.optional_detours_supported_tours",
+   "loc": "de",
+   "before": "Optionale Umwege bei unterstützten Touren.",
+   "after": "Optionale Abstecher bei unterstützten Touren."
+  },
+  {
+   "file": "copy/home.json",
+   "at": ".page.home.story_length",
+   "loc": "de",
+   "before": "Länge der Erzählung",
+   "after": "Hördauer"
+  },
+  {
+   "file": "copy/home.json",
+   "at": ".page.home.detours",
+   "loc": "de",
+   "before": "Umwege",
+   "after": "Abstecher"
+  },
+  {
+   "file": "copy/home.json",
+   "at": ".page.home.tours_companion_listening",
+   "loc": "en",
+   "before": "On tours with companion listening",
+   "after": "On tours with listening together"
+  },
+  {
+   "file": "copy/home.json",
+   "at": ".page.home.tours_companion_listening",
+   "loc": "de",
+   "before": "Bei Touren mit Begleitfunktion",
+   "after": "Bei Touren mit gemeinsamem Hören"
+  },
+  {
+   "file": "copy/how.json",
+   "at": ".page.how.gps_audio_walking_tour_each",
+   "loc": "de",
+   "before": "Ein GPS-Audio-Stadtspaziergang: Jede Geschichte gehört zu ihrem Ort.",
+   "after": "Ein GPS-Audio-Spaziergang: Jede Geschichte gehört zu ihrem Ort."
+  },
+  {
+   "file": "copy/how.json",
+   "at": ".page.how.meta.how_hermit_guide_self_guided",
+   "loc": "de",
+   "before": "So funktionieren die selbstgeführten Audio-Stadtspaziergänge von Hermit Guide: Tour wählen, ausprobieren, herunterladen und losgehen. Geschichten starten dort, wo sie passiert sind; jede Tourseite zeigt, was enthalten ist.",
+   "after": "So funktionieren die selbstgeführten Audio-Spaziergänge von Hermit Guide: Tour wählen, ausprobieren, herunterladen und losgehen. Geschichten starten dort, wo sie passiert sind; jede Tourseite zeigt, was enthalten ist."
+  },
+  {
+   "file": "copy/imprint.json",
+   "at": ".page.imprint.information_about_hermit_guide_its",
+   "loc": "de",
+   "before": "Informationen über Hermit Guide, seine selbstgeführten Audio-Stadtspaziergänge und die Städte, in denen sie stattfinden.",
+   "after": "Informationen über Hermit Guide, seine selbstgeführten Audio-Spaziergänge und die Städte, in denen sie stattfinden."
+  },
+  {
+   "file": "copy/partners.json",
+   "at": ".page.partners.meta.hotels_tourism_boards_local_businesses",
+   "loc": "de",
+   "before": "Hotels, Tourismusverbände, lokale Betriebe und Erzähler: Werde Partner von Hermit Guide, selbstgeführte Audio-Stadtspaziergänge.",
+   "after": "Hotels, Tourismusverbände, lokale Betriebe und Erzähler: Werde Partner von Hermit Guide, selbstgeführte Audio-Spaziergänge."
+  },
+  {
+   "file": "copy/press.json",
+   "at": ".page.press.gps_self_guided_walking_audio",
+   "loc": "en",
+   "before": "GPS self-guided walking audio tours, for iPhone and Android",
+   "after": "GPS self-guided audio walking tours, for iPhone and Android"
+  },
+  {
+   "file": "copy/press.json",
+   "at": ".page.press.gps_self_guided_walking_audio",
+   "loc": "de",
+   "before": "Selbstgeführte GPS-Audio-Stadtspaziergänge, für iPhone und Android",
+   "after": "Selbstgeführte GPS-Audio-Spaziergänge, für iPhone und Android"
+  },
+  {
+   "file": "copy/press.json",
+   "at": ".page.press.meta.press_kit_fact_sheet_press",
+   "loc": "en",
+   "before": "Press kit, fact sheet and press contact for Hermit Guide, the GPS self-guided walking audio tour app from Vienna.",
+   "after": "Press kit, fact sheet and press contact for Hermit Guide, the GPS self-guided audio walking tour app from Vienna."
+  },
+  {
+   "file": "copy/press.json",
+   "at": ".page.press.meta.press_kit_fact_sheet_press",
+   "loc": "de",
+   "before": "Pressemappe, Factsheet und Pressekontakt für Hermit Guide, die App für selbstgeführte GPS-Audio-Stadtspaziergänge aus Wien.",
+   "after": "Pressemappe, Factsheet und Pressekontakt für Hermit Guide, die App für selbstgeführte GPS-Audio-Spaziergänge aus Wien."
+  },
+  {
+   "file": "copy/terms.json",
+   "at": ".page.terms.meta.terms_conditions_hermit_guide_app",
+   "loc": "de",
+   "before": "Allgemeine Geschäftsbedingungen für die Hermit Guide App und ihre selbstgeführten Audio-Stadtspaziergänge.",
+   "after": "Allgemeine Geschäftsbedingungen für die Hermit Guide App und ihre selbstgeführten Audio-Spaziergänge."
+  },
+  {
+   "file": "copy/tours.json",
+   "at": ".page.tours.meta.audio_walking_tours_hermit_guide",
+   "loc": "de",
+   "before": "Audio-Stadtspaziergänge — Hermit Guide",
+   "after": "Audio-Spaziergänge — Hermit Guide"
+  },
+  {
+   "file": "copy/tours.json",
+   "at": ".page.tours.self_guided_audio_walking_tours",
+   "loc": "de",
+   "before": "Selbstgeführte Audio-Stadtspaziergänge. Wähle eine Stadt, wähle eine Geschichte.",
+   "after": "Selbstgeführte Audio-Spaziergänge. Wähle eine Stadt, wähle eine Geschichte."
+  },
+  {
+   "file": "copy/tours.json",
+   "at": ".page.tours.meta.all_hermit_guide_self_guided",
+   "loc": "de",
+   "before": "Alle selbstgeführten Audio-Stadtspaziergänge von Hermit Guide. Filtere nach Stadt, Thema und Verfügbarkeit.",
+   "after": "Alle selbstgeführten Audio-Spaziergänge von Hermit Guide. Filtere nach Stadt, Thema und Verfügbarkeit."
+  },
+  {
+   "file": "destinations/vienna.json",
+   "at": ".page.hero_lead",
+   "loc": "de",
+   "before": "Selbstgeführte Audio-Stadtspaziergänge durch Wien. Hör die Geschichten der Stadt dort, wo sie passiert sind, und geh in deinem eigenen Tempo.",
+   "after": "Selbstgeführte Audio-Spaziergänge durch Wien. Hör die Geschichten der Stadt dort, wo sie passiert sind, und geh in deinem eigenen Tempo."
+  },
+  {
+   "file": "faqs/help.json",
+   "at": "[8].a",
+   "loc": "de",
+   "before": "Geschichten werden auch zwischen den Stationen erzählt, nicht nur bei den Sehenswürdigkeiten. Bei unterstützten Touren kannst du deinem Guide außerdem Fragen stellen, Umwege nehmen und einen kürzeren oder längeren Spaziergang wählen.",
+   "after": "Geschichten werden auch zwischen den Stationen erzählt, nicht nur bei den Sehenswürdigkeiten. Bei unterstützten Touren kannst du deinem Guide außerdem Fragen stellen, Abstecher nehmen und einen kürzeren oder längeren Spaziergang wählen."
+  },
+  {
+   "file": "faqs/help.json",
+   "at": "[24].a",
+   "loc": "de",
+   "before": "Hermit Guide ist ein GPS-Audio-Stadtspaziergang: Er ist auf deinen Standort ausgelegt, jede Geschichte gehört zu ihrem Ort, und du schaust dich um statt aufs Handy.",
+   "after": "Hermit Guide ist ein GPS-Audio-Spaziergang: Er ist auf deinen Standort ausgelegt, jede Geschichte gehört zu ihrem Ort, und du schaust dich um statt aufs Handy."
+  },
+  {
+   "file": "ui.json",
+   "at": ".seo.destination.title",
+   "loc": "de",
+   "before": "Audio-Stadtspaziergänge in {destination.name} — Hermit Guide",
+   "after": "Audio-Spaziergänge in {destination.name} — Hermit Guide"
+  },
+  {
+   "file": "ui.json",
+   "at": ".seo.destination.description",
+   "loc": "de",
+   "before": "Selbstgeführte GPS-Audio-Stadtspaziergänge in {destination.name}. Geschichten dort, wo sie passiert sind, ein Guide, den du fragen kannst, in deinem Tempo.",
+   "after": "Selbstgeführte GPS-Audio-Spaziergänge in {destination.name}. Geschichten dort, wo sie passiert sind, ein Guide, den du fragen kannst, in deinem Tempo."
+  },
+  {
+   "file": "ui.json",
+   "at": ".seo.tour.title",
+   "loc": "de",
+   "before": "{tour.title} Audio-Stadtspaziergang — Hermit Guide",
+   "after": "{tour.title} Audio-Spaziergang — Hermit Guide"
+  },
+  {
+   "file": "ui.json",
+   "at": ".home.bring.en.uniform",
+   "loc": "en",
+   "before": "Available on tours with companion listening.",
+   "after": "Available on tours with listening together."
+  },
+  {
+   "file": "ui.json",
+   "at": ".home.bring.en.all",
+   "loc": "en",
+   "before": "Available on tours with companion listening.",
+   "after": "Available on tours with listening together."
+  },
+  {
+   "file": "ui.json",
+   "at": ".home.bring.en.some",
+   "loc": "en",
+   "before": "Available on tours with companion listening.",
+   "after": "Available on tours with listening together."
+  },
+  {
+   "file": "ui.json",
+   "at": ".home.bring.de.uniform",
+   "loc": "de",
+   "before": "Bei Touren mit Begleitfunktion.",
+   "after": "Bei Touren mit gemeinsamem Hören."
+  },
+  {
+   "file": "ui.json",
+   "at": ".home.bring.de.all",
+   "loc": "de",
+   "before": "Bei Touren mit Begleitfunktion.",
+   "after": "Bei Touren mit gemeinsamem Hören."
+  },
+  {
+   "file": "ui.json",
+   "at": ".home.bring.de.some",
+   "loc": "de",
+   "before": "Bei Touren mit Begleitfunktion.",
+   "after": "Bei Touren mit gemeinsamem Hören."
+  },
+  {
+   "file": "ui.json",
+   "at": ".getapp.meta.de.uniform",
+   "loc": "de",
+   "before": "Lade Hermit Guide für iPhone oder Android: selbstgeführte GPS-Audio-Stadtspaziergänge. {all.preview} bei jeder Tour, die es heute gibt.",
+   "after": "Lade Hermit Guide für iPhone oder Android: selbstgeführte GPS-Audio-Spaziergänge. {all.preview} bei jeder Tour, die es heute gibt."
+  },
+  {
+   "file": "ui.json",
+   "at": ".getapp.meta.de.all",
+   "loc": "de",
+   "before": "Lade Hermit Guide für iPhone oder Android: selbstgeführte GPS-Audio-Stadtspaziergänge. Kostenlose Vorschau bei jeder Tour, die es heute gibt.",
+   "after": "Lade Hermit Guide für iPhone oder Android: selbstgeführte GPS-Audio-Spaziergänge. Kostenlose Vorschau bei jeder Tour, die es heute gibt."
+  },
+  {
+   "file": "ui.json",
+   "at": ".getapp.meta.de.some",
+   "loc": "de",
+   "before": "Lade Hermit Guide für iPhone oder Android: selbstgeführte GPS-Audio-Stadtspaziergänge. Kostenlose Vorschau bei ausgewählten Touren.",
+   "after": "Lade Hermit Guide für iPhone oder Android: selbstgeführte GPS-Audio-Spaziergänge. Kostenlose Vorschau bei ausgewählten Touren."
+  },
+  {
+   "file": "ui.json",
+   "at": ".getapp.meta.de.none",
+   "loc": "de",
+   "before": "Lade Hermit Guide für iPhone oder Android: selbstgeführte GPS-Audio-Stadtspaziergänge.",
+   "after": "Lade Hermit Guide für iPhone oder Android: selbstgeführte GPS-Audio-Spaziergänge."
+  },
+  {
+   "file": "ui.json",
+   "at": ".getapp.meta.de.single",
+   "loc": "de",
+   "before": "Lade Hermit Guide für iPhone oder Android: selbstgeführte GPS-Audio-Stadtspaziergänge. {all.tour}: {all.preview}.",
+   "after": "Lade Hermit Guide für iPhone oder Android: selbstgeführte GPS-Audio-Spaziergänge. {all.tour}: {all.preview}."
+  },
+  {
+   "file": "ui.json",
+   "at": ".getapp.meta.de.single_provisional",
+   "loc": "de",
+   "before": "Lade Hermit Guide für iPhone oder Android: selbstgeführte GPS-Audio-Stadtspaziergänge. Wo eine Tour kostenlose Vorschau-Stationen hat, probierst du sie vor dem Kauf.",
+   "after": "Lade Hermit Guide für iPhone oder Android: selbstgeführte GPS-Audio-Spaziergänge. Wo eine Tour kostenlose Vorschau-Stationen hat, probierst du sie vor dem Kauf."
+  },
+  {
+   "file": "ui.json",
+   "at": ".getapp.meta.de.provisional",
+   "loc": "de",
+   "before": "Lade Hermit Guide für iPhone oder Android: selbstgeführte GPS-Audio-Stadtspaziergänge. Wo eine Tour kostenlose Vorschau-Stationen hat, probierst du sie vor dem Kauf.",
+   "after": "Lade Hermit Guide für iPhone oder Android: selbstgeführte GPS-Audio-Spaziergänge. Wo eine Tour kostenlose Vorschau-Stationen hat, probierst du sie vor dem Kauf."
+  },
+  {
+   "file": "ui.json",
+   "at": ".press.boilerplate",
+   "loc": "en",
+   "before": "Hermit Guide is a GPS self-guided walking audio tour app from Vienna. Each tour plays stories where they happened, and between the stops too: forgotten characters, local tidbits and legends, told from a local point of view. Walkers can ask their guide questions, take detours and choose a short, balanced or full walk. The first tour, {tour.title}, is available for iPhone and Android.",
+   "after": "Hermit Guide is a GPS self-guided audio walking tour app from Vienna. Each tour plays stories where they happened, and between the stops too: forgotten characters, local tidbits and legends, told from a local point of view. Walkers can ask their guide questions, take detours and choose a short, balanced or full walk. The first tour, {tour.title}, is available for iPhone and Android."
+  },
+  {
+   "file": "ui.json",
+   "at": ".press.boilerplate",
+   "loc": "de",
+   "before": "Hermit Guide ist eine App für selbstgeführte GPS-Audio-Stadtspaziergänge aus Wien. Jede Tour spielt Geschichten dort ab, wo sie passiert sind, und auch zwischen den Stationen: vergessene Figuren, lokale Anekdoten und Legenden, erzählt aus dem Blick von Einheimischen. Wer spaziert, kann dem Guide Fragen stellen, Umwege nehmen und einen kurzen, ausgewogenen oder vollen Spaziergang wählen. Die erste Tour, {tour.title}, gibt es für iPhone und Android.",
+   "after": "Hermit Guide ist eine App für selbstgeführte GPS-Audio-Spaziergänge aus Wien. Jede Tour spielt Geschichten dort ab, wo sie passiert sind, und auch zwischen den Stationen: vergessene Figuren, lokale Anekdoten und Legenden, erzählt aus dem Blick von Einheimischen. Wer spaziert, kann dem Guide Fragen stellen, Abstecher nehmen und einen kurzen, ausgewogenen oder vollen Spaziergang wählen. Die erste Tour, {tour.title}, gibt es für iPhone und Android."
+  },
+  {
+   "file": "ui.json",
+   "at": ".footer.description",
+   "loc": "de",
+   "before": "Wir verbinden neugierige Reisende mit Orten, durch Geschichten. Selbstgeführte GPS-Audio-Stadtspaziergänge, mit Geschichten dort, wo sie passiert sind, und zwischen den Stationen.",
+   "after": "Wir verbinden neugierige Reisende mit Orten, durch Geschichten. Selbstgeführte GPS-Audio-Spaziergänge, mit Geschichten dort, wo sie passiert sind, und zwischen den Stationen."
+  },
+  {
+   "file": "ui.json",
+   "at": ".dir.seo.title",
+   "loc": "de",
+   "before": "Reiseziele — Hermit Guide Audio-Stadtspaziergänge",
+   "after": "Reiseziele — Hermit Guide Audio-Spaziergänge"
+  },
+  {
+   "file": "ui.json",
+   "at": ".dir.seo.description",
+   "loc": "de",
+   "before": "Finde selbstgeführte Audio-Stadtspaziergänge nach Reiseziel: Orte, die du jetzt entdecken kannst, und Reiseziele, die bald folgen.",
+   "after": "Finde selbstgeführte Audio-Spaziergänge nach Reiseziel: Orte, die du jetzt entdecken kannst, und Reiseziele, die bald folgen."
+  },
+  {
+   "file": "ui.json",
+   "at": ".seo.dest.title.available",
+   "loc": "de",
+   "before": "Audio-Stadtspaziergänge in {name} — Hermit Guide",
+   "after": "Audio-Spaziergänge in {name} — Hermit Guide"
+  },
+  {
+   "file": "ui.json",
+   "at": ".seo.dest.description.available",
+   "loc": "de",
+   "before": "Selbstgeführte GPS-Audio-Stadtspaziergänge in {name}: Geschichten dort, wo sie passiert sind, in deinem Tempo.",
+   "after": "Selbstgeführte GPS-Audio-Spaziergänge in {name}: Geschichten dort, wo sie passiert sind, in deinem Tempo."
+  },
+  {
+   "file": "ui.json",
+   "at": ".seo.dest.description.soon",
+   "loc": "de",
+   "before": "Selbstgeführte Audio-Stadtspaziergänge in {name} kommen bald zu Hermit Guide.",
+   "after": "Selbstgeführte Audio-Spaziergänge in {name} kommen bald zu Hermit Guide."
+  },
+  {
+   "file": "ui.json",
+   "at": ".seo.dest.description.paused",
+   "loc": "de",
+   "before": "Die Hermit-Guide-Audio-Stadtspaziergänge in {name} sind vorübergehend nicht verfügbar.",
+   "after": "Die Audio-Spaziergänge von Hermit Guide in {name} sind vorübergehend nicht verfügbar."
+  },
+  {
+   "file": "ui.json",
+   "at": ".seo.dest.description.announced",
+   "loc": "de",
+   "before": "Selbstgeführte Audio-Stadtspaziergänge in {name} kommen bald zu Hermit Guide.",
+   "after": "Selbstgeführte Audio-Spaziergänge in {name} kommen bald zu Hermit Guide."
+  },
+  {
+   "file": "ui.json",
+   "at": ".tp.fact.time",
+   "loc": "de",
+   "before": "Geschätzte Dauer",
+   "after": "Voraussichtliche Dauer"
+  },
+  {
+   "file": "ui.json",
+   "at": ".tp.modes.col.time",
+   "loc": "de",
+   "before": "Geschätzte Dauer",
+   "after": "Voraussichtliche Dauer"
+  },
+  {
+   "file": "ui.json",
+   "at": ".tp.modes.col.audio",
+   "loc": "de",
+   "before": "Länge der Erzählung",
+   "after": "Hördauer"
+  },
+  {
+   "file": "ui.json",
+   "at": ".tp.modes.note.total",
+   "loc": "de",
+   "before": "Geschätzte Dauer des ganzen Erlebnisses: {time}.",
+   "after": "Voraussichtliche Dauer des ganzen Erlebnisses: {time}."
+  },
+  {
+   "file": "ui.json",
+   "at": ".tp.modes.note.audio",
+   "loc": "de",
+   "before": "Die Länge der Erzählung ist gemessene Audiozeit, keine Gehzeit.",
+   "after": "Die Hördauer ist gemessene Audiozeit, keine Gehzeit."
+  },
+  {
+   "file": "ui.json",
+   "at": ".tp.it.micro",
+   "loc": "de",
+   "before": "Kurzer Halt",
+   "after": "Kurzer Zwischenstopp"
+  },
+  {
+   "file": "ui.json",
+   "at": ".tp.it.key.micro",
+   "loc": "de",
+   "before": "Kurzer Halt, nicht mitgezählt",
+   "after": "Kurzer Zwischenstopp, nicht mitgezählt"
+  },
+  {
+   "file": "ui.json",
+   "at": ".tp.route.micro_in.de.one",
+   "loc": "de",
+   "before": "Inklusive {n} kurzem Halt",
+   "after": "Inklusive {n} kurzem Zwischenstopp"
+  },
+  {
+   "file": "ui.json",
+   "at": ".tp.route.micro_in.de.other",
+   "loc": "de",
+   "before": "Inklusive {n} kurzen Halten",
+   "after": "Inklusive {n} kurzen Zwischenstopps"
+  },
+  {
+   "file": "ui.json",
+   "at": ".tp.route.micro_out.de.one",
+   "loc": "de",
+   "before": "dazu {n} kurzer Halt, nicht mitgezählt",
+   "after": "dazu {n} kurzer Zwischenstopp, nicht mitgezählt"
+  },
+  {
+   "file": "ui.json",
+   "at": ".tp.route.micro_out.de.other",
+   "loc": "de",
+   "before": "dazu {n} kurze Halte, nicht mitgezählt",
+   "after": "dazu {n} kurze Zwischenstopps, nicht mitgezählt"
+  },
+  {
+   "file": "ui.json",
+   "at": ".tp.it.more.micro.de.one",
+   "loc": "de",
+   "before": "{n} kurzer Halt",
+   "after": "{n} kurzer Zwischenstopp"
+  },
+  {
+   "file": "ui.json",
+   "at": ".tp.it.more.micro.de.other",
+   "loc": "de",
+   "before": "{n} kurze Halte",
+   "after": "{n} kurze Zwischenstopps"
+  },
+  {
+   "file": "ui.json",
+   "at": ".tp.it.key.micro_in",
+   "loc": "de",
+   "before": "Kurzer Halt, als Station gezählt",
+   "after": "Kurzer Zwischenstopp, als Station gezählt"
+  },
+  {
+   "file": "ui.json",
+   "at": ".press.short",
+   "loc": "en",
+   "before": "Hermit Guide is a self-guided walking audio tour app from Vienna that tells a city’s stories where they happened, including on the walk between the stops.",
+   "after": "Hermit Guide is a self-guided audio walking tour app from Vienna that tells a city’s stories where they happened, including on the walk between the stops."
+  },
+  {
+   "file": "ui.json",
+   "at": ".press.short",
+   "loc": "de",
+   "before": "Hermit Guide ist eine App für selbstgeführte Audio-Stadtspaziergänge aus Wien, die die Geschichten einer Stadt dort erzählt, wo sie passiert sind, auch auf dem Weg zwischen den Stationen.",
+   "after": "Hermit Guide ist eine App für selbstgeführte Audio-Spaziergänge aus Wien, die die Geschichten einer Stadt dort erzählt, wo sie passiert sind, auch auf dem Weg zwischen den Stationen."
+  },
+  {
+   "file": "ui.json",
+   "at": ".press.long",
+   "loc": "en",
+   "before": "Hermit Guide is a self-guided walking audio tour app from Vienna. Its tours tell stories where they happened, and on the walk between the stops: forgotten characters, local details and legends, told from a local point of view and built around the walker’s location. Depending on the tour, walkers can also ask the guide questions, choose a shorter or longer walk and listen with a companion on a second phone. The first tour is {tour.title}.",
+   "after": "Hermit Guide is a self-guided audio walking tour app from Vienna. Its tours tell stories where they happened, and on the walk between the stops: forgotten characters, local details and legends, told from a local point of view and built around the walker’s location. Depending on the tour, walkers can also ask the guide questions, choose a shorter or longer walk and listen with a companion on a second phone. The first tour is {tour.title}."
+  },
+  {
+   "file": "ui.json",
+   "at": ".press.long",
+   "loc": "de",
+   "before": "Hermit Guide ist eine App für selbstgeführte Audio-Stadtspaziergänge aus Wien. Ihre Touren erzählen Geschichten dort, wo sie passiert sind, und auf dem Weg zwischen den Stationen: vergessene Figuren, lokale Details und Legenden, erzählt aus dem Blick von Einheimischen und auf den Standort der Gehenden ausgelegt. Je nach Tour kann man dem Guide auch Fragen stellen, einen kürzeren oder längeren Spaziergang wählen und mit einer Begleitung auf einem zweiten Handy hören. Die erste Tour ist {tour.title}.",
+   "after": "Hermit Guide ist eine App für selbstgeführte Audio-Spaziergänge aus Wien. Ihre Touren erzählen Geschichten dort, wo sie passiert sind, und auf dem Weg zwischen den Stationen: vergessene Figuren, lokale Details und Legenden, erzählt aus dem Blick von Einheimischen und auf den Standort der Gehenden ausgelegt. Je nach Tour kann man dem Guide auch Fragen stellen, einen kürzeren oder längeren Spaziergang wählen und mit einer Begleitung auf einem zweiten Handy hören. Die erste Tour ist {tour.title}."
+  }
+ ],
+ "frozen_matches": [
+  {
+   "file": "tours/imperial-vienna.json",
+   "at": ".seo_description",
+   "loc": "de",
+   "text": "Selbstgeführter Audio-Stadtspaziergang durch das kaiserliche Wien: {tour.stops} Stationen von der Staatsoper zum Heldenplatz, {tour.duration_range}. {tour.preview}."
+  }
+ ]
+}

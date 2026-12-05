@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>[[hg:t:page.stories.meta.stories_between_stops_hermit_guide]]</title>
+<meta name="description" content="[[hg:a:page.stories.meta.hermit_guide_tours_tell_stories]]">
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/ce303f348c6ec68bb233f440cd07604c">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&amp;family=Caveat:wght@500..700&amp;family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&amp;display=swap">
+<style>
+body{margin:0}
+:where(a){color:inherit}
+</style>
+</helmet>
+<div class="{{pmCls}}">
+[[hg:header]]
+<main id="top" tabindex="-1" inert="{{menuOpen}}">
+<section class="hero" aria-labelledby="st-h">
+<div class="wrap hero-grid">
+<div class="hero-copy">
+[[hg:crumbs]]
+<h1 id="st-h" class="serif d1">[[hg:t:page.stories.stories_between_stops]]</h1>
+<p class="lead">[[hg:t:page.stories.every_place_hides_forgotten_characters]]</p>
+<div class="hero-ctas">[[hg:if:st_any]]<a class="btn btn-red" href="#all-stories">[[hg:t:page.stories.browse_stories]]</a><a class="btn btn-line" href="PM-Tours.dc.html">[[hg:t:st.final.tours]]</a>[[hg:endif]][[hg:if:st_none]]<a class="btn btn-red" href="PM-Tours.dc.html">[[hg:t:st.final.tours]]</a>[[hg:endif]]</div>
+</div>
+[[hg:if:st_hero]]
+<div class="st-visual"><div class="wavy st-card"><div class="wavy-in"><span class="mono st-now">[[hg:t:st.hero.k]]</span><span class="hand st-title">[[hg:st:hero_title]]</span><p>[[hg:st:hero_excerpt]]</p><span class="mono st-tour">[[hg:st:hero_position]]</span></div></div></div>
+[[hg:endif]]
+</div>
+</section>
+
+<section id="two-ways" class="sec band" aria-labelledby="tw-h">
+<div class="wrap">
+<div class="sbs-head"><span class="mono">[[hg:t:page.stories.walk_between_stops]]</span><h2 id="tw-h" class="serif d2">[[hg:t:page.stories.same_five_minutes_two_ways]]</h2></div>
+<div class="tw">
+<div class="tw-a"><span class="mono">[[hg:t:page.stories.directions_only]]</span><p class="tw-q">[[hg:t:page.stories.300_metres_turn_left]]</p><p class="tw-s">[[hg:t:page.stories.then_silence_until_next_stop]]</p></div>
+<div class="tw-b"><span class="mono">Hermit Guide</span><p class="tw-q">[[hg:t:page.stories.1781_mozart_left_service_prince]]</p><p class="tw-s">[[hg:t:page.stories.story_about_street_walking_down]]</p></div>
+</div>
+</div>
+</section>
+
+<section id="why-stories" class="sec" aria-labelledby="ws-h">
+<div class="wrap">
+<div class="sbs-head"><span class="mono">[[hg:t:page.stories.why_stories]]</span><h2 id="ws-h" class="serif d2">[[hg:t:page.stories.part_walk_other_tours_skip]]</h2></div>
+<ol class="sbs-points"><li><span class="mono sbs-n">01</span><h3>[[hg:t:page.stories.not_directions_stories]]</h3><p>[[hg:t:page.stories.other_tours_fill_walk_between]]</p></li><li><span class="mono sbs-n">02</span><h3>[[hg:t:page.stories.from_local_point_view]]</h3><p>[[hg:t:page.stories.forgotten_characters_local_legends_odd]]</p></li><li><span class="mono sbs-n">03</span><h3>[[hg:t:page.stories.part_how_write_tours]]</h3><p>[[hg:t:page.stories.write_tours_stories_at_stops]]</p></li></ol>
+</div>
+</section>
+
+<section id="all-stories" class="sec band" aria-labelledby="ex-h">
+<div class="wrap">
+<div class="sbs-head"><span class="mono">[[hg:t:page.stories.from_tours]]</span><h2 id="ex-h" class="serif d2">[[hg:t:page.stories.stories]]</h2><p class="lead">[[hg:st:index_lead]]</p></div>
+[[hg:if:st_filters]]
+[[hg:st:filters]]
+[[hg:endif]]
+[[hg:if:st_any]]
+<ul class="st-list" data-filter="{{stF}}">[[hg:st:index]]</ul>
+[[hg:endif]]
+[[hg:if:st_none]]
+<p class="st-empty">[[hg:t:st.index.none]]</p>
+[[hg:endif]]
+</div>
+</section>
+
+<section id="faq" class="sec" aria-labelledby="sfaq-h">
+<div class="wrap two faq-two">
+<div class="faq-side"><span class="mono">FAQ</span><h2 id="sfaq-h" class="serif d2">[[hg:t:page.stories.about_stories]]</h2><p class="lead">[[hg:t:page.stories.short_answers_what_people_ask]]</p><a class="btn btn-line faq-all" href="PM-FAQ.dc.html#faq">[[hg:t:common.see_all_questions]]</a></div>
+<div class="faq"><details open><summary><span class="qn">[[hg:t:faq.number num=1]]</span><span class="qt">[[hg:t:page.stories.what_stories_between_stops]]</span><span class="pm-i" aria-hidden="true"></span></summary><p>[[hg:t:page.stories.short_stories_that_play_while]]</p></details><details><summary><span class="qn">[[hg:t:faq.number num=2]]</span><span class="qt">[[hg:t:page.stories.stories_true]]</span><span class="pm-i" aria-hidden="true"></span></summary><p>[[hg:t:page.stories.most_history_legends_told_as]]</p></details><details><summary><span class="qn">[[hg:t:faq.number num=3]]</span><span class="qt">[[hg:t:page.stories.how_long_story]]</span><span class="pm-i" aria-hidden="true"></span></summary><p>[[hg:t:page.stories.depends_story_stretch_walk_belongs]]</p></details><details><summary><span class="qn">[[hg:t:faq.number num=4]]</span><span class="qt">[[hg:t:page.stories.where_do_i_find_tours]]</span><span class="pm-i" aria-hidden="true"></span></summary><p>[[hg:t:page.stories.its_tour_page_route_lists]]</p></details></div>
+</div>
+</section>
+
+<section id="get-app" class="getapp" aria-labelledby="dl-h">
+<div class="wrap getapp-in">
+<span class="getapp-icon"><img src="/_blob/772d5becbd8ed4de3e480e780a5aaabc" alt=""></span>
+<h2 id="dl-h" class="serif getapp-h">[[hg:t:common.download_hermit_guide_app]]</h2>
+<div class="getapp-btns"><a class="sbadge" href="#app-store"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"></rect><path d="M10.5 18.5h3"></path></svg><span><small>[[hg:t:common.download]]</small><b>App Store</b></span></a><a class="sbadge" href="#google-play"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 3v18l14.5-9z"></path></svg><span><small>[[hg:t:common.get]]</small><b>Google Play</b></span></a></div>
+</div>
+</section>
+</main>
+[[hg:footer]]
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"askPlanned": {"editor": "boolean", "default": false, "section": "Content"}, "showReviews": {"editor": "boolean", "default": false, "section": "Content"}, "oneFont": {"editor": "boolean", "default": false, "section": "Typography"}, "$preview": {"width": 1440, "height": 4600}}'>
+[[hg:js:nav]]
+[[hg:st:filters_js]]
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    HG_NAV.init(this);
+    this.state = { menuOpen: false, stF: 'all' };
+  }
+  renderVals() {
+    const s = this.state;
+    return {
+      ...HG_NAV.vals(this),
+      ...HG_ST.vals(this),
+      askPlanned: !!this.props.askPlanned, pmCls: this.props.oneFont ? 'pm one-font' : 'pm',
+      showReviews: !!this.props.showReviews
+    };
+  }
+}
+</script>
+</body>
+</html>

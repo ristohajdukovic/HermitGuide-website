@@ -8,6 +8,7 @@ const SENT = ["This is a fictional demonstration stop.", "Nothing here describes
  * - a missing or failing voice ends with a message and the How it works link (noVoice);
  * - a polite status line announces play / pause / end / failure only; the caption itself is not a live region,
  *   so screen readers do not read each sentence over the device voice.
+ * Task 11: every text comes from HG_RT (content/copy/runtime.json, the page's locale); the voice language is HG_RT.speech.
  * Usage in a page component: constructor → HG_DEMO.init(this); renderVals → ...HG_DEMO.vals(this, {play: '…', end: '…'}).
  */
 const HG_DEMO = (function () {
@@ -34,9 +35,11 @@ const HG_DEMO = (function () {
     const text = SENT.slice(idx).join(' ');
     const base = STARTS[idx];
     const u = new SpeechSynthesisUtterance(text);
-    u.lang = 'en-GB'; u.rate = 0.96; u.pitch = 0.95;
+    u.lang = HG_RT.speech; u.rate = 0.96; u.pitch = 0.95;
     const voices = synth.getVoices() || [];
-    const v = voices.find((x) => /en-GB/i.test(x.lang) && /natural|google|daniel|serena|arthur/i.test(x.name)) || voices.find((x) => /en-GB/i.test(x.lang)) || voices.find((x) => /^en/i.test(x.lang));
+    // Task 11: the voice of the page language (locales.json "speech"): exact tag first, then any voice of that language
+    const tag = HG_RT.speech.toLowerCase(), primary = tag.split('-')[0];
+    const v = voices.find((x) => String(x.lang).toLowerCase().replace('_', '-') === tag && /natural|google|daniel|serena|arthur/i.test(x.name)) || voices.find((x) => String(x.lang).toLowerCase().replace('_', '-') === tag) || voices.find((x) => String(x.lang).toLowerCase().split(/[-_]/)[0] === primary);
     if (v) u.voice = v;
     u.onboundary = (e) => {
       if (c._u !== u) return;
@@ -75,22 +78,31 @@ const HG_DEMO = (function () {
       return {
         playing: s.playing,
         paused: !s.playing,
-        playLabel: s.playing ? 'Pause the story' : (s.sent >= 0 && s.prog < 1 && !s.noVoice ? 'Continue from the start of sentence {i}'.replace('{i}', String(cur + 1)) : t.play),
+        playLabel: s.playing ? HG_RT.t('demo.pause') : (s.sent >= 0 && s.prog < 1 && !s.noVoice ? HG_RT.t('demo.resume', { i: cur + 1 }) : t.play),
         togglePlay: () => { if (c.state.playing) stop(c); else speakFrom(c, HG_DEMO.from(c)); },
         // previous / next sentence: while playing they jump and keep playing; while paused they only move the place
         back: () => { const i = Math.max(0, cur - 1); if (c.state.playing) speakFrom(c, i); else c.setState({ sent: i, prog: STARTS[i] / TOTAL }); },
         fwd: () => { const i = Math.min(SENT.length - 1, cur + 1); if (c.state.playing) speakFrom(c, i); else c.setState({ sent: i, prog: STARTS[i] / TOTAL }); },
         progPct: Math.round(prog * 100),
         // where the story is: a sentence count, not a clock (the device voice sets the real length)
-        posLabel: 'Sentence {i} of {n}'.replace('{i}', String(s.sent < 0 ? (prog >= 1 ? SENT.length : 1) : cur + 1)).replace('{n}', String(SENT.length)),
+        posLabel: HG_RT.t('demo.position', { i: s.sent < 0 ? (prog >= 1 ? SENT.length : 1) : cur + 1, n: SENT.length }),
         noVoice: !!s.noVoice,
-        caption: s.noVoice ? (t.fail || 'Your browser cannot read the demo aloud. How it works shows what the app does.') : s.sent >= 0 ? SENT[s.sent] : (prog >= 1 ? t.end : 'Press play to hear stop 1.'),
-        demoStatus: s.status === 'playing' ? 'Playing the demo.' : s.status === 'paused' ? 'Demo paused. Play continues from the start of this sentence.' : s.status === 'ended' ? 'Demo finished.' : s.status === 'novoice' ? 'Your browser cannot read the demo aloud.' : ''
+        caption: s.noVoice ? (t.fail || HG_RT.t('demo.fail')) : s.sent >= 0 ? SENT[s.sent] : (prog >= 1 ? t.end : HG_RT.t('demo.idle')),
+        demoStatus: s.status ? HG_RT.t('demo.status.' + s.status) : ''
       };
     }
   };
 })();
 /* ---- end Demo player ---- */
+const HG_RT = {
+  lang: "en", speech: "en-GB",
+  rule: (n) => n === 1 ? 'one' : 'other',
+  m: {"demo.fail": "Your browser cannot read the demo aloud. How it works shows what the app does.", "demo.fail_how": "Your browser cannot read the demo aloud. The steps on this page show what the app does.", "demo.idle": "Press play to hear stop 1.", "demo.pause": "Pause the story", "demo.position": "Sentence {i} of {n}", "demo.resume": "Continue from the start of sentence {i}", "demo.status.ended": "Demo finished.", "demo.status.novoice": "Your browser cannot read the demo aloud.", "demo.status.paused": "Demo paused. Play continues from the start of this sentence.", "demo.status.playing": "Playing the demo."},
+  num(n) { return String(Math.trunc(Number(n) || 0)).replace(/\B(?=(\d{3})+(?!\d))/g, ","); },
+  plural(n) { return this.rule(Math.abs(Math.trunc(Number(n) || 0))); },
+  pick(forms, n) { if (typeof forms === 'string') return forms; const c = this.plural(n); if (c in forms) return forms[c]; console.error('[HG_RT] plural form ' + c + ' missing'); return forms.other || Object.values(forms)[0]; },
+  t(k, v) { const s = this.m[k]; if (s == null) { console.error('[HG_RT] missing text ' + k); return ''; } return String(typeof s === 'object' ? this.pick(s, v && v.n) : s).replace(/\{(\w+)\}/g, (m, x) => (v && x in v ? String(v[x]) : m)); }
+};
 const HG_NAV = {
   labels: {"menu": "Menu", "close": "Close"},
   init(c) {
@@ -131,7 +143,7 @@ class Component extends DCLogic {
     const s = this.state;
     return {
       ...HG_NAV.vals(this),
-      ...HG_DEMO.vals(this, { play: "Play the story of stop 1, Harbour Gate", end: "That was stop 1. In the app, the story of stop 2 starts when you reach the Lighthouse Steps.", fail: 'Your browser cannot read the demo aloud. The steps on this page show what the app does.' }),
+      ...HG_DEMO.vals(this, { play: "Play the story of stop 1, Harbour Gate", end: "That was stop 1. In the app, the story of stop 2 starts when you reach the Lighthouse Steps.", fail: HG_RT.t('demo.fail_how') }),
       askPlanned: !!this.props.askPlanned, pmCls: this.props.oneFont ? 'pm one-font' : 'pm',
       showReviews: !!this.props.showReviews
     };

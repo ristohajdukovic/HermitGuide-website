@@ -1,0 +1,163 @@
+{
+  "_doc": "Task 11: page copy of the static templates under stable semantic keys (same format as ui.json). Edit the English and German texts here; templates refer to them as [[hg:t:KEY]] (text) or [[hg:a:KEY]] (attribute).",
+  "common.see_all_questions": {
+    "en": "See all questions",
+    "de": "Alle Fragen ansehen"
+  },
+  "common.download_hermit_guide_app": {
+    "en": "Download the Hermit Guide app",
+    "de": "Lade die Hermit Guide App herunter"
+  },
+  "common.download": {
+    "en": "Download on the",
+    "de": "Laden im"
+  },
+  "common.get": {
+    "en": "GET IT ON",
+    "de": "JETZT BEI"
+  },
+  "common.go_help": {
+    "en": "Go to Help",
+    "de": "Zur Hilfe"
+  },
+  "common.write_us": {
+    "en": "Write to us",
+    "de": "Schreib uns"
+  },
+  "common.name": {
+    "en": "Your name",
+    "de": "Dein Name"
+  },
+  "common.email": {
+    "en": "Email",
+    "de": "E-Mail"
+  },
+  "common.something_else": {
+    "en": "Something else",
+    "de": "Etwas anderes"
+  },
+  "common.hermit_guide_may_use_these": {
+    "en": "Hermit Guide may use these details to reply to me. See the",
+    "de": "Hermit Guide darf diese Angaben nutzen, um mir zu antworten. Siehe die"
+  },
+  "common.privacy_policy": {
+    "en": "privacy policy",
+    "de": "Datenschutzerklärung"
+  },
+  "common.form_sends_email": {
+    "en": "[form sends to … email]",
+    "de": "[Formular sendet an … E-Mail]"
+  },
+  "common.contact_us": {
+    "en": "Contact us",
+    "de": "Kontakt aufnehmen"
+  },
+  "common.frequently_asked_questions": {
+    "en": "Frequently asked questions",
+    "de": "Häufige Fragen"
+  },
+  "common.bring_someone_along": {
+    "en": "Bring someone along",
+    "de": "Nimm jemanden mit"
+  },
+  "common.device_voice": {
+    "en": "Device voice",
+    "de": "Gerätestimme"
+  },
+  "common.app_can_ask_about_this": {
+    "en": "In the app, you can ask about this stop.",
+    "de": "In der App kannst du zu dieser Station Fragen stellen."
+  },
+  "common.a11y.audio_demo": {
+    "en": "Audio demo",
+    "de": "Audio-Demo"
+  },
+  "common.a11y.story_progress": {
+    "en": "Story progress",
+    "de": "Fortschritt der Geschichte"
+  },
+  "common.a11y.previous_sentence": {
+    "en": "Previous sentence",
+    "de": "Vorheriger Satz"
+  },
+  "common.a11y.next_sentence": {
+    "en": "Next sentence",
+    "de": "Nächster Satz"
+  },
+  "common.step_01": {
+    "en": "Step 01",
+    "de": "Schritt 01"
+  },
+  "common.step_02": {
+    "en": "Step 02",
+    "de": "Schritt 02"
+  },
+  "common.step_03": {
+    "en": "Step 03",
+    "de": "Schritt 03"
+  },
+  "common.step_04": {
+    "en": "Step 04",
+    "de": "Schritt 04"
+  },
+  "common.last_updated": {
+    "en": "Last updated:",
+    "de": "Zuletzt aktualisiert:"
+  },
+  "common.date": {
+    "en": "[date]",
+    "de": "[Datum]"
+  },
+  "common.draft": {
+    "en": "Draft.",
+    "de": "Entwurf."
+  },
+  "common.text_brackets_needs_details_have": {
+    "en": "Text in [brackets] needs your details. Have a lawyer review the final version before launch.",
+    "de": "Text in [Klammern] braucht deine Angaben. Lass die finale Fassung vor dem Start von einer Anwältin oder einem Anwalt prüfen."
+  },
+  "common.this_page": {
+    "en": "On this page",
+    "de": "Auf dieser Seite"
+  },
+  "common.company_name_gmbh": {
+    "en": "[Company name GmbH]",
+    "de": "[Firmenname GmbH]"
+  },
+  "common.vienna_austria": {
+    "en": "Vienna, Austria",
+    "de": "Wien, Österreich"
+  },
+  "common.address": {
+    "en": "[address]",
+    "de": "[Anschrift]"
+  },
+  "common.tours": {
+    "en": "Our tours",
+    "de": "Unsere Touren"
+  },
+  "store.apple.pre": {
+    "en": "Download on the",
+    "de": "Laden im"
+  },
+  "store.google.pre": {
+    "en": "GET IT ON",
+    "de": "JETZT BEI"
+  },
+  "faq.number": {
+    "en": "Q.{num|pad}",
+    "de": "F.{num|pad}"
+  },
+  "common.a11y.qr_download": {
+    "en": "QR code to download the Hermit Guide app",
+    "de": "QR-Code zum Download der Hermit Guide App"
+  },
+  "art.stamp.live": {
+    "en": "LIVE",
+    "de": "LIVE"
+  },
+  "art.stamp.stop": {
+    "en": "STOP {num|pad}",
+    "de": "STATION {num|pad}"
+  }
+}

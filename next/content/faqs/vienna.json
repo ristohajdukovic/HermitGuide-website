@@ -1,0 +1,65 @@
+[
+  {
+    "id": "is-there-a-free-audio-guide-for-vienna",
+    "scope": {
+      "type": "destination",
+      "id": "vienna"
+    },
+    "q": {
+      "en": "Can I try a Vienna tour before buying it?",
+      "de": "Kann ich eine Wiener Tour vor dem Kauf ausprobieren?"
+    },
+    "a": {
+      "en": "Yes. {tour:imperial-vienna.title}: {tour:imperial-vienna.preview}, {tour:imperial-vienna.preview_stop_names}. You unlock the rest of the tour by buying it in the app.",
+      "de": "Ja. {tour:imperial-vienna.title}: {tour:imperial-vienna.preview}, {tour:imperial-vienna.preview_stop_names}. Den Rest der Tour schaltest du frei, indem du sie in der App kaufst."
+    }
+  },
+  {
+    "id": "whats-the-best-self-guided-walk-for-a-first-visit",
+    "scope": {
+      "type": "destination",
+      "id": "vienna"
+    },
+    "q": {
+      "en": "Which Vienna tour can I walk today?",
+      "de": "Welche Wiener Tour kann ich heute gehen?"
+    },
+    "a": {
+      "en": "{destination:vienna.walk_today}",
+      "de": "{destination:vienna.walk_today}"
+    },
+    "_task10": "Data-driven (Task 10 §14): 0, 1 or several tours on sale, coming-soon and paused tours, from the catalogue."
+  },
+  {
+    "id": "do-i-need-mobile-data-in-vienna",
+    "scope": {
+      "type": "destination",
+      "id": "vienna"
+    },
+    "q": {
+      "en": "Do I need mobile data in Vienna?",
+      "de": "Brauche ich mobile Daten in Wien?"
+    },
+    "a": {
+      "en": "What works without a connection depends on the tour: its page lists what it includes.",
+      "de": "Was ohne Verbindung funktioniert, hängt von der Tour ab: Ihre Seite zeigt, was enthalten ist."
+    },
+    "_task10_1": "App behaviour not asserted beyond the intended concept (Task 10.1 §4)."
+  },
+  {
+    "id": "audio-guide-or-guided-tour-in-vienna",
+    "scope": {
+      "type": "destination",
+      "id": "vienna"
+    },
+    "q": {
+      "en": "Audio guide or guided tour in Vienna?",
+      "de": "Audioguide oder Führung in Wien?"
+    },
+    "a": {
+      "en": "A guided tour sets the time and the pace; with an audio tour you start and stop when you like. Each tour page shows what else it includes, such as questions to the guide where a tour offers them.",
+      "de": "Eine Führung gibt Zeit und Tempo vor, mit einer Audiotour startest und stoppst du, wann du willst. Jede Tourseite zeigt, was sonst enthalten ist, etwa Fragen an den Guide, wo eine Tour sie anbietet."
+    },
+    "_task10_1": "App behaviour not asserted beyond the intended concept (Task 10.1 §4)."
+  }
+]

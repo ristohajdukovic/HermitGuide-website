@@ -1,0 +1,75 @@
+{
+  "_doc": "Task 11: page copy of the static templates under stable semantic keys (same format as ui.json). Edit the English and German texts here; templates refer to them as [[hg:t:KEY]] (text) or [[hg:a:KEY]] (attribute).",
+  "page.help.meta.help_faq_hermit_guide": {
+    "en": "Help and FAQ — Hermit Guide",
+    "de": "Hilfe und FAQ — Hermit Guide"
+  },
+  "page.help.how_can_help": {
+    "en": "How can we help?",
+    "de": "Wie können wir helfen?"
+  },
+  "page.help.start_answers_below_each_tour": {
+    "en": "Start with the answers below. Each tour page also lists what that tour includes.",
+    "de": "Fang mit den Antworten unten an. Jede Tourseite listet außerdem, was die Tour enthält."
+  },
+  "page.help.find_answer": {
+    "en": "Find your answer",
+    "de": "Antwort finden"
+  },
+  "page.help.answers_by_topic_from_getting": {
+    "en": "Answers by topic, from getting started to technical help. Answers about one tour say so and link to its page.",
+    "de": "Antworten nach Thema, vom Einstieg bis zur technischen Hilfe. Antworten zu einer bestimmten Tour sagen das und verlinken ihre Seite."
+  },
+  "page.help.browse_topics": {
+    "en": "Browse the topics",
+    "de": "Themen ansehen"
+  },
+  "page.help.not_answered_here_send_us": {
+    "en": "Not answered here? Send us a message with the contact form.",
+    "de": "Keine Antwort gefunden? Schick uns eine Nachricht über das Kontaktformular."
+  },
+  "page.help.nine_topics_general_answers_come": {
+    "en": "Nine topics. General answers come first; answers about one tour or city are marked.",
+    "de": "Neun Themen. Allgemeine Antworten stehen zuerst; Antworten zu einer Tour oder Stadt sind markiert."
+  },
+  "page.help.getting_started": {
+    "en": "Getting started",
+    "de": "Erste Schritte"
+  },
+  "page.help.choosing_tour": {
+    "en": "Choosing a tour",
+    "de": "Eine Tour auswählen"
+  },
+  "page.help.listening_navigation": {
+    "en": "Listening and navigation",
+    "de": "Hören und Orientierung"
+  },
+  "page.help.tour_modes_flexibility": {
+    "en": "Narration modes and flexibility",
+    "de": "Erzählvarianten und Flexibilität"
+  },
+  "page.help.pricing_previews": {
+    "en": "Pricing and previews",
+    "de": "Preise und Vorschau"
+  },
+  "page.help.offline_use": {
+    "en": "Offline use",
+    "de": "Offline nutzen"
+  },
+  "page.help.accessibility_practical_information": {
+    "en": "Accessibility and practical information",
+    "de": "Barrierefreiheit und Praktisches"
+  },
+  "page.help.technical_help": {
+    "en": "Technical help",
+    "de": "Technische Hilfe"
+  },
+  "page.help.a11y.jump_topic": {
+    "en": "Jump to a topic",
+    "de": "Zu einem Thema springen"
+  },
+  "page.help.meta.answers_about_hermit_guide_self": {
+    "en": "Answers about Hermit Guide self-guided audio walking tours, by topic: getting started, choosing a tour, listening, prices and previews, offline use, accessibility and technical help.",
+    "de": "Antworten zu den selbstgeführten Audio-Spaziergängen von Hermit Guide, nach Thema: Einstieg, Tourwahl, Hören, Preise und Vorschau, Offline-Nutzung, Barrierefreiheit und technische Hilfe."
+  }
+}

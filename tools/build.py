@@ -23,6 +23,14 @@ LCFG = {l: LOCALES['locales'][l] for l in LOCALES['order']}
 LANGS = {l: c['prefix'] for l, c in LCFG.items()}       # language -> URL prefix ('' for the default)
 # static template text per language (exact-string maps; a language without a file keeps the template text)
 I18N = {l: json.loads((SRC / f'i18n/{l}.json').read_text(encoding='utf-8')) for l in LCFG if l != DEFAULT and (SRC / f'i18n/{l}.json').exists()}
+# Task 11: sources with content/copy/ keep every text under a semantic key (content/ui.json + content/copy/*.json) and are
+# rendered per locale by the content build; the exact-English-string map above is the legacy mechanism and is not used.
+UI = {}
+if (SRC / 'content/copy').is_dir():
+    I18N = {}
+    UI = json.loads((SRC / 'content/ui.json').read_text(encoding='utf-8'))
+    for _f in sorted((SRC / 'content/copy').glob('*.json')):
+        UI.update({k: v for k, v in json.loads(_f.read_text(encoding='utf-8')).items() if not k.startswith('_')})
 
 # canvas page  ->  (url path, page script name)
 PAGES = {
@@ -62,6 +70,16 @@ HW_ART = ('__HW_ART__', '/_blob/dd7bf3e1fe878e7cd01bf0a0cc4cdda5', '/_blob/5020b
 LOGO_BLOBS = ('/_blob/f6d2cc9449ef749007c3cc0f6ff7d0ec', '/_blob/772d5becbd8ed4de3e480e780a5aaabc')
 ATTRS = ('aria-label', 'alt', 'placeholder', 'title', 'data-offline', 'data-l')
 OFFLINE_MSG = 'This form is not connected yet, so nothing was sent. Please try again later.'   # Task 10.1: no email address exists to point to; never imply the message arrived
+
+
+def T(key, legacy, lang):
+    """Task 11: build-time text by key (content/copy/system.json); legacy sources translate the English literal.
+    A key without a text in a published language stops the build: no silent English on a translated page."""
+    if UI:
+        if lang not in UI.get(key, {}):
+            raise SystemExit(f'[ERROR] build: text {key!r} has no {lang} translation (content/copy/system.json)')
+        return UI[key][lang]
+    return tr(legacy, lang)
 
 
 def tr(text, lang):
@@ -116,17 +134,17 @@ def link_map(text, prefix):
     return re.sub(r'PM-([A-Za-z0-9-]+)\.dc\.html(#[\w-]+)?', rep, text)
 
 
-def real_forms(tpl, kind):
+def real_forms(tpl, kind, lang=None):
     """Static canvas forms -> real <form> elements (endpoint optional, see site.config.json)."""
     action = CFG.get('form_endpoint', '')
     def rep(m):
         label, body = m.group(1), m.group(2)
         body = body.replace('<button type="button" class="btn btn-red">', '<button type="submit" class="btn btn-red">')
-        body = re.sub(r'<span class="ct-ph"><span class="ph">\[form sends to … email\]</span></span>', '', body)
+        body = re.sub(r'<span class="ct-ph"><span class="ph">\[[^<\]]*\]</span></span>', '', body)   # the editorial placeholder, any language
         body = body.replace('type="email"', 'type="email" required')
         body = re.sub(r'(<textarea [^>]*)>', r'\1 required>', body)
         body = re.sub(r'(<input id="[a-z]+-name" [^>]*)>', r'\1 required>', body)
-        body += f'<p class="cf-msg" role="status" hidden data-offline="{OFFLINE_MSG}"></p>'
+        body += f'<p class="cf-msg" role="status" hidden data-offline="{html.escape(T("system.form.offline", OFFLINE_MSG, lang)) if UI else OFFLINE_MSG}"></p>'
         return (f'<form class="cform" aria-label="{label}" data-form="{kind}" method="post" action="{action}">'
                 f'<input type="hidden" name="form" value="{kind}">{body}</form>')
     return re.sub(r'<div class="cform" role="form" aria-label="([^"]*)">(.*?<div class="cf-actions">.*?</div>)</div>', rep, tpl, flags=re.S)
@@ -211,7 +229,7 @@ def store_links(body, lang):
                 if not url:
                     grid = re.sub(rf'<a class="sbadge" href="#{key}">(.*?)</a>',
                                   lambda mm: f'<span class="sbadge is-pending" aria-hidden="true">{mm.group(1)}</span>'
-                                             f'<p class="ga-pending mono">{html.escape(tr(PENDING, lang))}</p>', grid, flags=re.S)
+                                             f'<p class="ga-pending mono">{html.escape(T("system.store.pending", PENDING, lang))}</p>', grid, flags=re.S)
             return grid
         body = re.sub(r'<ul class="ga-grid" data-hg-stores="pending-aware">.*?</ul>', pend, body, flags=re.S)
     body = body.replace('href="#app-store"', f'href="{CFG.get("app_store_url") or fallback}"')
@@ -242,7 +260,7 @@ def build_page(name, lang, qr):
     body = re.sub(r'<svg class="qr-svg" viewBox="0 0 \d+ \d+"([^>]*)><path d="[^"]*"',
                   lambda mm: f'<svg class="qr-svg" viewBox="0 0 {qn} {qn}"{mm.group(1)}><path d="{qd}"', body)
     if name in ('PM-Contact', 'PM-Partner'):
-        body = real_forms(body, 'contact' if name == 'PM-Contact' else 'partner')
+        body = real_forms(body, 'contact' if name == 'PM-Contact' else 'partner', lang)
     body = translate_markup(body, lang)
     locs, fallback = PAGE_LOCS.get(name, (None, '/'))
     body = store_links(lang_switch(body, lang, path, locs, fallback), lang)
@@ -285,13 +303,13 @@ def build_page(name, lang, qr):
 def build_404(lang):
     prefix = LANGS[lang]
     about = (OUT / (prefix.strip('/') + '/about/index.html').lstrip('/')).read_text(encoding='utf-8')
-    t = lambda s: html.escape(tr(s, lang), quote=False)
+    t = lambda key, s: html.escape(T(key, s, lang), quote=False)
     nf_main = ('<main id="top"><section class="sec tours-top pg-hero" aria-labelledby="nf-h"><div class="wrap">'
-               f'<div class="sbs-head pg-head"><span class="mono">{t("Error 404")}</span>'
-               f'<h1 id="nf-h" class="serif d1">{t("You took a wrong turn.")}</h1>'
-               f'<p class="lead">{t("This street doesn’t exist, but plenty of good ones do.")}</p>'
-               f'<div class="hero-ctas pg-ctas"><a class="btn btn-red" href="{prefix}/">{t("Back to the start")}</a>'
-               f'<a class="btn btn-line" href="{prefix}/tours/">{t("See our tours")}</a></div></div></div></section></main>')
+               f'<div class="sbs-head pg-head"><span class="mono">{t("system.404.label", "Error 404")}</span>'
+               f'<h1 id="nf-h" class="serif d1">{t("system.404.title", "You took a wrong turn.")}</h1>'
+               f'<p class="lead">{t("system.404.lead", "This street doesn’t exist, but plenty of good ones do.")}</p>'
+               f'<div class="hero-ctas pg-ctas"><a class="btn btn-red" href="{prefix}/">{t("system.404.home", "Back to the start")}</a>'
+               f'<a class="btn btn-line" href="{prefix}/tours/">{t("system.404.tours", "See our tours")}</a></div></div></div></section></main>')
     nf = re.sub(r'<main id="top">.*?</main>', lambda _: nf_main, about, flags=re.S)
     if 'data-hg-nav' in nf:   # Task 04: shared navigation — the 404 is no page of its own: language links go to each
         nf = lang_switch(nf, lang, '/')                       # language's home, and no link claims to be the current page
@@ -299,7 +317,7 @@ def build_404(lang):
         root, tpl = nf.split('<template id="dc-tpl">', 1)                          # skip-link target, like every page;
         nf = (root.replace('<main id="top">', '<main id="top" tabindex="-1">') + '<template id="dc-tpl">'   # inert only
               + tpl.replace('<main id="top">', '<main id="top" tabindex="-1" inert="{{menuOpen}}">'))       # as a binding
-    nf = re.sub(r'<title>.*?</title>', f'<title>{t("Page not found — Hermit Guide")}</title>', nf)
+    nf = re.sub(r'<title>.*?</title>', f'<title>{t("system.404.meta_title", "Page not found — Hermit Guide")}</title>', nf)
     nf = re.sub(r'<link rel="(canonical|alternate)"[^>]*>\n', '', nf)
     nf = nf.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<meta name="robots" content="noindex">')
     (OUT / (prefix.strip('/') + '/404.html').lstrip('/')).write_text(nf, encoding='utf-8')

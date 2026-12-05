@@ -1,0 +1,87 @@
+{
+  "_doc": "Task 11: page copy of the static templates under stable semantic keys (same format as ui.json). Edit the English and German texts here; templates refer to them as [[hg:t:KEY]] (text) or [[hg:a:KEY]] (attribute).",
+  "page.getapp.meta.get_app_hermit_guide": {
+    "en": "Get the app — Hermit Guide",
+    "de": "App herunterladen — Hermit Guide"
+  },
+  "page.getapp.hermit_guide_phone": {
+    "en": "Hermit Guide on your phone.",
+    "de": "Hermit Guide auf deinem Handy."
+  },
+  "page.getapp.youre_iphone_tap_app_store": {
+    "en": "You’re on an iPhone: tap the App Store button.",
+    "de": "Du bist auf einem iPhone: Tipp auf den App-Store-Button."
+  },
+  "page.getapp.youre_android_tap_google_play": {
+    "en": "You’re on Android: tap the Google Play button.",
+    "de": "Du bist auf Android: Tipp auf den Google-Play-Button."
+  },
+  "page.getapp.install_hermit_guide_phone": {
+    "en": "Install Hermit Guide on your phone.",
+    "de": "Installiere Hermit Guide auf deinem Handy."
+  },
+  "page.getapp.choose_tour_each_tour_page": {
+    "en": "Choose a tour. Each tour page on this website shows its route, length and what it includes.",
+    "de": "Wähle eine Tour. Jede Tourseite auf dieser Website zeigt Route, Länge und was enthalten ist."
+  },
+  "page.getapp.before_walk_check_tour_page": {
+    "en": "Before you walk, check the tour page for what to prepare.",
+    "de": "Schau vor dem Spaziergang auf der Tourseite, was du vorbereiten solltest."
+  },
+  "page.getapp.phone": {
+    "en": "Your phone",
+    "de": "Dein Handy"
+  },
+  "page.getapp.iphone": {
+    "en": "For iPhone",
+    "de": "Für iPhone"
+  },
+  "page.getapp.from_app_store": {
+    "en": "From the App Store.",
+    "de": "Im App Store."
+  },
+  "page.getapp.android": {
+    "en": "For Android",
+    "de": "Für Android"
+  },
+  "page.getapp.from_google_play": {
+    "en": "From Google Play.",
+    "de": "Bei Google Play."
+  },
+  "page.getapp.computer": {
+    "en": "On a computer?",
+    "de": "Am Computer?"
+  },
+  "page.getapp.scan_code_phones_camera_open": {
+    "en": "Scan the code with your phone’s camera to open this page there.",
+    "de": "Scanne den Code mit der Kamera deines Handys, um diese Seite dort zu öffnen."
+  },
+  "page.getapp.before_walk": {
+    "en": "Before you walk",
+    "de": "Bevor du losgehst"
+  },
+  "page.getapp.three_good_things_know": {
+    "en": "Three good things to know.",
+    "de": "Drei gute Dinge zu wissen."
+  },
+  "page.getapp.try_before_buy": {
+    "en": "Try before you buy",
+    "de": "Vor dem Kauf ausprobieren"
+  },
+  "page.getapp.prepare_before_go": {
+    "en": "Prepare before you go",
+    "de": "Vorher vorbereiten"
+  },
+  "page.getapp.what_works_without_connection_depends": {
+    "en": "What works without a connection depends on the tour: its page shows what is included.",
+    "de": "Was ohne Verbindung funktioniert, hängt von der Tour ab: Ihre Seite zeigt, was enthalten ist."
+  },
+  "page.getapp.a11y.qr_code_that_opens_this": {
+    "en": "QR code that opens this page on your phone",
+    "de": "QR-Code, der diese Seite auf deinem Handy öffnet"
+  },
+  "page.getapp.open_in_app": {
+    "en": "Open {{tourTitle}} in the app.",
+    "de": "Öffne {{tourTitle}} in der App."
+  }
+}

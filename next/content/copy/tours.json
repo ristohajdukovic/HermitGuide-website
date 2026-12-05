@@ -1,0 +1,23 @@
+{
+  "_doc": "Task 11: page copy of the static templates under stable semantic keys (same format as ui.json). Edit the English and German texts here; templates refer to them as [[hg:t:KEY]] (text) or [[hg:a:KEY]] (attribute).",
+  "page.tours.meta.audio_walking_tours_hermit_guide": {
+    "en": "Audio walking tours — Hermit Guide",
+    "de": "Audio-Spaziergänge — Hermit Guide"
+  },
+  "page.tours.self_guided_audio_walking_tours": {
+    "en": "Self-guided audio walking tours. Pick a city, pick a story.",
+    "de": "Selbstgeführte Audio-Spaziergänge. Wähle eine Stadt, wähle eine Geschichte."
+  },
+  "page.tours.filters": {
+    "en": "Filters",
+    "de": "Filter"
+  },
+  "page.tours.a11y.close_filters": {
+    "en": "Close filters",
+    "de": "Filter schließen"
+  },
+  "page.tours.meta.all_hermit_guide_self_guided": {
+    "en": "All Hermit Guide self-guided audio walking tours. Filter by city, theme and availability.",
+    "de": "Alle selbstgeführten Audio-Spaziergänge von Hermit Guide. Filtere nach Stadt, Thema und Verfügbarkeit."
+  }
+}
