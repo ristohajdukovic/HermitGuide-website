@@ -11,9 +11,10 @@
    "sha256": "ffa119b8bb7c5432318f277e9cbc069fe7cb37acae2413ec68ee7fab9ca7f373",
    "uploaded": "2026-12-04 (Task 06.1)"
   },
-  "82b1bbab806f35bbbdf08b49f22f2403": {
+  "5c520c4306000617c2b80eaa0c7f3d60": {
    "file": "src/css/site.css",
-   "sha256": "800375ea4ad5a69296b3c2fba43a9652f51b830238f90e3c0b4c3021aaced21c"
+   "sha256": "2b86434f60611b67131562d1d27993dab5bf83b4f31d7a15d5a386d5eaa69c8e",
+   "uploaded": "2026-12-05 (Task 09.1)"
   }
  }
 }

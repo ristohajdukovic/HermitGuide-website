@@ -24,5 +24,18 @@
     "icon": "icons/feature-offline.svg",
     "shared_with_app": true,
     "included": true
+  },
+  {
+    "id": "gps",
+    "icon": "icons/feature-gps.svg",
+    "shared_with_app": true,
+    "included": true
+  },
+  {
+    "id": "qa",
+    "icon": "icons/feature-qa.svg",
+    "requires": "qa",
+    "shared_with_app": true,
+    "included": true
   }
 ]

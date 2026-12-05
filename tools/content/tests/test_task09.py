@@ -18,6 +18,7 @@ import generate  # noqa: E402
 CONTENT = ROOT / ('next/content' if (ROOT / 'next/content').exists() else 'src/content')
 TEMPLATES = ROOT / ('next/templates' if (ROOT / 'next/templates').exists() else 'src/templates')
 FIX, HAND = ROOT / 'fixtures/content', ROOT / 'fixtures/handoff'
+CSS = ROOT / ('next/css/site.css' if (ROOT / 'next/css/site.css').exists() else 'src/css/site.css')
 res = []
 
 
@@ -124,7 +125,7 @@ check('real: meta description from the record', '<meta name="description" conten
 check('real: German page has no English template text in the new sections', all(x not in Bd for x in ('Estimated time', 'Choose your mode', 'Before you go', 'Questions about this tour', 'Ready to walk')))
 ga = re.search(r'const TOUR_CTX = (.*?);\n', P['PM-GetApp']).group(1)
 check('real: get-app page context only for tours on sale', json.loads(ga)['tours'] .keys() == {'imperial-vienna'} and 'tourCtx' in P['PM-GetApp'])
-check('real: tour page template is shared (no tour-specific CSS selectors)', not re.search(r'imperial|harbour|long-shore|vienna-imperial', (ROOT / 'next/css/site.css').read_text().split('Task 09')[-1]))
+check('real: tour page template is shared (no tour-specific CSS selectors)', not re.search(r'imperial|harbour|long-shore|vienna-imperial', CSS.read_text().split('Task 09')[-1]))
 
 # ================================================================================================ fixtures
 fcat, F = gen(FIX, CONTENT)
@@ -174,7 +175,7 @@ check('fixtures (09.1): generated questions stay within 6 on every tour page', a
 check('fixtures: several narration languages', 'English, French, Italian' in PA)
 LT = body(F['PM-Tour-Long-Title-Walk'])
 check('fixtures: no audio sample: no listen section, secondary action to the route', 'id="listen"' not in LT and 'href="#route">See the route</a>' in LT)
-check('fixtures: long titles wrap (no truncation markup)', 'text-overflow' not in (ROOT / 'next/css/site.css').read_text().split('Task 09')[-1])
+check('fixtures: long titles wrap (no truncation markup)', 'text-overflow' not in CSS.read_text().split('Task 09')[-1])
 KG = body(F['PM-Tour-Kiyora-Gardens'])
 check('fixtures: JPY price without minor digits', re.search(r'<p class="tp-price"><b>¥[\d,]+</b>', KG))
 MM = body(F['PM-Tour-Merchants-And-Mints'])

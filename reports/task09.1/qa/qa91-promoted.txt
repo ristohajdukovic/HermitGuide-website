@@ -1,0 +1,72 @@
+PASS  bar en: hidden, inert and aria-hidden at the top (purchase ticket in view)                          
+PASS  bar en: still hidden while part of the ticket is visible                                            
+PASS  bar en: shown once the ticket has left the viewport                                                 
+PASS  bar en: compact (≤ 90 px) and at the bottom edge                                                    
+PASS  bar en: safe-area padding rule present                                                              
+PASS  bar en: label fits (no overflow at 390 px)                                                          
+PASS  bar en: hidden at the final action (no duplicate)                                                   
+PASS  bar en: hidden over the footer (bottom of the page not obscured)                                    
+PASS  bar en: hidden while the menu is open                                                               
+PASS  bar de: hidden, inert and aria-hidden at the top (purchase ticket in view)                          
+PASS  bar de: still hidden while part of the ticket is visible                                            
+PASS  bar de: shown once the ticket has left the viewport                                                 
+PASS  bar de: compact (≤ 90 px) and at the bottom edge                                                    
+PASS  bar de: safe-area padding rule present                                                              
+PASS  bar de: label fits (no overflow at 390 px)                                                          
+PASS  bar de: hidden at the final action (no duplicate)                                                   
+PASS  bar de: hidden over the footer (bottom of the page not obscured)                                    
+PASS  bar de: hidden while the menu is open                                                               
+PASS  bar: action reachable by keyboard with a visible focus ring                                         
+PASS  bar: scroll padding keeps focused content above the bar                                             
+PASS  bar: a focused element is not hidden under the bar                                                  
+PASS  bar: when it hides with focus inside, focus moves to the visible final action                       
+PASS  same tour id on every purchase action (tours): ticket, bar, final                                   
+PASS  same tour id on every purchase action (tours): ticket, bar, final                                   
+PASS  bar landscape 844×390: shown, ≤ 25% of the height                                                   
+PASS  bar landscape 667×375: shown, ≤ 25% of the height                                                   
+PASS  bar landscape 568×320: shown, ≤ 25% of the height                                                   
+PASS  bar at 981px: display none                                                                          
+PASS  bar at 980px: display block                                                                         
+PASS  bar at 1440px: display none                                                                         
+PASS  bar: no slide animation with reduced motion                                                         
+PASS  paused fixture: no bar and no purchase action                                                       
+PASS  handoff (price not announced): no bar and no purchase action                                        
+PASS  sample: plays, status "Playing", button names the next action, progress moves                       
+PASS  sample: time shows the real file length (0:06)                                                      
+PASS  sample: pause, status "Paused", button says continue                                                
+PASS  sample: keyboard play to the end, status "Finished", progress reset                                 
+PASS  sample: transcript opens                                                                            
+PASS  sample: missing file → accessible error message                                                     
+PASS  device-voice demo: phone present, labelled, play control responds                                   
+PASS  itinerary 12 stops: overview shows stops 1–3, the summary row and stop 12; button collapsed         
+PASS  itinerary: keyboard expands the whole list (12 stops, 8 stories, excerpt), focus stays on the button
+PASS  itinerary: Back from another page restores the expanded list                                        
+PASS  itinerary: collapsing keeps the button in view                                                      
+PASS  itinerary: a same-page link to a hidden stop opens the list and shows it                            
+PASS  itinerary: opening a URL with #stop-09 reveals that entry (list expanded)                           
+PASS  itinerary: opening a URL with #story-05-06 reveals that entry (list expanded)                       
+PASS  itinerary without JavaScript: whole list visible, no summary row, no button                         
+PASS  itinerary 5 stops: whole list, no button                                                            
+PASS  itinerary 30 stops: overview 1–3 + summary + 30; expands to 30 stops in two columns                 
+PASS  itinerary 30 stops expanded: all stops, brief stops, stories; two columns on desktop                
+PASS  FAQ: keyboard opens an answer (details/summary)                                                     
+PASS  detour pointer lands below the sticky header                                                        
+PASS  touch targets ≥ 44×44 (imperial-vienna)                                                             
+PASS  touch targets ≥ 44×44 (harbour-lights)                                                              
+PASS  touch targets ≥ 44×44 (long-shore-walk)                                                             
+PASS  no horizontal overflow: 8 pages × 20 widths (320–2560, breakpoint edges)                            
+PASS  one-font configuration applies on the tour page (hand and mono fonts replaced; default restored)    
+PASS  language switch points to the German tour page                                                      
+PASS  get-app: names the tour and links back to it                                                        
+PASS  get-app: unknown or hostile tour id ignored (?tour=%3Cimg%20src=x%2)                                
+PASS  get-app: unknown or hostile tour id ignored (?tour=harbour-lights)                                  
+PASS  get-app: unknown or hostile tour id ignored (?tour=constructor)                                     
+PASS  get-app: unknown or hostile tour id ignored (?tour=__proto__)                                       
+PASS  get-app: unknown or hostile tour id ignored (?tour=vienna-imperial-)                                
+PASS  get-app: unknown or hostile tour id ignored (?tour=music-of-vienna)                                 
+PASS  get-app (fixtures): a paused tour id names nothing                                                  
+PASS  get-app (fixtures): a tour on sale in that catalogue links back to it                               
+PASS  get-app: language switch keeps ?tour (and font=one); German context shown                           
+PASS  get-app (DE): context in German                                                                     
+PASS  no console errors on the checked pages (apart from the deliberately missing audio)                  
+71 checks, 71 passed, 0 failed

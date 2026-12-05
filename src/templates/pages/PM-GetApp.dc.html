@@ -5,7 +5,7 @@
 <title>Get the app — Hermit Guide</title>
 <meta name="description" content="[[hg:t:getapp.meta]]">
 <script src="./support.js"></script>
-<link rel="stylesheet" href="/_blob/82b1bbab806f35bbbdf08b49f22f2403">
+<link rel="stylesheet" href="/_blob/5c520c4306000617c2b80eaa0c7f3d60">
 </head>
 <body>
 <x-dc>
@@ -26,6 +26,7 @@ body{margin:0}
 <div class="sbs-head pg-head"><span class="mono">Get the app</span><h1 id="ga-h" class="serif d1">Hermit Guide on your phone.</h1><p class="lead">[[hg:t:getapp.lead]]</p></div>
 <sc-if value="{{devIOS}}" hint-placeholder-val="{{ false }}"><p class="ga-note" role="status">You’re on an iPhone: tap the App Store button.</p></sc-if>
 <sc-if value="{{devAndroid}}" hint-placeholder-val="{{ false }}"><p class="ga-note" role="status">You’re on Android: tap the Google Play button.</p></sc-if>
+<sc-if value="{{hasTour}}" hint-placeholder-val="{{ false }}"><p class="ga-note ga-ctx">{{tourCtx}} <a href="{{tourHref}}">{{tourBack}}</a></p></sc-if>
 <ul class="ga-grid">
 <li class="{{iosCls}}"><span class="ga-you mono">Your phone</span><svg class="ga-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"></rect><path d="M10.5 18.5h3"></path></svg><h2>For iPhone</h2><p>Download from the App Store.</p><a class="sbadge" href="#app-store"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"></rect><path d="M10.5 18.5h3"></path></svg><span><small>Download on the</small><b>App Store</b></span></a></li>
 <li class="{{andCls}}"><span class="ga-you mono">Your phone</span><svg class="ga-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"></rect><path d="M10.5 18.5h3"></path></svg><h2>For Android</h2><p>Get it on Google Play.</p><a class="sbadge" href="#google-play"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 3v18l14.5-9z"></path></svg><span><small>GET IT ON</small><b>Google Play</b></span></a></li>
@@ -49,6 +50,7 @@ body{margin:0}
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"askPlanned": {"editor": "boolean", "default": false, "section": "Content"}, "showReviews": {"editor": "boolean", "default": false, "section": "Content"}, "oneFont": {"editor": "boolean", "default": false, "section": "Typography"}, "$preview": {"width": 1440, "height": 2300}}'>
 [[hg:js:nav]]
+[[hg:js:tour_context]]
 class Component extends DCLogic {
   constructor(props) {
     super(props);
@@ -60,7 +62,12 @@ class Component extends DCLogic {
     const ua = (typeof navigator !== 'undefined' && navigator.userAgent) || '';
     const devIOS = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && typeof navigator !== 'undefined' && navigator.maxTouchPoints > 1);
     const devAndroid = !devIOS && /Android/i.test(ua);
+    // Task 09: ?tour=<website slug> from a tour page; only a published tour with a page is named (anything else: nothing)
+    let tc = null;
+    try { const m = /[?&]tour=([a-z0-9-]{1,80})(?:&|$)/.exec((typeof location !== 'undefined' && location.search) || ''); tc = m && Object.prototype.hasOwnProperty.call(TOUR_CTX.tours, m[1]) ? TOUR_CTX.tours[m[1]] : null; } catch (e) { tc = null; }
     return {
+      hasTour: !!tc, tourCtx: tc ? TOUR_CTX.l.context.split('%title%').join(tc.title) : '', tourHref: tc ? tc.href : '#',
+      tourBack: tc ? TOUR_CTX.l.back.split('%title%').join(tc.title) : '',
       devIOS: devIOS, devAndroid: devAndroid,
       iosCls: 'box ga-card' + (devIOS ? ' is-you' : ''),
       andCls: 'box ga-card' + (devAndroid ? ' is-you' : ''),

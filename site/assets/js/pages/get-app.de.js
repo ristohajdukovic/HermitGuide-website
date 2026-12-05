@@ -28,6 +28,7 @@ const HG_NAV = {
     };
   },
 };
+const TOUR_CTX = {"tours": {"imperial-vienna": {"title": "Kaiserliches Wien", "href": "/de/tours/imperial-vienna/"}}, "l": {"context": "Du holst dir die App für %title%.", "back": "Zurück zu %title%"}};
 class Component extends DCLogic {
   constructor(props) {
     super(props);
@@ -39,7 +40,12 @@ class Component extends DCLogic {
     const ua = (typeof navigator !== 'undefined' && navigator.userAgent) || '';
     const devIOS = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && typeof navigator !== 'undefined' && navigator.maxTouchPoints > 1);
     const devAndroid = !devIOS && /Android/i.test(ua);
+    // Task 09: ?tour=<website slug> from a tour page; only a published tour with a page is named (anything else: nothing)
+    let tc = null;
+    try { const m = /[?&]tour=([a-z0-9-]{1,80})(?:&|$)/.exec((typeof location !== 'undefined' && location.search) || ''); tc = m && Object.prototype.hasOwnProperty.call(TOUR_CTX.tours, m[1]) ? TOUR_CTX.tours[m[1]] : null; } catch (e) { tc = null; }
     return {
+      hasTour: !!tc, tourCtx: tc ? TOUR_CTX.l.context.split('%title%').join(tc.title) : '', tourHref: tc ? tc.href : '#',
+      tourBack: tc ? TOUR_CTX.l.back.split('%title%').join(tc.title) : '',
       devIOS: devIOS, devAndroid: devAndroid,
       iosCls: 'box ga-card' + (devIOS ? ' is-you' : ''),
       andCls: 'box ga-card' + (devAndroid ? ' is-you' : ''),
